@@ -137,6 +137,21 @@ def _multipart(fields: dict) -> tuple[bytes, str]:
     return b"".join(parts) + f"--{b}--\r\n".encode(), f"multipart/form-data; boundary={b}"
 
 
+def response_meta(ctype: str, data: bytes) -> dict:
+    """Жооптогу сүрөттөн башка маалымат (мис. usage/neurons болсо) — чыныгы чыгымды издөө үчүн; секрет жок."""
+    if ctype.startswith("image/"):
+        return {"content_type": ctype}
+    try:
+        p = json.loads(data.decode() or "{}")
+    except Exception:
+        return {"content_type": ctype}
+    res = p.get("result") if isinstance(p.get("result"), dict) else {}
+    extra = {k: v for k, v in res.items() if k != "image"}
+    top = {k: v for k, v in p.items() if k not in ("result", "success", "errors", "messages")}
+    return {"content_type": ctype, "result_keys": sorted(res), "extra": extra, "top": top,
+            "messages": p.get("messages") or []}
+
+
 def decode_image(code: int, ctype: str, data: bytes, cf: CloudflareAI) -> bytes:
     if code == 200 and ctype.startswith("image/"):
         return data
@@ -169,6 +184,7 @@ def generate(cf: CloudflareAI, model: str, prompt: str, *, width: int = 1344, he
         data, ctype = json.dumps(inputs).encode(), "application/json"
     cf.images_made += 1
     code, rtype, raw = _request_raw(cf, "POST", f"/accounts/{{account}}/ai/run/{model}", data, ctype)
+    cf.last_response = {"http": code, **response_meta(rtype, raw)}
     try:
         img = decode_image(code, rtype, raw, cf)
     except CloudflareError as e:

@@ -101,12 +101,43 @@ class TestInputs(unittest.TestCase):
 
 
 class TestProbe(unittest.TestCase):
-    def run_probe(self, fake, mode, model="", drive=None):
+    def test_schnell_batch_five(self):
+        fake = Fake()
+        drive = mock.Mock()
+        drive.ensure_path.return_value = "F"
+        drive.upload_file.return_value = "X"
+        res, logs, files = self.run_probe(fake, "image", model=cfa.FLUX_MODEL, drive=drive, count=9)  # ≤5
+        self.assertTrue(res["ok"], logs)
+        runs = [c for c in fake.calls if "/ai/run/" in c[1]]
+        self.assertEqual(len(runs), 5)
+        self.assertEqual(set(json.loads(runs[0][2])), {"prompt", "steps"})     # schnell: өлчөм жок
+        self.assertEqual(len({json.loads(c[2])["prompt"] for c in runs}), 5)     # ар бири башка промпт
+        self.assertEqual(drive.upload_file.call_count, 10)
+        drive.ensure_path.assert_called_once()
+        self.assertAlmostEqual(res["cost_estimate"]["neurons_total"], 5 * cb.estimate_neurons(1024, 1024, 4))
+        self.assertIn("result_keys", res["images"][0]["response"])
+
+    def test_batch_stops_at_free_limit(self):
+        fake = Fake()
+        with tempfile.TemporaryDirectory() as d:
+            store = cb.LedgerStore(None, local=Path(d) / "l.json")
+            b = cb.Budget({})
+            b.record(True, 8990.0)                                   # бүгүн дээрлик 9 000 (90%) колдонулган
+            store.save(b.to_json())
+            with mock.patch.dict(os.environ, {"CLOUDFLARE_API_TOKEN": TOKEN, "CLOUDFLARE_ACCOUNT_ID": ACC}), \
+                    mock.patch("urllib.request.urlopen", fake):
+                res = probe.run(Path(d), "image", cfa.FLUX_MODEL, lambda *_: None, store=store, count=5,
+                                wait=0, poll=0, sleep=lambda s: None)
+        self.assertFalse(res["ok"])
+        self.assertIn("⛔", res["error"])
+        self.assertFalse([c for c in fake.calls if "/ai/run/" in c[1]])        # суроо жиберилген жок
+
+    def run_probe(self, fake, mode, model="", drive=None, count=1):
         logs = []
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.dict(os.environ, {"CLOUDFLARE_API_TOKEN": TOKEN, "CLOUDFLARE_ACCOUNT_ID": ACC}), \
                 mock.patch("urllib.request.urlopen", fake):
-            res = probe.run(Path(d), mode, model, logs.append, drive=drive,
+            res = probe.run(Path(d), mode, model, logs.append, drive=drive, count=count,
                             store=cb.LedgerStore(None, local=Path(d) / "l.json"), wait=0, poll=0, sleep=lambda s: None)
             files = sorted(x.name for x in Path(d).iterdir())
         blob = json.dumps(res, ensure_ascii=False) + "\n".join(logs)

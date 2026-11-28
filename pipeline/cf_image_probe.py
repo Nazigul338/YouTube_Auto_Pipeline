@@ -30,6 +30,25 @@ PROMPT = ("Cinematic film still, 35mm anamorphic, a young woman sitting alone at
           "photographic, no text on screen, no logo, no watermark")
 
 
+# Партия (2026-11-28, FLUX.1 schnell): Video_006'нын темасына жакын, БЕТСИЗ (колдор, артынан, буюмдар, жай) —
+# реалдуу AI-жүз YouTube'да «synthetic content» белгисин талап кылат; жазуу/текст суралбайт (Lucid сынагында
+# «thank-you card» бузук жазуу берген).
+BATCH_PROMPTS = [
+    "Cinematic film still, close-up of a woman's hands resting on a wooden kitchen table at night beside a closed "
+    "blank envelope, warm tungsten pendant light from above, cold blue window light behind, shallow depth of field, "
+    "film grain, muted teal and amber grade, photorealistic, no text, no letters, no logo",
+    "Cinematic film still, a man seen from behind standing at a large window at dawn looking over a quiet city, "
+    "soft fog, cool blue light with a thin warm sunrise line, silhouette, 35mm, photorealistic, no text, no logo",
+    "Cinematic film still, an empty office corridor at night with one desk lamp still on at the far end, long "
+    "shadows, fluorescent green-blue tint, lonely mood, wide shot, photorealistic, no text, no logo",
+    "Cinematic film still, top-down view of a desk with an open empty notebook, a pen and a cold cup of coffee, "
+    "late evening lamp light, papers slightly messy, moody, shallow depth of field, photorealistic, no text, no writing",
+    "Cinematic film still, a young woman seen from behind sitting on stairs outside an apartment building in "
+    "the rain at dusk, hood up, wet street reflections, soft streetlight bokeh, melancholic, 35mm, photorealistic, "
+    "no text, no logo",
+]
+
+
 def _iso(t: datetime) -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -94,7 +113,7 @@ def models_md(r: dict, schemas: dict) -> str:
 
 
 def run(out: Path, mode: str = "models", model: str = "", log=print, drive=None, store=None,
-        wait: float = 240.0, poll: float = 20.0, sleep=time.sleep) -> dict:
+        wait: float = 240.0, poll: float = 20.0, sleep=time.sleep, count: int = 1) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     res: dict = {"mode": mode, "ok": False}
     cf = CloudflareAI.from_env(max_images=1 if mode == "image" else 0, timeout=180.0)
@@ -134,55 +153,71 @@ def run(out: Path, mode: str = "models", model: str = "", log=print, drive=None,
         est, src = cost["neurons"], f"API баасы: {cost['tiles']} плитка × + {cost['steps']} кадам = ${cost['usd']}"
     else:
         est, src = ci.UNKNOWN_COST, "баасы белгисиз — коопсуз чоң баалоо"
-    res["cost_estimate"] = {"neurons": est, "source": src, "usd_if_paid": round(est / 1000 * ci.USD_PER_1K_NEURONS, 4)}
-    before = model_usage(cf, chosen)
-    log(f"🎨 Модель: {chosen}; алдын ала баа ~{est} neuron ({src}); бүгүн колдонулду {budget.used():.0f}")
-    t0 = time.monotonic()
-    try:
-        img, params = ci.generate(cf, chosen, PROMPT, width=1344, height=768, steps=steps,
-                                  spec=schemas.get(chosen), budget=budget, est=est)
-    except cb.BudgetExceeded as e:
-        res["error"] = f"⛔ {e}"
-    except QuotaError as e:
-        res["error"] = f"⛔ акысыз лимит: {e} — акы төлөнүүчү режимге өтүлбөйт"
-    except CloudflareError as e:
-        res["error"] = f"❌ {e} — кайра аракет жасалбайт"
-        res["perm_run"] = "❌" if "10000" in str(e) or "403" in str(e) else "?"
-    if res.get("error"):
-        log(res["error"])
-        store.save(budget.to_json())
-        return res
-    secs = round(time.monotonic() - t0, 1)
-    res["perm_run"] = "✅"
-    ext = "png" if img[:8] == b"\x89PNG\r\n\x1a\n" else "jpg"
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    name = f"cf_{chosen.rsplit('/', 1)[-1]}_{stamp}"
-    p = out / f"{name}.{ext}"
-    p.write_bytes(img)
-    measured = measure(cf, chosen, before, wait, poll, sleep) if before.get("ok") else None
-    rec = budget.day()["requests"][-1]
-    if measured is not None:
-        budget.set_measured(rec, measured)
-    meta = {"model": chosen, "prompt": PROMPT, "params": params, "size": ci.image_size(img), "bytes": len(img),
-            "seconds": secs, "neurons_estimate": est, "neurons_measured": measured,
-            "usd_if_paid": round((measured or est) / 1000 * ci.USD_PER_1K_NEURONS, 5), "cost_source": src,
-            "created_utc": stamp, "note": "TEST — видео системасына кошулган эмес"}
-    (out / f"{name}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    res["image"] = meta
-    log(f"✅ Сүрөт: {meta['size']}, {len(img) // 1024} КБ, {secs} сек; чыгым "
-        + (f"{measured} neuron (чыныгы)" if measured is not None else f"~{est} neuron (баалоо)"))
-    if drive is not None:
+    count = max(1, min(cb.TEST_MAX_IMAGES, int(count)))
+    prompts = [PROMPT] if count == 1 else BATCH_PROMPTS[:count]
+    cf.max_images = len(prompts)
+    res["cost_estimate"] = {"neurons_per_image": est, "neurons_total": round(est * len(prompts), 1), "source": src,
+                            "usd_if_paid_total": round(est * len(prompts) / 1000 * ci.USD_PER_1K_NEURONS, 4)}
+    log(f"🎨 Модель: {chosen}; {len(prompts)} сүрөт × ~{est} neuron ({src}); бүгүн колдонулду {budget.used():.0f}")
+    res["images"] = []
+    fid = None
+    for k, prompt in enumerate(prompts, 1):
+        before = model_usage(cf, chosen)
+        t0 = time.monotonic()
+        t_utc = datetime.now(timezone.utc)
         try:
-            fid = drive.ensure_path(*TEST_FOLDER)
-            res["drive_image"] = drive.upload_file(p, fid)
-            drive.upload_file(out / f"{name}.json", fid)
-            log(f"✅ Drive: {'/'.join(TEST_FOLDER)}/{p.name}")
-        except Exception as e:
-            res["drive_error"] = type(e).__name__
-            log(f"⚠️ Drive'га сакталган жок ({type(e).__name__}) — артефактта бар")
+            img, params = ci.generate(cf, chosen, prompt, width=1344, height=768, steps=steps,
+                                      spec=schemas.get(chosen), budget=budget, est=est)
+        except cb.BudgetExceeded as e:
+            res["error"] = f"⛔ {e}"
+        except QuotaError as e:
+            res["error"] = f"⛔ акысыз лимит: {e} — акы төлөнүүчү режимге өтүлбөйт"
+        except CloudflareError as e:
+            res["error"] = f"❌ Сүрөт {k}: {e} — кайра аракет жасалбайт, токтотулду"
+            res["perm_run"] = "❌" if "10000" in str(e) or "403" in str(e) else "?"
+        if res.get("error"):
+            log(res["error"])
+            break
+        secs = round(time.monotonic() - t0, 1)
+        res["perm_run"] = "✅"
+        ext = "png" if img[:8] == b"\x89PNG\r\n\x1a\n" else "jpg"
+        stamp = t_utc.strftime("%Y%m%d_%H%M%S")
+        name = f"cf_{chosen.rsplit('/', 1)[-1]}_{stamp}_{k}"
+        p = out / f"{name}.{ext}"
+        p.write_bytes(img)
+        measured = measure(cf, chosen, before, wait, poll, sleep) if before.get("ok") else None
+        rec = budget.day()["requests"][-1]
+        if measured is not None:
+            budget.set_measured(rec, measured)
+        meta = {"model": chosen, "prompt": prompt, "params": params, "size": ci.image_size(img), "bytes": len(img),
+                "seconds": secs, "neurons_estimate": est, "neurons_measured": measured,
+                "usd_if_paid": round((measured or est) / 1000 * ci.USD_PER_1K_NEURONS, 5), "cost_source": src,
+                "request_utc": t_utc.strftime("%Y-%m-%d %H:%M:%S"), "response": getattr(cf, "last_response", {}),
+                "note": "TEST — видео системасына кошулган эмес"}
+        (out / f"{name}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        res["images"].append({**meta, "file": p.name})
+        log(f"✅ Сүрөт {k}: {meta['size']}, {len(img) // 1024} КБ, {secs} сек, {meta['request_utc']} UTC; чыгым "
+            + (f"{measured} neuron (чыныгы)" if measured is not None else f"~{est} neuron (баалоо)")
+            + f"; жооп: {json.dumps({x: meta['response'].get(x) for x in ('content_type', 'result_keys', 'extra', 'top')}, ensure_ascii=False)[:200]}")
+        if drive is not None:
+            try:
+                fid = fid or drive.ensure_path(*TEST_FOLDER)
+                meta["drive_id"] = drive.upload_file(p, fid)
+                res["images"][-1]["drive_id"] = meta["drive_id"]
+                drive.upload_file(out / f"{name}.json", fid)
+                log(f"   Drive: {'/'.join(TEST_FOLDER)}/{p.name}")
+            except Exception as e:
+                res["drive_error"] = type(e).__name__
+                log(f"⚠️ Drive'га сакталган жок ({type(e).__name__}) — артефактта бар")
+    if res["images"]:
+        res["image"] = res["images"][0]
+    rep = budget.report()
+    res["budget"] = {k: rep.get(k) for k in ("used", "daily_limit", "used_pct", "estimated_remaining_images")}
+    log(f"📊 Бүгүн (журнал боюнча): {rep['used']} / {rep['daily_limit']} neuron; бул run: "
+        f"{len(res['images'])} сүрөт × ~{est} = ~{round(est * len(res['images']), 1)} neuron")
     store.save(budget.to_json())
-    (out / "models.md").write_text(models_md(r | {"perm_run": "✅"}, schemas), encoding="utf-8")
-    res["ok"] = True
+    (out / "models.md").write_text(models_md(r | {"perm_run": res.get("perm_run", "?")}, schemas), encoding="utf-8")
+    res["ok"] = bool(res["images"]) and not res.get("error")
     return res
 
 
@@ -196,7 +231,8 @@ def main() -> int:
         print(f"⚠️ Drive ачылган жок ({type(e).__name__})")
     store = cb.LedgerStore(drive, "YouTube_Auto", out / cb.LEDGER_NAME)
     res = run(out, os.environ.get("CF_MODE", "models"), os.environ.get("CF_MODEL", "").strip(),
-              drive=drive if os.environ.get("CF_MODE") == "image" else None, store=store)
+              drive=drive if os.environ.get("CF_MODE") == "image" else None, store=store,
+              count=int(os.environ.get("CF_IMAGES", "1") or 1))
     (out / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     summ = os.environ.get("GITHUB_STEP_SUMMARY")
     if summ and (out / "models.md").exists():
