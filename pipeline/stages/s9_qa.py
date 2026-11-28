@@ -745,12 +745,15 @@ class QAStage(Stage):
         info = self.ai_images_info(ctx)
         if not info:
             return
-        ai = [s for s in shots if s.get("source") == "gemini"]
+        from ..ai_images import is_ai
+
+        ai = [s for s in shots if is_ai(s.get("source"))]
         idx = [s["i"] for s in ai]
         adjacent = sum(1 for a, b in zip(idx, idx[1:]) if b - a == 1)
         share = len(ai) / max(1, len(shots))
         ok = info.get("cost_usd", 0) <= info.get("budget_usd", 0) + 1e-6 and adjacent == 0 and share <= 0.2
-        rep.add("ai_images", "AI-сүрөттөр (Gemini): бюджет, үлүш ≤20%, катар эмес", ok,
+        prov = "FLUX.1 schnell / Cloudflare" if info.get("provider") == "cloudflare" else "Gemini"
+        rep.add("ai_images", f"AI-сүрөттөр ({prov}): бюджет, үлүш ≤20%, катар эмес", ok,
                 f"коюлду {len(ai)}/{len(shots)} ({share:.0%}), жаратылды {info.get('generated', 0)}, кэштен "
                 f"{info.get('cached', 0)}, чыгым ${info.get('cost_usd', 0):.3f} / чек ${info.get('budget_usd', 0):.2f}"
                 + (f"; {info['stopped']}" if info.get("stopped") else ""), required=False)
@@ -768,9 +771,13 @@ class QAStage(Stage):
         good.append("клиптер ар видеодо жаңы (Smart Video Memory), кадрлар сценарийге AI менен дал келтирилет")
         risks.append("Reused content тобокелдиги: сток-видеолор колдонулат — баалуулук оригиналдуу баяндоо, монтаж жана "
                      "түшүндүрмөдөн келет; бир эле форматты массалык кайталабоо керек")
-        n_ai = sum(1 for l in clip_lic if l.get("source") == "gemini")
+        n_gem = sum(1 for l in clip_lic if l.get("source") == "gemini")
+        n_cf = sum(1 for l in clip_lic if l.get("source") == "cloudflare")
+        n_ai = n_gem + n_cf
         if n_ai:
-            risks.append(f"AI-сүрөттөр: {n_ai} кадр Gemini менен жаратылган (SynthID белгиси бар). Реалдуу "
+            who = ", ".join(x for x in (f"{n_gem} Gemini (SynthID белгиси бар)" if n_gem else "",
+                                        f"{n_cf} FLUX.1 schnell / Cloudflare Workers AI" if n_cf else "") if x)
+            risks.append(f"AI-сүрөттөр: {n_ai} кадр AI менен жаратылган ({who}). Реалдуу "
                          "көрүнүшү мүмкүн → YouTube Studio'до «Altered or synthetic content» = «Yes» коюу сунушталат; "
                          "сүрөттөмөдө AI колдонулганы жазылды")
         risks.append("Синтетикалык үн (Gemini TTS): чыныгы адамдын үнүн туурабайт; YouTube «altered or synthetic "
@@ -937,13 +944,16 @@ class QAStage(Stage):
         used = sorted({f"{u['purpose']}: {u['model']}" for u in getattr(g, "usage", [])})
         info = self.ai_images_info(ctx)
         if info.get("used"):
+            cf = info.get("provider") == "cloudflare"
+            src = "FLUX.1 schnell / Cloudflare Workers AI" if cf else "Gemini, SynthID"
+            cost = (f"~{(info.get('cloudflare') or {}).get('neurons_this_video_estimate', '?')} neuron (акысыз лимит, баалоо)"
+                    if cf else f"${info.get('cost_usd', 0):.3f}")
             return {
                 "tools": ["Gemini (сценарий, факт текшерүү, сахналар)", "Gemini TTS (синтетикалык үн, Algenib)",
                           "Whisper (субтитр убактысы)", "Gemini (музыканын маанайы, кадр баалоо)",
-                          "Gemini API (AI-сүрөттөр)"],
+                          "FLUX.1 schnell / Cloudflare Workers AI (AI-сүрөттөр)" if cf else "Gemini API (AI-сүрөттөр)"],
                 "models_this_run": used,
-                "visuals": (f"сток-видео (Pixabay/Pexels) + {info['used']} AI-сүрөт (Gemini, SynthID); "
-                            f"чыгым ${info.get('cost_usd', 0):.3f}"),
+                "visuals": f"сток-видео (Pixabay/Pexels) + {info['used']} AI-сүрөт ({src}); чыгым {cost}",
                 "recommendation": ("YouTube Studio → «Altered or synthetic content»: сунуш — «Yes». Себеби: видеодо "
                                    f"{info['used']} AI менен жаратылган реалдуу көрүнүшү мүмкүн сүрөт бар. Белгилөө "
                                    "монетизацияга таасир этпейт; белгилебөө эрежени бузуу болушу мүмкүн. "
@@ -987,9 +997,15 @@ class QAStage(Stage):
         lines += ["", "== AI КУРАЛДАРЫ ==", "Gemini (сценарий, факт текшерүү, сахналар), "
                   "Gemini TTS (диктор үнү), Whisper (субтитр убактысы)."]
         ai = [l for l in clip_lic if l.get("source") == "gemini"]
+        cf = [l for l in clip_lic if l.get("source") == "cloudflare"]
+        if ai or cf:
+            lines += ["", "== AI-СҮРӨТТӨР =="]
         if ai:
-            lines += ["", "== AI-СҮРӨТТӨР ==", f"{len(ai)} кадр — Google Gemini API менен жаратылган "
+            lines += [f"{len(ai)} кадр — Google Gemini API менен жаратылган "
                       "(Generative AI Additional Terms, SynthID белгиси): https://ai.google.dev/gemini-api/terms"]
+        if cf:
+            lines += [f"{len(cf)} кадр — FLUX.1 [schnell] (Black Forest Labs, Apache-2.0) менен Cloudflare Workers AI "
+                      "аркылуу жаратылган: https://huggingface.co/black-forest-labs/FLUX.1-schnell"]
         out = ctx.path("LICENSE.txt")
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return out

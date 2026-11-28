@@ -401,8 +401,24 @@ class VisualsStage(Stage):
         budget = ai.Budget.from_env()
         style = ai.pick_style(ctx.video_id, ctx.registry)
         scores = dict(ai_stats["scores"])
-        slots = ai.select_slots(shots, scores, budget.max_images, self.LOW_SCORE)
-        info = {"style": style, "slots": slots, "used": 0, "kept": [], "rejected": []}
+        cf_mode = ai.provider() == "cloudflare"
+        limit = budget.max_images
+        if cf_mode:
+            # Колдонуучунун чечими (2026-11-28): FLUX.1 schnell — туура видео ТАБЫЛБАГАН кадрга гана; ≤72;
+            # партиядан МУРУН күнүмдүк журнал текшерилет (9 000 neuron чегине жетпей токтойт)
+            budget.cf = (ctx.services.get("cloudflare_gen")
+                         or ai.CloudflareGen.from_env(ctx.store, ctx.path("clips"), ctx.log))
+            if budget.cf is None:
+                ctx.log("   🖼 FLUX: Cloudflare ачкычтары жок — AI-сүрөт жок, сток калат")
+                limit = 0
+            else:
+                cap = budget.cf.capacity()
+                ctx.log(f"   🖼 FLUX (Cloudflare): бүгүн журнал боюнча {budget.cf.budget.used():.0f} neuron колдонулган; "
+                        f"чекке чейин дагы ~{cap} сүрөт; бул видеого чек {budget.max_images}")
+                limit = min(limit, cap)
+        slots = ai.select_slots(shots, scores, limit, self.LOW_SCORE, only_missing=cf_mode)
+        info = {"style": style, "slots": slots, "used": 0, "kept": [], "rejected": [],
+                "provider": ai.provider()}
         text = lambda i: scenes[shots[i]["scene"]]["text"]
         if not slots or g is None:
             ctx.log("   🖼 AI-сүрөт: керек болгон кадр жок" if g else "   🖼 AI-сүрөт: Gemini жок")
@@ -432,7 +448,8 @@ class VisualsStage(Stage):
                                    for i, (a, p) in cand.items()])
             for i, (a, p) in cand.items():
                 old, sn = scores.get(i, 0), new.get(i)
-                ok = (sn is not None and sn > old and sn >= 3) or (sn is None and old <= self.LOW_SCORE)
+                ok = (sn is not None and sn > old and sn >= 3) or (sn is None and old <= self.LOW_SCORE
+                                                                    and not cf_mode)   # FLUX: бааланбаса коюлбайт
                 row = {"shot": i, "stock_score": old, "ai_score": sn, "prompt": a.extra["prompt"],
                        "file": p.name, "model": a.extra["model"]}
                 if ok:
@@ -446,6 +463,8 @@ class VisualsStage(Stage):
             cache.save(ctx.path("clips"))
         except Exception as e:
             ctx.log(f"   ⚠️ AI-сүрөт индекси сакталган жок: {type(e).__name__}")
+        if budget.cf is not None:
+            budget.cf.save()
         ai_stats["scores"] = scores
         if scores:
             ai_stats["avg"] = sum(scores.values()) / len(scores)
@@ -454,9 +473,15 @@ class VisualsStage(Stage):
         info["used"] = len(info["kept"])
         ctx.path("clips", "ai_images.json").write_text(json.dumps(info, ensure_ascii=False, indent=1),
                                                        encoding="utf-8")
-        ctx.log(f"   🖼 AI-сүрөт (Gemini): орун {len(slots)}, жаратылды {budget.generated}, кэштен {budget.cached}, "
-                f"коюлду {info['used']}, четке кагылды {len(info['rejected'])}; чыгым ${budget.spent:.3f} "
-                f"(чек ${budget.max_usd:.2f}){'; ' + budget.stopped if budget.stopped else ''}")
+        if cf_mode and budget.cf is not None:
+            r = budget.cf.report()
+            cost = (f"~{r['neurons_this_video_estimate']} neuron (баалоо), бүгүн ~{r['day_used_estimate']} / "
+                    f"{r['day_hard_limit']:.0f}; акы $0")
+        else:
+            cost = f"чыгым ${budget.spent:.3f} (чек ${budget.max_usd:.2f})"
+        ctx.log(f"   🖼 AI-сүрөт ({'FLUX.1 schnell' if cf_mode else 'Gemini'}): орун {len(slots)}, жаратылды "
+                f"{budget.generated}, кэштен {budget.cached}, коюлду {info['used']}, четке кагылды "
+                f"{len(info['rejected'])}; {cost}{'; ' + budget.stopped if budget.stopped else ''}")
         return [by_i[i] for i in sorted(by_i)], info
 
     FIRST_MIN = 4          # биринчи кадр (hook'тун алгачкы 3 сек) — ≥4/5 болмоюнча алмаштырылат
@@ -623,7 +648,7 @@ SHOTS:
                 continue
             sh = shots[k]
             if (o.get("scene") != sh["scene"] or abs(float(o.get("dur", 0)) - sh["dur"]) > 0.05
-                    or o.get("kind") != "video" or o.get("source") == "gemini" or k not in lic_by):
+                    or o.get("kind") != "video" or o.get("source") in ("gemini", "cloudflare") or k not in lic_by):
                 continue
             out[k] = {**o, "lic": lic_by[k]}
         return out
@@ -858,7 +883,7 @@ def ensure_media(ctx: Context) -> list[dict]:
         ctx.log(f"   ⬇ {len(missing)} материал кайра жүктөлүүдө (мурунку иштетүүдөн)")
 
         def get(s):
-            if s.get("source") == "gemini":            # AI-сүрөт: Drive кэшинен (кайра жаратылбайт)
+            if s.get("source") in ("gemini", "cloudflare"):   # AI-сүрөт: Drive кэшинен (кайра жаратылбайт)
                 from ..ai_images import FOLDER
                 if ctx.store is None or not ctx.store.fetch(FOLDER, s["file"], ctx.path("clips", s["file"])):
                     raise StageError(f"AI-сүрөт кэште жок: {s['file']}")
