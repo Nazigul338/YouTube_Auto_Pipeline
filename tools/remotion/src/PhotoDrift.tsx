@@ -31,7 +31,7 @@ export const driftSeconds = (p: Pick<DriftProps, 'images' | 'sceneSeconds' | 'tr
   p.images.length * p.sceneSeconds - Math.max(0, p.images.length - 1) * p.transitionSeconds;
 
 export const calculateDriftMetadata: CalculateMetadataFunction<DriftProps> = ({props}) => ({
-  durationInFrames: Math.round(driftSeconds(props) * 30),
+  durationInFrames: Math.max(1, Math.round(driftSeconds(props) * 30)),   // бош props (тизмелөө) — 0 болбосун
 });
 
 const MOVES: Move[] = ['push-in', 'pull-out', 'pan-left', 'pan-right', 'rise', 'descend'];
