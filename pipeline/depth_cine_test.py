@@ -112,8 +112,8 @@ def run(out: Path, sources: list[Path], log=print, drive=None) -> dict:
                       "near": f"_yta_depth/{info['files']['near']}", "path": plan["path"], "atmo": plan["atmo"],
                       "focus": focus, "seconds": frames_per[i] / 30, "seed": f"depth-{i}"})
         rows.append({"shot": i + 1, "beat": plan["beat"], "path": plan["path"], "atmo": plan["atmo"], "focus": focus,
-                     "coverage": info["coverage"], "seconds": round(time.monotonic() - t0, 2)})
-        log(f"🧱 Кадр {i + 1} ({plan['beat']}): катмарлар жакын {info['coverage']['near']:.0%} / орто+ {info['coverage']['mid']:.0%}; "
+                     "coverage": info["coverage"], "separation": info.get("separation"), "layered": info.get("layered"), "seconds": round(time.monotonic() - t0, 2)})
+        log(f"🧱 Кадр {i + 1} ({plan['beat']}): объект-катмар {info['coverage']['near']:.0%} (ажырым {info.get('separation')}, {'катмарлуу' if info.get('layered') else 'бир катмар — камера гана'}); "
             f"камера {plan['path']}; атмосфера {'+'.join(plan['atmo'])}; {rows[-1]['seconds']} сек")
     rep["shots"] = rows
     music = make_music(out / "music_30s.wav")

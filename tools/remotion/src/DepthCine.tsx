@@ -47,7 +47,7 @@ const camera = (path: Path3, t: number, seed: string, frame: number): Cam => {
   }
 };
 // how strongly each depth plate follows the camera (near moves most) → parallax
-const DEPTH = {bg: 0.35, mid: 0.75, near: 1.25} as const;
+const DEPTH = {bg: 0.45, mid: 0.75, near: 1.0} as const;   // whole-object plates; smaller gap = less inpainted area revealed
 const OVERSCAN = 1.1;   // plates are larger than the frame so edges never show
 
 const Plate: React.FC<{readonly src: string; readonly cam: Cam; readonly k: number; readonly focus: [number, number]; readonly blur?: number}> = ({src, cam, k, focus, blur}) => (

@@ -137,6 +137,103 @@ def split(rgb, depth, near_q: float = 0.80, mid_q: float = 0.50) -> dict:
             "thresholds": [round(t_mid, 3), round(t_near, 3)]}
 
 
+def otsu3(img) -> int:
+    """3 класстуу Otsu: класстар аралык дисперсия максималдуу болгон (t1, t2) → жогорку босого t2."""
+    import numpy as np
+
+    hist = np.bincount(img.ravel(), minlength=256).astype(np.float64)
+    p = hist / hist.sum()
+    w = np.cumsum(p)
+    m = np.cumsum(p * np.arange(256))
+    mt = m[-1]
+    best, bt = -1.0, 128
+    for t1 in range(1, 254):
+        w0, m0 = w[t1], m[t1]
+        if w0 <= 0:
+            continue
+        t2 = np.arange(t1 + 1, 255)
+        w1 = w[t2] - w0
+        w2 = 1 - w[t2]
+        m1 = m[t2] - m0
+        m2 = mt - m[t2]
+        ok = (w1 > 0) & (w2 > 0)
+        var = np.where(ok, m0 ** 2 / w0 + np.divide(m1 ** 2, w1, where=ok, out=np.zeros_like(w1))
+                       + np.divide(m2 ** 2, w2, where=ok, out=np.zeros_like(w2)), -1)
+        k = int(np.argmax(var))
+        if var[k] > best:
+            best, bt = float(var[k]), int(t2[k])
+    return bt
+
+
+def edge_threshold(d8) -> int:
+    """Ар бир босогонун маскасынын чек арасындагы орточо градиенттен эң жогорусун тандайт (кичирейтилип эсептелет)."""
+    import cv2
+    import numpy as np
+
+    small = cv2.resize(d8, (480, 270), interpolation=cv2.INTER_AREA).astype(np.float32)
+    gx = cv2.Sobel(small, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(small, cv2.CV_32F, 0, 1, ksize=3)
+    grad = np.hypot(gx, gy)
+    best, bt = -1.0, 128
+    kern = np.ones((3, 3), np.uint8)
+    for t in range(40, 236, 4):
+        m = (small > t).astype(np.uint8)
+        cover = m.mean()
+        if not 0.03 <= cover <= 0.75:
+            continue
+        edge = cv2.morphologyEx(m, cv2.MORPH_GRADIENT, kern) > 0
+        if edge.sum() < 50:
+            continue
+        score = float(grad[edge].mean())
+        if score > best:
+            best, bt = score, t
+    return bt
+
+
+def split_objects(rgb, depth) -> dict:
+    """Объект боюнча бөлүү (run #46169045671'ден кийин): тереңдик пайыздары бир эле адамды (мурун/кулак) эки
+    катмарга бөлүп, параллакста бет «жыртылган» (1080p кесиндилер, сахна 5/6). Эми тереңдиктин табигый
+    ажырымы (Otsu) боюнча БҮТҮН объект(тер) бир катмар: near = объект, bg = калганы (объект орду inpaint).
+    mid — бош (тунук): ортоңку «тереңдик» атмосфера катмарлары (туман/жамгыр/чаң) менен берилет."""
+    import cv2
+    import numpy as np
+
+    h, w = depth.shape
+    d8 = cv2.GaussianBlur((depth * 255).astype(np.uint8), (5, 5), 0)
+    # Босого = маска чегинде тереңдик градиенти ЭҢ КҮЧТҮҮ болгон деңгээл (объекттин контуру). Otsu 2 класс
+    # (сахна 6: боз фонду адамга кошкон) жана 3 класс (сахна 5: башты ийинден ажыраткан) иштеген жок.
+    t = edge_threshold(d8)
+    fg = (d8 > t).astype(np.uint8)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
+    # тешиктерди толтуруу: кадрдын ЧЕТИНЕ тийбеген бош аймактар гана (сахна 6: адам кадрды жогорудан ылдыйга
+    # кесип өтөт — бир бурчтан floodFill оң жактагы фонду «тешик» деп эсептеп, объектке кошуп жиберген)
+    nb, lab_b, st_b, _ = cv2.connectedComponentsWithStats((1 - fg).astype(np.uint8), 4)
+    for i in range(1, nb):
+        x, y, ww, hh = st_b[i, 0], st_b[i, 1], st_b[i, 2], st_b[i, 3]
+        if x > 0 and y > 0 and x + ww < w and y + hh < h:
+            fg[lab_b == i] = 1
+    # майда тактар жок: аянты ≥1.5% компоненттер гана
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(fg, 8)
+    keep = np.zeros_like(fg)
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] >= 0.015 * h * w:
+            keep[lab == i] = 1
+    cover = float(keep.mean())
+    # ажырым күчтүүбү: объект менен фондун орточо тереңдигинин айырмасы
+    sep = float(depth[keep > 0].mean() - depth[keep == 0].mean()) if 0 < cover < 1 else 0.0
+    usable = 0.03 <= cover <= 0.75 and sep >= 0.18
+    if not usable:
+        keep[:] = 0                                            # бөлүнбөйт → бир катмар (камера гана)
+    a = _feather(cv2.erode(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))), 5)
+    a = np.clip(a * 1.2, 0, 1)
+    bg = _inpaint(rgb, cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))), scale=1.0) if usable else rgb
+    empty = np.zeros((h, w, 4), np.uint8)
+    return {"bg": bg, "mid": empty, "near": np.dstack([rgb, (a * 255).astype(np.uint8)]),
+            "coverage": {"near": round(float(keep.mean()), 3), "mid": 0.0},
+            "thresholds": [round(float(t) / 255, 3)], "separation": round(sep, 3), "layered": usable}
+
+
 def make_layers(img_path: Path, out_dir: Path, name: str, model: DepthModel) -> dict:
     """Сүрөт → out_dir/{name}_bg.jpg, _mid.png, _near.png, _depth.jpg."""
     import cv2
@@ -147,7 +244,7 @@ def make_layers(img_path: Path, out_dir: Path, name: str, model: DepthModel) -> 
         raise ValueError(f"сүрөт ачылган жок: {img_path}")
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
     d = model.depth(rgb)
-    parts = split(rgb, d)
+    parts = split_objects(rgb, d)
     out_dir.mkdir(parents=True, exist_ok=True)
     files = {}
     cv2.imwrite(str(out_dir / f"{name}_bg.jpg"), cv2.cvtColor(parts["bg"], cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92])
@@ -156,4 +253,5 @@ def make_layers(img_path: Path, out_dir: Path, name: str, model: DepthModel) -> 
     cv2.imwrite(str(out_dir / f"{name}_depth.jpg"), (d * 255).astype(np.uint8))
     for k, ext in (("bg", "jpg"), ("mid", "png"), ("near", "png"), ("depth", "jpg")):
         files[k] = f"{name}_{k}.{ext}"
-    return {"files": files, "coverage": parts["coverage"], "thresholds": parts["thresholds"], "depth_model": model.kind}
+    return {"files": files, "coverage": parts["coverage"], "thresholds": parts["thresholds"], "depth_model": model.kind,
+            "separation": parts.get("separation"), "layered": parts.get("layered", True)}
