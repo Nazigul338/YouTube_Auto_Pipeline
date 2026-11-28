@@ -4,6 +4,7 @@ import {Card, calculateCardMetadata} from './Card';
 import {calculateDocMetadata, DocFilm} from './DocFilm';
 import {calculateDriftMetadata, PhotoDrift} from './PhotoDrift';
 import {calculateCineMetadata, CineSequence} from './CineSequence';
+import {calculateDepthMetadata, DepthCine} from './DepthCine';
 
 // One registration; every real video passes its own props (look, text, route, transitions, captions) from the
 // pipeline's per-video edit concept, so the output is never a fixed template.
@@ -84,6 +85,19 @@ export const RemotionRoot: React.FC = () => (
         seed: 'cine', shots: [] as {src: string; camera: 'dolly-in' | 'dolly-out' | 'truck-left' | 'truck-right' | 'pedestal-up' | 'rack-focus' | 'parallax-orbit'; focus: [number, number]; seconds: number}[],
         transitions: [] as string[], transitionSeconds: 0.5, title: 'Перед выходом', subtitle: 'тест', endCard: '', accent: '#d9a441',
         audio: null as string | null,
+      }}
+    />
+    <Composition
+      id="DepthCine"
+      component={DepthCine}
+      durationInFrames={900}
+      fps={30}
+      width={1920}
+      height={1080}
+      calculateMetadata={calculateDepthMetadata}
+      defaultProps={{
+        seed: 'depth', shots: [] as import('./DepthCine').DShot[], transitions: [] as string[], transitionSeconds: 0.5,
+        title: '', subtitle: '', endCard: '', accent: '#d9a441', audio: null as string | null,
       }}
     />
     <Composition

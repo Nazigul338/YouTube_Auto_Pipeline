@@ -128,11 +128,11 @@ const Zoom: React.FC<P> = ({children, presentationDirection, presentationProgres
 };
 const mk = (C: React.FC<P>): TransitionPresentation<Record<string, never>> => ({component: C, props: {}});
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const pres = (n: string): TransitionPresentation<any> =>
+export const pres = (n: string): TransitionPresentation<any> =>
   n === 'dip' ? mk(Dip) : n === 'leak' ? mk(Leak) : n === 'zoom' ? mk(Zoom) : fade();
 
 // ── unified look ──────────────────────────────────────────────────────────
-const Grade: React.FC<{readonly seed: string}> = ({seed}) => {
+export const Grade: React.FC<{readonly seed: string}> = ({seed}) => {
   const frame = useCurrentFrame();
   const s = Math.floor(random(`${seed}-${frame}`) * 1000);
   return (
@@ -148,7 +148,7 @@ const Grade: React.FC<{readonly seed: string}> = ({seed}) => {
   );
 };
 
-const Titles: React.FC<{readonly title: string; readonly subtitle: string; readonly endCard: string; readonly accent: string}> = (p) => {
+export const Titles: React.FC<{readonly title: string; readonly subtitle: string; readonly endCard: string; readonly accent: string}> = (p) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const a = interpolate(frame, [0.5 * fps, 1.3 * fps, 3.0 * fps, 3.6 * fps], [0, 1, 1, 0], clamp);

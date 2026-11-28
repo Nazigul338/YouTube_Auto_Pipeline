@@ -1,0 +1,66 @@
+name: "🎥 Remotion тереңдик-параллакс тести (TEST гана)"
+
+# Мурунку кинематографиялык тесттин 9 FLUX кадры (Drive) → Depth Anything V2 Small (ONNX, CPU) → 3 катмар →
+# Remotion DepthCine (камера жолу, параллакс, жамгыр/туман/чаң/нур) → FFmpeg → QC → Drive TEST.
+# Cloudflare'ге суроо ЖОК (neuron сарпталбайт). Production'го ТИЙБЕЙТ.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ai-test
+  cancel-in-progress: false
+
+jobs:
+  depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/remotion/package-lock.json
+      - name: FFmpeg жана шрифттер
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Python (+ onnxruntime, opencv — ушул тест үчүн гана)
+        run: pip install -q -r requirements.txt onnxruntime==1.20.1 opencv-python-headless==4.10.0.84
+      - name: Тереңдик модели (кэш)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/yta
+          key: depth-anything-v2-small-onnx-v1
+      - name: Remotion (бекитилген версиялар) + браузер
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+          npx remotion compositions src/index.ts
+      - name: Тереңдик-параллакс 30 сек тест
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          REMOTION_DISABLE_TELEMETRY: "1"
+          CF_OUT: depth_out
+        run: python -m pipeline.depth_cine_test
+      - name: Remotion render логу (акыркы 40 сап)
+        if: always()
+        run: tail -40 depth_out/remotion_raw.render.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: depth-cine-30s
+          path: depth_out/
+          retention-days: 14
