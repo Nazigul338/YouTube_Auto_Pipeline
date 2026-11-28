@@ -377,6 +377,14 @@ class RenderStage(Stage):
                 jobs.append((ctx.path("clips", sh["file"]), sdir / f"shot_{sh['i']:03d}.mp4",
                              sh["kind"], sh.get("offset", 0.0), d, m["motion"], m["intensity"]))
         workers = max(1, min(3, (os.cpu_count() or 2) - 1))
+        from .. import remotion_shots
+        if remotion_shots.active(ctx.store):
+            # СЫНАК: Cloudflare FLUX кадрлары → Remotion (камера, тереңдик, атмосфера) → FFmpeg видео клип катары
+            # (өз кыймылын кошпойт; түс/карточка/кесүү/үн/кодировка — мурунку FFmpeg жолу)
+            rem = remotion_shots.prepare(ctx, shots, jobs, rdir, log=ctx.log)
+            jobs = [(rem[int(j[1].stem.split("_")[1])][0], j[1], "video", 0.0, j[4], "static", 0.0)
+                    if int(j[1].stem.split("_")[1]) in rem else j for j in jobs]
+            debug.append({"label": "remotion_shots", "count": len(rem)})
         from .. import cinematic
         cine = bool(plan.get("cinematic")) and cinematic.enabled(ctx.store)   # СЫНАК гана
         cards_ass = ctx.path("animation", "overlays.ass")

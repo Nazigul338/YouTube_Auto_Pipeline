@@ -114,7 +114,7 @@ const Beam: React.FC<{readonly seed: string; readonly x: number}> = ({seed, x}) 
   const frame = useCurrentFrame();
   const sway = 6 * Math.sin(frame / 45 + random(`${seed}-b`) * 6);
   return (
-    <AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.55}}>
+    <AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.32}}>   {/* documentary: subtle, not a stage effect */}
       <div style={{position: 'absolute', left: x * 1920 - 380, top: -120, width: 760, height: 1400,
         background: 'linear-gradient(180deg, rgba(255,236,200,0.65), rgba(255,220,170,0.12) 70%, transparent)',
         clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)', filter: 'blur(26px)', rotate: `${sway}deg`, transformOrigin: '50% 0'}} />
@@ -138,7 +138,7 @@ const Bokeh: React.FC<{readonly seed: string}> = ({seed}) => {
   );
 };
 
-const Scene: React.FC<{readonly s: DShot}> = ({s}) => {
+export const Scene: React.FC<{readonly s: DShot}> = ({s}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const len = Math.round(s.seconds * fps);                      // the shot's own length (see CineSequence fix)
@@ -187,3 +187,15 @@ export const DepthCine: React.FC<DepthProps> = (p) => {
     </AbsoluteFill>
   );
 };
+
+// ONE shot for the FFmpeg pipeline (s8): no titles, grade or audio — FFmpeg grades/cuts/mixes the whole video, so the
+// look stays uniform with the stock footage. Length = the shot's own seconds (incl. transition extension).
+export type DepthShotProps = {readonly shot: DShot};
+export const calculateDepthShotMetadata: CalculateMetadataFunction<DepthShotProps> = ({props}) => ({
+  durationInFrames: Math.max(1, Math.round(props.shot.seconds * 30)),
+});
+export const DepthShot: React.FC<DepthShotProps> = ({shot}) => (
+  <AbsoluteFill style={{backgroundColor: '#000'}}>
+    <Scene s={shot} />
+  </AbsoluteFill>
+);

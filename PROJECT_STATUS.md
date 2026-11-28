@@ -3,7 +3,7 @@
 > **Кийинки сессия башталганда БИРИНЧИ ушул файлды оку**, андан кийин `README.md`, `CLAUDE.md`,
 > `git log`. Бүткөн иштерди кайра жасаба; 8-бөлүктөгү «Кийинки тапшырмалар» тизмесинен улант.
 
-Акыркы жаңыртуу: **2026-11-24 ~14:00 UTC** (англисче Tech History каналы — 8т). ⭐ Формат: МОТИВАЦИЯ + ПСИХОЛОГИЯ (8с: Hook 3 сек, бир окуя, 7 бөлүк). Кино-окуя токтотулду (8р). Video_004 — акыркы даяр видео (8н).
+Акыркы жаңыртуу: **2026-11-28 ~21:30 UTC** (Video_006 Cloudflare + Remotion — 8q). ⭐ Формат: МОТИВАЦИЯ + ПСИХОЛОГИЯ (8с: Hook 3 сек, бир окуя, 7 бөлүк). Кино-окуя токтотулду (8р). Video_004 — акыркы даяр видео (8н).
 «Чыныгы текшерилген» = чыныгы API/Drive менен GitHub Actions'та иштеген.
 «Жалган API менен» = тесттерде гана (тармаксыз), бирок чыныгы FFmpeg менен.
 
@@ -221,6 +221,26 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 | Cloudflare Workers AI | ✅ 2026-11-28: токен active, Account ID ✅, Workers AI read+run ✅, Analytics ❌; 6 сүрөт модели; lucid-origin 1344×768 тест сүрөт (run #46145555644, ~4 118 neuron баалоо); видеого кошула элек |
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
+
+### 8q. 🎬 Video_006 = Cloudflare FLUX + Remotion + FFmpeg (2026-11-28 ~21:30 UTC) — TEST гана, ЧЫНЫГЫ run ЭРТЕҢ
+- **Код:** `pipeline/remotion_shots.py` (s8'де, `YTA_REMOTION_SHOTS=1` + `remotion_render.active()` = TEST папкасы):
+  Cloudflare кадрлары → `depth_layers` → бир жолу `remotion bundle` → ар кадрга `DepthShot` (камера жолу кошуна
+  кадрдан башка, атмосфера промпттон; «lamp» эми прожектор нуру бербейт) → s8 ал MP4'тү видео катары колдонот
+  (Ken Burns жок). Чыныгы тереңдик модели жок же объект бөлүнбөсө — катмарсыз (бир сүрөт + камера + атмосфера).
+  Remotion катасында ошол кадр FFmpeg Ken Burns'ка кайтат (лог). Далилдер: долбоордун `ai_assets/` (FLUX jpg,
+  `shot_XXX_remotion.mp4`, `.render.log`, `.bundle.log`, `remotion_shots.json`) — `storage.heavy` аларды Drive'га
+  жиберет. Финалдык монтаж/үн/субтитр/кодировка — мурунку FFmpeg s8. Gemini TTS өзгөргөн жок.
+- **Workflow:** `🎬 Video_006 — Cloudflare + Remotion (TEST гана)` (`video006_cf_remotion.yml`): rerun_from s5_visuals,
+  YouTube_Auto_TEST, CF neuron абалы генерациядан мурун, ffprobe + remotion_shots.json логго, финал MP4 →
+  `Projects/Video_006/ai_assets/Video_006_cf_remotion.mp4` (+ кадимки `Final_Videos/Video_006_cinematic.mp4`).
+  Production `make_video.yml` ӨЗГӨРГӨН ЖОК.
+- **Текшерилгени:** жалган API (Gemini/CF/Pixabay) + чыныгы FFmpeg + чыныгы Remotion + fallback тереңдик менен толук
+  локалдык pipeline: EXIT 0, QA ✅, 1 CF кадр Remotion'до 29 сек рендерленди, финалда кыймылдайт; 61.5/61.5 сек,
+  1920×1080, 30 fps. `tests/test_remotion_shots.py` (5). **Чыныгы API менен ТЕКШЕРИЛЕ ЭЛЕК.**
+- **Эмне үчүн эртең:** s5 кайра ~100+ Gemini суроо; бүгүнкү акысыз квота түгөнгөн → ~08:00 UTC 2026-11-29'дан кийин.
+  Neuron: бүгүн 7 229/9 000; журнал UTC түн ортосунда нөлдөнөт (≈52 сүрөт/күн → ai_image_max 40).
+- **Кийинки кадам:** 2026-11-29 08:25 UTC эскертүү → workflow'ду иштетүү → чыныгы логдон отчет (кайсы кадр CF,
+  кайсы Remotion, QA, ffprobe) колдонуучуга кыргызча. Production'го — колдонуучунун уруксаты менен гана.
 
 ### 8o. 🔎 Gemini TTS 429 диагностикасы (2026-11-28 ~19:30 UTC; ӨЗГӨРТҮҮ — диагностика гана)
 - Модель: `gemini-3.8-flash-tts` (config.tts_models[0]; видеого бекитилет — бир видеодо үн алмашпасын, запас

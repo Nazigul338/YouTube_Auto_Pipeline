@@ -95,8 +95,29 @@ def available() -> tuple[bool, str]:
     return True, "ok"
 
 
+def bundle(out_dir: Path, log=print, timeout: int = 600, public_dir: Path | None = None) -> Path:
+    """Remotion долбоорун БИР ЖОЛУ bundle кылат (көп кадр рендерленгенде ар бирине кайра bundle кылбоо үчүн).
+    `public/` ичиндеги файлдар bundle'га көчүрүлөт — ошондуктан ассеттер bundle'дан МУРУН public'те болушу керек."""
+    ok, why = available()
+    if not ok:
+        raise StageError(f"Remotion: {why}")
+    d = tools_dir()
+    out_dir = Path(out_dir).resolve()
+    cmd = [str(d / "node_modules" / ".bin" / "remotion"), "bundle", "src/index.ts", f"--out-dir={out_dir}"]
+    if public_dir is not None:
+        cmd.append(f"--public-dir={Path(public_dir).resolve()}")
+    r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=timeout,
+                       env={**os.environ, "REMOTION_DISABLE_TELEMETRY": "1"})
+    (out_dir.parent / f"{out_dir.name}.bundle.log").write_text("$ " + " ".join(cmd) + "\n\n" + (r.stdout or "") + (r.stderr or ""),
+                                                             encoding="utf-8")
+    if r.returncode != 0 or not (out_dir / "index.html").exists():
+        raise StageError("Remotion bundle катасы:\n" + "\n".join(((r.stderr or "") + (r.stdout or "")).splitlines()[-10:]))
+    log(f"   🎞 Remotion bundle: {out_dir.name}")
+    return out_dir
+
+
 def render(composition: str, props: dict, out: Path, *, audio: Path | None = None, log=print,
-           timeout: int = 1800, extra: list[str] | None = None) -> Path:
+           timeout: int = 1800, extra: list[str] | None = None, entry: str | Path = "src/index.ts") -> Path:
     """Remotion композициясын props менен MP4'кө рендерлейт. audio берилсе — public/ ичине көчүрүлөт."""
     ok, why = available()
     if not ok:
@@ -114,7 +135,7 @@ def render(composition: str, props: dict, out: Path, *, audio: Path | None = Non
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump(props, f, ensure_ascii=False)
         pfile = f.name
-    cmd = [str(d / "node_modules" / ".bin" / "remotion"), "render", "src/index.ts", composition, str(out.resolve()),
+    cmd = [str(d / "node_modules" / ".bin" / "remotion"), "render", str(entry), composition, str(out.resolve()),
            f"--props={pfile}", "--log=info", *(extra or [])]
     browser = os.environ.get("YTA_REMOTION_BROWSER", "").strip()
     if browser:
