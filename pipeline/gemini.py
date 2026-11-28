@@ -43,6 +43,43 @@ def quota_info(exc: Exception) -> dict:
             "quota": ",".join(qid) or "?"}
 
 
+def error_details(exc: Exception, secrets: tuple[str, ...] = ()) -> dict:
+    """API катасынын ТОЛУК, бирок коопсуз мазмуну (2026-11-28, TTS 429 диагностикасы): HTTP код, status,
+    билдирүү, квота метрикасы/ID, өлчөмдөр (модель, жайгашуу), лимиттин мааниси, retryDelay, project номуру
+    (акыркы 4 цифра гана). Ачкычтар (`secrets`) жана `key=` параметрлери ар дайым *** менен алмашат."""
+    det = getattr(exc, "details", None)
+    err = (det or {}).get("error", det) if isinstance(det, dict) else {}
+    out: dict = {"http": _code(exc), "status": getattr(exc, "status", None) or (err or {}).get("status"),
+                 "message": str(getattr(exc, "message", None) or (err or {}).get("message") or exc)[:400]}
+    viol, retry = [], None
+    for d in (err or {}).get("details") or []:
+        if not isinstance(d, dict):
+            continue
+        for v in d.get("violations") or []:
+            viol.append({k: v.get(k) for k in ("quotaMetric", "quotaId", "quotaDimensions", "quotaValue") if k in v})
+        if d.get("retryDelay"):
+            retry = d["retryDelay"]
+    if not viol:                                   # жооп JSON эмес болсо — тексттен
+        t = str(exc)
+        for k in ("quotaMetric", "quotaId", "quotaValue"):
+            m = re.findall(rf"{k}['\"]?\s*:\s*['\"]([^'\"]+)", t)
+            if m:
+                viol = viol or [{}]
+                viol[0][k] = m[0]
+        m = re.search(r"retryDelay['\"]?\s*:\s*['\"]([^'\"]+)", t)
+        retry = retry or (m.group(1) if m else None)
+    out["violations"], out["retry_delay"] = viol, retry
+    proj = re.findall(r"projects/(\d+)", json.dumps(det) if det is not None else str(exc))
+    out["project"] = f"…{proj[0][-4:]}" if proj else None
+    blob = json.dumps(out, ensure_ascii=False)
+    for sec in secrets:
+        if sec:
+            blob = blob.replace(sec, "***")
+    blob = re.sub(r"key=[A-Za-z0-9_\-]+", "key=***", blob)
+    blob = re.sub(r"projects/(\d+)", lambda m: "projects/…" + m.group(1)[-4:], blob)   # толук номур жок
+    return json.loads(blob)
+
+
 def _is_daily_quota(exc: Exception) -> bool:
     return quota_info(exc)["per_day"]
 
@@ -74,6 +111,8 @@ class Gemini:
                 api_version="v1beta", timeout=timeout_s * 1000))
         self.client = client
         self.usage: list[dict] = []   # кайсы модель эмне үчүн колдонулду (AI отчету үчүн)
+        self.errors_log: list[dict] = []   # 429 жооптордун толук (коопсуз) мазмуну — диагностика
+        self._key = api_key or ""          # логдон жашыруу үчүн гана; эч жерге жазылбайт
         self.requests = 0             # бардык жиберилген суроолор (ийгиликсиздери да) — квотаны өлчөө үчүн
         self.skip_until: dict[str, float] = {}   # иштебеген моделдер: убактылуу четке кагылат
 
@@ -99,6 +138,12 @@ class Gemini:
                     errors.append(f"{model}: {_short(e)}")
                     if code == 429:
                         q = quota_info(e)
+                        info = error_details(e, (getattr(self, "_key", ""),))
+                        self.errors_log.append({"purpose": purpose, "model": model, **info})
+                        v = (info["violations"] or [{}])[0]
+                        self.log(f"   🔎 429 {model} ({purpose}): {info['status']}; метрика {v.get('quotaMetric')}; "
+                                 f"quotaId {v.get('quotaId')}; лимит {v.get('quotaValue')}; "
+                                 f"өлчөм {v.get('quotaDimensions')}; retry {info['retry_delay']}; project {info['project']}")
                         if q["per_day"]:
                             self.log(f"   ⚠ {model}: КҮНҮМДҮК квота бүттү ({q['quota']}) → кийинки модель")
                             self.skip_until[model] = time.time() + 6 * 3600

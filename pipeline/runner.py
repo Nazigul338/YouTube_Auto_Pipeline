@@ -193,6 +193,14 @@ def _log_gemini(log, ctx, before) -> None:
         log(f"   📊 Gemini суроолору: {dreq} жиберилди, {dok} ийгиликтүү ({top}); бардыгы {req}")
     except Exception:
         pass
+    try:   # 429 жооптордун толук (коопсуз) мазмуну → долбоордун gemini_errors.json (Drive'га синхрондолот)
+        g = (getattr(ctx, "services", None) or {}).get("gemini")
+        errs = getattr(g, "errors_log", None)
+        if errs and hasattr(ctx, "path"):
+            import json
+            ctx.path("gemini_errors.json").write_text(json.dumps(errs, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def _report_failure(log, i, stage, message, detail) -> None:
