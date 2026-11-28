@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {Audio} from '@remotion/media';
 import {linearTiming, TransitionSeries} from '@remotion/transitions';
 import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
-import {Grade, pres, Titles} from './CineSequence';
+import {Grade, pres, Titles, useFont} from './CineSequence';
 
 // Multi-layer 2.5D cinematography from ONE still per shot: background / mid / near plates (depth-split in
 // Python, holes inpainted) move by different amounts → real parallax; each shot has its own camera path
@@ -163,6 +163,7 @@ const Scene: React.FC<{readonly s: DShot}> = ({s}) => {
 };
 
 export const DepthCine: React.FC<DepthProps> = (p) => {
+  useFont();                                  // Montserrat (cloud run #46171002309 fell back to DejaVu)
   const {fps} = useVideoConfig();
   const tr = Math.round(p.transitionSeconds * fps);
   return (
@@ -181,7 +182,7 @@ export const DepthCine: React.FC<DepthProps> = (p) => {
         </TransitionSeries>
       </AbsoluteFill>
       <Grade seed={p.seed} />
-      <Titles title={p.title} subtitle={p.subtitle} endCard={p.endCard} accent={p.accent} />
+      <Titles title={p.title} subtitle={p.subtitle} endCard={p.endCard} accent={p.accent} endLow />   {/* not over a face */}
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
     </AbsoluteFill>
   );

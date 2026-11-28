@@ -41,7 +41,7 @@ export const calculateCineMetadata: CalculateMetadataFunction<CineProps> = ({pro
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const smooth = Easing.bezier(0.42, 0, 0.58, 1);
 
-const useFont = () => {
+export const useFont = () => {
   const [h] = useState(() => delayRender('font'));
   useEffect(() => {
     const faces = [
@@ -148,7 +148,7 @@ export const Grade: React.FC<{readonly seed: string}> = ({seed}) => {
   );
 };
 
-export const Titles: React.FC<{readonly title: string; readonly subtitle: string; readonly endCard: string; readonly accent: string}> = (p) => {
+export const Titles: React.FC<{readonly title: string; readonly subtitle: string; readonly endCard: string; readonly accent: string; readonly endLow?: boolean}> = (p) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const a = interpolate(frame, [0.5 * fps, 1.3 * fps, 3.0 * fps, 3.6 * fps], [0, 1, 1, 0], clamp);
@@ -161,7 +161,7 @@ export const Titles: React.FC<{readonly title: string; readonly subtitle: string
         <div style={{color: '#f3ede3', fontSize: 78, fontWeight: 800, letterSpacing: 3, textShadow: '0 4px 26px rgba(0,0,0,0.65)'}}>{p.title}</div>
         <div style={{color: '#f3ede3', opacity: 0.82, fontSize: 32, marginTop: 8, textShadow: '0 2px 12px rgba(0,0,0,0.7)'}}>{p.subtitle}</div>
       </AbsoluteFill>
-      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', fontFamily: font, opacity: e}}>
+      <AbsoluteFill style={{justifyContent: p.endLow ? 'flex-end' : 'center', alignItems: 'center', paddingBottom: p.endLow ? 120 : 0, fontFamily: font, opacity: e}}>
         <div style={{color: '#f3ede3', fontSize: 54, fontWeight: 800, letterSpacing: 6, textShadow: '0 4px 30px rgba(0,0,0,0.8)'}}>{p.endCard}</div>
       </AbsoluteFill>
     </>

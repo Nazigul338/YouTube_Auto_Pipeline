@@ -163,7 +163,12 @@ def run(out: Path, sources: list[Path], log=print, drive=None) -> dict:
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
             fid = drive.ensure_path(*OUT_FOLDER, stamp)
             (out / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
-            files = [final, out / "start_end_sheet.jpg", out / "depth_maps.jpg", out / "report.json", out / "qc.json",
+            # телефондо көрүү үчүн <10 МБ нуска (Drive коннекторунун жүктөө чеги); негизги MP4 өзгөрбөйт
+            preview = out / "depth_cine_30s_preview.mp4"
+            media.run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-c:v", "libx264", "-b:v", "2200k",
+                       "-maxrate", "2400k", "-bufsize", "4800k", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                       str(preview)], "preview")
+            files = [final, preview, out / "start_end_sheet.jpg", out / "depth_maps.jpg", out / "report.json", out / "qc.json",
                      out / "remotion_raw.render.log"] + sorted(layers_dir.glob("*"))
             for f in files:
                 if f.exists():
