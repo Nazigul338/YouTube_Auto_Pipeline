@@ -11,6 +11,10 @@ on:
         default: status
         type: choice
         options: [status, test, models, image]
+      manual_used:
+        description: "(status режими) бүгүнкү колдонулган neuron — Cloudflare dashboard'дан; бош = өзгөртүлбөйт"
+        required: false
+        type: string
       model:
         description: "(image режими) модель, мис. @cf/leonardo/lucid-origin; бош — сапаттуусунан баштап тандалат"
         required: false
@@ -51,6 +55,7 @@ jobs:
           CF_MODE: ${{ inputs.mode }}
           CF_IMAGES: ${{ inputs.images }}
           CF_MODEL: ${{ inputs.model }}
+          CF_MANUAL_USED: ${{ inputs.manual_used }}
           CF_OUT: cf_test
         run: |
           if [ "$CF_MODE" = "models" ] || [ "$CF_MODE" = "image" ]; then

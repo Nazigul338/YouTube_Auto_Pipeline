@@ -105,6 +105,15 @@ class TestCloudflareAI(unittest.TestCase):
             self.assertEqual(res["report"]["avg_source"], "баалоо (жарыяланган баа)")
             self.assertAlmostEqual(res["report"]["used"], 2 * cb.estimate_neurons())
 
+    def test_manual_used_raises_daily_usage(self):
+        with tempfile.TemporaryDirectory() as d:
+            res, logs, store = self._probe(FakeHTTP(analytics=False), d, mode="status", manual_used=7228.6)
+            saved = json.loads((Path(d) / "ledger.json").read_text())
+            day = next(iter(saved["days"].values()))
+            self.assertAlmostEqual(day["api_neurons"], 7228.6)
+            self.assertGreaterEqual(res["report"]["used"], 7228.6)
+            self.assertTrue(any("кол менен" in x for x in logs))
+
     def test_status_mode_makes_no_images(self):
         fake = FakeHTTP()
         with tempfile.TemporaryDirectory() as d:
@@ -148,12 +157,13 @@ class TestBudget(unittest.TestCase):
         return lambda: datetime(2026, 11, day, h, 0, tzinfo=timezone.utc)
 
     def test_estimate_and_formula(self):
-        self.assertAlmostEqual(cb.estimate_neurons(1024, 1024, 4), 57.6)
+        # run #46166068904: Cloudflare жообу usage.neurons = 172.8 (жарыяланган формула 57.6 × 3)
+        self.assertAlmostEqual(cb.estimate_neurons(1024, 1024, 4), 172.8)
         b = cb.Budget({}, now=self.clock())
         b.set_api(1000.0)
         cap = b.capacity()
         self.assertEqual(cap["available"], 8000.0)                       # 10000 − 1000 − 10%
-        self.assertEqual(cap["max_images"], int(8000 // 57.6))           # төмөн тегеректөө
+        self.assertEqual(cap["max_images"], int(8000 // 172.8))          # төмөн тегеректөө
 
     def test_warn_and_hard_stop(self):
         b = cb.Budget({}, now=self.clock())

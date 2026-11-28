@@ -192,7 +192,15 @@ def generate(cf: CloudflareAI, model: str, prompt: str, *, width: int = 1344, he
             budget.record(False, est, note=str(e))
         raise
     if budget is not None:
-        budget.record(True, est)
+        # Cloudflare жообундагы ЧЫНЫГЫ neuron (result.usage.neurons) — бар болсо журналга ошол жазылат
+        # (run #46166068904: 172.8, баалоо 57.6 эле → журнал 3 эсе аз көрсөтүп келген)
+        usage = ((cf.last_response or {}).get("extra") or {}).get("usage") or {}
+        try:
+            measured = float(usage["neurons"]) if usage.get("neurons") is not None else None
+        except (TypeError, ValueError):
+            measured = None
+        budget.record(True, est, measured=measured)
+        cf.last_neurons = measured
     return img, {k: v for k, v in inputs.items() if k != "prompt"}
 
 

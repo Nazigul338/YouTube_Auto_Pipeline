@@ -94,6 +94,21 @@ class TestInputs(unittest.TestCase):
         self.assertAlmostEqual(c["neurons"], c["usd"] / 0.011 * 1000, places=0)
         self.assertIsNone(ci.estimate_cost({}, 1344, 768, 25))
 
+    def test_actual_neurons_from_response_are_recorded(self):
+        # run #46166068904: жоопто result.usage.neurons = 172.8 — журналга баалоо эмес, ушул жазылат
+        payload = {"success": True, "result": {"image": base64.b64encode(tiny_jpeg()).decode(),
+                                                "usage": {"total_tokens": 0, "neurons": 172.8000030517578}}}
+        fake = Fake()
+        cf = cfa.CloudflareAI(TOKEN, ACC, max_images=1)
+        b = cb.Budget({})
+        with mock.patch("urllib.request.urlopen", lambda req, timeout=None: Fake._raw(
+                json.dumps(payload).encode(), "application/json") if "/ai/run/" in req.full_url else fake(req, timeout)):
+            ci.generate(cf, cfa.FLUX_MODEL, "p", steps=4, spec=ci.input_spec(SCHEMAS[cfa.FLUX_MODEL]), budget=b,
+                        est=cb.estimate_neurons())
+        rec = b.day()["requests"][-1]
+        self.assertAlmostEqual(rec["measured"], 172.8, places=3)
+        self.assertAlmostEqual(b.used(), 172.8, places=3)
+
     def test_pick_prefers_quality(self):
         self.assertEqual(ci.pick_model([cfa.FLUX_MODEL, LUCID, FLUX2]), LUCID)
         self.assertEqual(ci.pick_model([FLUX2, cfa.FLUX_MODEL]), cfa.FLUX_MODEL)   # баасы белгисизи автоматтык эмес
