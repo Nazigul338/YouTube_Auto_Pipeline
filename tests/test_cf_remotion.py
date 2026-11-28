@@ -40,6 +40,8 @@ class TestHelpers(unittest.TestCase):
         bars = img(self.d, "b.png", "testsrc2=s=1920x1080",
                    "drawbox=y=0:h=160:w=1920:c=black:t=fill,drawbox=y=920:h=160:w=1920:c=black:t=fill")
         self.assertIn("кара тилке калды", t.quality(bars)["problems"])
+        one_edge = img(self.d, "o.png", "testsrc2=s=1920x1080", "drawbox=y=880:h=200:w=1920:c=black:t=fill")
+        self.assertNotIn("кара тилке калды", t.quality(one_edge)["problems"])   # караңгы үстөл — мазмун
 
     def test_daily_limit_blocks_batch_before_any_request(self):
         ledger = cb.LedgerStore(None, local=self.d / "l.json")

@@ -59,7 +59,9 @@ def quality(path: Path) -> dict:
     flat = (g.mean(axis=1) < 8) & (g.std(axis=1) < 4)
     top = next((k for k, v in enumerate(flat) if not v), len(flat))
     bot = next((k for k, v in enumerate(flat[::-1]) if not v), len(flat))
-    rows_dark = top + bot
+    # FLUX тарткан тилкелер ЭКИ четте тең (симметриялуу) болот; бир гана четтеги караңгылык — сахнанын өзү
+    # (run #46166068904 / #46169045671: скрипка кутусу турган караңгы үстөл → жалган «кара тилке»)
+    rows_dark = top + bot if min(top, bot) >= 8 else 0
     q = {"brightness": round(float(g.mean()), 1), "sharpness": round(float(lap.var()), 1),
          "clipped_pct": round(float(((g < 3) | (g > 252)).mean() * 100), 1), "dark_rows": int(rows_dark)}
     problems = []
