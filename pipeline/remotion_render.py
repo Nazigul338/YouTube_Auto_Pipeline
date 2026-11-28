@@ -132,6 +132,13 @@ def render(composition: str, props: dict, out: Path, *, audio: Path | None = Non
         os.unlink(pfile)
         if copied is not None:
             copied.unlink(missing_ok=True)
+    try:                                    # далил үчүн: Remotion'дун толук логу жана буйругу (секретсиз)
+        shown = [x if not x.startswith("--license-key=") else "--license-key=***" for x in cmd]
+        out.with_suffix(".render.log").write_text(
+            "$ " + " ".join(shown) + "\n\n" + ((r.stdout or "") + (r.stderr or "")).replace(lic or "\0", "***"),
+            encoding="utf-8")
+    except OSError:
+        pass
     if r.returncode != 0 or not out.exists():
         tail = "\n".join(((r.stderr or "") + (r.stdout or "")).strip().splitlines()[-15:])
         if lic:

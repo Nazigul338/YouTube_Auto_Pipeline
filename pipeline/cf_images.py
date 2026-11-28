@@ -184,7 +184,7 @@ def generate(cf: CloudflareAI, model: str, prompt: str, *, width: int = 1344, he
         data, ctype = json.dumps(inputs).encode(), "application/json"
     cf.images_made += 1
     code, rtype, raw = _request_raw(cf, "POST", f"/accounts/{{account}}/ai/run/{model}", data, ctype)
-    cf.last_response = {"http": code, **response_meta(rtype, raw)}
+    cf.last_response = {"model": model, "http": code, **response_meta(rtype, raw)}
     try:
         img = decode_image(code, rtype, raw, cf)
     except CloudflareError as e:

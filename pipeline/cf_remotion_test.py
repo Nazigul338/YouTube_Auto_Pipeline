@@ -143,7 +143,9 @@ def run(out: Path, log=print, drive=None, ledger=None, count: int = 4) -> dict:
             q = quality(frame)
             row = {"shot": k, "attempt": attempt, "prompt": prompt, "move": shot["move"], "raw": raw.name,
                    "frame": frame.name, "crop_y": y, "seconds": round(time.monotonic() - t0, 1),
-                   "neurons_estimate": est, "quality": q}
+                   "neurons_estimate": est, "quality": q, "model": ai.CF_MODEL,
+                   "api": {k: v for k, v in (getattr(cf, "last_response", {}) or {}).items()
+                           if k in ("model", "http", "content_type", "result_keys")}}
             rep["images"].append(row)
             log(f"🖼 Сүрөт {k}.{attempt}: {round(time.monotonic() - t0, 1)} сек, кесүү y={y}; жарык {q['brightness']}, "
                 f"ачыктык {q['sharpness']}, {'✅' if q['ok'] else '⚠️ ' + ', '.join(q['problems'])}")
