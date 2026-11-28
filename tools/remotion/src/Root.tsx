@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {Card, calculateCardMetadata} from './Card';
 import {calculateDocMetadata, DocFilm} from './DocFilm';
 import {calculateDriftMetadata, PhotoDrift} from './PhotoDrift';
+import {calculateCineMetadata, CineSequence} from './CineSequence';
 
 // One registration; every real video passes its own props (look, text, route, transitions, captions) from the
 // pipeline's per-video edit concept, so the output is never a fixed template.
@@ -69,6 +70,20 @@ export const RemotionRoot: React.FC = () => (
         seed: 'drift-test', images: [] as string[], moves: [] as ('push-in' | 'pull-out' | 'pan-left' | 'pan-right' | 'rise' | 'descend')[],
         sceneSeconds: 8.1, transitionSeconds: 0.8, transitions: ['fade', 'fade', 'fade'],
         title: 'Ночной паром', subtitle: 'тест', accent: '#e8b04a', audio: null as string | null, grain: 0.7,
+      }}
+    />
+    <Composition
+      id="CineSequence"
+      component={CineSequence}
+      durationInFrames={900}
+      fps={30}
+      width={1920}
+      height={1080}
+      calculateMetadata={calculateCineMetadata}
+      defaultProps={{
+        seed: 'cine', shots: [] as {src: string; camera: 'dolly-in' | 'dolly-out' | 'truck-left' | 'truck-right' | 'pedestal-up' | 'rack-focus' | 'parallax-orbit'; focus: [number, number]; seconds: number}[],
+        transitions: [] as string[], transitionSeconds: 0.5, title: 'Перед выходом', subtitle: 'тест', endCard: '', accent: '#d9a441',
+        audio: null as string | null,
       }}
     />
     <Composition

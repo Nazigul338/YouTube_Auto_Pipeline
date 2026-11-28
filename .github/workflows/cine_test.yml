@@ -1,0 +1,65 @@
+name: "🎬 Кинематографиялык 30 сек тест (TEST гана)"
+
+# FLUX.1 schnell (Cloudflare, ≤9 000 neuron/күн) → техникалык + Gemini көрүү QC → Remotion CineSequence →
+# FFmpeg (музыка −16 LUFS, видео = үн) → толук QC → Drive YouTube_Auto_TEST/Projects/_cine_test/.
+# Production'дун «🎬 Видео жасоо» workflow'уна ТИЙБЕЙТ.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ai-test
+  cancel-in-progress: false
+
+jobs:
+  cine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/remotion/package-lock.json
+      - name: FFmpeg жана шрифттер
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
+      - name: Python көз карандылыктары
+        run: pip install -q -r requirements.txt
+      - name: Remotion (бекитилген версиялар) + браузер
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+          npx remotion compositions src/index.ts
+      - name: 30 сек кинематографиялык тест
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          REMOTION_DISABLE_TELEMETRY: "1"
+          CF_OUT: cine_out
+        run: python -m pipeline.cine_test
+      - name: Remotion render логу (толук)
+        if: always()
+        run: cat cine_out/remotion_raw.render.log 2>/dev/null | tail -60 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cine-30s
+          path: cine_out/
+          retention-days: 14
