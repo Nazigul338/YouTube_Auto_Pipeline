@@ -236,6 +236,14 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   атмосфера, бирок корпусундагы «жазуу» бузук псевдо-тамгалар ⚠️ (кичине, бирок AI белгиси); 1:1 → 16:9 1.875×
   чоңойтуу — бир аз жумшак. Үн — FFmpeg синтез фону (диктор жок: Gemini квотасы бүгүн бүткөн).
 
+- 🔎 **Көз карандысыз текшерүү run #46161146569** (`verify_cf_remotion.yml`, окуу гана, artifact 15268114790):
+  4 raw 1024×1024 mjpeg (SHA-256 Drive'дагылар менен дал келди), 4 × 1920×1080; `remotion_raw.mp4`: h264 1920×1080
+  30/1, 900 кадр, видео 30.000 / үн 30.016, `encoder=Lavf61.7.100`, `comment=Made with Remotion 4.0.547`;
+  акыркы MP4: h264 High 1920×1080, SAR 1:1, DAR 16:9, 30/1, bt709, 900 кадр (саналды), видео 30.000 = үн 30.000
+  (AAC LC 48 kHz 2 ch), `Lavf62.3.100 / Lavc62.11.100 libx264` (runner'дин FFmpeg 8.0.1), толук декоддоо катасыз,
+  үн −21.7 dB орточо / −8.1 dB макс. Жетишпеген далил (ошол run'да): Cloudflare HTTP статус коду жана Remotion'дун толук
+  рендер логу файлга жазылган эмес → commit 1607a39'дон баштап жазылат (`*.render.log`, report'то `api`).
+
 ### 8s. ☁️ CLOUDFLARE WORKERS AI — көп моделдүү сүрөт модулу (СЫНАК, 2026-11-28 ~12:40 UTC; PRODUCTION'го КОШУЛГАН ЖОК)
 - Код: `pipeline/cf_images.py` (моделдер тизмеси API'ден, схемага жараша JSON/multipart суроо, base64/чийки сүрөт,
   баа API'деги price'тан), `pipeline/cf_image_probe.py` (`models` / `image` режимдери), workflow «☁️ Cloudflare AI
