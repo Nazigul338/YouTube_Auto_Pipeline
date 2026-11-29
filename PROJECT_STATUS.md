@@ -222,6 +222,15 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8z. 🎞 60 сек ТОЛУК интеграция тест-видео (2026-11-29 06:13 UTC, run #46232370848, TEST) — ЧАЛА: Cloudflare күнүмдүк лимити бүттү
+- Код: `pipeline/full_integration_test.py` + `full_integration_60s.yml` (TEST гана; Drive → YouTube_Auto_TEST/Projects/_full_test_60s/<убакыт>).
+  Жергиликтүү (жалган TTS/CF/Whisper, чыныгы Remotion+FFmpeg+QC): 60.000/60.000 сек, 1800 кадр, 1920×1080 30 fps h264/aac, −15.9 LUFS, субтитр ✅ — трубасы иштейт.
+- Чыныгы run: ✅ TTS (gemini-3.8-flash-tts, MOTIVATION_TTS_API_KEY из 5e7a8d43, 1 суроо, 118 сөз → 58.32 сек, темп ×1.027), ✅ Whisper 98%, ✅ 15 сахна 3.0–5.0 сек.
+  ⛔ Cloudflare 4006: «used up your daily free allocation of 10,000 neurons» — бизге леджер бүгүн 0 көрсөттү, бирок аккаунт бөлүшүлөт: башка агенттин
+  `cartoon_assets.yml` (Chicken_Farm_Cartoon/tools/assets.py: FLUX schnell, steps=8, ledger жок) бүгүн 05:45–05:53 UTC'де 3 жолу иштеген → ЭҢ ЭЛЕ ЫКТЫМАЛ себеп (далилденген эмес).
+  0/15 сүрөт; Remotion/FFmpeg/QC чыныгы API менен ӨТКӨРҮЛГӨН ЭМЕС. Акы төлөнүүчү план КҮЙГҮЗҮЛГӨН ЭМЕС.
+- Кийинки: Cloudflare лимити 00:00 UTC (2026-11-30) жаңыланат → workflow'ду кайра иштетүү; башка агент ошол күнү FLUX колдонбосун (ортоктош 10 000 neuron).
+
 ### 8y. ❌ make_video.yml s1–s3 сыноосу (run #46229325646, 2026-11-29 05:28–05:39 UTC, TEST, Video_007, stop_after=s3_voice) — s1'де токтоду
 - Workflow 3 ачкычты тең алды: логдо «🔑 Gemini өзүнчө долбоорлор: frame, tts (калганы — негизги ачкыч)»; s0 ✓; Gemini суроосу жок.
 - s1 (сценарий): 21 суроо, БАРДЫГЫ негизги GOOGLE_API_KEY (embedding 5, length 4, format_map 4, format_fix 3, script_draft 1, fact_check 1; 18 ✅);
