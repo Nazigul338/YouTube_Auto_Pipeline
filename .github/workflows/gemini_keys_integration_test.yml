@@ -5,6 +5,15 @@ name: 🧪 Gemini 4 ачкыч интеграция сынагы (TEST гана)
 # Poultry текст (1) + TTS (1). GOOGLE_API_KEY секрети БЕРИЛБЕЙТ (ордуна белги). Ачкыч маанилери чыкпайт (из гана).
 on:
   workflow_dispatch:
+    inputs:
+      only_text:
+        description: "Текст сыноолору гана (кадр тандоо + Poultry текст); TTS кайталанбайт"
+        type: boolean
+        default: false
+      model_chain:
+        description: "Текст үчүн учурдагы модель чынжыры (503/504'те кийинки модель); өчүк = биринчи модель гана"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,7 +21,7 @@ permissions:
 jobs:
   keys:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,4 +35,6 @@ jobs:
           MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
           POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+          KEY_TEST_ONLY: ${{ inputs.only_text && 'text' || '' }}
+          KEY_TEST_CHAIN: ${{ inputs.model_chain && '1' || '0' }}
         run: python -m pipeline.key_integration_test

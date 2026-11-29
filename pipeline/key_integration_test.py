@@ -63,7 +63,12 @@ def run(env: dict | None = None) -> dict:
     from pipeline.config import Config
     first_text, first_tts = Config.__dataclass_fields__["text_models"].default[0], \
         Config.__dataclass_fields__["tts_models"].default[0]
-    cfg = type("C", (), {"text_models": (first_text,), "tts_models": (first_tts,), "embed_model": "x"})()
+    # KEY_TEST_CHAIN=1: текст суроолору үчүн долбоордун ЭЛЕ БАР модель чынжыры (503/504'те кийинки модель, жаңы модель кошулбайт)
+    # KEY_TEST_ONLY=text: TTS жана белги-ачкыч сыноолору кайталанбайт (мурунку run'до өттү — квотаны үнөмдөө)
+    chain = env.get("KEY_TEST_CHAIN") == "1"
+    only_text = env.get("KEY_TEST_ONLY") == "text"
+    text_chain = tuple(Config.__dataclass_fields__["text_models"].default) if chain else (first_text,)
+    cfg = type("C", (), {"text_models": text_chain, "tts_models": (first_tts,), "embed_model": "x"})()
     os.environ.update({k: env.get(k, "") for k in ("MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY")})
     os.environ["GOOGLE_API_KEY"] = SENTINEL
     g = G.from_config(cfg, log=lambda s: None)
@@ -81,14 +86,15 @@ def run(env: dict | None = None) -> dict:
                          lambda: g.rate_frames([(jpg, "Человек идёт по улице утром.")])))
     rows.append(_attempt("Мотивация: кадр идеялары (visual_beats)", "MOTIVATION_FRAME_API_KEY", calls, env,
                          lambda: g.json('Return JSON {"ok": true}', purpose="visual_beats", temperature=0)))
-    rows.append(_attempt("Мотивация: TTS", "MOTIVATION_TTS_API_KEY", calls, env,
-                         lambda: g.tts("Проверка.", voice="Algenib", style="calm", variant=2, models=[first_tts])))
-    rows.append(_attempt("Мотивация: негизги роль (script_draft) — ЖАРАКСЫЗ белги-ачкыч менен", "GOOGLE_API_KEY", calls,
-                         {**env, "GOOGLE_API_KEY": SENTINEL},
-                         lambda: g.json('Return JSON {"ok": true}', purpose="script_draft", temperature=0)))
-    # негизги ролдун суроосу ийгиликсиз болушу КЕРЕК (белги-ачкыч) — бул «GOOGLE_API_KEY'ге жашырын өтпөйт» далили
-    rows[-1]["expected_to_fail"] = True
-    rows[-1]["ok"] = not rows[-1]["ok"]
+    if not only_text:
+        rows.append(_attempt("Мотивация: TTS", "MOTIVATION_TTS_API_KEY", calls, env,
+                             lambda: g.tts("Проверка.", voice="Algenib", style="calm", variant=2, models=[first_tts])))
+        rows.append(_attempt("Мотивация: негизги роль (script_draft) — ЖАРАКСЫЗ белги-ачкыч менен", "GOOGLE_API_KEY", calls,
+                             {**env, "GOOGLE_API_KEY": SENTINEL},
+                             lambda: g.json('Return JSON {"ok": true}', purpose="script_draft", temperature=0)))
+        # негизги ролдун суроосу ийгиликсиз болушу КЕРЕК (белги-ачкыч) — «GOOGLE_API_KEY'ге жашырын өтпөйт» далили
+        rows[-1]["expected_to_fail"] = True
+        rows[-1]["ok"] = not rows[-1]["ok"]
 
     # ---- Poultry (REST; ачкыч HTTP баш тамгадан окулат)
     from poultry_ig_agent import llm, video
@@ -105,11 +111,12 @@ def run(env: dict | None = None) -> dict:
     urllib.request.urlopen = spy_open
     try:
         rows.append(_attempt("Poultry: Gemini текст (generate_json)", "POULTRY_GEMINI_API_KEY", calls, env,
-                             lambda: llm.generate_json('Return JSON {"ok": true}', models=[llm.config.TEXT_MODELS[0]],
-                                                       retries=0)))
+                             lambda: llm.generate_json('Return JSON {"ok": true}', models=(list(llm.config.TEXT_MODELS) if chain
+                                                                else [llm.config.TEXT_MODELS[0]]), retries=0)))
         out = str(Path(tempfile.mkdtemp()) / "t.wav")
-        rows.append(_attempt("Poultry: TTS", "POULTRY_TTS_API_KEY", calls, env,
-                             lambda: video.GeminiTTS(tries=1, wait=0, allow_fallback=False).synth("Тест.", out)))
+        if not only_text:
+            rows.append(_attempt("Poultry: TTS", "POULTRY_TTS_API_KEY", calls, env,
+                                 lambda: video.GeminiTTS(tries=1, wait=0, allow_fallback=False).synth("Тест.", out)))
     finally:
         urllib.request.urlopen = real_open
 
