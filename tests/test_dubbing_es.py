@@ -376,6 +376,25 @@ class TestGeminiFree(unittest.TestCase):
             g._call(["gemini-3.8-pro"], lambda m: self.fail("чакырылбашы керек"), "текст")
 
 
+class Err503(Exception):
+    code = 503
+
+
+class TestGeminiFreeFallback(unittest.TestCase):
+    def test_503_moves_to_next_free_text_model_quickly(self):
+        from dubbing_es.gemini_free import GeminiFree
+        g = GeminiFree(client=object(), sleep=lambda s: None, log=lambda m: None)
+        tried = []
+
+        def fn(model):
+            tried.append(model)
+            if model == "gemini-3.8-flash":
+                raise Err503("unavailable")
+            return "ok"
+        self.assertEqual(g._call(["gemini-3.8-flash", "gemini-3.5-flash"], fn, "текст"), "ok")
+        self.assertEqual(tried, ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.5-flash"])
+
+
 class TestGeminiTranslator(unittest.TestCase):
     def test_json_and_delivery(self):
         from dubbing_es.translate import GeminiTranslator

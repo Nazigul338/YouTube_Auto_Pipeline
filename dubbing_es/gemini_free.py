@@ -70,8 +70,12 @@ class GeminiFree:
             if m not in FREE_TEXT + FREE_TTS:
                 raise DubError(f"{m} акысыз ак тизмеде жок — чакырылбайт")
         daily = []
+        # 503/таймаут: запас акысыз модель бар болсо 2 аракеттен кийин ошого өтөт (run #46281829893: 3.8-flash
+        # 503 менен котормо 495 сек созулду); TTS'те запас жок (үн бирдейлиги) — 5 аракет
+        transient_max = 2 if len(models) > 1 else 5
         for model in models:
-            for attempt in range(5):
+            transient = 0
+            for attempt in range(8):
                 try:
                     self.requests[model] = self.requests.get(model, 0) + 1
                     return fn(model)
@@ -90,7 +94,12 @@ class GeminiFree:
                         self.sleep(w)
                         continue
                     if code in (500, 502, 503, 504) or code is None and "timed out" in str(e).lower():
-                        self.sleep(10 * (attempt + 1))
+                        transient += 1
+                        self.quota_events.append(f"{model}: {code or 'timeout'}")
+                        if transient >= transient_max:
+                            self.log(f"   ⚠ {model}: {code or 'таймаут'} ×{transient} — кийинки акысыз моделге")
+                            break
+                        self.sleep(10 * transient)
                         continue
                     if code == 404:
                         self.log(f"   ⚠ {model}: модель жеткиликсиз (404)")

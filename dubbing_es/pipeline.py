@@ -125,7 +125,7 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
                 u.es = es[u.id]
                 u.delivery = dl.get(u.id, "")
             _jdump(uj, [u.to_dict() for u in units])
-            rep["translator"] = {"name": tr.name, "model": getattr(tr, "model", "-"), "usage": getattr(tr, "usage", {})}
+            rep["translator"] = {"name": tr.name, "model": getattr(tr, "model", "-"), "usage": ""}
         else:
             rep["translator"] = {"name": "кэш (мурунку котормо)", "model": cfg.claude_model}
         stage("4_translate")

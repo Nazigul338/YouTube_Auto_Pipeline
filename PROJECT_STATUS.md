@@ -235,7 +235,15 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - ⚡ 2026-11-29 колдонуучунун чечими: ElevenLabs/Anthropic'ке акы төлөнбөйт → котормо Gemini `gemini-3.8-flash`,
   үн Gemini `gemini-3.8-flash-tts` (акысыз деңгээл, ак тизме, күнүмдүк квота бүтсө ТОКТОЙТ). `tts.py` (ElevenLabs) өчүрүлдү,
   Claude `DUB_TRANSLATOR=claude` менен гана. TTS блоктор менен (1500 символ/суроо) + Whisper тегиздөө (`gemini_tts.align`).
-  Ачкыч: `DUBBING_GEMINI_API_KEY` (жок) → `GOOGLE_API_KEY`. Жаңы QA: клиппинг, LUFS, үн/фон LU, кайра угуу синхрону, блок дал келүүсү. Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
+  Ачкыч: `DUBBING_GEMINI_API_KEY` (жок) → `GOOGLE_API_KEY`. Жаңы QA: клиппинг, LUFS, үн/фон LU, кайра угуу синхрону, блок дал келүүсү.
+- ✅ **ЧЫНЫГЫ СЫНАК run #46281829893 (16:03–16:14 UTC, GOOGLE_API_KEY, акысыз): 35 сек видео ДАЯР, QA 16/16 PASS.**
+  Whisper 7 фраза/74 сөз; котормо gemini-3.8-flash (503'төр → 3.5-flash'та бүттү, 495 сек — оңдолду: 503×2 → кийинки
+  акысыз модель); TTS gemini-3.8-flash-tts «Orus» 1 суроо/444 символ, блок↔текст 100%; синхрон drift 0.15 сек, темп ×1.00,
+  кабатташуу жок; кайра угуу 100%; англисче калдык 0 сөз; −14.8 LUFS, чоку −1.49 dBFS, үн/фон 7.5 LU; 36.767/36.734 сек.
+  Квота: текст 6 суроо, TTS 1 суроо (429 жок). Файл: Drive `Dubbing_ES/TEST_short_test/final_spanish.mp4`
+  (https://drive.google.com/file/d/1vpBSaYj576498hpMT9vFbsvxQcfkyNkE/view). Адам угуп баалай элек.
+- Кийинки: колдонуучу угат → узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
+  Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
 ### 8aa. ⏰ 2026-11-30 пландалган TEST run'дар (колдонуучу бекитти 2026-11-29)
 - 00:30 UTC: `full_integration_60s.yml` (60 сек толук интеграция; Cloudflare лимити 00:00 UTC'де жаңыланат; башка агент FLUX колдонсо кайра бүтүшү мүмкүн).
