@@ -30,7 +30,8 @@ jobs:
             echo "################ run $r"
             gh api "repos/$REPO/actions/runs/$r" --jq '"\(.name) | \(.created_at) | \(.conclusion)"'
             for j in $(gh api "repos/$REPO/actions/runs/$r/jobs" --jq '.jobs[].id'); do
-              gh api "repos/$REPO/actions/jobs/$j/logs" > log.txt 2>/dev/null || { echo "лог жок"; continue; }
+              curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/jobs/$j/logs" -o log.txt || { echo "лог жок"; continue; }
               sed -E 's/AIza[0-9A-Za-z_-]{20,}/***/g; s/projects\/[0-9]{6,}/projects\/***/g' log.txt > l.txt
               echo "--- этаптар жана 📊 Gemini эсеби:"
               grep -E "▶|📊 Gemini" l.txt | cut -c1-400 | head -60
