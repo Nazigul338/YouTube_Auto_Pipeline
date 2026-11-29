@@ -4,6 +4,7 @@
 import json
 import os
 import sys
+import time
 
 from .. import video
 from ..pexels import excluded_ids
@@ -20,8 +21,17 @@ def main(folder):
         video.GeminiTTS.STYLES[key] = STYLE_PREFIX + ln["direction"] + "\nTEXT:\n"
         t = video.GeminiTTS(ln["voice"], style=key, allow_fallback=False)
         out = os.path.join(folder, "audio", f"{ln['id']}.wav")
-        t.synth(ln["tts_text"], out)
+        if os.path.exists(out) and not ln.get("redo"):      # мурунку run'да даяр болгону кайра жасалбайт (квота)
+            print("TTS бар:", ln["id"]); continue
+        for attempt in range(3):                           # бекер квота: мүнөтүнө аз суроо — 429 болсо күтөбүз
+            try:
+                t.synth(ln["tts_text"], out); break
+            except video.VideoError as e:
+                if "квота" not in str(e) or attempt == 2:
+                    raise
+                print("квота (429) — 65 сек күтөбүз"); time.sleep(65)
         print("TTS", ln["id"], ln["voice"], round(video.duration(out), 2), "сек")
+        time.sleep(25)
     lic = []
     if cfg.get("stock"):
         os.makedirs(os.path.join(folder, "stock"), exist_ok=True)
