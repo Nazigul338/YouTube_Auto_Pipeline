@@ -244,6 +244,9 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   (https://drive.google.com/file/d/1vpBSaYj576498hpMT9vFbsvxQcfkyNkE/view). Адам угуп баалай элек.
 - ✅ 2026-11-29 ~16:20 UTC колдонуучу сынак видеону угуп «Жакты» деди (үн Orus, котормо бекитилди).
   Drive'да `Dubbing_ES/Input/` папкасы түзүлдү (id 1pP2nhhicte9Ii-4oqfsHAGUr7j9hzbaj) — колдонуучу узун видеону жүктөшү күтүлөт.
+- ▶️ 2026-11-29 16:46 UTC: биринчи узун видео — ENIAC документалдык (311 МБ, Drive id 1yI4-3JvQYX2gwFEqfWjSBiwObSnaqEqW),
+  **run #46286159244** (`source: drive`, name ENIAC_documentary). Текшерүү: `curl https://api.github.com/repos/Nazigul338/YouTube_Auto_Pipeline/actions/runs/46286159244`.
+  Квота бүтсө — эртең ушул эле run_request менен кайра push (кэш Drive `Dubbing_ES/ENIAC_documentary/_work`).
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
