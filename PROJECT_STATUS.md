@@ -222,6 +222,15 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8s. 🔑 GEMINI_API_KEY_MOTIVATION текшерүүсү (2026-11-29 03:20 UTC, run #46219899807, окуу гана)
+- Код бул секретти КОЛДОНБОЙТ: `pipeline/gemini.py:370` `GOOGLE_API_KEY` гана окуйт (кадр тандоо да, TTS да).
+- Workflow'до `secrets.GEMINI_API_KEY_MOTIVATION` БОШ келди (set: false) → репонун Actions секреттеринде бул ат
+  менен жок (же Environment/Codespaces/Dependabot секрети, же башка репо, же ат башкача). Секрет тизмесин бул
+  чөйрөдөн окуу мүмкүн эмес (proxy 403).
+- GOOGLE_API_KEY == POULTRY_GEMINI_API_KEY (из bfad643c), models.list 200, 3.8-flash жана 3.8-flash-tts бар.
+  Долбоордун номуру ачкычтан аныкталган жок (башка API'лер 401 CREDENTIALS_MISSING) → AI Studio → API keys.
+- Код өзгөргөн жок; секретке өтүү колдонуучунун уруксаты менен гана.
+
 ### 8r. 🔎 Gemini квота анализи — кадр тандоо vs TTS (2026-11-29 ~02:40 UTC; диагностика гана, код өзгөргөн жок)
 - Окуу гана `gemini_quota_report.yml` (run #46216314628): 6 make_video run'дун логу чыпкаланды.
 - Кадр тандоо (s5 `rate_frames` = frame_check, `visual_beats`): `text_models` чынжыры gemini-3.8-flash → 3.5-flash →
