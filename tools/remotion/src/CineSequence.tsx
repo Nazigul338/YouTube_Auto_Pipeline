@@ -156,14 +156,14 @@ export const Titles: React.FC<{readonly title: string; readonly subtitle: string
   const font = "CineFont, 'DejaVu Sans', sans-serif";
   return (
     <>
-      <AbsoluteFill style={{justifyContent: 'flex-end', padding: '0 150px 140px', fontFamily: font, opacity: a}}>
+      {(p.title || p.subtitle) ? <AbsoluteFill style={{justifyContent: 'flex-end', padding: '0 150px 140px', fontFamily: font, opacity: a}}>
         <div style={{width: interpolate(frame, [0.8 * fps, 1.8 * fps], [0, 140], clamp), height: 3, backgroundColor: p.accent, marginBottom: 20}} />
         <div style={{color: '#f3ede3', fontSize: 78, fontWeight: 800, letterSpacing: 3, textShadow: '0 4px 26px rgba(0,0,0,0.65)'}}>{p.title}</div>
         <div style={{color: '#f3ede3', opacity: 0.82, fontSize: 32, marginTop: 8, textShadow: '0 2px 12px rgba(0,0,0,0.7)'}}>{p.subtitle}</div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{justifyContent: p.endLow ? 'flex-end' : 'center', alignItems: 'center', paddingBottom: p.endLow ? 120 : 0, fontFamily: font, opacity: e}}>
+      </AbsoluteFill> : null}
+      {p.endCard ? <AbsoluteFill style={{justifyContent: p.endLow ? 'flex-end' : 'center', alignItems: 'center', paddingBottom: p.endLow ? 120 : 0, fontFamily: font, opacity: e}}>
         <div style={{color: '#f3ede3', fontSize: 54, fontWeight: 800, letterSpacing: 6, textShadow: '0 4px 30px rgba(0,0,0,0.8)'}}>{p.endCard}</div>
-      </AbsoluteFill>
+      </AbsoluteFill> : null}
     </>
   );
 };

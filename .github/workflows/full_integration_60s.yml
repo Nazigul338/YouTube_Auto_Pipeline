@@ -1,0 +1,79 @@
+name: 🎞 60 сек ТОЛУК интеграция тест-видео (TEST гана)
+
+# Cloudflare FLUX сүрөттөрү + Remotion + Gemini TTS (MOTIVATION_TTS_API_KEY) + Whisper субтитр + FFmpeg акыркы монтаж.
+# TEST гана: Drive → YouTube_Auto_TEST/Projects/_full_test_60s/<убакыт>/ (жаңы папка, мурункулар жазылбайт).
+# Production workflow'дор, GOOGLE_API_KEY жана башка секреттер ӨЗГӨРБӨЙТ; видео реестрине жазылбайт; акы төлөнүүчү эч нерсе жок.
+# Квота: TTS 1 суроо; Cloudflare ≤30 сүрөт (9 000 neuron чеги, нормалдуу 15 сүрөт ≈ 2 600 neuron).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ai-test
+  cancel-in-progress: false
+
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/remotion/package-lock.json
+      - name: FFmpeg жана шрифттер
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat || sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
+      - name: Whisper модели (кэш)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Python көз карандылыктары
+        run: pip install -q -r requirements.txt
+      - name: Remotion (бекитилген версиялар) + браузер
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+          npx remotion compositions src/index.ts
+      - name: Тесттер (тез)
+        env:
+          YTA_SKIP_SLOW: "1"
+        run: python -m unittest tests.test_full_integration tests.test_remotion tests.test_cine
+      - name: 60 сек толук интеграция
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          REMOTION_DISABLE_TELEMETRY: "1"
+          FULL_OUT: full_out
+        run: python -m pipeline.full_integration_test
+      - name: Далилдер (логдор)
+        if: always()
+        run: |
+          echo "== Remotion render логу (акыркы 40 сап)"; tail -40 full_out/remotion_raw.render.log 2>/dev/null || true
+          echo "== FFmpeg акыркы буйрук"; cat full_out/ffmpeg_final_command.txt 2>/dev/null || true
+          echo "== ffprobe"; ffprobe -v error -show_entries stream=codec_type,codec_name,profile,width,height,r_frame_rate,pix_fmt,duration,nb_frames -of compact full_out/full_test_60s.mp4 2>/dev/null || true
+          ls -la full_out | head -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-test-60s
+          path: full_out/
+          retention-days: 14
