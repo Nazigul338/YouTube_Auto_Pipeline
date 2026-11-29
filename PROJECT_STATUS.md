@@ -226,7 +226,10 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - Текшерүү run #46221303974 жана #46221925543 (`gemini_key_check.yml`, окуу гана, Files API белгиси — өчүрүлдү):
   4 секрет тең бар, аттары туура; models.get/countTokens 200. Долбоорлор: MOTIVATION_FRAME (f930fffb), MOTIVATION_TTS
   (5e7a8d43), POULTRY_TTS (49bcdf4d) — ар бири өзүнчө. ⚠️ POULTRY_GEMINI_API_KEY == GOOGLE_API_KEY (bfad643c) —
-  4-өзүнчө долбоор ЭМЕС; колдонуучу секретти жаңы ачкыч менен жаңыртышы керек.
+  4-өзүнчө долбоор ЭМЕС → ✅ ОҢДОЛДУ (run #46222490649, 03:55 UTC): колдонуучу POULTRY_GEMINI_API_KEY'ди «Poultry Agent»
+  долбоорунун ачкычы менен жаңыртты (из b9124733), 200 ✅; 5 ачкыч (GOOGLE bfad643c, MOTIVATION_FRAME f930fffb,
+  MOTIVATION_TTS 5e7a8d43, POULTRY_GEMINI b9124733, POULTRY_TTS 49bcdf4d) — 5 өзүнчө топ, бирдей маани жок.
+  Долбоордун АТЫ (Motivation Frames ж.б.) API аркылуу окулбайт — AI Studio'до колдонуучу өзү салыштырат.
 - Код (2f097d5): `gemini.role_keys` (frame_check/visual_beats → frame, tts → tts, калганы → GOOGLE_API_KEY);
   ролдун ачкычы бар болсо башкага өтпөйт; квота/четке кагуу долбоор×модель; 📊 логдо долбоор боюнча.
   Poultry: `llm.tts_api_key()` + `USAGE`. Production workflow'дор жаңы секреттерди БЕРБЕЙТ → жүрүм өзгөргөн жок.
