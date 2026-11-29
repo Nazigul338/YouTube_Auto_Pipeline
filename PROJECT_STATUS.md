@@ -222,6 +222,11 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8aa. ⏰ 2026-11-30 пландалган TEST run'дар (колдонуучу бекитти 2026-11-29)
+- 00:30 UTC: `full_integration_60s.yml` (60 сек толук интеграция; Cloudflare лимити 00:00 UTC'де жаңыланат; башка агент FLUX колдонсо кайра бүтүшү мүмкүн).
+- 01:30 UTC: `video006_cf_remotion.yml` — Video_006, rerun_from s5_visuals, ai_image_max 24 (экөөнүн neuron суммасы ≤9 000), кадр тандоо
+  MOTIVATION_FRAME_API_KEY менен (workflow'го кошулду; production'го тийбейт). Ар run'дан кийин чыныгы логдон кыргызча отчет.
+
 ### 8z. 🎞 60 сек ТОЛУК интеграция тест-видео (2026-11-29 06:13 UTC, run #46232370848, TEST) — ЧАЛА: Cloudflare күнүмдүк лимити бүттү
 - Код: `pipeline/full_integration_test.py` + `full_integration_60s.yml` (TEST гана; Drive → YouTube_Auto_TEST/Projects/_full_test_60s/<убакыт>).
   Жергиликтүү (жалган TTS/CF/Whisper, чыныгы Remotion+FFmpeg+QC): 60.000/60.000 сек, 1800 кадр, 1920×1080 30 fps h264/aac, −15.9 LUFS, субтитр ✅ — трубасы иштейт.
