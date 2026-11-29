@@ -73,7 +73,8 @@ def preflight() -> bool:
     log(f"   Gemini: {name} колдонулат (акысыз ак тизмедеги моделдер гана)")
     try:
         from google import genai
-        cl = genai.Client(api_key=key)
+        from google.genai import types
+        cl = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))  # TTS v1beta'да гана
         for m in (DubConfig().tts_model, "gemini-3.8-flash"):
             info = cl.models.get(model=m)
             log(f"   ✓ модель бар: {info.name}")
