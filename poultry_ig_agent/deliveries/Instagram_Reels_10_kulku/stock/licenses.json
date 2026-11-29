@@ -1,0 +1,42 @@
+[
+  {
+    "shot": "walk",
+    "candidate": 0,
+    "source": "Pixabay",
+    "id": 239623,
+    "url": "https://pixabay.com/videos/id-239623/",
+    "author": "fh_media_e-motion",
+    "query": "chickens walking farm",
+    "license": "https://pixabay.com/service/license-summary/"
+  },
+  {
+    "shot": "walk",
+    "candidate": 1,
+    "source": "Pixabay",
+    "id": 52771,
+    "url": "https://pixabay.com/videos/id-52771/",
+    "author": "NickyPe",
+    "query": "chickens walking farm",
+    "license": "https://pixabay.com/service/license-summary/"
+  },
+  {
+    "shot": "eat",
+    "candidate": 0,
+    "source": "Pixabay",
+    "id": 205365,
+    "url": "https://pixabay.com/videos/id-205365/",
+    "author": "Kaffeesüchtig",
+    "query": "chickens pecking",
+    "license": "https://pixabay.com/service/license-summary/"
+  },
+  {
+    "shot": "eat",
+    "candidate": 1,
+    "source": "Pixabay",
+    "id": 31861,
+    "url": "https://pixabay.com/videos/id-31861/",
+    "author": "MabelAmber",
+    "query": "chickens pecking",
+    "license": "https://pixabay.com/service/license-summary/"
+  }
+]
