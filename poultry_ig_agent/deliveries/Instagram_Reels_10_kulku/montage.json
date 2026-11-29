@@ -1,0 +1,118 @@
+{
+  "output_name": "Instagram_Reels_10.mp4",
+  "start": 0.15,
+  "gap": 0.3,
+  "hen_pitch": 1.2,
+  "hen_speed": 1.05,
+  "farmer_speed": 1.03,
+  "order": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7"
+  ],
+  "shots": {
+    "L1": [
+      {
+        "src": "assets/reels10/A.png",
+        "effect": "slow",
+        "until": 0.42,
+        "sfx": "pop",
+        "title": "Тооктор жумуртканы кимге берип жатат?"
+      },
+      {
+        "src": "assets/reels10/A2.png",
+        "effect": "crash",
+        "until": 0.75,
+        "sfx": "sting",
+        "title": "Жумуртка жок?!"
+      },
+      {
+        "src": "assets/reels10/A3.png",
+        "effect": "crash",
+        "title": "Ким жеп жатат?!"
+      }
+    ],
+    "L2": [
+      {
+        "src": "assets/reels10/B.png",
+        "effect": "pan",
+        "until": 0.55,
+        "sfx": "whoosh"
+      },
+      {
+        "src": "assets/reels10/B2.png",
+        "video": "stock/walk_0.mp4",
+        "effect": "slow"
+      }
+    ],
+    "L3": [
+      {
+        "src": "assets/reels10/C.png",
+        "effect": "crash",
+        "until": 0.45,
+        "sfx": "boing"
+      },
+      {
+        "src": "assets/reels10/C2.png",
+        "effect": "slow"
+      }
+    ],
+    "L4": [
+      {
+        "src": "assets/reels10/D.png",
+        "effect": "crash",
+        "until": 0.5,
+        "sfx": "whoosh"
+      },
+      {
+        "src": "assets/reels10/D2.png",
+        "effect": "slow"
+      }
+    ],
+    "L5": [
+      {
+        "src": "assets/reels10/E.png",
+        "effect": "slow",
+        "sfx": "boing"
+      }
+    ],
+    "L6": [
+      {
+        "src": "assets/reels10/F2.png",
+        "effect": "slow",
+        "until": 0.5,
+        "sfx": "whoosh"
+      },
+      {
+        "src": "assets/reels10/F.png",
+        "video": "stock/eat_0.mp4",
+        "effect": "pan"
+      }
+    ],
+    "L7": [
+      {
+        "src": "assets/reels10/G_wide.png",
+        "effect": "slow",
+        "until": 0.5
+      },
+      {
+        "src": "assets/reels10/G.png",
+        "effect": "crash"
+      }
+    ]
+  },
+  "final_shot": {
+    "src": "assets/reels10/G2.png",
+    "effect": "slow"
+  },
+  "final_text": "Сиздин фермада да ушундай кожоюндар барбы?",
+  "final_seconds": 3.4,
+  "music_mood": "warm",
+  "music_seed": "reels10-kulku",
+  "music_volume": 0.18,
+  "sfx_volume": 0.5
+}

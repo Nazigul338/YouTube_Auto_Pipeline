@@ -223,18 +223,18 @@ def main(folder):
     inputs, filt, labels = [], [], []
     for i, ev in enumerate(events):
         inputs += ["-i", ev["file"]]
-        filt.append(f"[{i}:a]adelay={int(ev['start'] * 1000)}|{int(ev['start'] * 1000)}[v{i}]"); labels.append(f"[v{i}]")
+        filt.append(f"[{i + 1}:a]adelay={int(ev['start'] * 1000)}|{int(ev['start'] * 1000)}[v{i}]"); labels.append(f"[v{i}]")
     n0 = len(events)
     for j, (kind, at) in enumerate(sfx_events):
         p = os.path.join(tmp, f"sfx_{kind}.wav")
         if not os.path.exists(p):
             sfx(kind, p)
         inputs += ["-i", p]
-        filt.append(f"[{n0 + j}:a]volume={plan.get('sfx_volume', 0.55)},adelay={int(at * 1000)}|{int(at * 1000)}[f{j}]"); labels.append(f"[f{j}]")
+        filt.append(f"[{n0 + j + 1}:a]volume={plan.get('sfx_volume', 0.55)},adelay={int(at * 1000)}|{int(at * 1000)}[f{j}]"); labels.append(f"[f{j}]")
     mpath = os.path.join(tmp, "music.wav")
     minfo = music_gen.generate(mpath, total + 0.5, plan.get("music_seed", "comedy"), plan.get("music_mood", "warm"))
     inputs += ["-i", mpath]
-    mi = n0 + len(sfx_events)
+    mi = n0 + len(sfx_events) + 1
     filt.append(f"{''.join(labels[:n0])}amix=inputs={n0}:normalize=0,asplit[voice][vkey]")
     filt.append(f"{''.join(labels[n0:])}amix=inputs={max(1, len(sfx_events))}:normalize=0[fx]" if sfx_events else "anullsrc=r=48000:cl=stereo,atrim=0:1[fx]")
     filt.append(f"[{mi}:a]aresample={SR},volume={plan.get('music_volume', 0.20)}[m];[m][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[md]")
