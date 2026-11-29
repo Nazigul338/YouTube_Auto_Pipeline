@@ -228,7 +228,11 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - Ачкычтар: `ANTHROPIC_API_KEY` — GitHub Secrets'те **ЖОК** (колдонуучу кошушу керек). ElevenLabs — учурдагы
   `POULTRY_ELEVENLABS_API_KEY` (же `DUBBING_ELEVENLABS_API_KEY` кошулса ошол). ElevenLabs аккаунту: free, 2951/10000 символ (29-нояб).
   Демейки үн: «Brian CM — Young LATAM Spanish Narrator» (`LY1fdYL8QcEDyEkAT4Qq`, аккаунтта бар).
-- Чыныгы API менен ТЕКШЕРИЛЕ ЭЛЕК. Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
+- **Чыныгы сынак run #46277358926 (15:15–15:18 UTC, 2.5 мүн, `source: test`, 36.8 сек):** орнотуу ✅, 1 FFmpeg ✅,
+  2 Demucs htdemucs ✅ (28 сек), 3 Whisper medium.en ✅ (33 сек; 7 фраза, 74 сөз — текст 100% туура), 4 Claude ❌ ачкыч жок
+  (күтүлгөндөй токтоду, видео берилген жок). ⚠ `ELEVENLABS_API_KEY` да БОШ чыкты → `POULTRY_ELEVENLABS_API_KEY`
+  secret реалдуу коюлган эмес. Drive: `Dubbing_ES/TEST_short_test/` (english_transcript + отчет).
+- Чыныгы Claude/ElevenLabs менен ТЕКШЕРИЛЕ ЭЛЕК. Колдонуучу кошушу керек: `ANTHROPIC_API_KEY` жана `DUBBING_ELEVENLABS_API_KEY`. Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
 ### 8aa. ⏰ 2026-11-30 пландалган TEST run'дар (колдонуучу бекитти 2026-11-29)
 - 00:30 UTC: `full_integration_60s.yml` (60 сек толук интеграция; Cloudflare лимити 00:00 UTC'де жаңыланат; башка агент FLUX колдонсо кайра бүтүшү мүмкүн).

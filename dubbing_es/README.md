@@ -33,7 +33,7 @@ Drive → `Dubbing_ES/<аты>/` жана GitHub Actions artifact `dubbing-es`.
 | Secret | Абалы |
 |---|---|
 | `ANTHROPIC_API_KEY` | **керек** (Claude котормо) — console.anthropic.com → API Keys |
-| `DUBBING_ELEVENLABS_API_KEY` | милдеттүү эмес: жок болсо учурдагы `POULTRY_ELEVENLABS_API_KEY` колдонулат |
+| `DUBBING_ELEVENLABS_API_KEY` | **керек** (elevenlabs.io → Developers → API Keys). Жок болсо `POULTRY_ELEVENLABS_API_KEY` колдонулмак, бирок ал да коюлган эмес (run #46277358926) |
 | `GDRIVE_*` | бар (Drive'га жүктөө) |
 
 ElevenLabs акысыз планы: 10 000 символ/ай. 8 мүнөттүк видео ≈ 6 000–8 000 символ. Кредит жетпесе видео
