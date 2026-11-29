@@ -1,0 +1,29 @@
+name: 🧪 Gemini 4 ачкыч интеграция сынагы (TEST гана)
+
+# TEST гана: production workflow'дор өзгөргөн жок, видео жасалбайт, Drive'га жазылбайт.
+# 6 кичине суроо: Мотивация кадр (2) + TTS (1) + негизги роль (1, жараксыз белги-ачкыч менен — ийгиликсиз болушу керек),
+# Poultry текст (1) + TTS (1). GOOGLE_API_KEY секрети БЕРИЛБЕЙТ (ордуна белги). Ачкыч маанилери чыкпайт (из гана).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Сыноо
+        env:
+          MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+        run: python -m pipeline.key_integration_test

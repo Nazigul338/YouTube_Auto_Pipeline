@@ -1,0 +1,137 @@
+"""4 өзүнчө Gemini ачкычынын ИНТЕГРАЦИЯ СЫНАГЫ (TEST гана, 2026-11-29; production'го тийбейт, видео жасалбайт).
+
+Чыныгы код жолдору менен эң кичине суроолор:
+  Мотивация  frame_check  → MOTIVATION_FRAME_API_KEY   (1 суроо, 64×64 сүрөт)
+             visual_beats → MOTIVATION_FRAME_API_KEY   (1 суроо, «ОК» деп жооп бер)
+             tts          → MOTIVATION_TTS_API_KEY     (1 суроо, ~1 сөз)
+             script_draft → негизги ачкыч (бул сыноодо ЖАРАКСЫЗ белги-ачкыч → ага чейин жеткен суроо ката берет)
+  Poultry    text         → POULTRY_GEMINI_API_KEY    (1 суроо)
+             tts          → POULTRY_TTS_API_KEY        (1 суроо)
+Ар суроодо ЧЫНЫГЫ колдонулган ачкыч ушул суроонун өзүндө ушаланат (SDK клиентинин ачкычы / HTTP баш тамга) жана
+күтүлгөн ачкыч менен кайтарылгыс из (sha256[:8]) боюнча салыштырылат. Ачкыч маанилери эч жерге чыкпайт.
+Колдонулган МОДЕЛЬ да суроодон алынат. Моделге кайра/запас өтүү өчүрүлгөн (бир суроо = бир модель).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlparse
+
+SENTINEL = "unused-sentinel-not-a-real-key"        # негизги ачкыч ордуна: ага жеткен суроо ийгиликсиз болот
+
+
+def fp(v) -> str:
+    return hashlib.sha256(str(v).encode()).hexdigest()[:8] if v else "жок"
+
+
+def _tiny_jpg() -> bytes:
+    import io
+
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("RGB", (64, 64), (200, 120, 40)).save(b, "JPEG")
+    return b.getvalue()
+
+
+def _attempt(label: str, expected_env: str, calls: list, env: dict, fn) -> dict:
+    n0 = len(calls)
+    row = {"test": label, "expected_secret": expected_env, "expected_fp": fp(env.get(expected_env))}
+    try:
+        fn()
+        row["ok"] = True
+    except Exception as e:                                   # ачкыч/URL чыкпашы үчүн тип гана
+        row["ok"] = False
+        row["error"] = f"{type(e).__name__}: {str(e)[:160]}".replace(env.get(expected_env) or "\0", "***")
+    made = calls[n0:]
+    row["requests"] = len(made)
+    row["used"] = [{"model": c["model"], "key_fp": c["key_fp"]} for c in made]
+    row["key_correct"] = bool(made) and all(c["key_fp"] == row["expected_fp"] for c in made)
+    return row
+
+
+def run(env: dict | None = None) -> dict:
+    env = dict(os.environ if env is None else env)
+    calls: list[dict] = []
+    rows: list[dict] = []
+
+    # ---- Мотивация (google-genai SDK; ачкыч клиенттен окулат)
+    from pipeline import gemini as G
+    from pipeline.config import Config
+    first_text, first_tts = Config.__dataclass_fields__["text_models"].default[0], \
+        Config.__dataclass_fields__["tts_models"].default[0]
+    cfg = type("C", (), {"text_models": (first_text,), "tts_models": (first_tts,), "embed_model": "x"})()
+    os.environ.update({k: env.get(k, "") for k in ("MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY")})
+    os.environ["GOOGLE_API_KEY"] = SENTINEL
+    g = G.from_config(cfg, log=lambda s: None)
+    g.sleep = lambda s: None
+    for role, cl in g.clients.items():
+        orig = cl.models.generate_content
+
+        def spy(*a, _o=orig, _cl=cl, **kw):
+            calls.append({"model": kw.get("model") or (a[0] if a else "?"),
+                          "key_fp": fp(getattr(getattr(_cl, "_api_client", None), "api_key", None))})
+            return _o(*a, **kw)
+        cl.models.generate_content = spy
+    jpg = _tiny_jpg()
+    rows.append(_attempt("Мотивация: кадр тандоо (frame_check)", "MOTIVATION_FRAME_API_KEY", calls, env,
+                         lambda: g.rate_frames([(jpg, "Человек идёт по улице утром.")])))
+    rows.append(_attempt("Мотивация: кадр идеялары (visual_beats)", "MOTIVATION_FRAME_API_KEY", calls, env,
+                         lambda: g.json('Return JSON {"ok": true}', purpose="visual_beats", temperature=0)))
+    rows.append(_attempt("Мотивация: TTS", "MOTIVATION_TTS_API_KEY", calls, env,
+                         lambda: g.tts("Проверка.", voice="Algenib", style="calm", variant=2, models=[first_tts])))
+    rows.append(_attempt("Мотивация: негизги роль (script_draft) — ЖАРАКСЫЗ белги-ачкыч менен", "GOOGLE_API_KEY", calls,
+                         {**env, "GOOGLE_API_KEY": SENTINEL},
+                         lambda: g.json('Return JSON {"ok": true}', purpose="script_draft", temperature=0)))
+    # негизги ролдун суроосу ийгиликсиз болушу КЕРЕК (белги-ачкыч) — бул «GOOGLE_API_KEY'ге жашырын өтпөйт» далили
+    rows[-1]["expected_to_fail"] = True
+    rows[-1]["ok"] = not rows[-1]["ok"]
+
+    # ---- Poultry (REST; ачкыч HTTP баш тамгадан окулат)
+    from poultry_ig_agent import llm, video
+    os.environ["POULTRY_GEMINI_API_KEY"] = env.get("POULTRY_GEMINI_API_KEY", "")
+    os.environ["POULTRY_TTS_API_KEY"] = env.get("POULTRY_TTS_API_KEY", "")
+    real_open = urllib.request.urlopen
+
+    def spy_open(req, *a, **kw):
+        if hasattr(req, "header_items"):
+            h = {k.lower(): v for k, v in req.header_items()}
+            m = urlparse(req.full_url).path.split("/models/")[-1].split(":")[0]
+            calls.append({"model": m, "key_fp": fp(h.get("x-goog-api-key"))})
+        return real_open(req, *a, **kw)
+    urllib.request.urlopen = spy_open
+    try:
+        rows.append(_attempt("Poultry: Gemini текст (generate_json)", "POULTRY_GEMINI_API_KEY", calls, env,
+                             lambda: llm.generate_json('Return JSON {"ok": true}', models=[llm.config.TEXT_MODELS[0]],
+                                                       retries=0)))
+        out = str(Path(tempfile.mkdtemp()) / "t.wav")
+        rows.append(_attempt("Poultry: TTS", "POULTRY_TTS_API_KEY", calls, env,
+                             lambda: video.GeminiTTS(tries=1, wait=0, allow_fallback=False).synth("Тест.", out)))
+    finally:
+        urllib.request.urlopen = real_open
+
+    keys = ["MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY", "POULTRY_GEMINI_API_KEY", "POULTRY_TTS_API_KEY"]
+    fps = [fp(env.get(k)) for k in keys]
+    return {"rows": rows, "total_requests": len(calls),
+            "key_fingerprints": dict(zip(keys, fps)),
+            "all_four_distinct": len(set(fps)) == 4 and "жок" not in fps,
+            "all_ok": all(r["ok"] and r["key_correct"] for r in rows)}
+
+
+def main() -> int:
+    rep = run()
+    out = json.dumps(rep, ensure_ascii=False, indent=1)
+    for k in ("MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY", "POULTRY_GEMINI_API_KEY", "POULTRY_TTS_API_KEY"):
+        v = os.environ.get(k, "").strip()
+        if v:
+            out = out.replace(v, "***")
+    print(out)
+    return 0 if rep["all_ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
