@@ -1,0 +1,147 @@
+{
+  "title": "Тооктор жумуртканы кимге берип жатат?",
+  "lines": [
+    {
+      "id": "L1",
+      "who": "farmer",
+      "voice": "Charon",
+      "direction": "You are a Kyrgyz village farmer in a short COMEDY sketch. Shocked and confused: first sentence calm and puzzled, then rising panic on 'бүгүн жумуртка жок!' and an indignant shout on 'Ким жеп жатат?!'",
+      "tts_text": "Кечээ жыйырма тоок жумуртка тууган эле... бүгүн жумуртка жок! Ким жеп жатат?!",
+      "sub": "Кечээ 20 тоок жумуртка тууган эле… бүгүн жумуртка жок! Ким жеп жатат?!"
+    },
+    {
+      "id": "L2",
+      "who": "farmer",
+      "voice": "Charon",
+      "direction": "You are a Kyrgyz village farmer in a short COMEDY sketch. Suspicious detective tone, squinting, slowly interrogating the hens.",
+      "tts_text": "Кана, кимисиңер жумуртканы жашырып жатасыңар?",
+      "sub": "Кана, кимисиңер жумуртканы жашырып жатасыңар?"
+    },
+    {
+      "id": "L3",
+      "who": "hen",
+      "voice": "Puck",
+      "direction": "You are a sassy, cheeky talking hen in a short COMEDY cartoon sketch: playful, confident, a bit bossy, comic timing. Offended worker demanding rights, like a union leader.",
+      "tts_text": "Байке, биз жумушчубуз! Айлыгыбызды бербей туруп, отчет сурайсызбы?",
+      "sub": "Байке, биз жумушчубуз! Айлыгыбызды бербей туруп, отчет сурайсызбы?"
+    },
+    {
+      "id": "L4",
+      "who": "farmer",
+      "voice": "Charon",
+      "direction": "You are a Kyrgyz village farmer in a short COMEDY sketch. Stunned disbelief, voice cracking a little.",
+      "tts_text": "Айлыгыңар?! Силерге жем берип жатам го!",
+      "sub": "Айлыгыңар? Силерге жем берип жатам го!"
+    },
+    {
+      "id": "L5",
+      "who": "hen",
+      "voice": "Puck",
+      "direction": "You are a sassy, cheeky talking hen in a short COMEDY cartoon sketch: playful, confident, a bit bossy, comic timing. Dismissive and matter-of-fact, like explaining the obvious.",
+      "tts_text": "Жем — түшкү тамак да! Айлык — башка маселе!",
+      "sub": "Жем — түшкү тамак да! Айлык башка маселе!"
+    },
+    {
+      "id": "L6",
+      "who": "hen",
+      "voice": "Puck",
+      "direction": "You are a sassy, cheeky talking hen in a short COMEDY cartoon sketch: playful, confident, a bit bossy, comic timing. Announcing to the whole flock like a boss at a meeting, loud and official.",
+      "tts_text": "Эртең жумуртка боюнча жыйын өткөрөбүз. Баарыңар даярданып келгиле!",
+      "sub": "Эртең жумуртка боюнча жыйын өткөрөбүз. Баарыңар даярданып келгиле!"
+    },
+    {
+      "id": "L7",
+      "who": "farmer",
+      "voice": "Charon",
+      "direction": "You are a Kyrgyz village farmer in a short COMEDY sketch. Starts with a tired sigh, then gives up and laughs at himself, warm and self-ironic.",
+      "tts_text": "Эх... Тоок бактым эле... эми кызматкерлерди башкарган болуп калдым го!",
+      "sub": "Тоок бактым эле… эми кызматкерлерди башкарган болуп калдым го!"
+    }
+  ],
+  "stock": [
+    {
+      "id": "walk",
+      "query": [
+        "chickens walking farm",
+        "hens walking",
+        "chickens yard"
+      ],
+      "require": [
+        "chicken",
+        "chickens",
+        "hen",
+        "hens"
+      ],
+      "candidates": 2
+    },
+    {
+      "id": "eat",
+      "query": [
+        "chickens eating",
+        "hens feeding",
+        "chickens pecking"
+      ],
+      "require": [
+        "chicken",
+        "chickens",
+        "hen",
+        "hens"
+      ],
+      "candidates": 2
+    }
+  ],
+  "exclude_stock_ids": [
+    113,
+    7129,
+    10435,
+    10685,
+    22562,
+    29874,
+    32662,
+    36571,
+    44626,
+    45789,
+    57957,
+    66634,
+    66635,
+    67069,
+    67070,
+    67072,
+    69729,
+    76879,
+    76881,
+    76883,
+    76884,
+    79872,
+    105226,
+    105228,
+    105229,
+    112428,
+    113228,
+    118648,
+    123849,
+    130412,
+    130614,
+    137608,
+    139969,
+    144679,
+    147982,
+    154675,
+    157263,
+    165148,
+    188986,
+    190144,
+    201308,
+    213146,
+    328726,
+    331459,
+    352519,
+    378976,
+    57957,
+    67070,
+    32662,
+    67072,
+    352519,
+    10435
+  ]
+}

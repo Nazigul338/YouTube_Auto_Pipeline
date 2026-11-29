@@ -1,0 +1,33 @@
+name: "😂 Poultry — диалог Reels ресурстары (Gemini TTS эки үн + Pixabay)"
+# deliveries/<папка>/comedy_request.txt түшкөндө: comedy.json → audio/*.wav (+ stock/*.mp4), кайра commit
+on:
+  push:
+    branches: [claude/youtube-auto-pipeline-87d41t]
+    paths: [poultry_ig_agent/deliveries/*/comedy_request.txt]
+permissions:
+  contents: write
+concurrency: {group: poultry-comedy, cancel-in-progress: false}
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: ffmpeg
+        timeout-minutes: 6
+        run: bash poultry_ig_agent/tools/ensure_ffmpeg.sh
+      - run: pip install -q -r poultry_ig_agent/requirements.txt
+      - name: Ресурстар
+        env:
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_PIXABAY_API_KEY: ${{ secrets.POULTRY_PIXABAY_API_KEY }}
+          POULTRY_PEXELS_API_KEY: ${{ secrets.POULTRY_PEXELS_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in poultry_ig_agent/deliveries/*/comedy_request.txt; do d=$(dirname "$f"); python -m poultry_ig_agent.tools.comedy_assets "$d"; rm -f "$f"; done
+      - name: Сактоо
+        if: always()
+        run: bash poultry_ig_agent/tools/commit_push.sh "Poultry — диалог Reels ресурстары (TTS + сток)" poultry_ig_agent/deliveries
