@@ -222,11 +222,14 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
-### 8y. ⏭ make_video.yml кичине сыноосу (колдонуучунун тапшырмасы 2026-11-29 05:23 UTC) — КВОТАНЫ КҮТҮҮДӨ
-- make_video.yml'де MOTIVATION_FRAME/TTS туура туташкан (текшерилди: 132–136-саптар; GOOGLE_API_KEY калды; resume_pending.yml, make_video_en.yml,
-  Poultry, Xdotube тийилген жок). Квота: GOOGLE_API_KEY'дин бүгүнкү күнү ~08:00 UTC'де жаңыланат.
-- 08:10 UTC (send_later `trig_01ASqTyote2H4iWBg8rPf4EU`): make_video.yml test_run=true, stop_after=s3_voice, жаңы тема → логдон ар этап кайсы ачкыч менен
-  (s1/s2 → GOOGLE=main, s3 TTS → MOTIVATION_TTS=tts), TTS аудио, каталар. Кадр ролу (s5) бул сыноодо иштебейт. Толук видео ЖОК.
+### 8y. ❌ make_video.yml s1–s3 сыноосу (run #46229325646, 2026-11-29 05:28–05:39 UTC, TEST, Video_007, stop_after=s3_voice) — s1'де токтоду
+- Workflow 3 ачкычты тең алды: логдо «🔑 Gemini өзүнчө долбоорлор: frame, tts (калганы — негизги ачкыч)»; s0 ✓; Gemini суроосу жок.
+- s1 (сценарий): 21 суроо, БАРДЫГЫ негизги GOOGLE_API_KEY (embedding 5, length 4, format_map 4, format_fix 3, script_draft 1, fact_check 1; 18 ✅);
+  frame/tts суроосу 0 (долбоор боюнча бөлүнүш сабы чыкпайт — жалгыз main). ❌ Себеби: «1100–1200 сөз» эрежеси (1346 сөз, 3 кыскартуу аракети).
+  Контекст: 3.8-flash 503 (2 аракет) → 3.5-flash 429 PerDay лимит **20** (GenerateRequestsPerDayPerProjectPerModel-FreeTier; бекер деңгээл:
+  ар моделге күнүнө 20 суроо) → кийинки модель; сапаты начар скрипт. Ачкыч катасы эмес.
+- s2/s3 аткарылган жок: TTS аудио ЖОК (жол/узактык жок). MOTIVATION_TTS production workflow аркылуу азырынча текшерилген жок (TEST workflow менен ✅ run #46226571980).
+- Video_007 TEST'те s1'де токтоп калды: улантуу — video_id=Video_007, rerun_from=s1_script (квота жаңырганда, ~08:00 UTC'дан кийин).
 
 ### 8x. 🔑 PRODUCTION: 4 өзүнчө Google долбоору workflow'дорго туташтырылды (2026-11-29 ~05:20 UTC; колдонуучунун ачык уруксаты)
 - `make_video.yml`: + MOTIVATION_FRAME_API_KEY (кадр тандоо: frame_check, visual_beats), + MOTIVATION_TTS_API_KEY (TTS).
