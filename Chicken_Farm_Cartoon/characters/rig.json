@@ -1,0 +1,98 @@
+{
+  "characters": {
+    "farmer": {
+      "image": "character_references/farmer_v2_0.jpg",
+      "rect": [
+        40,
+        0,
+        980,
+        1023
+      ],
+      "mouth": {
+        "type": "human",
+        "x": 512,
+        "y": 447,
+        "w": 100,
+        "h": 26
+      },
+      "eyes": [
+        {
+          "x": 449,
+          "y": 340,
+          "rx": 32,
+          "ry": 13
+        },
+        {
+          "x": 577,
+          "y": 334,
+          "rx": 33,
+          "ry": 13
+        }
+      ]
+    },
+    "boss_hen": {
+      "image": "character_references/boss_hen_0.jpg",
+      "rect": [
+        330,
+        60,
+        800,
+        1000
+      ],
+      "mouth": {
+        "type": "beak_side",
+        "tip": [
+          424,
+          351
+        ],
+        "hinge": [
+          470,
+          335
+        ],
+        "h": 16,
+        "max_deg": 24
+      }
+    },
+    "white_hen": {
+      "image": "character_references/white_hen_0.jpg",
+      "rect": [
+        300,
+        110,
+        760,
+        920
+      ],
+      "mouth": {
+        "type": "beak",
+        "x": 517,
+        "y": 526,
+        "w": 80,
+        "h": 24
+      },
+      "eyes": [
+        {
+          "x": 430,
+          "y": 462,
+          "r": 50,
+          "lid": [
+            244,
+            242,
+            238
+          ]
+        },
+        {
+          "x": 600,
+          "y": 462,
+          "r": 50,
+          "lid": [
+            244,
+            242,
+            238
+          ]
+        }
+      ]
+    }
+  },
+  "backgrounds": {
+    "yard": "scenes/bg_yard_1.jpg",
+    "yard2": "scenes/bg_yard_0.jpg"
+  }
+}

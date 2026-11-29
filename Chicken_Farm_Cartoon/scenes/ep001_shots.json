@@ -1,0 +1,178 @@
+{
+  "start": 0.25,
+  "gap": 0.32,
+  "final_seconds": 2.8,
+  "music_volume": 0.24,
+  "shots": [
+    {
+      "line": "L1",
+      "bg": "yard",
+      "cam": {
+        "z0": 1.0,
+        "z1": 1.08
+      },
+      "sfx": "whoosh",
+      "title": "Тоок фермада кожоюн ким?",
+      "actors": [
+        {
+          "id": "farmer",
+          "x": 0.27,
+          "y": 1.02,
+          "scale": 1.0,
+          "enter": "left"
+        },
+        {
+          "id": "boss_hen",
+          "x": 0.7,
+          "y": 0.97,
+          "scale": 0.85
+        }
+      ]
+    },
+    {
+      "line": "L2",
+      "bg": "yard2",
+      "bg_blur": 6,
+      "cam": {
+        "z0": 1.0,
+        "z1": 1.05
+      },
+      "sfx": "pop",
+      "actors": [
+        {
+          "id": "farmer",
+          "x": 0.5,
+          "y": 1.03,
+          "scale": 1.55
+        }
+      ]
+    },
+    {
+      "line": "L3",
+      "bg": "yard",
+      "bg_blur": 5,
+      "bg_cx": 0.62,
+      "cam": {
+        "z0": 1.0,
+        "z1": 1.12
+      },
+      "sfx": "sting",
+      "actors": [
+        {
+          "id": "boss_hen",
+          "x": 0.52,
+          "y": 1.04,
+          "scale": 1.75
+        }
+      ]
+    },
+    {
+      "line": "L4",
+      "bg": "yard2",
+      "bg_blur": 6,
+      "cam": {
+        "z0": 1.06,
+        "z1": 1.0
+      },
+      "sfx": "whoosh",
+      "actors": [
+        {
+          "id": "farmer",
+          "x": 0.5,
+          "y": 1.03,
+          "scale": 1.6,
+          "shake": true
+        }
+      ]
+    },
+    {
+      "line": "L5",
+      "bg": "yard",
+      "bg_blur": 5,
+      "bg_cx": 0.62,
+      "cam": {
+        "z0": 1.0,
+        "z1": 1.06
+      },
+      "sfx": "boing",
+      "actors": [
+        {
+          "id": "boss_hen",
+          "x": 0.5,
+          "y": 1.04,
+          "scale": 1.7
+        }
+      ]
+    },
+    {
+      "line": "L6",
+      "bg": "yard",
+      "bg_blur": 4,
+      "bg_cx": 0.55,
+      "cam": {
+        "z0": 1.0,
+        "z1": 1.05
+      },
+      "sfx": "boing",
+      "actors": [
+        {
+          "id": "boss_hen",
+          "x": 0.3,
+          "y": 0.98,
+          "scale": 1.15
+        },
+        {
+          "id": "white_hen",
+          "x": 0.7,
+          "y": 1.0,
+          "scale": 1.15,
+          "enter": "bottom"
+        }
+      ]
+    },
+    {
+      "line": "L7",
+      "bg": "yard2",
+      "bg_blur": 6,
+      "cam": {
+        "z0": 1.0,
+        "z1": 1.1
+      },
+      "actors": [
+        {
+          "id": "farmer",
+          "x": 0.5,
+          "y": 1.03,
+          "scale": 1.55
+        }
+      ]
+    }
+  ],
+  "final": {
+    "bg": "yard",
+    "cam": {
+      "z0": 1.04,
+      "z1": 1.0
+    },
+    "actors": [
+      {
+        "id": "farmer",
+        "x": 0.24,
+        "y": 1.02,
+        "scale": 0.95
+      },
+      {
+        "id": "boss_hen",
+        "x": 0.62,
+        "y": 0.97,
+        "scale": 0.72
+      },
+      {
+        "id": "white_hen",
+        "x": 0.86,
+        "y": 0.98,
+        "scale": 0.62
+      }
+    ]
+  }
+}

@@ -34,23 +34,37 @@ def run(cmd):
 
 
 # ---------------- кесүү (chroma key) ----------------
-def cutout(path, box=None):
+def cutout(path, box=None, rect=None, iters=6):
+    """Фонду алып салуу — OpenCV GrabCut. FLUX «жашыл фон» деп сурасак да градиент/прожектор/«жер» тегиздиги
+    берет, ошондуктан түс боюнча кесүү (chroma key) иштебейт (2026-11-29 текшерилди). rect = каарман турган аймак
+    (rig.json'до көз менен белгиленет); андан сырткысы — так фон."""
+    import cv2
     im = Image.open(path).convert("RGB")
     if box:
         im = im.crop(box)
-    a = np.asarray(im).astype(np.int16)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    green = (g - np.maximum(r, b)).clip(0, 255)
-    alpha = 255 - np.clip((green - 30) * 6, 0, 255)            # жумшак чек
-    rgb = a.copy()
-    spill = g > np.maximum(r, b)                                # жашыл чагылышты тазалоо
-    rgb[..., 1] = np.where(spill, np.maximum(r, b), g)
-    out = np.dstack([rgb.clip(0, 255), alpha]).astype(np.uint8)
-    img = Image.fromarray(out, "RGBA")
-    al = img.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
-    img.putalpha(al)
-    bb = al.point(lambda v: 255 if v > 20 else 0).getbbox()
-    return img.crop(bb) if bb else img, (bb or (0, 0, *img.size))
+    a = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
+    h, w = a.shape[:2]
+    x0, y0, x1, y1 = rect or (int(w * 0.08), int(h * 0.04), int(w * 0.92), h - 1)
+    mask = np.zeros((h, w), np.uint8)
+    bgd, fgd = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    cv2.grabCut(a, mask, (x0, y0, x1 - x0, y1 - y0), bgd, fgd, iters, cv2.GC_INIT_WITH_RECT)
+    fg = np.where((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(fg)
+    if n > 1:
+        k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+        fg = np.where(lab == k, 255, 0).astype(np.uint8)
+    ff = fg.copy(); mk = np.zeros((h + 2, w + 2), np.uint8)
+    cv2.floodFill(ff, mk, (0, 0), 255)
+    fg = fg | cv2.bitwise_not(ff)                                   # ички тешиктер
+    # жашыл фондун калдыгы (токтун таажысы/буттары тегерегинде): жашылы басымдуу пикселдер тунук болот
+    rgb = np.asarray(im).astype(np.int16)
+    gr = rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2])
+    fg = np.where(gr > 18, 0, fg).astype(np.uint8)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    alpha = Image.fromarray(fg).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+    img = im.convert("RGBA"); img.putalpha(alpha)
+    bb = alpha.point(lambda v: 255 if v > 20 else 0).getbbox()
+    return img.crop(bb) if bb else img, (bb or (0, 0, w, h))
 
 
 # ---------------- үн → ооздун ачылышы ----------------
@@ -79,7 +93,7 @@ def mouth_curve(x, sr, fps=FPS):
 class Puppet:
     def __init__(self, cid, rig):
         self.cid, self.rig = cid, rig
-        self.img, bb = cutout(os.path.join(ROOT, rig["image"]), rig.get("crop"))
+        self.img, bb = cutout(os.path.join(ROOT, rig["image"]), rig.get("crop"), rig.get("rect"))
         ox, oy = (rig.get("crop") or (0, 0))[:2]
         self.off = (ox + bb[0], oy + bb[1])                     # rig координаттарын cutout'ка которуу
 
@@ -90,34 +104,56 @@ class Puppet:
         im = self.img.copy()
         m = self.rig.get("mouth")
         if m and openness > 0.04:
-            cx, cy = self._pt((m["x"], m["y"]))
-            mw, mh = m["w"], m["h"]
-            d = int(round(openness * mh))
-            if m.get("type") == "beak":
-                # ылдыйкы тумшук: [cx-mw/2, cx+mw/2] x [cy, cy+mh*1.2] аймагы ылдый жылат
+            if m.get("type") == "beak_side":
+                # капталдан көрүнгөн тумшук: ылдыйкы тумшук «шарнир» (hinge) айланасында айланат
+                hx, hy = self._pt((m["hinge"][0], m["hinge"][1])); tx, ty = self._pt((m["tip"][0], m["tip"][1]))
+                hh = m["h"]
+                box = (int(min(tx, hx) - 10), int(min(ty, hy) - 4), int(max(tx, hx) + 10), int(max(ty, hy) + hh + 6))
+                low = im.crop(box)
+                pm = Image.new("L", low.size, 0)
+                ox_, oy_ = box[0], box[1]
+                ImageDraw.Draw(pm).polygon([(tx - ox_ - 3, ty - oy_ - 1), (hx - ox_, hy - oy_ - 1), (hx - ox_ + 4, hy + hh - oy_),
+                                            (tx - ox_ + 6, ty + hh * 0.55 - oy_)], fill=255)
+                pm = pm.filter(ImageFilter.GaussianBlur(1.2))
+                piece = Image.new("RGBA", low.size, (0, 0, 0, 0)); piece.paste(low, (0, 0), pm)
+                ang = openness * m.get("max_deg", 24)
+                rot = piece.rotate(ang, resample=Image.BICUBIC, center=(hx - ox_, hy - oy_))
+                dr = ImageDraw.Draw(im)
+                a_ = math.radians(ang); vx, vy = tx - hx, ty - hy
+                rtx, rty = hx + vx * math.cos(a_) + vy * math.sin(a_), hy - vx * math.sin(a_) + vy * math.cos(a_)
+                dr.polygon([(hx, hy - 2), (tx, ty - 2), (rtx, rty + 2), (hx, hy + hh * 0.7)], fill=tuple(m.get("inner", (95, 15, 25))) + (255,))
+                im.alpha_composite(rot, (ox_, oy_))
+            elif m.get("type") == "beak":
+                cx, cy = self._pt((m["x"], m["y"])); mw, mh = m["w"], m["h"]; d = int(round(openness * mh))
                 box = (int(cx - mw / 2), int(cy), int(cx + mw / 2), int(cy + mh * 1.3))
                 low = im.crop(box)
-                dr = ImageDraw.Draw(im)
-                dr.ellipse((cx - mw * 0.38, cy - mh * 0.12, cx + mw * 0.30, cy + d + mh * 0.15), fill=m.get("inner", (120, 20, 30, 255)))
-                im.alpha_composite(low, (box[0], box[1] + d))
+                tm = Image.new("L", low.size, 0)                    # ылдыйкы тумшуктун үч бурчтугу гана жылат
+                ImageDraw.Draw(tm).polygon([(0, 0), (low.size[0], 0), (low.size[0] / 2, mh * 1.25)], fill=255)
+                tm = tm.filter(ImageFilter.GaussianBlur(1.5))
+                piece = Image.new("RGBA", low.size, (0, 0, 0, 0)); piece.paste(low, (0, 0), tm)
+                ImageDraw.Draw(im).polygon([(cx - mw * 0.42, cy), (cx + mw * 0.42, cy), (cx, cy + d + mh * 0.9)], fill=(110, 20, 30, 255))
+                im.alpha_composite(piece, (box[0], box[1] + d))
             else:
-                jaw = int(mh * 2.2)
-                box = (int(cx - mw), int(cy), int(cx + mw), int(cy + jaw))
+                cx, cy = self._pt((m["x"], m["y"])); mw, mh = m["w"], m["h"]; d = int(round(openness * mh))
+                jaw = int(mh * 2.4)
+                box = (int(cx - mw * 1.1), int(cy - mh * 0.3), int(cx + mw * 1.1), int(cy + jaw))
                 low = im.crop(box)
-                mask = Image.new("L", low.size, 0)
-                ImageDraw.Draw(mask).ellipse((0, -low.size[1], low.size[0], low.size[1]), fill=255)
-                mask = mask.filter(ImageFilter.GaussianBlur(6))
+                mask = Image.new("L", low.size, 0)                  # жумшак четтүү эллипс — тигиш сызыгы көрүнбөйт
+                ImageDraw.Draw(mask).ellipse((low.size[0] * 0.08, low.size[1] * 0.12, low.size[0] * 0.92, low.size[1] * 1.6), fill=255)
+                mask = mask.filter(ImageFilter.GaussianBlur(10))
                 dr = ImageDraw.Draw(im)
-                dr.ellipse((cx - mw * 0.45, cy - mh * 0.15, cx + mw * 0.45, cy + d + mh * 0.25), fill=m.get("inner", (70, 18, 22, 255)))
-                dr.ellipse((cx - mw * 0.25, cy + d * 0.55, cx + mw * 0.25, cy + d + mh * 0.2), fill=(190, 80, 90, 255))  # тил
-                im.paste(low, (box[0], box[1] + int(d * 0.6)), mask)
+                dr.ellipse((cx - mw * 0.42, cy - mh * 0.10, cx + mw * 0.42, cy + d + mh * 0.25), fill=(70, 18, 22, 255))
+                dr.ellipse((cx - mw * 0.22, cy + d * 0.5, cx + mw * 0.22, cy + d + mh * 0.2), fill=(185, 80, 90, 255))
+                sh = low.copy(); im.paste(sh, (box[0], box[1] + int(d * 0.7)), mask)
         if blink and self.rig.get("eyes"):
             dr = ImageDraw.Draw(im)
             for e in self.rig["eyes"]:
                 ex, ey = self._pt((e["x"], e["y"]))
-                col = tuple(e.get("lid", (240, 240, 240))) + (255,)
-                dr.ellipse((ex - e["r"], ey - e["r"] * 1.05, ex + e["r"], ey + e["r"] * 1.05), fill=col)
-                dr.line((ex - e["r"] * 0.9, ey + e["r"] * 0.2, ex + e["r"] * 0.9, ey + e["r"] * 0.2), fill=(40, 30, 30, 255), width=4)
+                rx, ry = e.get("rx", e.get("r", 20)), e.get("ry", e.get("r", 20))
+                sx, sy = int(ex), int(ey - ry * 1.9)
+                col = im.getpixel((max(0, min(im.width - 1, sx)), max(0, min(im.height - 1, sy))))[:3] if "lid" not in e else tuple(e["lid"])
+                dr.ellipse((ex - rx * 1.08, ey - ry * 1.25, ex + rx * 1.08, ey + ry * 1.15), fill=col + (255,))
+                dr.arc((ex - rx, ey - ry * 0.6, ex + rx, ey + ry * 0.9), 15, 165, fill=(35, 25, 25, 255), width=4)
         return im
 
 
@@ -134,11 +170,14 @@ def wrap(d, text, font, maxw):
     return out
 
 
+plan_sub_y = [330]   # субтитр жогоруда: каармандар экрандын ылдыйкы жарымында
+
+
 def draw_sub(canvas, who, text):
     d = ImageDraw.Draw(canvas)
     f = ImageFont.truetype(FB, 58)
     lines = wrap(d, text, f, W - 160)
-    lh, y0 = 74, 1440
+    lh, y0 = 74, plan_sub_y[0]
     name, fg, bg = TAG[who]
     fs = ImageFont.truetype(FB, 38)
     tw = d.textlength(name, font=fs)
@@ -155,7 +194,7 @@ def draw_final(canvas, text):
     d = ImageDraw.Draw(canvas)
     f = ImageFont.truetype(FB, 64)
     lines = wrap(d, text, f, W - 170)
-    lh, y0 = 82, 1400
+    lh, y0 = 82, 300
     d.rounded_rectangle((60, y0 - 30, W - 60, y0 - 30 + len(lines) * lh + 60), 30, fill=(200, 30, 30, 240))
     for i, ln in enumerate(lines):
         w_ = d.textlength(ln, font=f)
@@ -221,7 +260,11 @@ def main(ep):
         # фон + камера (zoom/pan)
         bgk = shot["bg"]
         if bgk not in cache_bg:
-            b = bgs[bgk].resize((int(W * 1.25), int(H * 1.25)), Image.LANCZOS)
+            src_ = bgs[bgk]; tw_, th_ = int(W * 1.25), int(H * 1.25)          # пропорцияны сактап «cover»
+            k_ = max(tw_ / src_.width, th_ / src_.height)
+            b = src_.resize((int(src_.width * k_) + 1, int(src_.height * k_) + 1), Image.LANCZOS)
+            cx_ = int(b.width * shot.get("bg_cx", 0.5) - tw_ / 2); cx_ = max(0, min(b.width - tw_, cx_))
+            b = b.crop((cx_, (b.height - th_) // 2, cx_ + tw_, (b.height - th_) // 2 + th_))
             if shot.get("bg_blur"):
                 b = b.filter(ImageFilter.GaussianBlur(shot["bg_blur"]))
             cache_bg[bgk + str(shot.get("bg_blur"))] = b
@@ -270,8 +313,8 @@ def main(ep):
         if shot.get("title") and ts < 2.6:
             d = ImageDraw.Draw(canvas); f = ImageFont.truetype(FB, 54)
             tw = d.textlength(shot["title"], font=f)
-            d.rounded_rectangle(((W - tw) / 2 - 26, 150, (W + tw) / 2 + 26, 232), 20, fill=(200, 30, 30, 235))
-            d.text(((W - tw) / 2, 160), shot["title"], font=f, fill="white")
+            d.rounded_rectangle(((W - tw) / 2 - 26, 110, (W + tw) / 2 + 26, 192), 20, fill=(200, 30, 30, 235))
+            d.text(((W - tw) / 2, 120), shot["title"], font=f, fill="white")
         ff.stdin.write(canvas.convert("RGB").tobytes())
     ff.stdin.close(); ff.wait()
     # 3) аудио: үндөр + эффекттер + күлкүлүү музыка
