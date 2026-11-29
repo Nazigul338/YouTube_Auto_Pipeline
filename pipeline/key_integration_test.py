@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
@@ -48,9 +49,44 @@ def _attempt(label: str, expected_env: str, calls: list, env: dict, fn) -> dict:
         row["error"] = f"{type(e).__name__}: {str(e)[:160]}".replace(env.get(expected_env) or "\0", "***")
     made = calls[n0:]
     row["requests"] = len(made)
-    row["used"] = [{"model": c["model"], "key_fp": c["key_fp"]} for c in made]
+    row["used"] = [{"model": c["model"], "key_fp": c["key_fp"], "status": c.get("status"), "tokens": c.get("tokens")}
+                   for c in made]
     row["key_correct"] = bool(made) and all(c["key_fp"] == row["expected_fp"] for c in made)
     return row
+
+
+PARTS = {"MOTIVATION_FRAME_API_KEY": ("Мотивация", "кадр тандоо"), "MOTIVATION_TTS_API_KEY": ("Мотивация", "TTS"),
+         "POULTRY_GEMINI_API_KEY": ("Poultry", "текст"), "POULTRY_TTS_API_KEY": ("Poultry", "TTS")}
+
+
+def summarize(rows: list[dict], preferred: dict[str, str]) -> dict:
+    """Долбоор/бөлүк боюнча: суроо саны, колдонулган моделдер, ката коддору, 3.8→3.5 запас белгиси, токен."""
+    out: dict = {}
+    for r in rows:
+        pp = PARTS.get(r["expected_secret"])
+        if not pp:
+            continue
+        proj, part = pp
+        d = out.setdefault(proj, {}).setdefault(part, {"requests": 0, "ok": 0, "failed": {}, "models": {}, "tokens": 0,
+                                                       "key_fp": r["expected_fp"]})
+        for u in r["used"]:
+            d["requests"] += 1
+            d["models"][u["model"]] = d["models"].get(u["model"], 0) + 1
+            if u.get("status") == 200:
+                d["ok"] += 1
+                d["tokens"] += u.get("tokens") or 0
+            else:
+                k = str(u.get("status"))
+                d["failed"][k] = d["failed"].get(k, 0) + 1
+        want = preferred.get(r["expected_secret"])
+        served = [u["model"] for u in r["used"] if u.get("status") == 200]
+        d["preferred_model"] = want
+        d["fallback_used"] = bool(served) and served[-1] != want
+        d["note"] = (f"⚠️ {want} жеткиликсиз/ката → автоматтык запас: {served[-1]}" if d["fallback_used"]
+                     else ("✅ тандалган модель иштеди" if served else "❌ ийгиликтүү жооп жок"))
+    for proj in out.values():
+        proj["_total_requests"] = sum(v["requests"] for k, v in proj.items() if not k.startswith("_"))
+    return out
 
 
 def run(env: dict | None = None) -> dict:
@@ -77,9 +113,18 @@ def run(env: dict | None = None) -> dict:
         orig = cl.models.generate_content
 
         def spy(*a, _o=orig, _cl=cl, **kw):
-            calls.append({"model": kw.get("model") or (a[0] if a else "?"),
-                          "key_fp": fp(getattr(getattr(_cl, "_api_client", None), "api_key", None))})
-            return _o(*a, **kw)
+            c = {"model": kw.get("model") or (a[0] if a else "?"),
+                 "key_fp": fp(getattr(getattr(_cl, "_api_client", None), "api_key", None))}
+            calls.append(c)
+            try:
+                r = _o(*a, **kw)
+            except Exception as e:
+                c["status"] = getattr(e, "code", None) or type(e).__name__
+                raise
+            c["status"] = 200
+            um = getattr(r, "usage_metadata", None)
+            c["tokens"] = getattr(um, "total_token_count", None)
+            return r
         cl.models.generate_content = spy
     jpg = _tiny_jpg()
     rows.append(_attempt("Мотивация: кадр тандоо (frame_check)", "MOTIVATION_FRAME_API_KEY", calls, env,
@@ -106,7 +151,18 @@ def run(env: dict | None = None) -> dict:
         if hasattr(req, "header_items"):
             h = {k.lower(): v for k, v in req.header_items()}
             m = urlparse(req.full_url).path.split("/models/")[-1].split(":")[0]
-            calls.append({"model": m, "key_fp": fp(h.get("x-goog-api-key"))})
+            c = {"model": m, "key_fp": fp(h.get("x-goog-api-key"))}
+            calls.append(c)
+            try:
+                r = real_open(req, *a, **kw)
+            except urllib.error.HTTPError as e:
+                c["status"] = e.code
+                raise
+            except Exception as e:
+                c["status"] = type(e).__name__
+                raise
+            c["status"] = getattr(r, "status", 200)
+            return r
         return real_open(req, *a, **kw)
     urllib.request.urlopen = spy_open
     try:
@@ -122,9 +178,15 @@ def run(env: dict | None = None) -> dict:
 
     keys = ["MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY", "POULTRY_GEMINI_API_KEY", "POULTRY_TTS_API_KEY"]
     fps = [fp(env.get(k)) for k in keys]
-    return {"rows": rows, "total_requests": len(calls),
+    preferred = {"MOTIVATION_FRAME_API_KEY": first_text, "POULTRY_GEMINI_API_KEY": first_text,
+                 "MOTIVATION_TTS_API_KEY": first_tts, "POULTRY_TTS_API_KEY": first_tts}
+    return {"per_project": summarize(rows, preferred),
+            "quota_note": "Бекер деңгээлдин RPD/RPM/TPM чегин API окутпайт (AI Studio → Rate limits); бул жерде — ушул "
+                          "сыноодо ар долбоорго кеткен чыныгы суроо/токен саны жана 429 болгон-болбогону.",
+            "rows": rows, "total_requests": len(calls),
             "key_fingerprints": dict(zip(keys, fps)),
             "all_four_distinct": len(set(fps)) == 4 and "жок" not in fps,
+            "any_429": any(str(u.get("status")) == "429" for r in rows for u in r["used"]),
             "all_ok": all(r["ok"] and r["key_correct"] for r in rows)}
 
 
