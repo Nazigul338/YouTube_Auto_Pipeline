@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WF = {p.name: p.read_text(encoding="utf-8") for p in (ROOT / ".github" / "workflows").glob("*.yml")}
 PAIR = re.compile(r"^\s*([A-Z0-9_]+):\s*\$\{\{\s*secrets\.([A-Z0-9_]+)\s*\}\}", re.M)
-TEST_WF = {"gemini_key_check.yml", "gemini_keys_integration_test.yml"}
+TEST_WF = {"gemini_key_check.yml", "gemini_keys_integration_test.yml", "full_integration_60s.yml"}
 POULTRY_TTS = {"poultry_build_video.yml", "poultry_ig.yml", "poultry_ig_video.yml", "poultry_own_script.yml",
                "poultry_voice_qa.yml", "poultry_gemini_voice_probe.yml"}
 
@@ -55,7 +55,7 @@ class TestWorkflowSecrets(unittest.TestCase):
         def files(pattern):
             return sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.py")
                           if "node_modules" not in p.parts and "tests" not in p.parts and re.search(pattern, p.read_text(encoding="utf-8")))
-        self.assertEqual([f for f in files(r"MOTIVATION_(FRAME|TTS)_API_KEY") if "key_integration_test" not in f],
+        self.assertEqual([f for f in files(r"MOTIVATION_(FRAME|TTS)_API_KEY") if "key_integration_test" not in f and "full_integration_test" not in f],
                          ["pipeline/gemini.py"])
         poultry = [f for f in files(r"POULTRY_(GEMINI|TTS)_API_KEY") if "key_integration_test" not in f and "tts_probe" not in f]
         self.assertTrue(all(f.startswith("poultry_ig_agent/") for f in poultry), poultry)
