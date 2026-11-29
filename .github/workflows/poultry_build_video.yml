@@ -29,6 +29,7 @@ jobs:
       - name: Видео жасоо
         env:
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
           POULTRY_PIXABAY_API_KEY: ${{ secrets.POULTRY_PIXABAY_API_KEY }}
           POULTRY_PEXELS_API_KEY: ${{ secrets.POULTRY_PEXELS_API_KEY }}
           NAMES: ${{ inputs.names }}

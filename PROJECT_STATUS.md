@@ -222,6 +222,17 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8x. 🔑 PRODUCTION: 4 өзүнчө Google долбоору workflow'дорго туташтырылды (2026-11-29 ~05:20 UTC; колдонуучунун ачык уруксаты)
+- `make_video.yml`: + MOTIVATION_FRAME_API_KEY (кадр тандоо: frame_check, visual_beats), + MOTIVATION_TTS_API_KEY (TTS).
+  GOOGLE_API_KEY өзгөргөн жок (сценарий, сахна, QA, обложка, continuity, embedding, dedupe).
+- Poultry TTS: + POULTRY_TTS_API_KEY → poultry_build_video, poultry_ig, poultry_ig_video, poultry_own_script, poultry_voice_qa,
+  poultry_gemini_voice_probe. POULTRY_GEMINI_API_KEY текст/Veo/транскрипция үчүн калды; poultry_transcribe өзгөргөн жок.
+- Моделдер өзгөргөн жок (3.8-flash → 3.5-flash → 3.1-flash-lite; TTS 3.8-flash-tts). Xdotube'го тийилген жок. Секреттер өчүрүлгөн/атын алмашкан жок.
+- Текшерүү: `tests/test_workflow_secrets.py` (7: env аты=секрет аты, MOTIVATION_* жалгыз make_video'до, POULTRY_TTS жалгыз бекитилген 6 poultry'де,
+  poultry'ге GOOGLE/MOTIVATION берилбейт, код башка долбоордун ачкычын окубайт, моделдер өзгөргөн жок); толук 446 тест ✅.
+  Чыныгы API: run #46226571980 (дал ушул код жолу). Production workflow'ду иштетүү (чыныгы видео) ӨТКӨРҮЛГӨН ЭМЕС.
+- ⚠️ make_video_en.yml, resume_pending.yml, voice_test.yml ж.б. жаңы секреттерди албайт (бекитилген жок) → алар GOOGLE_API_KEY менен иштейт.
+
 ### 8w. 🧪 Акыркы TEST текшерүү (2026-11-29 04:50–04:55 UTC, run #46226571980; код өзгөргөн жок)
 - 4 ачкыч өз-өзүнчө ✅: Мотивация кадр (f930fffb: 3.8-flash 2×503 → 3.5-flash ✅, 1704 токен), Мотивация TTS (5e7a8d43 ✅),
   Poultry текст (b9124733: 3.8-flash 503 → 3.5-flash ✅), Poultry TTS (49bcdf4d ✅). 11 суроо, 429 жок; ар суроо өз ачкычы менен.

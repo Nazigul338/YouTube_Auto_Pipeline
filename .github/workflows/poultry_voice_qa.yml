@@ -24,6 +24,7 @@ jobs:
       - name: Баалоо
         env:
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
           VOICES: ${{ inputs.voices || 'Aoede,Orus,Charon,Fenrir,Iapetus,Algieba,Schedar' }}
           STYLES: ${{ inputs.styles || 'plain,warm' }}
         run: |
