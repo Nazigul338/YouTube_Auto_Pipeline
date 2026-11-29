@@ -242,7 +242,9 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   кабатташуу жок; кайра угуу 100%; англисче калдык 0 сөз; −14.8 LUFS, чоку −1.49 dBFS, үн/фон 7.5 LU; 36.767/36.734 сек.
   Квота: текст 6 суроо, TTS 1 суроо (429 жок). Файл: Drive `Dubbing_ES/TEST_short_test/final_spanish.mp4`
   (https://drive.google.com/file/d/1vpBSaYj576498hpMT9vFbsvxQcfkyNkE/view). Адам угуп баалай элек.
-- Кийинки: колдонуучу угат → узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
+- ✅ 2026-11-29 ~16:20 UTC колдонуучу сынак видеону угуп «Жакты» деди (үн Orus, котормо бекитилди).
+  Drive'да `Dubbing_ES/Input/` папкасы түзүлдү (id 1pP2nhhicte9Ii-4oqfsHAGUr7j9hzbaj) — колдонуучу узун видеону жүктөшү күтүлөт.
+- Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
 ### 8aa. ⏰ 2026-11-30 пландалган TEST run'дар (колдонуучу бекитти 2026-11-29)
