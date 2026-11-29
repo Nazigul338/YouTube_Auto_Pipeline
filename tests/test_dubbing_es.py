@@ -395,6 +395,63 @@ class TestGeminiFreeFallback(unittest.TestCase):
         self.assertEqual(tried, ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.5-flash"])
 
 
+class TestRobustness(unittest.TestCase):
+    def test_cache_upload_includes_gemini_wavs(self):
+        from dubbing_es.ci import CACHE_FILES
+        for rel in ("units.json", "tts/0001.wav", "tts/0001.json"):
+            self.assertTrue(CACHE_FILES.match(rel), rel)
+        self.assertFalse(CACHE_FILES.match("tts/block_r0b0.wav"))
+
+    def test_all_transient_retries_chain_once_then_clear_error(self):
+        from dubbing_es.gemini_free import GeminiFree
+        from dubbing_es.media import DubError
+        waits = []
+        g = GeminiFree(client=object(), sleep=waits.append, log=lambda m: None)
+        n = []
+
+        def fn(model):
+            n.append(model)
+            if len(n) <= 2:
+                raise Err503("x")
+            return "ok"
+        self.assertEqual(g._call(["gemini-3.8-flash"], fn, "текст"), "ok")   # 1 модель: 5 аракетке чейин
+        g2 = GeminiFree(client=object(), sleep=waits.append, log=lambda m: None)
+        with self.assertRaises(DubError) as cm:
+            g2._call(["gemini-3.8-flash", "gemini-3.5-flash"], lambda m: (_ for _ in ()).throw(Err503("x")), "текст")
+        self.assertIn("503/504", str(cm.exception))
+        self.assertIn(90, waits)
+
+    def test_shorten_many_one_request(self):
+        from dubbing_es.translate import GeminiTranslator
+
+        class G:
+            requests, calls = {}, 0
+
+            def json(self, prompt, system):
+                G.calls += 1
+                return {"segments": [{"id": 1, "es": "Corto."}, {"id": 2, "es": "Breve."}]}
+        tr = GeminiTranslator(G())
+        us = [Unit(1, 0, 1, "a", "largo largo"), Unit(2, 1, 2, "b", "muy largo")]
+        self.assertEqual(tr.shorten_many([(us[0], 1.0, 14), (us[1], 1.0, 14)]), {1: "Corto.", 2: "Breve."})
+        self.assertEqual(G.calls, 1)
+
+    def test_shorten_unavailable_keeps_translation_and_continues(self):
+        from dubbing_es.media import DubError
+
+        class Busy(FakeTranslator):
+            def shorten_many(self, items):
+                raise DubError("Gemini текст: сервер жүктөлгөн (503/504)")
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            video = make_input(d)
+            cfg = DubConfig()
+            long_es = {**ES, 1: "Hola a todos y bienvenidos una vez más a este canal tan especial para nosotros."}
+            sv, _ = services(d, cfg, Busy(long_es))
+            rep = dub(video, d / "out", cfg, sv, log=lambda m: None)
+            self.assertIn("checks", rep)                       # токтогон жок, QA чечти
+            self.assertTrue(any("кыскартуу жасалган жок" in w for w in rep["warnings"]))
+
+
 class TestGeminiTranslator(unittest.TestCase):
     def test_json_and_delivery(self):
         from dubbing_es.translate import GeminiTranslator

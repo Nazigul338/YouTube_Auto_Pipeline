@@ -15,6 +15,7 @@ from pathlib import Path
 from . import asr, media, mix, qa, separate, subs, sync
 from .asr import Unit
 from .config import DubConfig
+from .gemini_free import QuotaExhausted
 from .media import DubError
 
 OUTPUTS = ("final_spanish.mp4", "spanish_subtitles.srt", "spanish_transcript.txt", "dubbing_report.txt")
@@ -145,16 +146,31 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         # 6. Синхрон: жайгаштыруу → сыйбаганын кыскартуу (маани сакталат) → кайра жайгаштыруу
         placements = sync.place(units, durs, total, cfg)
         shortened = []
-        for p in [p for p in placements if p.overflow]:
-            u = next(x for x in units if x.id == p.id)
-            idx = units.index(u)
-            slot = (units[idx + 1].start + cfg.borrow if idx + 1 < len(units) else total) - (u.start - cfg.lead)
-            old = u.es
-            u.es = sv.translator.shorten(u, slot, cfg.es_chars_per_sec)
-            shortened.append({"id": u.id, "before": old, "after": u.es})
-            log(f"   ↻ фраза {u.id} кыскартылды: {len(old)} → {len(u.es)} символ")
-        if shortened:
+        over = [p for p in placements if p.overflow]
+        if over:
+            items = []
+            for p in over:
+                u = next(x for x in units if x.id == p.id)
+                idx = units.index(u)
+                slot = (units[idx + 1].start + cfg.borrow if idx + 1 < len(units) else total) - (u.start - cfg.lead)
+                cps = len(u.es) / max(0.3, p.raw_dur)          # ушул диктордун чыныгы ылдамдыгы
+                items.append((u, slot, max(10, int(slot * cps * cfg.max_tempo * 0.95))))
+            log(f"   {len(items)} фраза орунга сыйбайт — маанисин сактап кыскартылат")
+            try:
+                new = _shorten(sv.translator, items, cfg)
+            except QuotaExhausted:
+                raise
+            except DubError as e:                 # сервер жүктөлгөн: түп котормо калат, QA баалайт
+                new = {}
+                rep["warnings"].append(f"кыскартуу жасалган жок ({str(e)[:120]}) — түп котормо калды")
+                log(f"   ⚠ кыскартуу жеткиликсиз: {str(e)[:120]} — түп котормо калат")
+            for u, _, _ in items:
+                if new.get(u.id) and new[u.id] != u.es:
+                    shortened.append({"id": u.id, "before": u.es, "after": new[u.id]})
+                    u.es = new[u.id]
             _jdump(uj, [u.to_dict() for u in units])
+        if shortened:
+            log(f"   ↻ {len(shortened)} фраза кыскартылды, ошолор гана кайра окулат")
             wavs, durs = _speak_all(tts, units, work, cfg)
             placements = sync.place(units, durs, total, cfg)
         rep["shortened"] = shortened
@@ -212,6 +228,16 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
     return rep
 
 
+def _shorten(tr, items, cfg) -> dict[int, str]:
+    """Бир суроо менен көп фразаны кыскартат (квота үнөмү); эски котормочулар үчүн бирден."""
+    if hasattr(tr, "shorten_many"):
+        out = {}
+        for i in range(0, len(items), 25):
+            out.update(tr.shorten_many(items[i:i + 25]))
+        return out
+    return {u.id: tr.shorten(u, slot, cfg.es_chars_per_sec) for u, slot, _ in items}
+
+
 def _speak_all(tts, units, work: Path, cfg):
     wavs, durs = tts.render(units, work, {u.id: u.delivery for u in units}, cfg.align_whisper_model)
     for u in units:
@@ -226,6 +252,8 @@ def render_report(rep: dict, cfg: DubConfig) -> str:
          f"Кирүү файлы: {rep['input']}", f"Башталды: {rep['started']}", f"Жалпы убакыт: {rep.get('total_sec', 0)} сек"]
     if rep.get("error"):
         L.append(f"Себеби: {rep['error']}")
+    for w in rep.get("warnings", []):
+        L.append(f"⚠ {w}")
     if "source" in rep:
         s = rep["source"]
         L += ["", "БАШТАПКЫ ВИДЕО", f"  узактык {s['duration']} сек, {s['codec']} {s['width']}×{s['height']} @ {s['fps']}"]

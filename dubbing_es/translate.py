@@ -99,6 +99,30 @@ class _Translator:
         return es
 
 
+SHORTEN_MANY = """These Spanish dubbing lines are too long for their time slots. For each one, rewrite it more compactly
+in natural spoken Spanish so it fits about max_chars characters, while keeping EVERY piece of information,
+the emotion and the meaning of the English original. Do not summarize or omit anything; do not merge lines.
+Return ONLY a JSON object: {"segments": [{"id": <int>, "es": "<new spanish>"}, ...]} with exactly the ids given."""
+
+
+def _shorten_many(self, items) -> dict[int, str]:
+    payload = {"segments": [{"id": u.id, "en": u.en, "es": u.es, "slot_seconds": round(slot, 2), "max_chars": chars}
+                            for u, slot, chars in items]}
+    data = self._ask_json(SHORTEN_MANY, json.dumps(payload, ensure_ascii=False))
+    out = {}
+    for s in data.get("segments", []):
+        try:
+            es = str(s["es"]).strip()
+            if es:
+                out[int(s["id"])] = es
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+_Translator.shorten_many = _shorten_many
+
+
 class GeminiTranslator(_Translator):
     """Акысыз Gemini текст модели (gemini_free ак тизмеси)."""
     name = "gemini"

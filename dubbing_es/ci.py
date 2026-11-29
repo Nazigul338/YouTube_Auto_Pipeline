@@ -20,7 +20,7 @@ from .media import DubError
 from .pipeline import OUTPUTS, dub
 
 ROOT_FOLDER = "Dubbing_ES"
-CACHE_FILES = re.compile(r"^(units\.json|words_en\.json|tts/\d+\.(mp3|json))$")
+CACHE_FILES = re.compile(r"^(units\.json|words_en\.json|tts/\d+\.(wav|mp3|json))$")   # wav = Gemini TTS
 
 
 def log(m: str) -> None:

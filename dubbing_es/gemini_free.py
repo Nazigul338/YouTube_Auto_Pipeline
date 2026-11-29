@@ -21,6 +21,10 @@ FREE_TEXT = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite")
 FREE_TTS = ("gemini-3.8-flash-tts",)
 
 
+class _AllTransient(DubError):
+    """Бардык моделдер 503/504/таймаут берди (квота эмес)."""
+
+
 class QuotaExhausted(DubError):
     """Акысыз күнүмдүк квота бүттү — дубляж токтоду (акы төлөнүүчү жолго өтүлгөн жок)."""
 
@@ -60,12 +64,29 @@ class GeminiFree:
             from google.genai import types
             client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta",
                                                                             timeout=300_000))
-        self.client, self.sleep, self.log = client, sleep, log
+            text_client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta",
+                                                                                 timeout=150_000))
+        else:
+            text_client = client
+        self.client, self.text_client, self.sleep, self.log = client, text_client, sleep, log
         self.requests: dict[str, int] = {}
         self.free_tier_seen = False
         self.quota_events: list[str] = []
 
     def _call(self, models, fn, what: str):
+        try:
+            return self._call_once(models, fn, what)
+        except QuotaExhausted:
+            raise
+        except _AllTransient:
+            self.log(f"   ⏳ Gemini {what}: сервер жүктөлгөн (503/504) — 90 сек күтүп, акыркы жолу кайталайм")
+            self.sleep(90)
+            try:
+                return self._call_once(models, fn, what)
+            except _AllTransient as e:
+                raise DubError(f"Gemini {what}: сервер жүктөлгөн (503/504), кийинчерээк кайра иштетиңиз") from e
+
+    def _call_once(self, models, fn, what: str):
         for m in models:
             if m not in FREE_TEXT + FREE_TTS:
                 raise DubError(f"{m} акысыз ак тизмеде жок — чакырылбайт")
@@ -110,13 +131,13 @@ class GeminiFree:
                 f"Gemini акысыз күнүмдүк квотасы бүттү ({', '.join(daily)}). Дубляж ТОКТОДУ — акы төлөнүүчү "
                 "моделге/billing'ге өтүлгөн жок. Квота Тынч океан убактысы 00:00'дө (≈07:00–08:00 UTC) жаңыланат; "
                 "кайра иштеткенде даяр бөлүктөр кэштен алынат.")
-        raise DubError(f"Gemini {what}: бардык моделдер жеткиликсиз")
+        raise _AllTransient(f"Gemini {what}: бардык моделдер жеткиликсиз")
 
     def json(self, prompt: str, system: str, models=FREE_TEXT) -> dict:
         from google.genai import types
 
         def fn(model):
-            r = self.client.models.generate_content(
+            r = self.text_client.models.generate_content(
                 model=model, contents=prompt,
                 config=types.GenerateContentConfig(system_instruction=system, temperature=0.4,
                                                    response_mime_type="application/json"))
