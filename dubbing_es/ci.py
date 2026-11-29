@@ -62,25 +62,34 @@ def get_input(src: str, value: str, dest_dir: Path, dc) -> Path:
     raise DubError(f"белгисиз булак: {src}")
 
 
-def preflight() -> None:
-    """Ачкычтарды алдын ала текшерүү (видео иштетилгенге чейин) — маанилерин эч качан чыгарбайт."""
-    log("🔑 Ачкычтар:")
-    log(f"   ANTHROPIC_API_KEY (Claude котормо): {'бар' if os.environ.get('ANTHROPIC_API_KEY', '').strip() else 'ЖОК'}")
-    if not os.environ.get("ELEVENLABS_API_KEY", "").strip():
-        log("   ELEVENLABS_API_KEY: ЖОК")
-        return
+def preflight() -> bool:
+    """Ачкычтарды жана акысыз моделдин бар экенин текшерет (генерация ЖОК, квота коротулбайт)."""
+    from .gemini_free import FREE_TTS, key_source
+    log("🔑 Ачкычтар (маанилери чыгарылбайт):")
+    name, key = key_source()
+    if not key:
+        log("   ✗ Gemini ачкычы жок (DUBBING_GEMINI_API_KEY же GOOGLE_API_KEY)")
+        return False
+    log(f"   Gemini: {name} колдонулат (акысыз ак тизмедеги моделдер гана)")
     try:
-        from .tts import ElevenLabsTTS
-        t = ElevenLabsTTS(DubConfig().voice_id)
-        used, limit = t.credits()
-        t.resolve_voice(log)
-        log(f"   ElevenLabs: иштейт, кредит {used}/{limit}, үн «{t.voice_name}»")
-    except DubError as e:
-        log(f"   ElevenLabs: ⚠ {e}")
+        from google import genai
+        cl = genai.Client(api_key=key)
+        for m in (DubConfig().tts_model, "gemini-3.8-flash"):
+            info = cl.models.get(model=m)
+            log(f"   ✓ модель бар: {info.name}")
+        if DubConfig().tts_model not in FREE_TTS:
+            log("   ✗ TTS модели акысыз ак тизмеде жок")
+            return False
+    except Exception as e:                       # noqa: BLE001
+        log(f"   ✗ модель текшерүү катасы: {str(e)[:200]}")
+        return False
+    return True
 
 
 def main() -> int:
-    preflight()
+    if not preflight():
+        log("✗ Алдын ала текшерүү өткөн жок — видео иштетилген жок")
+        return 1
     src = os.environ.get("DUB_SOURCE", "test").strip() or "test"
     value = os.environ.get("DUB_INPUT", "").strip()
     dc = drive() if src == "drive" or os.environ.get("GDRIVE_REFRESH_TOKEN") else None

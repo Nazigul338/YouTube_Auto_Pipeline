@@ -95,3 +95,52 @@ def check_all(cfg, units, placements, final_info, src_total, back_asr_text, resi
     c.append(Check("Акыркы фраза видеонун ичинде", FAIL if last > src_total + 0.01 else PASS,
                    f"{last:.2f} / {src_total:.2f} сек"))
     return c
+
+
+def audio_metrics(mix_path, voice_path, bg_path, placements, back_words, sr: int = 48000) -> dict:
+    """Үн сапаты жана синхрондун угуу аркылуу текшерүүсү."""
+    m = media.decode(mix_path, sr, 2)
+    peak = float(np.abs(m).max()) if m.size else 0.0
+    clip = float((np.abs(m) >= 0.999).mean()) if m.size else 0.0
+    # фон: үн сүйлөп жаткан учурлардагы гана (дикторду канчалык баспайт)
+    bg = media.decode(bg_path, sr, 1)
+    vo = media.decode(voice_path, sr, 1)
+    mask = np.zeros(max(len(bg), len(vo)), dtype=bool)
+    for p in placements:
+        mask[int(p.start * sr): int(p.end * sr)] = True
+
+    def rms_db(x, msk):
+        x = x[: len(msk)]
+        msk = msk[: len(x)]
+        v = x[msk] if msk.any() else x
+        return round(20 * np.log10(np.sqrt(np.mean(v.astype(np.float64) ** 2)) + 1e-9), 1)
+    v_db, b_db = rms_db(vo, mask), rms_db(bg, mask)
+    # синхрон «кулак менен»: ар фраза өз убакыт терезесинде угулдубу
+    heard = 0
+    for p in placements:
+        if any(p.start - 0.3 <= (w.start + w.end) / 2 <= p.end + 0.3 for w in back_words):
+            heard += 1
+    return {"peak_db": round(20 * np.log10(peak + 1e-9), 2), "clip_ratio": clip, "voice_lufs": v_db,
+            "bg_lufs": b_db, "voice_over_bg": round(v_db - b_db, 1),
+            "placement_heard": heard / max(1, len(placements))}
+
+
+def check_audio(cfg, a: dict, lufs: float) -> list[Check]:
+    c = []
+    c.append(Check("Клиппинг жок", FAIL if a["clip_ratio"] > 1e-4 else PASS,
+                   f"чоку {a['peak_db']} dBFS, клиппинг {a['clip_ratio'] * 100:.3f}%"))
+    d = abs(lufs - cfg.target_lufs)
+    c.append(Check("Громкость (−14 LUFS YouTube)", FAIL if d > 2 * cfg.lufs_tolerance else (WARN if d > cfg.lufs_tolerance else PASS),
+                   f"{lufs} LUFS"))
+    c.append(Check("Диктор фондон ачык угулат", FAIL if a["voice_over_bg"] < cfg.min_voice_over_bg - 3 else
+                   (WARN if a["voice_over_bg"] < cfg.min_voice_over_bg else PASS), f"{a['voice_over_bg']} LU"))
+    c.append(Check("Ар фраза өз убактысында угулат (кайра угуу)",
+                   FAIL if a["placement_heard"] < cfg.min_placement_heard else PASS,
+                   f"{a['placement_heard'] * 100:.0f}%"))
+    al = a.get("align") or []
+    if al:
+        worst = min(b["coverage"] for b in al)
+        c.append(Check("TTS тексти толук окулду (блок ↔ текст)",
+                       FAIL if worst < cfg.min_align_coverage else PASS,
+                       ", ".join(f"{b['block']} {b['coverage'] * 100:.0f}%" for b in al)))
+    return c

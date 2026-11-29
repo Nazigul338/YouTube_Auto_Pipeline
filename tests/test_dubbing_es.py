@@ -35,6 +35,7 @@ class FakeTranslator:
 
     def translate(self, units, chunk, cps, log):
         self.calls += 1
+        self.delivery = {u.id: "warm, sincere" for u in units}
         return {u.id: self.table[u.id] for u in units}
 
     def shorten(self, unit, slot, cps):
@@ -42,28 +43,36 @@ class FakeTranslator:
 
 
 class FakeTTS:
-    """Символ/14.5 сек узундуктагы тон (ар фраза өз жыштыгында) — mp3."""
+    """Символ/14.5 сек узундуктагы тон (ар фраза өз жыштыгында); блоктор/кэш GeminiTTS сыяктуу."""
     name, voice_id, voice_name = "fake", "v", "Fake"
 
     def __init__(self, cps=14.5):
-        self.cps, self.chars_used, self.calls = cps, 0, 0
+        self.cps, self.chars_used, self.calls, self.requests = cps, 0, 0, 0
+        self.align_stats = [{"block": "r0b0", "lines": 3, "coverage": 1.0}]
 
-    def speak(self, text, out, prev="", nxt="", speed=1.0):
-        out.parent.mkdir(parents=True, exist_ok=True)
-        meta = out.with_suffix(".json")
-        if out.exists() and meta.exists() and json.loads(meta.read_text())["text"] == text:
-            return out
-        d = max(0.4, len(text) / self.cps)
-        media.ff("-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono:d=0.2", "-f", "lavfi",
-                 "-i", f"sine=f={300 + len(text) % 200}:r=44100:d={d:.3f}", "-filter_complex",
-                 "[0][1][0]concat=n=3:v=0:a=1", "-c:a", "libmp3lame", str(out))
-        meta.write_text(json.dumps({"text": text}))
-        self.chars_used += len(text)
-        self.calls += 1
-        return out
+    def cached(self, work, u):
+        meta = work / "tts" / f"{u.id:04d}.json"
+        return meta.exists() and json.loads(meta.read_text())["text"] == u.es
 
-    def credits(self):
-        return 100, 10000
+    def estimate_requests(self, work, units):
+        return 1 if any(not self.cached(work, u) for u in units) else 0
+
+    def render(self, units, work, delivery=None, qa_model="small"):
+        wavs, durs = {}, {}
+        todo = [u for u in units if not self.cached(work, u)]
+        if todo:
+            self.requests += 1
+        for u in units:
+            wav = work / "tts" / f"{u.id:04d}.wav"
+            if u in todo:
+                wav.parent.mkdir(parents=True, exist_ok=True)
+                d = max(0.4, len(u.es) / self.cps)
+                media.ff("-f", "lavfi", "-i", f"sine=f={300 + len(u.es) % 200}:r=44100:d={d:.3f}", str(wav))
+                (work / "tts" / f"{u.id:04d}.json").write_text(json.dumps({"text": u.es}))
+                self.chars_used += len(u.es)
+                self.calls += 1
+            wavs[u.id], durs[u.id] = wav, media.duration(wav)
+        return wavs, durs
 
 
 def make_input(d: Path, total=12.0):
@@ -85,8 +94,9 @@ def services(d: Path, cfg, translator=None, tts=None, residual=0):
 
     def transcriber(path, model, lang, vad=True):
         if lang == "es":
-            units = json.loads((d / "out" / "work" / "units.json").read_text())
-            return [Word(w, 0, 0) for u in units for w in u["es"].split()]
+            units = {u["id"]: u for u in json.loads((d / "out" / "work" / "units.json").read_text())}
+            pl = json.loads((d / "out" / "work" / "placements.json").read_text())
+            return [Word(w, p["start"] + 0.1, p["start"] + 0.2) for p in pl for w in units[p["id"]]["es"].split()]
         if Path(path).name == "bg.wav":
             return [Word("leak", 0, 0, 0.9)] * residual
         return words_for(LINES)
@@ -204,6 +214,8 @@ class TestEndToEnd(unittest.TestCase):
             self.assertIn("¡Gracias por vernos!", (d / "out" / "spanish_transcript.txt").read_text())
             report = (d / "out" / "dubbing_report.txt").read_text()
             self.assertIn("ДАЯР (READY)", report)
+            self.assertIn("АУДИО ӨЛЧӨӨЛӨРҮ", report)
+            self.assertIn("[warm, sincere]", report)
             self.assertNotIn("[FAIL]", report)
             # кайра иштетүү: котормо жана TTS кэштен (кредит кайра коротулбайт)
             tr, tts = FakeTranslator(), FakeTTS()
@@ -234,19 +246,152 @@ class TestEndToEnd(unittest.TestCase):
             self.assertFalse((d / "out" / "final_spanish.mp4").exists())
             self.assertIn("ДАЯР ЭМЕС", (d / "out" / "dubbing_report.txt").read_text())
 
-    def test_not_enough_credits_stops_before_tts(self):
-        class Poor(FakeTTS):
-            def credits(self):
-                return 9990, 10000
+
+
+class FakeGem:
+    """GeminiFree ордуна: TTS — блоктогу ар сапты өзүнчө тон + 0.5 сек тыныштык кылып кайтарат."""
+
+    def __init__(self, drop=()):
+        self.calls, self.drop, self.prompts = 0, set(drop), []
+
+    def tts(self, prompt, voice, models):
+        import numpy as np
+        self.calls += 1
+        self.prompts.append(prompt)
+        lines = prompt.split("SCRIPT:\n", 1)[1].split("\n")
+        rate, parts, self.timeline = 24000, [], []
+        t = 0.3
+        parts.append(np.zeros(int(0.3 * rate)))
+        for ln in lines:
+            if ln in self.drop:
+                continue
+            d = len(ln) / 14.0
+            x = np.arange(int(d * rate)) / rate
+            parts.append(0.3 * np.sin(2 * np.pi * 200 * x))
+            parts.append(np.zeros(int(0.5 * rate)))
+            self.timeline.append((ln, t, t + d))
+            t += d + 0.5
+        pcm = (np.concatenate(parts) * 32767).astype("<i2").tobytes()
+        return pcm, rate
+
+
+class TestGeminiTTS(unittest.TestCase):
+    def _asr(self, gem):
+        def asr(path, model, lang, vad=True):
+            out = []
+            for ln, s, e in gem.timeline:
+                ws = ln.split()
+                step = (e - s) / len(ws)
+                out += [Word(w, s + i * step, s + (i + 1) * step) for i, w in enumerate(ws)]
+            return out
+        return asr
+
+    def units(self):
+        us = [Unit(i + 1, s, e, t) for i, (s, e, t) in enumerate(LINES)]
+        for u in us:
+            u.es = ES[u.id]
+        return us
+
+    def test_one_request_per_block_and_cuts_every_line(self):
+        from dubbing_es.gemini_tts import GeminiTTS
         with tempfile.TemporaryDirectory() as t:
-            d = Path(t)
-            video = make_input(d)
-            cfg = DubConfig()
-            tts = Poor()
-            sv, _ = services(d, cfg, tts=tts)
-            rep = dub(video, d / "out", cfg, sv, log=lambda m: None)
-            self.assertIn("кредити жетишсиз", rep["error"])
-            self.assertEqual(tts.calls, 0)
+            gem = FakeGem()
+            tts = GeminiTTS(gem=gem, log=lambda m: None)
+            tts.asr = self._asr(gem)
+            us = self.units()
+            wavs, durs = tts.render(us, Path(t), {1: "warm, smiling"})
+            self.assertEqual(gem.calls, 1)
+            self.assertIn("line 1: warm, smiling", gem.prompts[0])
+            self.assertIn("SCRIPT:\nHola y bienvenidos", gem.prompts[0])
+            for u in us:
+                self.assertAlmostEqual(durs[u.id], len(u.es) / 14.0, delta=0.15)
+            self.assertEqual(tts.estimate_requests(Path(t), us), 0)      # баары кэште
+            tts.render(us, Path(t))
+            self.assertEqual(gem.calls, 1)
+
+    def test_skipped_line_is_reread_alone(self):
+        from dubbing_es.gemini_tts import GeminiTTS
+        with tempfile.TemporaryDirectory() as t:
+            gem = FakeGem(drop={ES[2]})
+            tts = GeminiTTS(gem=gem, log=lambda m: None)
+            tts.asr = self._asr(gem)
+            orig = gem.tts
+
+            def tts_once(prompt, voice, models):       # экинчи жолу окуйт
+                r = orig(prompt, voice, models)
+                gem.drop = set()
+                return r
+            gem.tts = tts_once
+            tts.render(self.units(), Path(t))
+            self.assertEqual(gem.calls, 2)
+            self.assertEqual(gem.prompts[1].split("SCRIPT:\n")[1], ES[2])
+
+    def test_paid_model_is_refused(self):
+        from dubbing_es.gemini_tts import GeminiTTS
+        from dubbing_es.media import DubError
+        with self.assertRaises(DubError):
+            GeminiTTS(model="gemini-2.5-pro-preview-tts", gem=FakeGem())
+
+
+class Err429(Exception):
+    code = 429
+
+    def __init__(self, qid):
+        super().__init__(f"429 RESOURCE_EXHAUSTED {{'quotaId': '{qid}'}}")
+
+
+class TestGeminiFree(unittest.TestCase):
+    def test_daily_quota_stops_without_paid_fallback(self):
+        from dubbing_es.gemini_free import GeminiFree, QuotaExhausted
+        g = GeminiFree(client=object(), sleep=lambda s: None, log=lambda m: None)
+        tried = []
+
+        def fn(model):
+            tried.append(model)
+            raise Err429("GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+        with self.assertRaises(QuotaExhausted):
+            g._call(["gemini-3.8-flash-tts"], fn, "TTS")
+        self.assertEqual(tried, ["gemini-3.8-flash-tts"])
+        self.assertTrue(g.free_tier_seen)
+
+    def test_minute_limit_waits_then_succeeds(self):
+        from dubbing_es.gemini_free import GeminiFree
+        waits = []
+        g = GeminiFree(client=object(), sleep=waits.append, log=lambda m: None)
+        n = []
+
+        def fn(model):
+            n.append(1)
+            if len(n) == 1:
+                raise Err429("GenerateRequestsPerMinutePerProjectPerModel-FreeTier")
+            return "ok"
+        self.assertEqual(g._call(["gemini-3.8-flash"], fn, "текст"), "ok")
+        self.assertEqual(len(waits), 1)
+
+    def test_non_whitelisted_model_never_called(self):
+        from dubbing_es.gemini_free import GeminiFree
+        from dubbing_es.media import DubError
+        g = GeminiFree(client=object(), sleep=lambda s: None, log=lambda m: None)
+        with self.assertRaises(DubError):
+            g._call(["gemini-3.8-pro"], lambda m: self.fail("чакырылбашы керек"), "текст")
+
+
+class TestGeminiTranslator(unittest.TestCase):
+    def test_json_and_delivery(self):
+        from dubbing_es.translate import GeminiTranslator
+
+        class G:
+            requests = {}
+
+            def json(self, prompt, system):
+                self.prompt = prompt
+                return {"segments": [{"id": i, "es": ES[i], "delivery": "tense, quiet"} for i in (1, 2, 3)]}
+        g = G()
+        tr = GeminiTranslator(g)
+        us = [Unit(i + 1, s, e, t) for i, (s, e, t) in enumerate(LINES)]
+        self.assertEqual(tr.translate(us, log=lambda m: None), ES)
+        self.assertEqual(tr.delivery[2], "tense, quiet")
+        self.assertIn("FULL ENGLISH TRANSCRIPT", g.prompt)
 
 
 if __name__ == "__main__":

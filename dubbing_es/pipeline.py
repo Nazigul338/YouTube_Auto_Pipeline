@@ -32,16 +32,27 @@ class Services:
     @property
     def translator(self):
         if self._translator is None:
-            from .translate import ClaudeTranslator
-            self._translator = ClaudeTranslator(self.cfg.claude_model, self.cfg.claude_effort)
+            if self.cfg.translator == "claude":
+                from .translate import ClaudeTranslator
+                self._translator = ClaudeTranslator(self.cfg.claude_model, self.cfg.claude_effort)
+            else:
+                from .translate import GeminiTranslator
+                self._translator = GeminiTranslator(self._gem())
         return self._translator
 
     @property
     def tts(self):
         if self._tts is None:
-            from .tts import ElevenLabsTTS
-            self._tts = ElevenLabsTTS(self.cfg.voice_id, self.cfg.tts_model)
+            from .gemini_tts import GeminiTTS
+            self._tts = GeminiTTS(self.cfg.voice_id, self.cfg.tts_model, gem=self._gem(), asr=self.transcriber,
+                                  block_chars=self.cfg.tts_block_chars)
         return self._tts
+
+    def _gem(self):
+        if getattr(self, "_gem_client", None) is None:
+            from .gemini_free import GeminiFree
+            self._gem_client = GeminiFree()
+        return self._gem_client
 
 
 def _jdump(path: Path, data) -> None:
@@ -109,8 +120,10 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         if not all(u.es for u in units):
             tr = sv.translator
             es = tr.translate(units, cfg.chunk_units, cfg.es_chars_per_sec, log)
+            dl = getattr(tr, "delivery", {}) or {}
             for u in units:
                 u.es = es[u.id]
+                u.delivery = dl.get(u.id, "")
             _jdump(uj, [u.to_dict() for u in units])
             rep["translator"] = {"name": tr.name, "model": getattr(tr, "model", "-"), "usage": getattr(tr, "usage", {})}
         else:
@@ -118,18 +131,13 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         stage("4_translate")
         log("4/6 ✓ испанчага которулду")
 
-        # 5. Испанча үн (ElevenLabs) — алгач кредит жетиштүүбү
+        # 5. Испанча үн (Gemini TTS, акысыз) — блоктор менен, кэштелет
         tts = sv.tts
-        if hasattr(tts, "resolve_voice"):
-            tts.resolve_voice(log)
         need = sum(len(u.es) for u in units)
-        if hasattr(tts, "credits"):
-            used, limit = tts.credits()
-            rep["credits_before"] = {"used": used, "limit": limit}
-            cached = sum(len(u.es) for u in units if _cached(tts, work, u))
-            if limit and (limit - used) < (need - cached) * 1.1:
-                raise DubError(f"ElevenLabs кредити жетишсиз: керек ≈{int((need - cached) * 1.1)}, "
-                               f"калды {limit - used} (лимит {limit}). Видео ЖАСАЛГАН ЖОК.")
+        if hasattr(tts, "estimate_requests"):
+            n_req = tts.estimate_requests(work, units)
+            rep["tts_requests_planned"] = n_req
+            log(f"   TTS: {n_req} суроо керек (кэштегилер эсепке кирбейт)")
         wavs, durs = _speak_all(tts, units, work, cfg)
         stage("5_tts")
         log(f"5/6 ✓ испанча үн: {len(units)} фраза, {need} символ")
@@ -166,17 +174,27 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         # QA (экспорттон кийин, «даяр» деп берүүдөн мурун)
         back = sv.transcriber(voice_n, cfg.qa_whisper_model, "es", True)
         back_text = " ".join(w.w for w in back)
+        audio_m = qa.audio_metrics(work / "mix.wav", voice_n, background, placements, back)
+        audio_m["align"] = getattr(tts, "align_stats", [])
         resid = sv.transcriber(background, cfg.qa_whisper_model, "en", True)
         residual = sum(1 for w in resid if w.prob >= 0.5)
         coverage = qa.speech_coverage(vocals, units)
         final_info = media.stream_info(draft)
         checks = qa.check_all(cfg, units, placements, final_info, total, back_text, residual, en_words, coverage)
+        lufs = round(media.loudness(draft), 1)
+        checks += qa.check_audio(cfg, audio_m, lufs)
         stage("7_qa")
         rep.update(units=units, placements=placements, checks=checks, final=final_info,
-                   lufs=round(media.loudness(draft), 1),
+                   lufs=lufs,
+                   audio=audio_m,
                    tts={"name": getattr(tts, "name", "-"), "voice": getattr(tts, "voice_name", cfg.voice_id),
                         "voice_id": getattr(tts, "voice_id", cfg.voice_id), "model": cfg.tts_model,
-                        "chars": sum(len(u.es) for u in units), "chars_spent": getattr(tts, "chars_used", 0)})
+                        "chars": sum(len(u.es) for u in units), "chars_spent": getattr(tts, "chars_used", 0),
+                        "requests": getattr(tts, "requests", 0)})
+        gem = getattr(sv, "_gem_client", None)
+        if gem is not None:
+            rep["gemini"] = {"key": gem.key_name, "requests": gem.requests, "free_tier_seen": gem.free_tier_seen,
+                             "quota_events": gem.quota_events}
         fails = [c for c in checks if c.status == qa.FAIL]
         if fails:
             rep["error"] = "QA өткөн жок: " + "; ".join(c.name for c in fails)
@@ -194,20 +212,9 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
     return rep
 
 
-def _cached(tts, work: Path, u: Unit) -> bool:
-    meta = work / "tts" / f"{u.id:04d}.json"
-    return meta.exists() and json.loads(meta.read_text()).get("text") == u.es
-
-
 def _speak_all(tts, units, work: Path, cfg):
-    wavs, durs = {}, {}
-    for i, u in enumerate(units):
-        prev = units[i - 1].es if i else ""
-        nxt = units[i + 1].es if i + 1 < len(units) else ""
-        mp3 = tts.speak(u.es, work / "tts" / f"{u.id:04d}.mp3", prev, nxt)
-        wav = work / "tts" / f"{u.id:04d}.wav"
-        durs[u.id] = sync.trim_tts(mp3, wav, 44100)
-        wavs[u.id] = wav
+    wavs, durs = tts.render(units, work, {u.id: u.delivery for u in units}, cfg.align_whisper_model)
+    for u in units:
         if durs[u.id] < 0.15:
             raise DubError(f"фраза {u.id} үчүн үн бош чыкты")
     return wavs, durs
@@ -230,14 +237,23 @@ def render_report(rep: dict, cfg: DubConfig) -> str:
         L.append(f"  Котормо: {t['name']} {t.get('model', '')} {t.get('usage', '')}")
     if "tts" in rep:
         t = rep["tts"]
-        L.append(f"  Үн: {t['name']} «{t['voice']}» ({t['voice_id']}), модель {t['model']}; "
-                 f"текст {t['chars']} символ, ушул иштетүүдө коротулду {t['chars_spent']}")
-    if rep.get("credits_before"):
-        c = rep["credits_before"]
-        L.append(f"  ElevenLabs кредити (башында): {c['used']}/{c['limit']}")
+        L.append(f"  Үн: {t['name']} TTS, үн «{t['voice']}», модель {t['model']}; текст {t['chars']} символ, "
+                 f"ушул иштетүүдө окулду {t['chars_spent']} символ / {t.get('requests', 0)} TTS суроо")
+    if rep.get("gemini"):
+        g = rep["gemini"]
+        L.append(f"  Gemini ачкычы: {g['key']} (акысыз ак тизмедеги моделдер гана); суроолор: {g['requests']}")
+        if g["quota_events"]:
+            L.append(f"  Квота окуялары: {'; '.join(g['quota_events'][:6])}")
     L += ["", "ЭТАПТАРДЫН УБАКТЫСЫ (сек)"] + [f"  {k}: {v}" for k, v in rep["stages"].items()]
     if rep.get("checks"):
         L += ["", "САПАТ ТЕКШЕРҮҮСҮ (QA)"] + [f"  [{c.status}] {c.name}: {c.detail}" for c in rep["checks"]]
+    if rep.get("audio"):
+        a = rep["audio"]
+        L += ["", "АУДИО ӨЛЧӨӨЛӨРҮ",
+              f"  үн {a['voice_lufs']} LUFS, фон (үн астында) {a['bg_lufs']} LUFS → айырма {a['voice_over_bg']} LU; "
+              f"чоку {a['peak_db']} dBFS, клиппинг {a['clip_ratio'] * 100:.3f}%",
+              f"  өз ордунда угулган фразалар: {a['placement_heard'] * 100:.0f}% ; TTS блоктору: "
+              + ", ".join(f"{b['block']} {b['coverage'] * 100:.0f}%" for b in a.get("align", []))]
     if rep.get("final"):
         f = rep["final"]
         L += ["", "АКЫРКЫ ФАЙЛ", f"  видео {f['video']['codec']} {f['video']['duration']:.3f} сек; "
@@ -252,5 +268,6 @@ def render_report(rep: dict, cfg: DubConfig) -> str:
         for u in rep["units"]:
             p = pl[u.id]
             L += [f"  #{u.id:03d} EN {u.start:7.2f}-{u.end:7.2f} | ES {p.start:7.2f}-{p.end:7.2f} "
-                  f"×{p.tempo:.2f} drift {p.drift:+.2f}", f"       EN: {u.en}", f"       ES: {u.es}"]
+                  f"×{p.tempo:.2f} drift {p.drift:+.2f}", f"       EN: {u.en}", f"       ES: {u.es}"
+                  + (f"   [{u.delivery}]" if u.delivery else "")]
     return "\n".join(L) + "\n"

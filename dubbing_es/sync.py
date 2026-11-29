@@ -25,7 +25,7 @@ class Placement:
 
 
 def trim_tts(mp3: Path, wav: Path, sr: int) -> float:
-    """ElevenLabs файлынын башы/аягындагы тыныштыкты кесип, wav кылат. -> узактык (сек)."""
+    """TTS файлынын башы/аягындагы тыныштыкты кесип, wav кылат. -> узактык (сек)."""
     if not wav.exists() or wav.stat().st_mtime < mp3.stat().st_mtime:
         media.ff("-i", str(mp3), "-af", TRIM, "-ac", "1", "-ar", str(sr), "-c:a", "pcm_s16le", str(wav))
     return media.duration(wav)

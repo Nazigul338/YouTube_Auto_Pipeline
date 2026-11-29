@@ -26,6 +26,7 @@ class Unit:
     end: float
     en: str
     es: str = ""
+    delivery: str = ""      # дикторго актёрдук көрсөтмө (эмоция/темп)
 
     @property
     def dur(self) -> float:

@@ -232,7 +232,10 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   2 Demucs htdemucs ✅ (28 сек), 3 Whisper medium.en ✅ (33 сек; 7 фраза, 74 сөз — текст 100% туура), 4 Claude ❌ ачкыч жок
   (күтүлгөндөй токтоду, видео берилген жок). ⚠ `ELEVENLABS_API_KEY` да БОШ чыкты → `POULTRY_ELEVENLABS_API_KEY`
   secret реалдуу коюлган эмес. Drive: `Dubbing_ES/TEST_short_test/` (english_transcript + отчет).
-- Чыныгы Claude/ElevenLabs менен ТЕКШЕРИЛЕ ЭЛЕК. Колдонуучу кошушу керек: `ANTHROPIC_API_KEY` жана `DUBBING_ELEVENLABS_API_KEY`. Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
+- ⚡ 2026-11-29 колдонуучунун чечими: ElevenLabs/Anthropic'ке акы төлөнбөйт → котормо Gemini `gemini-3.8-flash`,
+  үн Gemini `gemini-3.8-flash-tts` (акысыз деңгээл, ак тизме, күнүмдүк квота бүтсө ТОКТОЙТ). `tts.py` (ElevenLabs) өчүрүлдү,
+  Claude `DUB_TRANSLATOR=claude` менен гана. TTS блоктор менен (1500 символ/суроо) + Whisper тегиздөө (`gemini_tts.align`).
+  Ачкыч: `DUBBING_GEMINI_API_KEY` (жок) → `GOOGLE_API_KEY`. Жаңы QA: клиппинг, LUFS, үн/фон LU, кайра угуу синхрону, блок дал келүүсү. Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
 ### 8aa. ⏰ 2026-11-30 пландалган TEST run'дар (колдонуучу бекитти 2026-11-29)
 - 00:30 UTC: `full_integration_60s.yml` (60 сек толук интеграция; Cloudflare лимити 00:00 UTC'де жаңыланат; башка агент FLUX колдонсо кайра бүтүшү мүмкүн).

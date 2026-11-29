@@ -1,5 +1,6 @@
 name: "🇪🇸 EN → ES видео дубляж"
-# INPUT VIDEO → TRANSCRIPTION (Whisper) → TRANSLATION (Claude) → SPANISH TTS (ElevenLabs) → AUDIO SYNC → VIDEO EXPORT
+# INPUT VIDEO → TRANSCRIPTION (Whisper) → TRANSLATION (Gemini, акысыз) → SPANISH TTS (Gemini 3.8 Flash TTS, акысыз) → AUDIO SYNC → VIDEO EXPORT
+# Акысыз квота бүтсө токтойт; акы төлөнүүчү моделге өтпөйт. Ачкыч: DUBBING_GEMINI_API_KEY, жок болсо GOOGLE_API_KEY.
 # Иштетүү: Actions → ушул workflow → Run workflow; же dubbing_es/run_request.json өзгөртүп push.
 on:
   workflow_dispatch:
@@ -16,7 +17,7 @@ on:
         description: "Долбоордун аты (бош = файлдын аты)"
         default: ""
       voice_id:
-        description: "ElevenLabs voice_id (бош = демейки испанча эркек диктор)"
+        description: "Gemini үнү (бош = Orus; мис. Charon, Algenib, Kore, Aoede)"
         default: ""
   push:
     branches: [ccr-c6b4911b-4y8lfx, claude/youtube-auto-pipeline-87d41t]
@@ -27,7 +28,7 @@ concurrency: {group: dub-es, cancel-in-progress: false}
 jobs:
   dub:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,8 +64,8 @@ jobs:
           fi
       - name: Дубляж
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.DUBBING_ELEVENLABS_API_KEY || secrets.POULTRY_ELEVENLABS_API_KEY }}
+          DUBBING_GEMINI_API_KEY: ${{ secrets.DUBBING_GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}

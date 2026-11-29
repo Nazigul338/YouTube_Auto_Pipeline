@@ -1,4 +1,4 @@
-"""Англисче → испанча котормо (Claude, Anthropic SDK).
+"""Англисче → испанча котормо. Демейки: Gemini (акысыз деңгээл); Claude — DUB_TRANSLATOR=claude болсо гана.
 
 Толук транскрипт ар суроодо контекст катары берилет (кэштелет), котормо бөлүк-бөлүк (40 фраза)
 жасалат — маани, эмоция, диалог жана баяндоо сакталат; эч бир фраза түшүрүлбөйт же кыскартылбайт.
@@ -31,7 +31,11 @@ Rules (all mandatory):
 6. Output only Spanish text meant to be spoken: no notes, brackets, stage directions or speaker labels.
    Write numbers as they should be read aloud when ambiguity is possible.
 
-Return ONLY a JSON object: {"segments": [{"id": <int>, "es": "<spanish>"}, ...]} with exactly the ids given."""
+7. For each segment also give "delivery": 2-6 English words of acting direction for the voice actor
+   (emotion, intensity, pace), e.g. "warm, welcoming, smiling", "tense, quiet, slow", "excited, quick".
+
+Return ONLY a JSON object: {"segments": [{"id": <int>, "es": "<spanish>", "delivery": "<direction>"}, ...]}
+with exactly the ids given."""
 
 SHORTEN = """This Spanish dubbing line is too long for its time slot ({slot:.2f} s, about {chars} characters).
 Rewrite it more compactly in natural spoken Spanish while keeping EVERY piece of information,
@@ -48,7 +52,68 @@ def _json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
-class ClaudeTranslator:
+class _Translator:
+    """translate()/shorten() — _ask_json() ар бир провайдерде өзүнчө."""
+
+    def _ask_json(self, system: str, user: str, context: str = "") -> dict:
+        raise NotImplementedError
+
+    def translate(self, units: list[Unit], chunk: int = 40, cps: float = 14.5, log=print) -> dict[int, str]:
+        context = "FULL ENGLISH TRANSCRIPT (for context, tone and continuity):\n" + "\n".join(
+            f"[{u.id}] {u.en}" for u in units)
+        out: dict[int, str] = {}
+        self.delivery: dict[int, str] = {}
+        for i in range(0, len(units), chunk):
+            part = units[i:i + chunk]
+            prev = [{"id": u.id, "es": out[u.id]} for u in units[max(0, i - 4):i] if u.id in out]
+            todo = part
+            for attempt in range(3):
+                payload = {"previous_spanish_lines": prev, "segments": [
+                    {"id": u.id, "start": round(u.start, 2), "slot_seconds": round(_slot(units, u), 2),
+                     "target_chars": int(_slot(units, u) * cps), "en": u.en} for u in todo]}
+                try:
+                    data = self._ask_json(SYSTEM, "Translate these segments:\n" +
+                                          json.dumps(payload, ensure_ascii=False), context)
+                    got = {int(s["id"]): s for s in data.get("segments", [])}
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    got = {}
+                for u in todo:
+                    es = str((got.get(u.id) or {}).get("es", "")).strip()
+                    if es:
+                        out[u.id] = es
+                        self.delivery[u.id] = str(got[u.id].get("delivery", "")).strip()[:60]
+                todo = [u for u in todo if not out.get(u.id)]
+                if not todo:
+                    break
+                log(f"   ⚠ {len(todo)} фраза которулган жок — кайра сурайм ({attempt + 1}/3)")
+            if todo:
+                raise DubError(f"Котормо толук эмес: {[u.id for u in todo]}")
+            log(f"   ✓ {min(i + chunk, len(units))}/{len(units)} фраза которулду")
+        return out
+
+    def shorten(self, unit: Unit, slot: float, cps: float = 14.5) -> str:
+        data = self._ask_json(SHORTEN.format(slot=slot, chars=int(slot * cps), en=unit.en, es=unit.es), "Rewrite.")
+        es = str(data.get("es", "")).strip()
+        if not es:
+            raise DubError(f"кыскартуу бош кайтты (фраза {unit.id})")
+        return es
+
+
+class GeminiTranslator(_Translator):
+    """Акысыз Gemini текст модели (gemini_free ак тизмеси)."""
+    name = "gemini"
+
+    def __init__(self, gem=None):
+        from .gemini_free import FREE_TEXT, GeminiFree
+        self.gem = gem or GeminiFree()
+        self.model = FREE_TEXT[0]
+        self.usage = self.gem.requests
+
+    def _ask_json(self, system: str, user: str, context: str = "") -> dict:
+        return self.gem.json((context + "\n\n" + user) if context else user, system)
+
+
+class ClaudeTranslator(_Translator):
     name = "claude"
 
     def __init__(self, model: str = "claude-opus-5-5", effort: str = "high", client=None):
@@ -91,42 +156,8 @@ class ClaudeTranslator:
             return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
         raise DubError("Claude API жеткиликсиз (4 аракет)")
 
-    def translate(self, units: list[Unit], chunk: int = 40, cps: float = 14.5, log=print) -> dict[int, str]:
-        context = "FULL ENGLISH TRANSCRIPT (for context, tone and continuity):\n" + "\n".join(
-            f"[{u.id}] {u.en}" for u in units)
-        out: dict[int, str] = {}
-        for i in range(0, len(units), chunk):
-            part = units[i:i + chunk]
-            prev = [{"id": u.id, "es": out[u.id]} for u in units[max(0, i - 4):i] if u.id in out]
-            todo = part
-            for attempt in range(3):
-                payload = {"previous_spanish_lines": prev, "segments": [
-                    {"id": u.id, "start": round(u.start, 2), "slot_seconds": round(_slot(units, u), 2),
-                     "target_chars": int(_slot(units, u) * cps), "en": u.en} for u in todo]}
-                text = self._ask(SYSTEM, "Translate these segments:\n" + json.dumps(payload, ensure_ascii=False),
-                                 context)
-                try:
-                    got = {int(s["id"]): str(s["es"]).strip() for s in _json(text).get("segments", [])}
-                except (ValueError, KeyError, TypeError):
-                    got = {}
-                for u in todo:
-                    if got.get(u.id):
-                        out[u.id] = got[u.id]
-                todo = [u for u in todo if not out.get(u.id)]
-                if not todo:
-                    break
-                log(f"   ⚠ {len(todo)} фраза которулган жок — кайра сурайм ({attempt + 1}/3)")
-            if todo:
-                raise DubError(f"Котормо толук эмес: {[u.id for u in todo]}")
-            log(f"   ✓ {min(i + chunk, len(units))}/{len(units)} фраза которулду")
-        return out
-
-    def shorten(self, unit: Unit, slot: float, cps: float = 14.5) -> str:
-        text = self._ask(SHORTEN.format(slot=slot, chars=int(slot * cps), en=unit.en, es=unit.es), "Rewrite.")
-        es = str(_json(text).get("es", "")).strip()
-        if not es:
-            raise DubError(f"кыскартуу бош кайтты (фраза {unit.id})")
-        return es
+    def _ask_json(self, system: str, user: str, context: str = "") -> dict:
+        return _json(self._ask(system, user, context))
 
 
 def _slot(units: list[Unit], u: Unit) -> float:

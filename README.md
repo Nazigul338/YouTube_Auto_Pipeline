@@ -282,5 +282,5 @@ Remotion өзүнчө MP4 клип рендерлейт, FFmpeg аны кади�
   (skill'дер: best-practices, create, markup (анимация/эффекттер/өтүүлөр), captions, maps, render, multimedia, elements…).
 
 ## 🇪🇸 EN → ES видео дубляж (өзүнчө модуль)
-Англисче видеону испанча дубляждоо: Whisper → Claude → ElevenLabs → синхрон → MP4. Толук маалымат:
-[dubbing_es/README.md](dubbing_es/README.md). Workflow: «🇪🇸 EN → ES видео дубляж». Ачкыч: `ANTHROPIC_API_KEY`.
+Англисче видеону испанча дубляждоо: Whisper → Gemini котормо → Gemini 3.8 Flash TTS (акысыз) → синхрон → MP4. Толук маалымат:
+[dubbing_es/README.md](dubbing_es/README.md). Workflow: «🇪🇸 EN → ES видео дубляж». Ачкыч: `DUBBING_GEMINI_API_KEY` же `GOOGLE_API_KEY`.
