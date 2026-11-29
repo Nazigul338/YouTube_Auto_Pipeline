@@ -8,6 +8,7 @@ Env:
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -111,7 +112,11 @@ def main() -> int:
         if cache:
             n = dc.download_tree(cache, work)
             log(f"   ⬇ мурунку иштетүүнүн кэши: {n} файл (котормо/TTS кайра төлөнбөйт)")
-    rep = dub(video, out, DubConfig(), log=log)
+    ov_path = Path(__file__).resolve().parent / "overrides" / f"{name}.json"
+    overrides = json.loads(ov_path.read_text(encoding="utf-8")) if ov_path.exists() else None
+    if overrides:
+        log(f"   ✎ бекитилген котормо оңдоолору: {ov_path.name}")
+    rep = dub(video, out, DubConfig(), log=log, overrides=overrides)
     if dc and remote:
         try:
             cache_id = dc.ensure_path(ROOT_FOLDER, name, "_work")

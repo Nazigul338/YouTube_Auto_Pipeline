@@ -228,8 +228,8 @@ class TestEndToEnd(unittest.TestCase):
             d = Path(t)
             video = make_input(d)
             cfg = DubConfig()
-            long_es = {**ES, 1: "Hola a todos y bienvenidos una vez más a este canal tan especial para nosotros."}
-            tr = FakeTranslator(long_es, short={1: "Hola y bienvenidos otra vez al canal."})
+            long_es = {**ES, 1: "Hola a todos y bienvenidos una vez más a este canal tan especial hoy."}
+            tr = FakeTranslator(long_es, short={1: "Hola a todos, bienvenidos otra vez a este canal especial."})
             sv, _ = services(d, cfg, tr)
             rep = dub(video, d / "out", cfg, sv, log=lambda m: None)
             self.assertEqual(rep["status"], "READY", rep.get("error"))
@@ -450,6 +450,46 @@ class TestRobustness(unittest.TestCase):
             rep = dub(video, d / "out", cfg, sv, log=lambda m: None)
             self.assertIn("checks", rep)                       # токтогон жок, QA чечти
             self.assertTrue(any("кыскартуу жасалган жок" in w for w in rep["warnings"]))
+
+
+class TestCutsAndGuards(unittest.TestCase):
+    def test_suspiciously_long_cut_is_dropped(self):
+        from dubbing_es.gemini_tts import drop_suspicious
+        us = [Unit(i, 0, 1, "x", "a" * 30) for i in range(1, 6)]
+        cuts = {1: (0, 2), 2: (2, 4), 3: (4, 6), 4: (6, 14), 5: (14, 16)}   # 4-фразага коңшунун үнү кирген
+        self.assertEqual(sorted(drop_suspicious(us, cuts)), [1, 2, 3, 5])
+
+    def test_over_shortening_rejected(self):
+        class Cutter(FakeTranslator):
+            def shorten_many(self, items):
+                return {u.id: "Hola." for u, _, _ in items}
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            video = make_input(d)
+            cfg = DubConfig()
+            long_es = {**ES, 1: "Hola a todos y bienvenidos una vez más a este canal tan especial para nosotros."}
+            sv, _ = services(d, cfg, Cutter(long_es))
+            rep = dub(video, d / "out", cfg, sv, log=lambda m: None)
+            self.assertEqual(rep["shortened"], [])
+            self.assertTrue(any("ашыкча" in w for w in rep["warnings"]))
+
+    def test_overrides_replace_cached_translation(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            video = make_input(d)
+            cfg = DubConfig()
+            sv, _ = services(d, cfg)
+            rep = dub(video, d / "out", cfg, sv, log=lambda m: None, overrides={"es": {"3": "¡Muchas gracias por vernos!"}})
+            self.assertEqual(rep["status"], "READY", rep.get("error"))
+            self.assertIn("¡Muchas gracias por vernos!", (d / "out" / "spanish_transcript.txt").read_text())
+
+    def test_duplicate_speech_fails_qa(self):
+        from dubbing_es import qa
+        units = [Unit(1, 0, 1, "hello there", "hola amigos")]
+        pl = [sync.Placement(1, 0, 1, 1.0, 1.0, 0, False)]
+        info = {"video": {"codec": "h264", "duration": 5.0}, "audio": {"codec": "aac", "duration": 5.0}}
+        cs = qa.check_all(DubConfig(), units, pl, info, 5.0, "hola amigos hola amigos", 0, 2, (1.0, 1.0))
+        self.assertEqual(next(c for c in cs if "Кайталанган" in c.name).status, qa.FAIL)
 
 
 class TestGeminiTranslator(unittest.TestCase):

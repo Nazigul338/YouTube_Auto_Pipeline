@@ -61,7 +61,8 @@ def _jdump(path: Path, data) -> None:
 
 
 def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Services | None = None,
-        log=print) -> dict:
+        log=print, overrides: dict | None = None) -> dict:
+    """overrides: {"es": {id: текст}} — колдонуучу/оператор бекиткен котормо (кэштеги котормонун үстүнө)."""
     cfg = cfg or DubConfig()
     sv = services or Services(cfg)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -129,6 +130,12 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
             rep["translator"] = {"name": tr.name, "model": getattr(tr, "model", "-"), "usage": ""}
         else:
             rep["translator"] = {"name": "кэш (мурунку котормо)", "model": cfg.claude_model}
+        for k, text in ((overrides or {}).get("es") or {}).items():
+            u = next((x for x in units if x.id == int(k)), None)
+            if u and text.strip() and u.es != text.strip():
+                u.es = text.strip()
+                log(f"   ✎ фраза {u.id}: бекитилген котормо колдонулду")
+            _jdump(uj, [u.to_dict() for u in units])
         stage("4_translate")
         log("4/6 ✓ испанчага которулду")
 
@@ -154,7 +161,7 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
                 idx = units.index(u)
                 slot = (units[idx + 1].start + cfg.borrow if idx + 1 < len(units) else total) - (u.start - cfg.lead)
                 cps = len(u.es) / max(0.3, p.raw_dur)          # ушул диктордун чыныгы ылдамдыгы
-                items.append((u, slot, max(10, int(slot * cps * cfg.max_tempo * 0.95))))
+                items.append((u, slot, max(10, int(0.8 * len(u.es)), int(slot * cps * cfg.max_tempo * 0.95))))
             log(f"   {len(items)} фраза орунга сыйбайт — маанисин сактап кыскартылат")
             try:
                 new = _shorten(sv.translator, items, cfg)
@@ -165,6 +172,10 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
                 rep["warnings"].append(f"кыскартуу жасалган жок ({str(e)[:120]}) — түп котормо калды")
                 log(f"   ⚠ кыскартуу жеткиликсиз: {str(e)[:120]} — түп котормо калат")
             for u, _, _ in items:
+                if new.get(u.id) and len(new[u.id]) < 0.8 * len(u.es):      # маани жоголот — кабыл алынбайт
+                    rep["warnings"].append(f"фраза {u.id}: кыскартуу {len(u.es)}→{len(new[u.id])} символ — "
+                                           "ашыкча, кабыл алынган жок (түп котормо калды)")
+                    continue
                 if new.get(u.id) and new[u.id] != u.es:
                     shortened.append({"id": u.id, "before": u.es, "after": new[u.id]})
                     u.es = new[u.id]

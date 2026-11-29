@@ -117,6 +117,7 @@ class GeminiTTS:
         media.write_wav(raw, np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0, rate)
         words = self.asr(raw, qa_model, "es", False)
         cuts, cov = align(block, words, raw)
+        cuts = drop_suspicious(block, cuts)
         self.align_stats.append({"block": tag, "lines": len(block), "coverage": cov})
         missed = []
         for u in block:
@@ -177,6 +178,18 @@ def align(block, words, wav: Path, min_cov: float = 0.6) -> tuple[dict[int, tupl
         end = _quiet_point(audio, e, nxt[0]) if nxt else min(dur, e + 0.6)
         cuts[uid] = (max(0.0, start), min(dur, max(end, s + 0.2)))
     return cuts, round(cov, 3)
+
+
+def drop_suspicious(block, cuts: dict, factor: float = 1.6, slack: float = 0.8) -> dict:
+    """Кесилген бөлүк өз текстинен өтө узун болсо (коңшу фразанын үнү кирип кеткен) — ишенимсиз, кайра окулат.
+    ENIAC run #46293705554: катар 14 фраза ашыкча узун кесилип, «орунга сыйбайт» деп кыскартылган."""
+    lens = {u.id: max(1, len(u.es)) for u in block if u.id in cuts}
+    if len(lens) < 3:
+        return cuts
+    durs = sorted((cuts[i][1] - cuts[i][0]) / lens[i] for i in lens)
+    spc = durs[len(durs) // 2]                       # сек/символ — блоктун медианасы
+    return {i: c for i, c in cuts.items()
+            if i not in lens or (c[1] - c[0]) <= factor * lens[i] * spc + slack}
 
 
 def _quiet_point(audio: np.ndarray, a: float, b: float, sr: int = 16000) -> float:

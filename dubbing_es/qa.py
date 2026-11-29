@@ -76,6 +76,10 @@ def check_all(cfg, units, placements, final_info, src_total, back_asr_text, resi
     fast = [p.id for p in placements if p.tempo > cfg.max_tempo]
     c.append(Check("Табигый ылдамдык (atempo)", FAIL if mt > cfg.hard_tempo + 1e-3 else (WARN if fast else PASS),
                    f"макс ×{mt:.3f}" + (f"; ×{cfg.max_tempo}'дан тез: {fast}" if fast else "")))
+    exp_n, got_n = len(norm_words(" ".join(u.es for u in units))), len(norm_words(back_asr_text))
+    extra = got_n / max(1, exp_n)
+    c.append(Check("Кайталанган/ашыкча үн жок (угулган/күтүлгөн сөз)", FAIL if extra > 1.12 else PASS,
+                   f"{got_n}/{exp_n} = {extra:.2f}"))
     r = recall(" ".join(u.es for u in units), back_asr_text)
     c.append(Check("Испанча үн толук (Whisper кайра угуу)", FAIL if r < cfg.min_back_asr_recall else PASS,
                    f"сөздөрдүн {r * 100:.1f}% угулду"))
