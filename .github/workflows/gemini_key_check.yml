@@ -99,3 +99,38 @@ jobs:
                  "project_groups (бир топ = бир долбоор)": [sorted(g) for g in groups.values()]}
           print(json.dumps(out, ensure_ascii=False, indent=1))
           PY
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Код жолу — ар ролго кайсы ачкыч (countTokens, бекер)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+        run: |
+          pip install -q -r requirements.txt
+          python3 - <<'PY'
+          import hashlib, os
+          from types import SimpleNamespace
+          from pipeline import gemini
+          from poultry_ig_agent import llm
+          fp = lambda v: hashlib.sha256(v.encode()).hexdigest()[:8]
+          cfg = SimpleNamespace(text_models=["gemini-3.8-flash"], tts_models=["gemini-3.8-flash-tts"], embed_model="gemini-embedding-001")
+          g = gemini.from_config(cfg, log=print)
+          for purpose in ("frame_check", "visual_beats", "tts", "script_draft"):
+              role = g.role(purpose)
+              cl = g.client_for(purpose)
+              try:
+                  n = cl.models.count_tokens(model="gemini-3.8-flash", contents="проверка").total_tokens
+                  ok = f"countTokens ok ({n})"
+              except Exception as e:
+                  ok = f"ката {type(e).__name__}"
+              print(f"Motivation {purpose:13s} → ролу {role:5s} → {ok}")
+          print("Poultry gemini (текст/Veo/транскрипция) ачкыч изи:", fp(llm.api_key()))
+          print("Poultry TTS ачкыч изи:", fp(llm.tts_api_key()))
+          PY

@@ -93,11 +93,17 @@ def _short(exc: Exception) -> str:
     return f"{type(exc).__name__} [{_code(exc)}]: {str(exc)[:200]}"
 
 
+# Ар ишке өз Google долбоору (колдонуучунун чечими 2026-11-29): ачкычы берилген ролдор ЖАЛГЫЗ ошол ачкычты колдонот
+# (башка ачкычка өтпөйт); берилбесе — негизги ачкыч (мурунку жүрүм). Квота ар долбоорго өзүнчө эсептелет.
+ROLE_OF = {"tts": "tts", "frame_check": "frame", "visual_beats": "frame"}
+
+
 class Gemini:
     def __init__(self, api_key: str, *, text_models: list[str], tts_models: list[str],
                  embed_model: str = "gemini-embedding-001", timeout_s: int = 180,
                  log: Callable[[str], None] = print, sleep: Callable[[float], None] = time.sleep,
-                 client: Any = None):
+                 client: Any = None, role_keys: dict[str, str] | None = None,
+                 role_clients: dict[str, Any] | None = None):
         self.text_models = text_models
         self.tts_models = tts_models
         self.embed_model = embed_model
@@ -110,11 +116,29 @@ class Gemini:
             client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
                 api_version="v1beta", timeout=timeout_s * 1000))
         self.client = client
+        self.clients: dict[str, Any] = {"main": client}
+        for role, k in (role_keys or {}).items():
+            if k:
+                from google import genai
+                from google.genai import types
+
+                self.clients[role] = genai.Client(api_key=k, http_options=types.HttpOptions(
+                    api_version="v1beta", timeout=timeout_s * 1000))
+        self.clients.update(role_clients or {})          # тесттер үчүн
+        self._keys = tuple(k for k in [api_key, *(role_keys or {}).values()] if k)
         self.usage: list[dict] = []   # кайсы модель эмне үчүн колдонулду (AI отчету үчүн)
         self.errors_log: list[dict] = []   # 429 жооптордун толук (коопсуз) мазмуну — диагностика
         self._key = api_key or ""          # логдон жашыруу үчүн гана; эч жерге жазылбайт
+        self.requests_by_role: dict[str, int] = {}
         self.requests = 0             # бардык жиберилген суроолор (ийгиликсиздери да) — квотаны өлчөө үчүн
         self.skip_until: dict[str, float] = {}   # иштебеген моделдер: убактылуу четке кагылат
+
+    def role(self, purpose: str) -> str:
+        r = ROLE_OF.get(purpose, "main")
+        return r if r in self.clients else "main"
+
+    def client_for(self, purpose: str) -> Any:
+        return self.clients[self.role(purpose)]
 
     # ------------------------------------------------------------ жалпы
     def _call(self, models: list[str], fn: Callable[[str], Any], purpose: str,
@@ -122,14 +146,17 @@ class Gemini:
         errors: list[str] = []
         all_transient = True
         daily: list[str] = []
-        candidates = [m for m in models if self.skip_until.get(m, 0) < time.time()] or models
+        role = self.role(purpose)
+        sk = (lambda m: m) if role == "main" else (lambda m: f"{role}:{m}")   # квота: долбоор × модель
+        candidates = [m for m in models if self.skip_until.get(sk(m), 0) < time.time()] or models
         rate_attempts = 6   # мүнөттүк лимитте ошол эле моделди күтүп кайра суроо
         for model in candidates:
             for attempt in range(1, max(attempts, rate_attempts) + 1):
                 try:
                     self.requests += 1
+                    self.requests_by_role[role] = self.requests_by_role.get(role, 0) + 1
                     result = fn(model)
-                    self.usage.append({"purpose": purpose, "model": model})
+                    self.usage.append({"purpose": purpose, "model": model, "project": role})
                     return result
                 except StageError:
                     raise
@@ -138,15 +165,15 @@ class Gemini:
                     errors.append(f"{model}: {_short(e)}")
                     if code == 429:
                         q = quota_info(e)
-                        info = error_details(e, (getattr(self, "_key", ""),))
-                        self.errors_log.append({"purpose": purpose, "model": model, **info})
+                        info = error_details(e, getattr(self, "_keys", ()) or (getattr(self, "_key", ""),))
+                        self.errors_log.append({"purpose": purpose, "model": model, "key_role": role, **info})
                         v = (info["violations"] or [{}])[0]
-                        self.log(f"   🔎 429 {model} ({purpose}): {info['status']}; метрика {v.get('quotaMetric')}; "
+                        self.log(f"   🔎 429 {model} ({purpose}, долбоор {role}): {info['status']}; метрика {v.get('quotaMetric')}; "
                                  f"quotaId {v.get('quotaId')}; лимит {v.get('quotaValue')}; "
                                  f"өлчөм {v.get('quotaDimensions')}; retry {info['retry_delay']}; project {info['project']}")
                         if q["per_day"]:
                             self.log(f"   ⚠ {model}: КҮНҮМДҮК квота бүттү ({q['quota']}) → кийинки модель")
-                            self.skip_until[model] = time.time() + 6 * 3600
+                            self.skip_until[sk(model)] = time.time() + 6 * 3600
                             daily.append(model)
                             break
                         if attempt < rate_attempts:
@@ -158,7 +185,7 @@ class Gemini:
                         break
                     if _is_timeout(e):
                         self.log(f"   ⚠ {model}: жооп бербей калды (timeout) → кийинки модель")
-                        self.skip_until[model] = time.time() + 20 * 60
+                        self.skip_until[sk(model)] = time.time() + 20 * 60
                         break
                     if code in TRANSIENT_CODES or code is None:
                         if attempt < attempts:
@@ -168,7 +195,7 @@ class Gemini:
                             continue
                         self.log(f"   ⚠ {model}: {attempts} аракет ийгиликсиз → кийинки модель "
                                  f"(10 мүн четке кагылат)")
-                        self.skip_until[model] = time.time() + 10 * 60
+                        self.skip_until[sk(model)] = time.time() + 10 * 60
                         break
                     all_transient = False  # 400/403/404 — бул модель жарабайт
                     self.log(f"   ⚠ {model}: {code} — кийинки модель")
@@ -187,8 +214,10 @@ class Gemini:
              system: str | None = None, models: list[str] | None = None) -> str:
         from google.genai import types
 
+        cl = self.client_for(purpose)
+
         def fn(model: str) -> str:
-            r = self.client.models.generate_content(
+            r = cl.models.generate_content(
                 model=model, contents=prompt,
                 config=types.GenerateContentConfig(temperature=temperature,
                                                    system_instruction=system))
@@ -203,8 +232,10 @@ class Gemini:
              system: str | None = None) -> Any:
         from google.genai import types
 
+        cl = self.client_for(purpose)
+
         def fn(model: str) -> Any:
-            r = self.client.models.generate_content(
+            r = cl.models.generate_content(
                 model=model, contents=prompt,
                 config=types.GenerateContentConfig(
                     temperature=temperature, system_instruction=system,
@@ -236,8 +267,10 @@ class Gemini:
         prompt = self.TTS_PROMPTS[variant].format(style=style.strip(), style_short=style_short, lang=lang,
                                                   text=text.strip())
 
+        cl = self.client_for("tts")
+
         def fn(model: str) -> tuple[bytes, int]:
-            r = self.client.models.generate_content(
+            r = cl.models.generate_content(
                 model=model, contents=prompt,
                 config=types.GenerateContentConfig(
                     response_modalities=["AUDIO"],
@@ -300,7 +333,7 @@ class Gemini:
             for k, (jpg, text) in enumerate(items, 1):
                 contents += [f"Frame {k}. Narration (Russian): {text[:450 if film else 300]}",
                              types.Part.from_bytes(data=jpg, mime_type="image/jpeg")]
-            r = self.client.models.generate_content(
+            r = self.client_for("frame_check").models.generate_content(
                 model=model, contents=contents,
                 config=types.GenerateContentConfig(response_mime_type="application/json",
                                                    temperature=0.1))
@@ -321,7 +354,7 @@ class Gemini:
                 if len(imgs) > 1:
                     contents.append(f"Image {k}")
                 contents.append(types.Part.from_bytes(data=b, mime_type="image/jpeg"))
-            r = self.client.models.generate_content(
+            r = self.client_for(purpose).models.generate_content(
                 model=model, contents=contents,
                 config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1))
             return parse_json(r.text or "{}")
@@ -370,5 +403,10 @@ def from_config(cfg, log: Callable[[str], None] = print) -> Gemini:
     key = get_secret("GOOGLE_API_KEY")
     if not key:
         raise StageError("GOOGLE_API_KEY жок (GitHub Secrets'ке кошуңуз)")
+    # Өзүнчө долбоорлор: workflow бул секреттерди берсе гана күйөт (берилбесе — мурункудай бир ачкыч)
+    role_keys = {"frame": get_secret("MOTIVATION_FRAME_API_KEY"), "tts": get_secret("MOTIVATION_TTS_API_KEY")}
+    on = [r for r, k in role_keys.items() if k]
+    if on:
+        log(f"   🔑 Gemini өзүнчө долбоорлор: {', '.join(on)} (калганы — негизги ачкыч)")
     return Gemini(key, text_models=list(cfg.text_models), tts_models=list(cfg.tts_models),
-                  embed_model=cfg.embed_model, log=log)
+                  embed_model=cfg.embed_model, log=log, role_keys=role_keys)

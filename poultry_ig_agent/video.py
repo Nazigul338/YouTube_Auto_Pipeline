@@ -90,7 +90,7 @@ class GeminiTTS:
         self.last_model = None
 
     def synth(self, text, out_path):
-        key = llm.api_key()
+        key = llm.tts_api_key()          # TTS өз долбоорунун ачкычы (POULTRY_TTS_API_KEY)
         prefix = self.STYLES.get(self.style) or ""
         body = json.dumps({"contents": [{"parts": [{"text": prefix + text}]}], "generationConfig": {
             "responseModalities": ["AUDIO"],
@@ -99,6 +99,7 @@ class GeminiTTS:
         for m in self.models:
             for attempt in range(self.tries):
                 try:
+                    llm.USAGE["tts"] += 1
                     req = urllib.request.Request(f"{config.API_BASE}/models/{m}:generateContent", body,
                                                  {"Content-Type": "application/json", "x-goog-api-key": key})
                     data = json.load(urllib.request.urlopen(req, timeout=120))
