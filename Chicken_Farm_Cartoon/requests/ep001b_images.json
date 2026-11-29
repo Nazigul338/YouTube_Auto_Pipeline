@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "id": "farmer_v2",
+      "w": 768,
+      "h": 1344,
+      "n": 2,
+      "prompt": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design. Single character only. Waist-up portrait of middle-aged Kyrgyz man with a kind round face and short black beard, wearing a traditional tall white felt Kyrgyz kalpak hat (ak-kalpak) with a pointed crown and black upturned brim, brown quilted vest over a blue checkered shirt, holding a metal bucket of chicken feed, facing camera, mouth closed, isolated on a perfectly flat plain solid chroma-key green background (#00ff00), no text"
+    },
+    {
+      "id": "bg_yard",
+      "w": 768,
+      "h": 1344,
+      "n": 2,
+      "prompt": "stylized 3D animated cartoon render, soft global illumination, warm golden-hour light, high detail. Vertical landscape background plate: empty rural farm yard in a Kyrgyz village, wooden chicken coop on the left, wooden fence, tall poplar trees and snowy mountains far away, straw and dirt ground in the foreground, clear empty space in the middle, completely deserted scene"
+    }
+  ]
+}
