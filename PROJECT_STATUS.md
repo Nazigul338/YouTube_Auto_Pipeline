@@ -222,6 +222,15 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8w. 🧪 Акыркы TEST текшерүү (2026-11-29 04:50–04:55 UTC, run #46226571980; код өзгөргөн жок)
+- 4 ачкыч өз-өзүнчө ✅: Мотивация кадр (f930fffb: 3.8-flash 2×503 → 3.5-flash ✅, 1704 токен), Мотивация TTS (5e7a8d43 ✅),
+  Poultry текст (b9124733: 3.8-flash 503 → 3.5-flash ✅), Poultry TTS (49bcdf4d ✅). 11 суроо, 429 жок; ар суроо өз ачкычы менен.
+- Изоляция (код боюнча): POULTRY_* — `poultry_ig_agent/*` гана; MOTIVATION_* — `pipeline/gemini.py` гана; poultry workflow'до GOOGLE_API_KEY жок.
+- GOOGLE_API_KEY (production, эски функциялар): `gemini.from_config` (негизги роль: сценарий, сахна, QA, обложка, music_tags, embedding,
+  continuity ж.б.), `ci.py:288` (--check), `probe.py`, `cine_test.py`; 13 workflow'до берилет. Жаңы секреттер production workflow'до БЕРИЛГЕН ЭМЕС
+  → production Мотивация кадр+TTS азыр да GOOGLE_API_KEY менен; production Poultry TTS — POULTRY_GEMINI_API_KEY менен.
+- Күтүлүүдө (колдонуучунун уруксаты): секреттерди workflow'дорго кошуу; QA/continuity/thumbnail кадр-текшерүүлөрүн frame ролуна өткөрүү.
+
 ### 8v. 🧪 Долбоор боюнча өзүнчө чыныгы сыноо (2026-11-29 04:30–04:43 UTC, run #46225368007, TEST гана, видео жок)
 - Мотивация / кадр тандоо (MOTIVATION_FRAME f930fffb): 4 суроо — gemini-3.8-flash 2×504 ❌ → **gemini-3.5-flash ✅ (запас)**;
   токен 1801 (1614+187). Мотивация / TTS (5e7a8d43): 1 суроо gemini-3.8-flash-tts ✅, 29 токен.
