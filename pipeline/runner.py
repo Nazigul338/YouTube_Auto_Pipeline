@@ -190,7 +190,19 @@ def _log_gemini(log, ctx, before) -> None:
             return
         diff = {k: v - before[2].get(k, 0) for k, v in by.items() if v - before[2].get(k, 0) > 0}
         top = ", ".join(f"{k} {v}" for k, v in sorted(diff.items(), key=lambda x: -x[1])[:6])
-        log(f"   📊 Gemini суроолору: {dreq} жиберилди, {dok} ийгиликтүү ({top}); бардыгы {req}")
+        g = (getattr(ctx, "services", None) or {}).get("gemini")
+        by_role = dict(getattr(g, "requests_by_role", {}) or {})
+        proj = (" · долбоор боюнча (бардыгы): " + ", ".join(f"{k} {v}" for k, v in sorted(by_role.items()))
+                if len(by_role) > 1 or set(by_role) - {"main"} else "")
+        log(f"   📊 Gemini суроолору: {dreq} жиберилди, {dok} ийгиликтүү ({top}); бардыгы {req}{proj}")
+    except Exception:
+        pass
+    try:   # 429 жооптордун толук (коопсуз) мазмуну → долбоордун gemini_errors.json (Drive'га синхрондолот)
+        g = (getattr(ctx, "services", None) or {}).get("gemini")
+        errs = getattr(g, "errors_log", None)
+        if errs and hasattr(ctx, "path"):
+            import json
+            ctx.path("gemini_errors.json").write_text(json.dumps(errs, ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception:
         pass
 

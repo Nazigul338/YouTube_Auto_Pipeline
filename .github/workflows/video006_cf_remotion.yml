@@ -1,0 +1,170 @@
+name: 🎬 Video_006 — Cloudflare + Remotion (TEST гана)
+
+# Колдонуучунун тапшырмасы (2026-11-28): Video_006 — Pixabay видеосу табылбаган кадрларга Cloudflare FLUX.1 schnell
+# сүрөттөрү, ал сүрөттөр Remotion DepthShot (камера + тереңдик катмарлары + атмосфера) менен анимацияланат;
+# жыйынтык монтаж, үн, субтитр, кодировка — мурунку FFmpeg (s8). Gemini TTS жана API'лер ӨЗГӨРБӨЙТ.
+# КООПСУЗДУК: ар дайым YouTube_Auto_TEST; production `make_video.yml` бул файлга тийбейт.
+# Cloudflare: ≤72 сүрөт/видео, күнүнө 9 000 neuron чеги (ар партиядан мурун текшерилет), акы төлөнүүчү модель жок.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "TEST папкасындагы видео"
+        required: true
+        default: Video_006
+        type: string
+      rerun_from:
+        description: "Ушул этаптан кайра (s5 — кадрлар/AI-сүрөттөр кайра тандалат)"
+        required: true
+        default: s5_visuals
+        type: choice
+        options: [s5_visuals, s6_animation, s8_render]
+      ai_image_max:
+        description: "AI-сүрөттүн эң көп саны (≤72; neuron чеги аны дагы кыскартышы мүмкүн)"
+        required: false
+        default: "40"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: FFmpeg жана шрифттер
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat || \
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Whisper модели (кэш)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Тереңдик модели (кэш)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/yta
+          key: depth-anything-v2-small-onnx-v1
+      - name: Китепканалар (+ onnxruntime, opencv — тереңдик катмарлары үчүн)
+        run: pip install -q -r requirements.txt onnxruntime==1.20.1 opencv-python-headless==4.10.0.84
+      - name: Remotion (бекитилген версиялар) + браузер
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+          npx remotion compositions src/index.ts
+      - name: HyperFrames + браузер
+        continue-on-error: true
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          cd tools/hyperframes
+          npm ci --no-fund --no-audit
+          npx hyperframes browser ensure
+      - name: Тесттер
+        env:
+          YTA_SKIP_SLOW: "1"
+        run: python -m unittest discover tests
+      - name: Cloudflare neuron абалы (генерациядан мурун)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          YTA_DRIVE_FOLDER: YouTube_Auto_TEST
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          CF_MODE: status
+        run: python -m pipeline.cf_probe || true
+      - name: Video_006 (Cloudflare + Remotion + FFmpeg, TEST)
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          VIDEO_NICHE: motivation
+          VIDEO_RERUN_FROM: ${{ inputs.rerun_from }}
+          VIDEO_STOP_AFTER: none
+          YTA_WORKDIR: work
+          YTA_DRIVE_FOLDER: YouTube_Auto_TEST
+          YTA_CINEMATIC: "1"
+          YTA_HYPERFRAMES: "1"
+          YTA_REMOTION: "1"
+          YTA_REMOTION_SHOTS: "1"
+          YTA_AI_IMAGES: "1"
+          YTA_AI_IMAGE_PROVIDER: cloudflare
+          YTA_AI_IMAGE_MAX: ${{ inputs.ai_image_max }}
+          YTA_AI_IMAGE_BUDGET: "0.50"
+          YTA_SFX: "1"
+          YTA_VOICE_STYLE: motivational
+          REMOTION_DISABLE_TELEMETRY: "1"
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          DO_NOT_TRACK: "1"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: python -m pipeline.ci
+      - name: Далилдер (remotion_shots.json, ffprobe, QA)
+        if: always()
+        run: |
+          d=work/Projects/${{ inputs.video_id }}
+          echo "== remotion_shots.json =="; python - "$d" <<'PY' || true
+          import json, sys, pathlib
+          p = pathlib.Path(sys.argv[1]) / "ai_assets" / "remotion_shots.json"
+          if not p.exists():
+              print("жок"); raise SystemExit
+          r = json.loads(p.read_text())
+          rows = r.get("shots") if isinstance(r, dict) else r
+          for x in rows or []:
+              print({k: x.get(k) for k in ("shot", "start", "seconds", "camera", "atmo", "layered", "depth_model", "ok", "render_seconds")})
+          PY
+          f="$d/render/final.mp4"; echo "== $f"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,duration -of compact "$f" || true
+          tail -60 "$d/logs/qa.txt" 2>/dev/null || ls "$d" | head -40
+      - name: Финалдык MP4 → Video_006 папкасына (Projects/<ID>/ai_assets/, TEST)
+        if: ${{ success() }}
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from pipeline.drive import DriveClient
+          vid = os.environ["VIDEO_ID"]
+          f = Path("work/Projects") / vid / "render" / "final.mp4"
+          d = DriveClient.from_env()
+          parent = d.ensure_path("YouTube_Auto_TEST", "Projects", vid, "ai_assets")
+          fid = d.put_file(f, parent, name=f"{vid}_cf_remotion.mp4")
+          print(f"✓ {vid}/ai_assets/{vid}_cf_remotion.mp4 ({f.stat().st_size/1e6:.1f} MB) id={fid}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video006-cf-remotion
+          path: |
+            work/Projects/${{ inputs.video_id }}/ai_assets/*.json
+            work/Projects/${{ inputs.video_id }}/ai_assets/*.log
+            work/Projects/${{ inputs.video_id }}/*.json
+          retention-days: 14

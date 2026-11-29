@@ -1,0 +1,50 @@
+name: "🔎 Cloudflare + Remotion тестин текшерүү (окуу гана)"
+
+# Мурунку run'дун artifact'ын (cf-remotion-30s) жүктөп, ffprobe/ffmpeg менен көз карандысыз текшерет.
+# Эч нерсе жаратпайт, Drive'га жазбайт, секрет колдонбойт, production'го тийбейт.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Текшериле турган run ID («🎞☁️ Cloudflare + Remotion 30 сек тест»)"
+        default: "46158295145"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cf-remotion-30s
+          path: art
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq && ffmpeg -version | head -1
+      - name: Файлдар
+        run: ls -la art; sha256sum art/*.jpg art/*.mp4 art/*.wav 2>/dev/null
+      - name: Cloudflare сүрөттөрү (баштапкы 1:1 жана 16:9)
+        run: |
+          for f in art/shot*_raw_*.jpg art/shot*_1080_*.jpg; do
+            echo "$f: $(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$f")"
+          done
+          jq '{theme, token_ok, cost, images: [.images[] | {shot, attempt, raw, frame, seconds, crop_y, quality: .quality.ok}]}' art/report.json
+      - name: Remotion файлы (remotion_raw.mp4)
+        run: |
+          ffprobe -v error -show_entries format=duration,size:format_tags=encoder,comment -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,duration,nb_frames,pix_fmt,sample_rate -of json art/remotion_raw.mp4
+      - name: Акыркы MP4 (FFmpeg finish)
+        run: |
+          F=art/night_ferry_30s.mp4
+          ffprobe -v error -show_entries format=duration,size,bit_rate:format_tags=encoder,comment -show_entries stream=codec_type,codec_name,profile,width,height,display_aspect_ratio,sample_aspect_ratio,r_frame_rate,avg_frame_rate,duration,nb_frames,pix_fmt,color_space,sample_rate,channels:stream_tags=encoder -of json $F
+          echo "Саналган видео кадрлар: $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 $F)"
+          echo "Үн пакеттеринин узактыгы (сек): $(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 $F)"
+          echo "Видео узактыгы (сек): $(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 $F)"
+          echo "Толук декоддоо (бош = ката жок):"; ffmpeg -v error -i $F -f null - 2>&1 | head -5
+          echo "Үндүн деңгээли:"; ffmpeg -hide_banner -i $F -vn -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+          echo "Акыркы кадр убактысы:"; ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 $F | sort -n | tail -1

@@ -29,17 +29,23 @@ on:
         default: false
         type: boolean
       ai_images:
-        description: "Gemini AI-сүрөттөр (rerun_from=s5_visuals же андан мурун; billing керек)"
+        description: "AI-сүрөттөр (rerun_from=s5_visuals же андан мурун); провайдер — төмөндө"
         required: false
         default: false
         type: boolean
+      ai_provider:
+        description: "AI-сүрөт провайдери: cloudflare = FLUX.1 schnell (акысыз neuron лимити, видео табылбаган кадрга гана, ≤72, күнүнө 9 000 neuron чеги); gemini = billing керек"
+        required: false
+        default: cloudflare
+        type: choice
+        options: [cloudflare, gemini]
       sound_effects:
         description: "Үн эффекттери (Drive → YouTube_Auto/Sound_Effects; лицензиясы текшерилгендер гана; rerun_from=s7_music же андан мурун)"
         required: false
         default: false
         type: boolean
       ai_image_max:
-        description: "Бир видеого AI-сүрөттүн эң көп саны"
+        description: "Бир видеого AI-сүрөттүн эң көп саны (cloudflare: 72'ден ашпайт)"
         required: false
         default: "12"
         type: string
@@ -119,6 +125,9 @@ jobs:
           YTA_SFX: ${{ inputs.sound_effects && '1' || '' }}
           YTA_AI_IMAGE_MAX: ${{ inputs.ai_image_max }}
           YTA_AI_IMAGE_BUDGET: ${{ inputs.ai_image_budget }}
+          YTA_AI_IMAGE_PROVIDER: ${{ inputs.ai_provider }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           HYPERFRAMES_NO_TELEMETRY: "1"
           DO_NOT_TRACK: "1"
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}

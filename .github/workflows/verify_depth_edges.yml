@@ -1,0 +1,77 @@
+name: "🔎 Тереңдик тестин 1080p'де текшерүү (окуу гана)"
+
+# run'дун artifact'ынан (depth-cine-30s) акыркы MP4'ту алып, ар сахнанын эң көп жылган кадрынан (акыркы)
+# толук чечилиштеги кесиндилерди (катмар чектери) чыгарат жана Drive TEST папкасына жүктөйт. Эч нерсе жаратпайт.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "«🎥 Remotion тереңдик-параллакс тести» run ID"
+        required: true
+        type: string
+      drive_folder:
+        description: "Drive'дагы ошол тесттин папкасы (мис. 20261128_171518)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: depth-cine-30s
+          path: art
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q google-api-python-client google-auth
+      - name: 1080p кесиндилер (ар сахнанын акыркы кадры)
+        run: |
+          set -e
+          F=art/depth_cine_30s.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height,duration,nb_frames -of compact $F
+          python3 - <<'PY'
+          import json, subprocess
+          from pipeline.cine_test import shot_frames
+          fr = shot_frames(9); start = 0; frames = []
+          for i, f in enumerate(fr):
+              frames.append(start + f - 17); start += f - 15
+          rep = json.load(open("art/report.json"))
+          for i, n in enumerate(frames):
+              fx, fy = rep["shots"][i]["focus"]
+              x = int(min(max(fx * 1920 - 480, 0), 960)); y = int(min(max(fy * 1080 - 270, 0), 540))
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "art/depth_cine_30s.mp4", "-vf",
+                              f"select='eq(n\\,{n})',crop=960:540:{x}:{y}", "-frames:v", "1", f"edge_s{i+1}.jpg"], check=True)
+          print("frames", frames)
+          PY
+          ffmpeg -v error -y -i edge_s1.jpg -i edge_s2.jpg -i edge_s3.jpg -i edge_s4.jpg -i edge_s5.jpg -i edge_s6.jpg \
+            -i edge_s7.jpg -i edge_s8.jpg -i edge_s9.jpg -filter_complex \
+            "xstack=inputs=9:layout=0_0|960_0|1920_0|0_540|960_540|1920_540|0_1080|960_1080|1920_1080" edge_crops_1080p.jpg
+          ls -la edge_*.jpg
+      - name: Drive TEST папкасына
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          FOLDER: ${{ inputs.drive_folder }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from pipeline.drive import DriveClient
+          d = DriveClient.from_env()
+          fid = d.find_path("YouTube_Auto_TEST", "Projects", "_depth_cine_test", os.environ["FOLDER"])
+          assert fid, "папка табылган жок"
+          for p in sorted(Path(".").glob("edge_*.jpg")):
+              d.upload_file(p, fid); print("⬆", p.name)
+          PY

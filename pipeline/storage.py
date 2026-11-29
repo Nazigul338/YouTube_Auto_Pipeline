@@ -38,6 +38,8 @@ PROJECT_SUBFOLDERS = ["script", "audio", "subtitles", "clips", "animation", "mus
 
 def heavy(rel: str) -> bool:
     """Drive'дагы Projects/ ичине жүктөлбөй турган оор/кайра түзүлө турган файлдар."""
+    if rel.startswith("ai_assets/"):        # Cloudflare/Remotion далилдери (СЫНАК) — MP4 болсо да Video_NNN папкасына
+        return False
     if rel.startswith("render/"):
         return True
     if rel.startswith(("clips/", "music/")) and not rel.endswith((".json", ".txt")):

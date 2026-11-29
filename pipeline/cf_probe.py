@@ -103,13 +103,18 @@ def wait_measure(cf, before: dict, wait: float, poll: float, log, sleep=time.sle
 
 
 def run(out_dir: Path, log=print, mode: str = "status", images: int = 0, store=None,
-        wait: float = 300.0, poll: float = 20.0, sleep=time.sleep) -> dict:
+        wait: float = 300.0, poll: float = 20.0, sleep=time.sleep, manual_used: float | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     images = max(0, min(cb.TEST_MAX_IMAGES, int(images))) if mode == "test" else 0
     res: dict = {"model": FLUX_MODEL, "mode": mode, "token": None, "model_available": None,
                  "analytics": None, "images": [], "ok": False}
     store = store or cb.LedgerStore()
     budget = cb.Budget(store.load())
+    if manual_used is not None:
+        # колдонуучу Cloudflare dashboard'дан көргөн (же чыныгы жооптордон эсептелген) бүгүнкү колдонуу —
+        # журнал андан аз болсо, коргоо ушул сан менен эсептейт (used = max(журнал, бул сан))
+        budget.set_api(float(manual_used))
+        log(f"✍️ Бүгүнкү колдонуу кол менен коюлду: {float(manual_used):.1f} neuron (журналда {budget.day()['local_neurons']})")
 
     cf = CloudflareAI.from_env(max_images=images)
     if cf is None:
@@ -201,8 +206,9 @@ def _store():
 
 def main() -> int:
     out = Path(os.environ.get("CF_OUT", "cf_test"))
+    mu = os.environ.get("CF_MANUAL_USED", "").strip()
     res = run(out, mode=os.environ.get("CF_MODE", "status"), images=int(os.environ.get("CF_IMAGES", "0") or 0),
-              store=_store(), wait=float(os.environ.get("CF_WAIT", "300")))
+              store=_store(), wait=float(os.environ.get("CF_WAIT", "300")), manual_used=float(mu) if mu else None)
     (out / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     summ = os.environ.get("GITHUB_STEP_SUMMARY")
     if summ and (out / "dashboard.md").exists():

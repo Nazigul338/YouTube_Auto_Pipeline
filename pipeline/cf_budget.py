@@ -28,6 +28,10 @@ SAFETY_RESERVE = 0.10
 WARN_AT = 0.90              # 10% резерв менен 90% = токтоо чеги (9 000); эрте эскертүү 9 000'дин 90%ында (8 100)
 TILE_NEURONS = 0.0000528 / 0.011 * 1000      # 4.8 — 512×512 плитка
 STEP_NEURONS = 0.0001056 / 0.011 * 1000      # 9.6 — бир кадам
+# Чыныгы өлчөм (run #46166068904, 2026-11-28): Cloudflare жообундагы `usage.neurons` = 172.8 ар бир
+# FLUX.1 schnell сүрөтүнө (1024×1024, 4 кадам), ал эми жарыяланган баанын формуласы 57.6 берет → 3×.
+# Бюджет коргоосу ЧЫНЫГЫ чыгымга карай эсептесин (алдын ала баалоо азыраак болбосун).
+CALIBRATION = 3.0
 LEDGER_NAME = "cloudflare_ai_usage.json"
 DASHBOARD_NAME = "cloudflare_ai_dashboard.md"
 TEST_MAX_IMAGES = 5                          # биринчи тестте 5 сүрөттөн ашпайт
@@ -39,7 +43,7 @@ class BudgetExceeded(RuntimeError):
 
 def estimate_neurons(width: int = 1024, height: int = 1024, steps: int = 4) -> float:
     tiles = math.ceil(width / 512) * math.ceil(height / 512)
-    return round(tiles * TILE_NEURONS + steps * STEP_NEURONS, 2)
+    return round((tiles * TILE_NEURONS + steps * STEP_NEURONS) * CALIBRATION, 2)
 
 
 def utc_day(now: datetime | None = None) -> str:

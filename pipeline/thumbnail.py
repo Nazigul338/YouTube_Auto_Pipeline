@@ -54,7 +54,7 @@ def clean_source(shots: list[dict], t: float, work: Path, stock=None) -> tuple[P
     Себеби (2026-11-20): даяр видеодон алынган кадрда субтитр жана текст-карточка калып калган.
     """
     sh = shot_at(shots, t)
-    if not sh or not sh.get("url") or sh.get("source") == "gemini":
+    if not sh or not sh.get("url") or sh.get("source") in ("gemini", "cloudflare"):
         return None
     from .stock import Asset, Stock
 
@@ -382,7 +382,7 @@ def auto_thumbnails(ctx, title: str = "") -> dict:
     # бетсиз кино-стиль: обложкада да каарман (силуэт/артынан/колдор) — бөтөн адамдын бети эмес
     face_first = lambda s: (0 if s.get("hero") in ("silhouette", "back", "hands") and
                             s.get("continuity") in (None, "ok") else 1)
-    cands = sorted([s for s in shots if s.get("source") != "gemini" and s.get("kind") == "video"],
+    cands = sorted([s for s in shots if s.get("source") not in ("gemini", "cloudflare") and s.get("kind") == "video"],
                    key=lambda s: (face_first(s), -(s.get("ai_score") or 0)))[:24]
     cands.sort(key=lambda s: s["start"])
     text_at = lambda s: " ".join(w["w"] for w in words if w["e"] > s["start"] and w["s"] < s["end"])[:120]

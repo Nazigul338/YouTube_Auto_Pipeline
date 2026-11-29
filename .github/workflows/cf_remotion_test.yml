@@ -1,0 +1,67 @@
+name: "🎞☁️ Cloudflare + Remotion 30 сек тест (TEST гана)"
+
+# FLUX.1 schnell (Cloudflare, акысыз neuron лимити) → 16:9 кесүү + сапат текшерүү → Remotion (камера кыймылы,
+# zoom, жумшак өтүүлөр) → FFmpeg MP4 (так 30 сек, видео = үн). Drive: YouTube_Auto_TEST/Projects/_cf_remotion_test/.
+# Production'дун «🎬 Видео жасоо» workflow'уна ТИЙБЕЙТ. Күнүмдүк 9 000 neuron чеги партиядан мурун текшерилет.
+on:
+  workflow_dispatch:
+    inputs:
+      images:
+        description: "Сүрөт саны (3–4)"
+        default: "4"
+        type: choice
+        options: ["3", "4"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ai-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/remotion/package-lock.json
+      - name: FFmpeg жана шрифттер
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Python көз карандылыктары
+        run: pip install -q -r requirements.txt
+      - name: Remotion (бекитилген версиялар) + браузер
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+          npx remotion compositions src/index.ts
+      - name: 30 сек тест видео
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          REMOTION_DISABLE_TELEMETRY: "1"
+          CF_IMAGES: ${{ inputs.images }}
+          CF_OUT: cf_remotion_out
+        run: python -m pipeline.cf_remotion_test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf-remotion-30s
+          path: cf_remotion_out/
+          retention-days: 14

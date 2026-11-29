@@ -1,0 +1,42 @@
+name: 🔎 Gemini квота отчету (логдорду окуу гана)
+
+# Окуу гана: мурунку run'дардын логдорунан Gemini суроолорунун санын (📊) жана 429 саптарын (quotaId, лимит)
+# чыпкалап чыгарат. Gemini'ге, Drive'га суроо ЖОК; production'го тийбейт. Ачкычтар логго түшпөйт (pipeline
+# өзү жашырат; кошумча ушул жерде да `AIza...` үлгүсү маскаланат).
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: "Run ID'лер (боштук менен)"
+        required: true
+        default: "46125420574 46131015885 46137167431 45995554580 45987020953 45968547724"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Логдордон Gemini саптары
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          for r in $RUN_IDS; do
+            echo "################ run $r"
+            gh api "repos/$REPO/actions/runs/$r" --jq '"\(.name) | \(.created_at) | \(.conclusion)"'
+            for j in $(gh api "repos/$REPO/actions/runs/$r/jobs" --jq '.jobs[].id'); do
+              curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/jobs/$j/logs" -o log.txt || { echo "лог жок"; continue; }
+              sed -E 's/AIza[0-9A-Za-z_-]{20,}/***/g; s/projects\/[0-9]{6,}/projects\/***/g' log.txt > l.txt
+              echo "--- этаптар жана 📊 Gemini эсеби:"
+              grep -E "▶|📊 Gemini" l.txt | cut -c1-400 | head -60
+              echo "--- 429 / квота саптары (уникалдуу, саны менен):"
+              grep -E "429|КҮНҮМДҮК|мүнөттүк лимит|RESOURCE_EXHAUSTED|quotaId|QuotaExhausted|PerDay|PerMinute" l.txt \
+                | sed -E 's/^[0-9T:.Z-]+ //' | cut -c1-600 | sort | uniq -c | sort -rn | head -40
+            done
+          done

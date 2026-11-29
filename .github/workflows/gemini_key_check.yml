@@ -1,0 +1,136 @@
+name: 🔑 Gemini ачкычтарын текшерүү (окуу гана)
+
+# Окуу гана диагностика (production'го тийбейт). Ачкычтын МААНИСИ чыгарылбайт.
+# Ар ачкыч: бар/жок, кайтарылгыс из (sha256[:8]), models.get + countTokens дайындалган моделде (бекер, генерация жок).
+# Долбоор боюнча айырма: ар ачкыч Files API'ге 1 байттык белги файлын жүктөйт (бекер), анан ар ачкыч файлдар
+# тизмесин окуйт — бир долбоордогу ачкычтар бири-биринин файлын көрөт. Белги файлдары ошол эле run'да өчүрүлөт.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ачкычтар → долбоорлор
+        env:
+          K_MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          K_MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          K_POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          K_POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+          K_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, time, urllib.request, urllib.error
+          B = "https://generativelanguage.googleapis.com"
+          MODEL = {"MOTIVATION_FRAME_API_KEY": "gemini-3.8-flash", "MOTIVATION_TTS_API_KEY": "gemini-3.8-flash-tts",
+                   "POULTRY_GEMINI_API_KEY": "gemini-3.8-flash", "POULTRY_TTS_API_KEY": "gemini-3.8-flash-tts",
+                   "GOOGLE_API_KEY": "gemini-3.8-flash"}
+          fp = lambda v: hashlib.sha256(v.encode()).hexdigest()[:8]
+          vals = {n[2:]: os.environ.get(n, "").strip() for n in os.environ if n.startswith("K_")}
+          secrets = [v for v in vals.values() if v]
+          def clean(t):
+              t = re.sub(r"AIza[0-9A-Za-z_-]{20,}", "***", t)
+              t = re.sub(r"projects/\d+", "projects/***", t)
+              for v in secrets: t = t.replace(v, "***")
+              return t[:300]
+          def call(method, url, key, data=None, headers=None, raw=False):
+              h = {"x-goog-api-key": key, **(headers or {})}
+              r = urllib.request.Request(url, data=data, method=method, headers=h)
+              try:
+                  with urllib.request.urlopen(r, timeout=60) as x:
+                      body = x.read()
+                      return x.status, (x.headers if raw else None), body
+              except urllib.error.HTTPError as e:
+                  return e.code, None, e.read() or b""
+              except Exception as e:
+                  return None, None, type(e).__name__.encode()
+          rep, uploaded = {}, {}
+          for name, key in sorted(vals.items()):
+              row = {"set": bool(key)}
+              rep[name] = row
+              if not key:
+                  continue
+              row["fingerprint"] = fp(key)
+              m = MODEL[name]
+              c, _, b = call("GET", f"{B}/v1beta/models/{m}", key)
+              row[f"models.get {m}"] = c if c == 200 else f"{c} {clean(b.decode('utf-8','replace'))}"
+              if "tts" not in m:
+                  c, _, b = call("POST", f"{B}/v1beta/models/{m}:countTokens", key,
+                                 json.dumps({"contents": [{"parts": [{"text": "проверка"}]}]}).encode(),
+                                 {"Content-Type": "application/json"})
+                  row["countTokens"] = c if c == 200 else f"{c} {clean(b.decode('utf-8','replace'))}"
+              # белги файлы (Files API, бекер)
+              label = f"yta-keycheck-{name}-{int(time.time())}"
+              c, h, b = call("POST", f"{B}/upload/v1beta/files", key, json.dumps({"file": {"display_name": label}}).encode(),
+                             {"X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
+                              "X-Goog-Upload-Header-Content-Length": "1", "X-Goog-Upload-Header-Content-Type": "text/plain",
+                              "Content-Type": "application/json"}, raw=True)
+              url = h.get("x-goog-upload-url") if h else None
+              if not url:
+                  row["marker_upload"] = f"{c} {clean(b.decode('utf-8','replace'))}"; continue
+              c, _, b = call("POST", url, key, b"x", {"X-Goog-Upload-Command": "upload, finalize",
+                                                    "X-Goog-Upload-Offset": "0", "Content-Length": "1"})
+              try:
+                  fname = json.loads(b)["file"]["name"]
+                  uploaded[name] = (fname, label); row["marker_upload"] = "ok"
+              except Exception:
+                  row["marker_upload"] = f"{c} {clean(b.decode('utf-8','replace'))}"
+          # ар ачкыч кайсы белгилерди көрөт
+          sees = {}
+          for name, key in vals.items():
+              if not key: continue
+              c, _, b = call("GET", f"{B}/v1beta/files?pageSize=100", key)
+              names = {f.get("displayName", "") for f in (json.loads(b).get("files", []) if c == 200 else [])}
+              sees[name] = sorted(o for o, (_, lab) in uploaded.items() if lab in names)
+              rep[name]["files_list"] = c
+          groups = {}
+          for name, seen in sees.items():
+              groups.setdefault(tuple(seen), []).append(name)
+          # тазалоо: ар белгини өз ачкычы менен өчүрүү
+          for name, (fname, _) in uploaded.items():
+              c, _, _ = call("DELETE", f"{B}/v1beta/{fname}", vals[name])
+              rep[name]["marker_deleted"] = c == 200
+          keys = [n for n in vals if vals[n]]
+          same_key = {f"{a}=={b}": vals[a] == vals[b] for i, a in enumerate(keys) for b in keys[i+1:] if vals[a] == vals[b]}
+          out = {"keys": rep, "identical_key_values": same_key or "жок",
+                 "project_groups (бир топ = бир долбоор)": [sorted(g) for g in groups.values()]}
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Код жолу — ар ролго кайсы ачкыч (countTokens, бекер)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+        run: |
+          pip install -q -r requirements.txt
+          python3 - <<'PY'
+          import hashlib, os
+          from types import SimpleNamespace
+          from pipeline import gemini
+          from poultry_ig_agent import llm
+          fp = lambda v: hashlib.sha256(v.encode()).hexdigest()[:8]
+          cfg = SimpleNamespace(text_models=["gemini-3.8-flash"], tts_models=["gemini-3.8-flash-tts"], embed_model="gemini-embedding-001")
+          g = gemini.from_config(cfg, log=print)
+          for purpose in ("frame_check", "visual_beats", "tts", "script_draft"):
+              role = g.role(purpose)
+              cl = g.client_for(purpose)
+              try:
+                  n = cl.models.count_tokens(model="gemini-3.8-flash", contents="проверка").total_tokens
+                  ok = f"countTokens ok ({n})"
+              except Exception as e:
+                  ok = f"ката {type(e).__name__}"
+              print(f"Motivation {purpose:13s} → ролу {role:5s} → {ok}")
+          print("Poultry gemini (текст/Veo/транскрипция) ачкыч изи:", fp(llm.api_key()))
+          print("Poultry TTS ачкыч изи:", fp(llm.tts_api_key()))
+          PY

@@ -1,0 +1,31 @@
+name: "🔎 Gemini TTS квота диагностикасы (1 кыска суроо)"
+
+# Секреттердин маанилери чыгарылбайт (бар/жок, бирдейби, кайтарылгыс из гана). TTS'ке БИР кыска суроо
+# (күнүмдүк квотадан 1 суроо). Production'го, моделдерге жана billing'ге тийбейт.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: make-video          # видео жасоо менен бир убакта TTS квотасын талашпасын
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: TTS диагностикасы
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+        run: python -m pipeline.tts_probe

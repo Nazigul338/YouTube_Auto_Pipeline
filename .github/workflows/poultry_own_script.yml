@@ -25,6 +25,7 @@ jobs:
       - name: Текст → пост → диктор үнү
         env:
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
         shell: bash
         run: |
           set -euo pipefail

@@ -13,6 +13,14 @@
   - Ачкыч GitHub Secrets'теги GOOGLE_API_KEY гана; логго жазылбайт.
 
 Режим: `YTA_AI_IMAGES=1` + cinematic СЫНАК режими (YouTube_Auto_TEST). Production'да өчүк.
+
+Провайдер (2026-11-28, колдонуучунун чечими): `YTA_AI_IMAGE_PROVIDER=cloudflare` → Cloudflare Workers AI
+FLUX.1 [schnell] (акысыз neuron лимитинин ичинде):
+  - Pixabay/Pexels'тен туура видео ТАБЫЛБАГАН кадрларга гана (AI баасы ≤2 — бардык алмаштыруу айлампаларынан кийин);
+  - бир видеого ≤72 сүрөт (чек, максат эмес) — керектүүсү гана жаратылат;
+  - ар сүрөттөн МУРУН күнүмдүк журнал текшерилет: 9 000 neuron'го (10 000 − 10% резерв) жетпей токтойт;
+  - акы төлөнүүчү модель/режим колдонулбайт (Lucid Origin/Phoenix — колдонуучунун уруксаты менен гана);
+  - колдор/манжалар жакын планда, документтер, жазуу көп сахналар суралбайт; 1:1 сүрөт 16:9'га «акылдуу» кесилет.
 """
 
 from __future__ import annotations
@@ -39,6 +47,25 @@ PRICE_USD = {
 }
 UNKNOWN_PRICE = 0.134
 DEFAULT_MODELS = ("gemini-2.5-flash-image",)
+CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+CF_MAX = 72                 # бир 8 мүн видеого эң көп (колдонуучу 2026-11-28) — максат эмес
+CF_STEPS = 4
+CF_LICENSE = "AI-generated — FLUX.1 [schnell] (Apache-2.0) via Cloudflare Workers AI"
+CF_LICENSE_URL = "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+AI_SOURCES = ("gemini", "cloudflare")
+
+
+def is_ai(source) -> bool:
+    """Кадр AI менен жаратылганбы (Gemini же Cloudflare)."""
+    return source in AI_SOURCES
+
+
+def provider() -> str:
+    return "cloudflare" if os.environ.get("YTA_AI_IMAGE_PROVIDER", "").strip().lower() == "cloudflare" else "gemini"
+
+
+def source_of(model: str) -> str:
+    return "cloudflare" if model.startswith("@cf/") else "gemini"
 DEFAULT_MAX = 12
 DEFAULT_BUDGET = 0.50
 
@@ -62,6 +89,9 @@ PROMPT_RULES = (
     "NO text, letters, numbers, captions, logos, watermarks, brands; NO celebrities, NO real or identifiable "
     "people, NO famous places that could mislead; anonymous people only from behind, in silhouette or far away; "
     "no violence, no gore, nothing sexual, nothing shocking (YouTube advertiser-friendly). "
+    "Prefer realistic cinematic documentary photography. AVOID close-ups of hands or fingers, documents, papers, "
+    "books, screens, signs or anything with readable writing (image models render them badly). Keep the main "
+    "subject in the vertical middle of the frame with some space above and below (the image may be cropped). "
     "Each prompt 25-45 words, ends with the given visual style. Return JSON array of objects "
     '{"i": <item number>, "prompt": "..."} only.'
 )
@@ -79,10 +109,14 @@ def enabled(store=None) -> bool:
 
 
 def price(model: str) -> float:
+    if model == CF_MODEL:
+        return 0.0              # акысыз neuron лимитинин ичинде гана (cf_budget чектейт)
     return PRICE_USD.get(model, UNKNOWN_PRICE)
 
 
 def models() -> list[str]:
+    if provider() == "cloudflare":
+        return [CF_MODEL]       # акы төлөнүүчү Leonardo моделдери бул жерден эч качан тандалбайт
     env = os.environ.get("YTA_AI_IMAGE_MODELS", "").strip()
     return [m.strip() for m in env.split(",") if m.strip()] if env else list(DEFAULT_MODELS)
 
@@ -98,6 +132,7 @@ class Budget:
     failed: int = 0
     stopped: str = ""
     items: list = field(default_factory=list)
+    cf: Any = None              # CloudflareGen (provider=cloudflare)
 
     @classmethod
     def from_env(cls) -> "Budget":
@@ -106,6 +141,8 @@ class Budget:
                 return cast(os.environ.get(name, "") or default)
             except ValueError:
                 return default
+        if provider() == "cloudflare":
+            return cls(max_images=min(CF_MAX, num("YTA_AI_IMAGE_MAX", CF_MAX, int)), max_usd=0.0)
         return cls(max_images=num("YTA_AI_IMAGE_MAX", DEFAULT_MAX, int),
                    max_usd=num("YTA_AI_IMAGE_BUDGET", DEFAULT_BUDGET, float))
 
@@ -121,9 +158,12 @@ class Budget:
         self.spent = round(self.spent + price(model), 4)
 
     def report(self) -> dict:
-        return {"generated": self.generated, "cached": self.cached, "failed": self.failed,
-                "cost_usd": round(self.spent, 4), "max_images": self.max_images, "budget_usd": self.max_usd,
-                "stopped": self.stopped, "items": self.items}
+        out = {"generated": self.generated, "cached": self.cached, "failed": self.failed,
+               "cost_usd": round(self.spent, 4), "max_images": self.max_images, "budget_usd": self.max_usd,
+               "stopped": self.stopped, "items": self.items}
+        if self.cf is not None:
+            out["cloudflare"] = self.cf.report()
+        return out
 
 
 # ---------------------------------------------------------------- стиль жана кадр тандоо
@@ -142,15 +182,16 @@ def pick_style(video_id: str, registry: dict) -> str:
     return STYLES[start]
 
 
-def select_slots(shots: list[dict], scores: dict[int, int], limit: int, low: int = 2) -> list[int]:
+def select_slots(shots: list[dict], scores: dict[int, int], limit: int, low: int = 2,
+                 only_missing: bool = False) -> list[int]:
     """AI-сүрөт коюла турган кадрлар: (1) сток мааниге туура келбеген (баа ≤ low) — эң начары биринчи;
-    (2) калган орунга — баасы 3 болгон сахнанын биринчи кадрлары. Кошуна эки кадр AI болбойт,
-    бир сахнада ≤2."""
+    (2) калган орунга — баасы 3 болгон сахнанын биринчи кадрлары (only_missing=True болсо — ЖОК: Cloudflare
+    сүрөтү туура видео табылбаган кадрга гана). Кошуна эки кадр AI болбойт, бир сахнада ≤2."""
     if limit <= 0:
         return []
     first = {sh["i"] for k, sh in enumerate(shots) if k == 0 or shots[k - 1]["scene"] != sh["scene"]}
     bad = sorted((i for i, s in scores.items() if s <= low), key=lambda i: (scores[i], i))
-    mid = sorted(i for i, s in scores.items() if s == low + 1 and i in first)
+    mid = [] if only_missing else sorted(i for i, s in scores.items() if s == low + 1 and i in first)
     scene_of = {sh["i"]: sh["scene"] for sh in shots}
     chosen: list[int] = []
     per_scene: dict = {}
@@ -252,10 +293,72 @@ def generate_bytes(client, model: str, prompt: str) -> bytes:
     raise ValueError("сүрөт келген жок (коопсуздук чыпкасы же бош жооп)")
 
 
+def _gray(raw: Path, n: int = 256):
+    import numpy as np
+
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(raw), "-vf", f"scale={n}:{n},format=gray",
+                        "-frames:v", "1", "-f", "rawvideo", "-"], capture_output=True, timeout=60)
+    if r.returncode != 0 or len(r.stdout) != n * n:
+        return None
+    return np.frombuffer(r.stdout, dtype=np.uint8).reshape(n, n).astype(float)
+
+
+def crop_y(raw: Path, width: int, height: int) -> int:
+    """16:9 кесүүнүн жогорку чеги (оригинал пикселде). FLUX 1:1 берет → бийиктиктин 44%ы кесилет.
+    (1) моделдин өзү тарткан кара «кино» тилкелерин (run #46146415239, №2) алып салат;
+    (2) калган бөлүктөн майда деталдар (градиент энергиясы) эң көп болгон 16:9 терезени тандайт, борборго
+    жакынын артык көрөт — маанилүү деталь жоголбосун. Ката болсо — борбор."""
+    import numpy as np
+
+    win = round(width * 9 / 16)
+    center = max(0, (height - win) // 2)
+    if height <= win:
+        return 0
+    g = _gray(raw)
+    if g is None:
+        return center
+    n = g.shape[0]
+    rows_dark = (g.mean(axis=1) < 14) & (g.std(axis=1) < 8)
+    top = 0
+    while top < n and rows_dark[top]:
+        top += 1
+    bot = n
+    while bot > top and rows_dark[bot - 1]:
+        bot -= 1
+    w = round(n * win / height)
+    lo, hi = top, bot - w
+    if hi < lo:                                  # мазмун терезеден кичине — мазмундун борбору
+        return int(np.clip(((top + bot) / 2 - w / 2) * height / n, 0, height - win))
+    energy = np.abs(np.diff(g, axis=0)).sum(axis=1)
+    energy = np.append(energy, energy[-1])
+    cs = np.concatenate([[0.0], np.cumsum(energy)])
+    mid = min(max((top + bot) / 2 - w / 2, lo), hi)       # мазмундун борбору
+    if cs[-1] < 1e-6:                                     # деталь жок — борбор
+        return int(round(mid * height / n))
+    best, best_y = -1.0, lo
+    span = max(1.0, (hi - lo) / 2)
+    for y in range(lo, hi + 1):
+        d = abs(y - mid) / span
+        e = (cs[y + w] - cs[y]) / cs[-1] * (1.0 - 0.35 * d) - 1e-9 * d     # борборго жакыны артык
+        if e > best:
+            best, best_y = e, y
+    return int(round(best_y * height / n))
+
+
 def to_frame(raw: Path, out: Path) -> Path:
-    """1920×1080 JPEG (кесилип толтурулат — кара тилке жок)."""
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-vf",
-                        "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1",
+    """1920×1080 JPEG (кесилип толтурулат — кара тилке жок). 16:9'дан бийик сүрөт «акылдуу» кесилет."""
+    vf = "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1"
+    try:
+        from . import media
+
+        st = next(x for x in media.probe(raw)["streams"] if x.get("codec_type") == "video")
+        w, h = int(st["width"]), int(st["height"])
+        if h * 16 > w * 9 + 16:
+            y = crop_y(raw, w, h)
+            vf = f"crop={w}:{round(w * 9 / 16)}:0:{y},scale=1920:1080:flags=lanczos,setsar=1"
+    except Exception:
+        pass
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-vf", vf,
                         "-frames:v", "1", "-q:v", "2", str(out)], capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not out.exists():
         raise ValueError(f"сүрөт ачылган жок: {r.stderr[-200:]}")
@@ -265,10 +368,92 @@ def to_frame(raw: Path, out: Path) -> Path:
 def make_asset(key: str, model: str, prompt: str):
     from .stock import Asset
 
-    return Asset(source="gemini", kind="image", id=f"gemini:{key}", url="", width=1920, height=1080,
-                 duration=0.0, page_url="", author=f"AI-generated ({model})", license=LICENSE,
-                 license_url=LICENSE_URL, tags=prompt[:300], query=prompt[:200],
+    src = source_of(model)
+    lic, url = (CF_LICENSE, CF_LICENSE_URL) if src == "cloudflare" else (LICENSE, LICENSE_URL)
+    return Asset(source=src, kind="image", id=f"{src}:{key}", url="", width=1920, height=1080,
+                 duration=0.0, page_url="", author=f"AI-generated ({model})", license=lic,
+                 license_url=url, tags=prompt[:300], query=prompt[:200],
                  extra={"model": model, "prompt": prompt})
+
+
+class CloudflareGen:
+    """FLUX.1 [schnell] генератору + күнүмдүк акысыз neuron журналы (`cf_budget`, Drive Logs/ — бардык
+    Cloudflare колдонуулары үчүн бирдей). Ар сүрөттөн МУРУН чек текшерилет (9 000 = 10 000 − 10% резерв)."""
+
+    def __init__(self, client, ledger, log: Callable[[str], None] = print):
+        from . import cf_budget as cb
+
+        self.client, self.ledger, self.log = client, ledger, log
+        self.budget = cb.Budget(ledger.load())
+        self.est = cb.estimate_neurons(1024, 1024, CF_STEPS)
+        self.made = 0
+        self.spec = None
+
+    @classmethod
+    def from_env(cls, store, tmp: Path, log: Callable[[str], None] = print) -> "CloudflareGen | None":
+        from . import cf_budget as cb
+        from .cloudflare_ai import CloudflareAI
+
+        client = CloudflareAI.from_env(max_images=CF_MAX)
+        if client is None:
+            return None
+        drive = getattr(store, "drive", None)
+        return cls(client, cb.LedgerStore(drive, "YouTube_Auto", Path(tmp) / cb.LEDGER_NAME), log)
+
+    def capacity(self) -> int:
+        """Бүгүн чекке жетпей дагы канча сүрөт болот (журнал боюнча)."""
+        from . import cf_budget as cb
+
+        hard = cb.DAILY_LIMIT * (1 - cb.SAFETY_RESERVE)
+        return max(0, int((hard - self.budget.used()) // self.est))
+
+    def generate(self, prompt: str) -> bytes:
+        from . import cf_images as ci
+
+        if self.spec is None:
+            self.spec = ci.input_spec(ci.model_schema(self.client, CF_MODEL))
+        img, _ = ci.generate(self.client, CF_MODEL, prompt, steps=CF_STEPS, spec=self.spec,
+                             budget=self.budget, est=self.est)       # BudgetExceeded → суроо жиберилбейт
+        self.made += 1
+        return img
+
+    def save(self) -> None:
+        try:
+            self.ledger.save(self.budget.to_json())
+        except Exception as e:
+            self.log(f"   ⚠️ Cloudflare журналы сакталган жок ({type(e).__name__})")
+
+    def report(self) -> dict:
+        from . import cf_budget as cb
+
+        return {"model": CF_MODEL, "images": self.made, "neurons_per_image_estimate": self.est,
+                "neurons_this_video_estimate": round(self.made * self.est, 1),
+                "day_used_estimate": round(self.budget.used(), 1),
+                "day_hard_limit": cb.DAILY_LIMIT * (1 - cb.SAFETY_RESERVE),
+                "source": "баалоо (жарыяланган баа; токенде Analytics: Read жок — колдонуучунун чечими)"}
+
+
+def call_cloudflare(model: str, prompt: str, budget: Budget, log: Callable[[str], None] = print) -> bytes | None:
+    """Бир FLUX суроосу, кайра аракетсиз. Чек/квота → бардык AI-сүрөт токтойт (сток калат)."""
+    from .cf_budget import BudgetExceeded
+    from .cloudflare_ai import CloudflareError, QuotaError
+
+    cf = budget.cf
+    if cf is None:
+        budget.stopped = "Cloudflare ачкычтары жок (CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID)"
+        return None
+    try:
+        return cf.generate(prompt)
+    except BudgetExceeded as e:
+        budget.stopped = f"Cloudflare күнүмдүк коопсуз чеги: {e}"
+    except QuotaError as e:
+        budget.stopped = f"Cloudflare акысыз лимит: {e} — акы төлөнүүчү режимге өтүлбөйт"
+    except CloudflareError as e:
+        budget.failed += 1
+        log(f"   ⚠️ FLUX сүрөтү жаратылган жок: {e}")
+        if budget.failed >= 3:
+            budget.stopped = "Cloudflare: катар 3 ката"
+    return None
 
 
 def call_image(gemini, model: str, prompt: str, budget: Budget,
@@ -276,6 +461,8 @@ def call_image(gemini, model: str, prompt: str, budget: Budget,
     """Бир сүрөт суроосу, ката боюнча чечим (узак күтүү ЖОК — сүрөт милдеттүү эмес, сток бар):
     429 + күнүмдүк/«limit: 0»/billing → бардык AI-сүрөт токтойт; 429 мүнөттүк → ≤60 сек күтүп 1 жолу кайра;
     5xx/тармак → 2 жолу кайра; 400 (коопсуздук чыпкасы ж.б.) → ушул кадр гана өткөрүлөт."""
+    if model.startswith("@cf/"):
+        return call_cloudflare(model, prompt, budget, log)
     from .gemini import _code, quota_info
 
     sleep = getattr(gemini, "sleep", time.sleep)
@@ -315,7 +502,7 @@ def produce(gemini, cache: Cache, budget: Budget, video_id: str, prompt: str, de
     """Бир кадр үчүн AI-сүрөт: кэштен же жаңы. (Asset, jpg) же None (бюджет/ката → сток калат)."""
     for model in models():
         key = cache_key(model, prompt)
-        out = dest_dir / f"gemini_{key}.jpg"
+        out = dest_dir / f"{source_of(model)}_{key}.jpg"
         if cache.get(key, video_id, out):
             budget.cached += 1
             budget.items.append({"key": key, "model": model, "usd": 0.0, "cached": True})
@@ -323,12 +510,12 @@ def produce(gemini, cache: Cache, budget: Budget, video_id: str, prompt: str, de
         if cache.owner(key) not in (None, video_id):        # башка видеонуку — кайталабайбыз
             prompt = prompt + ", alternative composition"
             key = cache_key(model, prompt)
-            out = dest_dir / f"gemini_{key}.jpg"
+            out = dest_dir / f"{source_of(model)}_{key}.jpg"
         if not budget.can(model):
             if not budget.stopped and budget.spent + price(model) > budget.max_usd:
                 budget.stopped = f"бюджет чеги ${budget.max_usd:.2f}"
             return None
-        raw = dest_dir / f"gemini_{key}.raw"
+        raw = dest_dir / f"{source_of(model)}_{key}.raw"
         data = call_image(gemini, model, prompt, budget, log)
         if data is None:
             if budget.stopped:

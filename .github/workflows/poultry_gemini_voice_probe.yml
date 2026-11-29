@@ -20,6 +20,7 @@ jobs:
       - name: Үн чыгаруу
         env:
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
         run: |
           if [ -z "$POULTRY_GEMINI_API_KEY" ]; then echo "::error::POULTRY_GEMINI_API_KEY secret коюлган эмес"; exit 1; fi
           python -m poultry_ig_agent.tools.gemini_voice_probe --text-file poultry_ig_agent/voice_probe/text_ky.txt \

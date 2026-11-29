@@ -15,6 +15,20 @@ class LLMError(RuntimeError):
     pass
 
 
+# Квота ар долбоорго өзүнчө (2026-11-29): «gemini» = POULTRY_GEMINI_API_KEY (текст, Veo, транскрипция),
+# «tts» = POULTRY_TTS_API_KEY (берилсе гана; берилбесе мурункудай POULTRY_GEMINI_API_KEY).
+USAGE = {"gemini": 0, "tts": 0}
+
+
+def _report():
+    if any(USAGE.values()):
+        print(f"📊 Poultry Gemini суроолору долбоор боюнча: gemini {USAGE['gemini']}, tts {USAGE['tts']}")
+
+
+import atexit  # noqa: E402
+atexit.register(_report)
+
+
 def _extract_json(text):
     text = text.strip()
     if text.startswith("```"):
@@ -35,6 +49,7 @@ def generate_json(prompt, models=None, retries=2):
     last = None
     for model in models or config.TEXT_MODELS:
         for attempt in range(retries + 1):
+            USAGE["gemini"] += 1
             req = urllib.request.Request(
                 f"{config.API_BASE}/models/{model}:generateContent", data=body,
                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
@@ -67,3 +82,8 @@ def api_key():
     if not key:
         raise LLMError("POULTRY_GEMINI_API_KEY коюлган эмес (GitHub Secrets'ке кош).")
     return key
+
+
+def tts_api_key():
+    """TTS үчүн ЖАЛГЫЗ ушул ачкыч: POULTRY_TTS_API_KEY берилсе — ошол (башкага өтпөйт); берилбесе — мурунку ачкыч."""
+    return os.environ.get("POULTRY_TTS_API_KEY", "").strip() or api_key()

@@ -130,6 +130,10 @@ jobs:
           HYPERFRAMES_NO_TELEMETRY: "1"
           DO_NOT_TRACK: "1"
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          # Өзүнчө Google долбоорлору (колдонуучунун уруксаты 2026-11-29): кадр тандоо (frame_check, visual_beats) жана TTS
+          # өз ачкычы менен; калганы (сценарий, сахна, QA, обложка, continuity, embedding, dedupe) — GOOGLE_API_KEY
+          MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}

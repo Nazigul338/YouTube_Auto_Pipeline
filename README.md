@@ -58,6 +58,9 @@ s9: биринчи фраза даяр үндө ≤5 сек, жалган уба
 | Secret | Милдеттүүбү | Эмне үчүн |
 |---|---|---|
 | `GOOGLE_API_KEY` | ✅ | Gemini: сценарий, үн (TTS), музыка/кадр анализи; AI-сүрөт (СЫНАК) үчүн ачкычтын долбоорунда **billing** күйгүзүлүшү керек |
+| `MOTIVATION_FRAME_API_KEY` | ➖ | Мотивация: кадр тандоо (`frame_check`, `visual_beats`) өз Google долбоорунда. Workflow берсе гана колдонулат (азырынча production'до өчүк) |
+| `MOTIVATION_TTS_API_KEY` | ➖ | Мотивация: Gemini TTS өз долбоорунда (ошондой эле — workflow берсе гана) |
+| `POULTRY_GEMINI_API_KEY` / `POULTRY_TTS_API_KEY` | ➖ | Poultry: текст/Veo/транскрипция жана TTS (TTS ачкычы берилсе гана өзүнчө) |
 | `PIXABAY_API_KEY` | ✅ | видео/сүрөт клиптер |
 | `GDRIVE_CLIENT_ID` | ✅ | Google Drive OAuth |
 | `GDRIVE_CLIENT_SECRET` | ✅ | Google Drive OAuth |
@@ -88,6 +91,8 @@ s9: биринчи фраза даяр үндө ≤5 сек, жалган уба
 | 🔧 Жөндөөнү текшерүү | Ачкычтар, Gemini, Pixabay, Drive, музыка |
 | 🔐 Drive авторизациясын текшерүү | OAuth режими (Testing/Production), токен жаңыртуу, чыныгы жүктөө |
 | 🔬 Мүмкүнчүлүктөрдү сыноо | Gemini моделдери, TTS, Whisper чынында иштейби |
+| 🎞 Remotion — бир видеолук сынак (TEST гана) | Бир жаңы видео кадимки конвейер менен, 8-этаптагы карточкалар Remotion менен (YouTube_Auto_TEST, production workflow өзгөрбөйт) |
+| 🎞 Remotion сынагы (15 сек, TEST) | Remotion + FFmpeg: 15 сек сынак видео, MP4/шайкештик текшерүү, учурдагы конвейердин тесттери (секретсиз, Drive'га жазбайт) |
 
 ## Системанын архитектурасы
 
@@ -201,6 +206,23 @@ API ачкычтары **GitHub Secrets'те гана**; логдо email жаш
 баалоо колдонулат (1024×1024, 4 кадам ≈ 57.6 neuron) жана бул отчетто ачык жазылат.
 Код: `pipeline/cloudflare_ai.py`, `pipeline/cf_budget.py`, `pipeline/cf_probe.py`.
 
+**Көп моделдүү сүрөт модулу (2026-11-28, СЫНАК):** `pipeline/cf_images.py` + `pipeline/cf_image_probe.py`.
+Ошол эле workflow'дун жаңы режимдери: `models` — токен/Account ID/уруксаттар + аккаунттагы бардык Text-to-Image
+моделдери жана алардын API'деги баасы (сүрөт жаратпайт); `image` — 1 кинематографиялык сүрөт (`model` бош болсо
+баасы белгилүү сапаттуусу: lucid-origin → phoenix → flux-1-schnell), баа суроодон мурун API price'тан эсептелип
+бюджет менен текшерилет, натыйжа Drive `YouTube_Auto_TEST/Projects/_cloudflare_ai_test/` папкасына (+ .json).
+Видео системасына (make_video) кошулган ЭМЕС.
+
+**FLUX.1 schnell видеодо — TEST гана (колдонуучунун чечими 2026-11-28):** «🎞 Cinematic сынак» workflow'унда
+`ai_images` ✓ + `ai_provider: cloudflare` (`YTA_AI_IMAGES=1`, `YTA_AI_IMAGE_PROVIDER=cloudflare`). Эрежелер
+(`pipeline/ai_images.py`): Pixabay/Pexels'тен туура видео ТАБЫЛБАГАН кадрга гана (бардык алмаштыруулардан кийин AI
+баасы ≤2); ≤72 сүрөт/видео (чек, максат эмес); партиядан жана ар сүрөттөн мурун күнүмдүк журнал — 9 000 neuron'го
+жетпей токтойт; акы төлөнүүчү модель/режим жок (Lucid Origin/Phoenix — уруксат менен гана); промпт: реалисттик
+документалдык кино, колдор/манжалар жакын планда, документ, жазуу ТЫЮУ; FLUX сүрөтү Gemini менен бааланып, ≥3 жана
+стоктон жакшы болсо гана коюлат (бааланбаса — коюлбайт); 1:1 → 16:9 «акылдуу» кесүү (кара тилкелерди алып,
+деталдарды сактап); катар эки AI-кадр жок, сахнага ≤2; лицензия/AI белгилөө (LICENSE.txt, policy) FLUX деп жазылат.
+Production'дун «🎬 Видео жасоо» workflow'унда бул желектер ЖОК.
+
 ## 🔊 Үн эффекттери (Sound Effects Library) — PRODUCTION'до күйүк (2026-11-20)
 
 - **Иштетүү:** `🎞 Cinematic сынак` → `rerun_from=s7_music` (же андан мурунку этап), `sound_effects` ✓.
@@ -224,3 +246,37 @@ API ачкычтары **GitHub Secrets'те гана**; логдо email жаш
   `python -m pipeline.sfx_synth <папка>`; 2026-11-19 Drive `Sound_Effects/`'ке жүктөлдү. (2) Сиз өзүңүз салган аудио (metadata менен).
   Pixabay API'де үн эффекттери жок; ZvukiPro/Pixabay ж.б. сайттардан автоматтык жүктөө/scraping ЖОК.
 - **Чыгым:** $0 (FFmpeg гана). Кошумча убакыт ≈ 1–2 мүн.
+
+## 🎞 Remotion — кинематографиялык анимациялар (СЫНАК, 2026-11-28)
+
+**Бөлүштүрүү:** FFmpeg — негизги монтаж, үн, бириктирүү, кодировка (s6–s8 өзгөргөн жок). Remotion — аталыштар,
+карта/маршрут анимациясы, motion graphics, сөз-сөз жарыктанган субтитр, өтүүлөр (`@remotion/transitions`).
+Remotion өзүнчө MP4 клип рендерлейт, FFmpeg аны кадимки клип катары кабыл алып, акыркы кодировкасын жасайт.
+
+- Долбоор: `tools/remotion/` (remotion 4.0.547, версиялар бекитилген; `npm ci`). Композиция `DocTest` →
+  `src/DocFilm.tsx`: аталыш (тамгалар фокустан ачылат), процедуралык «архив картасы» (ар видеонун seed'инен
+  өз географиясы), цитата + акцент, lower-third, пленка grain, виньетка, субтитр (`@remotion/captions` Caption форматы).
+  Ар видео өз props'ун берет (түс, шрифт, текст, маршрут, өтүүлөрдүн түрү, сахна узундугу) — шаблон кайталанбайт.
+- Python: `pipeline/remotion_render.py` — `render()`, `finish()` (FFmpeg: H.264 High/yuv420p/bt709 + AAC, faststart),
+  `validate()` (1920×1080, 30 fps, кодек, узактык, видео=үн, толук декоддоо), `sync_report()` (жарк ↔ бип ≤50 мс).
+  `render_cards()` — 8-этаптын текст-карточкалары (тунук ProRes 4444): ар видеого өз анимация стили
+  (`focus`/`mask`/`cascade`/`frame`, акыркы видеонун стили кайталанбайт, реестрде `remotion_card_style`);
+  ишке ашпаган карточка → HyperFrames → ASS (видео токтобойт).
+
+**Күйгүзүү / өчүрүү (`YTA_REMOTION`):**
+- Демейки — ӨЧҮК. «🎬 Видео жасоо» (production) workflow'унда бул желек ЖОК — production видеолоруна таасири жок.
+- Күйгүзүү: workflow'дун `env:` бөлүгүнө `YTA_REMOTION: "1"` (даяр: «🎞 Remotion — бир видеолук сынак»).
+  Локалдык: `YTA_REMOTION=1 YTA_CINEMATIC=1 python -m pipeline.ci ...`.
+- Өчүрүү: желекти алып салуу же `YTA_REMOTION: "0"` → карточкалар мурункудай HyperFrames/ASS.
+- Коргоо: желек күйүк болсо да Remotion TEST папкаларында гана (`YouTube_Auto_TEST`, `YouTube_Auto_EN_TEST`)
+  иштейт. Production папкасында логго «уруксат керек» деп жазып, өчүк калат. Production'го өткөрүү — колдонуучунун
+  уруксаты менен гана: `pipeline/remotion_render.py` → `REMOTION_PRODUCTION_APPROVED = True` + «🎬 Видео жасоо»
+  workflow'на Remotion орнотуу кадамы жана `YTA_REMOTION: "1"`.
+- Сынак: Actions → «🎞 Remotion сынагы» → жыйынтык run'дын Artifacts'ында (`remotion-test`: MP4, отчет, кадрлар).
+  Локалдык: `cd tools/remotion && npm ci && npx remotion browser ensure`, анан `python -m pipeline.remotion_render --selftest out`.
+- Браузер: Remotion өз Chrome Headless Shell'ин `remotion.media`'дан жүктөйт. Ал бөгөттөлгөн чөйрөдө гана
+  `YTA_REMOTION_BROWSER=<chrome-headless-shell жолу>`.
+- Лицензия: жеке адам жана ≤3 кишилик компания үчүн акысыз (remotion.dev/docs/license). Ачкыч керек болсо — Secret
+  `YTA_REMOTION_LICENSE` аркылуу гана.
+- Claude Code plugin: `claude plugin marketplace add remotion-dev/claude-code-plugin` → `claude plugin install remotion@remotion`
+  (skill'дер: best-practices, create, markup (анимация/эффекттер/өтүүлөр), captions, maps, render, multimedia, elements…).
