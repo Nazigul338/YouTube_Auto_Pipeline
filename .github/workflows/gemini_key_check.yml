@@ -1,0 +1,88 @@
+name: 🔑 Gemini ачкычтарын текшерүү (окуу гана)
+
+# Окуу гана диагностика: ачкычтын МААНИСИ чыгарылбайт. Ар ачкыч үчүн: бар/жок, кайтарылгыс из (sha256[:8]),
+# Gemini моделдер тизмеси (models.list — бекер, генерация жок), ээси болгон Google долбоору (өчүк API'ге бош
+# суроо → 403 SERVICE_DISABLED жообундагы `projects/NNN`; номур жашырылат: акыркы 3 сан + из).
+# Акы төлөнүүчү суроо, генерация, секретти өзгөртүү ЖОК. Production'го тийбейт.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ачкычтар → долбоор
+        env:
+          K_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          K_GEMINI_API_KEY_MOTIVATION: ${{ secrets.GEMINI_API_KEY_MOTIVATION }}
+          K_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          K_POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, urllib.request, urllib.error
+          fp = lambda v: hashlib.sha256(v.encode()).hexdigest()[:8]
+          PROBES = [  # (аты, метод, URL) — бош суроо; API өчүк болсо 403 жообу долбоордун номурун айтат
+              ("vision", "POST", "https://vision.googleapis.com/v1/images:annotate"),
+              ("language", "POST", "https://language.googleapis.com/v1/documents:analyzeSentiment"),
+              ("translate", "POST", "https://translation.googleapis.com/language/translate/v2"),
+              ("speech", "POST", "https://speech.googleapis.com/v1/speech:recognize"),
+              ("texttospeech", "GET", "https://texttospeech.googleapis.com/v1/voices"),
+              ("youtube", "GET", "https://www.googleapis.com/youtube/v3/videoCategories?part=snippet&regionCode=US"),
+          ]
+          def req(method, url, key):
+              sep = "&" if "?" in url else "?"
+              r = urllib.request.Request(url + sep + "key=" + key, method=method,
+                                         data=b"{}" if method == "POST" else None,
+                                         headers={"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as x:
+                      return x.status, x.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, (e.read() or b"").decode("utf-8", "replace")
+              except Exception as e:
+                  return None, type(e).__name__
+          rep = {}
+          vals = {n[2:]: os.environ.get(n, "").strip() for n in os.environ if n.startswith("K_")}
+          for name, key in sorted(vals.items()):
+              row = {"set": bool(key)}
+              if not key:
+                  rep[name] = row; continue
+              row["fingerprint"] = fp(key)
+              code, body = req("GET", "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", key)
+              row["gemini_models_list_http"] = code
+              if code == 200:
+                  names = [m["name"].split("/")[-1] for m in json.loads(body).get("models", [])]
+                  row["has_gemini-3.8-flash"] = "gemini-3.8-flash" in names
+                  row["has_gemini-3.8-flash-tts"] = "gemini-3.8-flash-tts" in names
+              else:
+                  row["gemini_error"] = re.sub(r"AIza[0-9A-Za-z_-]{20,}", "***", body)[:300]
+              proj, via = None, []
+              for api, m, url in PROBES:
+                  c, b = req(m, url, key)
+                  hit = re.search(r"projects/(\d{5,})", b) or re.search(r"project (\d{5,})", b)
+                  reason = (re.search(r'"reason":\s*"([A-Z_]+)"', b) or [None, None])[1]
+                  via.append(f"{api}:{c}:{reason}")
+                  if hit and not proj:
+                      proj = hit.group(1)
+              row["probes"] = via
+              row["project"] = ({"last3": proj[-3:], "fingerprint": fp(proj)} if proj else "аныкталган жок")
+              row["_proj"] = proj
+              rep[name] = row
+          keys = [n for n in rep if rep[n].get("set")]
+          same_key, same_proj = {}, {}
+          for i, a in enumerate(keys):
+              for b in keys[i + 1:]:
+                  same_key[f"{a}=={b}"] = vals[a] == vals[b]
+                  pa, pb = rep[a].get("_proj"), rep[b].get("_proj")
+                  same_proj[f"{a}~{b}"] = (pa == pb) if pa and pb else "белгисиз"
+          for r in rep.values():
+              r.pop("_proj", None)
+          out = json.dumps({"keys": rep, "same_key": same_key, "same_project": same_proj}, ensure_ascii=False, indent=1)
+          for v in vals.values():
+              if v:
+                  out = out.replace(v, "***")
+          print(out)
+          PY
