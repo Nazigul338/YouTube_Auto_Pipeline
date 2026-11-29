@@ -65,6 +65,8 @@ def plan(seed_text, mood="warm"):
 
 def generate(path, seconds, seed_text, mood="warm"):
     """seconds узундуктагы стерео WAV жазат; кайтарат: колдонулган параметрлер (лицензия жазуусу үчүн)."""
+    if mood == "comedy":
+        return generate_comedy(path, seconds, seed_text)
     p = plan(seed_text, mood)
     rng = np.random.default_rng(p["seed"])
     n = int(SR * (seconds + 2))
@@ -117,3 +119,91 @@ def generate(path, seconds, seed_text, mood="warm"):
 if __name__ == "__main__":
     import sys
     print(json.dumps(generate(sys.argv[1], float(sys.argv[2]), sys.argv[3]), ensure_ascii=False))
+
+
+# ---------------- КҮЛКҮЛҮҮ (comedy) стиль: секирген бас + пиццикато обон + вудблок ----------------
+COMEDY_PROGS = [[0, 4, 0, 4], [0, 3, 4, 0], [0, 5, 3, 4], [0, 0, 3, 4]]
+COMEDY_MOTIFS = [   # (ступень, 8-нота узундугу) — None = тыным; «сыйгалак» шайыр мотивдер
+    [(0, 1), (2, 1), (4, 1), (None, 1), (4, 1), (5, 1), (4, 1), (None, 1)],
+    [(4, 1), (None, 1), (4, 1), (2, 1), (0, 2), (None, 2)],
+    [(0, 1), (0, 1), (4, 1), (4, 1), (5, 1), (5, 1), (4, 2)],
+    [(2, 1), (3, 1), (4, 1), (None, 1), (7, 1), (None, 1), (4, 2)],
+]
+
+
+def _env(n, attack=0.004, decay=6.0):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / attack) * np.exp(-t * decay)
+
+
+def _tuba(freq, seconds):
+    """Тубага окшош бас: жумшартылган тик толкун, кыска."""
+    n = int(SR * seconds); t = np.arange(n) / SR
+    x = np.sign(np.sin(2 * np.pi * freq * t)) * 0.6 + np.sin(2 * np.pi * freq * t) * 0.6
+    x = lfilter([0.15], [1, -0.85], x)
+    return x * _env(n, 0.01, 7.0)
+
+
+def _woodblock(seconds=0.08):
+    n = int(SR * seconds); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 1850 * t) + 0.5 * np.sin(2 * np.pi * 2900 * t)) * np.exp(-t * 70) * 0.5
+
+
+def comedy_plan(seed_text):
+    h = int(hashlib.sha1(("comedy:" + seed_text).encode("utf-8")).hexdigest(), 16)
+    return {"key": ["C", "D", "F", "G", "A"][h % 5], "bpm": 116 + (h >> 8) % 14, "progression": COMEDY_PROGS[(h >> 16) % 4],
+            "motifs": [(h >> 20) % 4, (h >> 24) % 4], "seed": h % (2 ** 32), "mood": "comedy"}
+
+
+def generate_comedy(path, seconds, seed_text):
+    p = comedy_plan(seed_text)
+    rng = np.random.default_rng(p["seed"])
+    n = int(SR * (seconds + 2)); L, R = np.zeros(n), np.zeros(n)
+    beat = 60.0 / p["bpm"]; e8 = beat / 2; bar = 4 * beat
+    root = 12 * 5 + NOTE[p["key"]]           # обон октавасы (C5 чамасы)
+    scale = lambda d: root + MAJOR[d % 7] + 12 * (d // 7)
+
+    def put(sig, at, gain, pan=0.5):
+        a = int(at * SR); b = min(n, a + len(sig))
+        if a >= n: return
+        L[a:b] += sig[:b - a] * gain * (1 - pan) * 2; R[a:b] += sig[:b - a] * gain * pan * 2
+
+    nbars = int(np.ceil((seconds + 1) / bar))
+    for k in range(nbars):
+        t0 = k * bar
+        deg = p["progression"][k % 4]
+        ch = chord_midis(p["key"], deg, 3)
+        # «умм-па»: 1,3 — бас (туба), 2,4 — кыска аккорд (пиццикато)
+        for b in range(4):
+            if b % 2 == 0:
+                bass = ch[0] - 12 if b == 0 else ch[2] - 24
+                put(_tuba(_freq(bass), beat * 0.55), t0 + b * beat, 0.55)
+            else:
+                for m in ch:
+                    s = pluck(_freq(m + 12), 0.25, rng, damping=0.94, brightness=0.6) * _env(int(SR * 0.25), 0.002, 14)
+                    put(s, t0 + b * beat, 0.11, 0.35)
+        # пиццикато обон: эки мотив алмашып, 4-тактыда «секирүү»
+        motif = COMEDY_MOTIFS[p["motifs"][(k // 2) % 2]]
+        tt = t0
+        for d, ln in motif:
+            if d is not None:
+                dd = d + deg if k % 4 != 3 else d + deg + 2
+                s = pluck(_freq(scale(dd)), 0.3, rng, damping=0.95, brightness=0.7) * _env(int(SR * 0.3), 0.002, 11)
+                put(s, tt, 0.32, 0.62)
+            tt += ln * e8
+        # вудблок: «тык-тык» (ар тактынын акырында)
+        if k % 2 == 1:
+            for off in (3.0, 3.5):
+                put(_woodblock(), t0 + off * beat, 0.45, 0.25)
+    L, R = reverb(L, 0.12), reverb(R, 0.12)
+    fade = int(0.8 * SR); end = int(seconds * SR)
+    for ch_ in (L, R):
+        ch_[:int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))
+        ch_[end - fade:end] *= np.linspace(1, 0, fade); ch_[end:] = 0
+    st = np.stack([L[:end], R[:end]], axis=1)
+    st = st / (np.max(np.abs(st)) + 1e-9) * 0.7
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((st * 32767).astype("<i2").tobytes())
+    return {"source": "generated", "license": "own composition (poultry_ig_agent/music_gen.py, comedy)",
+            "key": p["key"], "bpm": p["bpm"], "progression": p["progression"], "mood": "comedy"}

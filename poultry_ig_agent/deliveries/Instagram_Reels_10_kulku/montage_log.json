@@ -53,16 +53,16 @@
   "total": 39.201731,
   "music": {
     "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "G",
-    "bpm": 79,
+    "license": "own composition (poultry_ig_agent/music_gen.py, comedy)",
+    "key": "A",
+    "bpm": 119,
     "progression": [
       0,
-      5,
       3,
-      4
+      4,
+      0
     ],
-    "mood": "warm"
+    "mood": "comedy"
   },
   "sfx": [
     [
