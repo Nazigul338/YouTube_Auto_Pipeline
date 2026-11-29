@@ -92,8 +92,10 @@ class GeminiTTS:
             if not todo:
                 break
             missed = []
-            for bi, block in enumerate(self.blocks(todo)):
+            blocks = self.blocks(todo)
+            for bi, block in enumerate(blocks):
                 missed += self._render_block(block, tdir, delivery, qa_model, f"r{round_}b{bi}")
+                self.log(f"   🎙 TTS блок {bi + 1}/{len(blocks)}: {len(block)} фраза ✓ (кэшке сакталды)")
             if missed:
                 self.log(f"   ↻ {len(missed)} фраза так окулган жок — кайра окутам ({round_ + 1}/2)")
             todo = missed
