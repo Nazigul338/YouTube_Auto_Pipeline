@@ -24,6 +24,7 @@ def images(ep):
     log = []
     for it in req["images"]:
         folder = "scenes" if it["id"].startswith("bg_") else "character_references"
+        os.makedirs(os.path.join(ROOT, folder), exist_ok=True); os.makedirs(os.path.join(ROOT, "renders"), exist_ok=True)
         for k in range(it.get("n", 1)):
             out = os.path.join(ROOT, folder, f"{it['id']}_{k}.jpg")
             if os.path.exists(out):
