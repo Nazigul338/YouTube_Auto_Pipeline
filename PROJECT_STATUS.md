@@ -222,6 +222,12 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8y. ⏭ make_video.yml кичине сыноосу (колдонуучунун тапшырмасы 2026-11-29 05:23 UTC) — КВОТАНЫ КҮТҮҮДӨ
+- make_video.yml'де MOTIVATION_FRAME/TTS туура туташкан (текшерилди: 132–136-саптар; GOOGLE_API_KEY калды; resume_pending.yml, make_video_en.yml,
+  Poultry, Xdotube тийилген жок). Квота: GOOGLE_API_KEY'дин бүгүнкү күнү ~08:00 UTC'де жаңыланат.
+- 08:10 UTC (send_later `trig_01ASqTyote2H4iWBg8rPf4EU`): make_video.yml test_run=true, stop_after=s3_voice, жаңы тема → логдон ар этап кайсы ачкыч менен
+  (s1/s2 → GOOGLE=main, s3 TTS → MOTIVATION_TTS=tts), TTS аудио, каталар. Кадр ролу (s5) бул сыноодо иштебейт. Толук видео ЖОК.
+
 ### 8x. 🔑 PRODUCTION: 4 өзүнчө Google долбоору workflow'дорго туташтырылды (2026-11-29 ~05:20 UTC; колдонуучунун ачык уруксаты)
 - `make_video.yml`: + MOTIVATION_FRAME_API_KEY (кадр тандоо: frame_check, visual_beats), + MOTIVATION_TTS_API_KEY (TTS).
   GOOGLE_API_KEY өзгөргөн жок (сценарий, сахна, QA, обложка, continuity, embedding, dedupe).
