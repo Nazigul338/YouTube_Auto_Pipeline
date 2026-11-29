@@ -222,6 +222,16 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8t. 🔑 4 өзүнчө Google долбоору (2026-11-29 03:50 UTC; код даяр, production'до ӨЧҮК)
+- Текшерүү run #46221303974 жана #46221925543 (`gemini_key_check.yml`, окуу гана, Files API белгиси — өчүрүлдү):
+  4 секрет тең бар, аттары туура; models.get/countTokens 200. Долбоорлор: MOTIVATION_FRAME (f930fffb), MOTIVATION_TTS
+  (5e7a8d43), POULTRY_TTS (49bcdf4d) — ар бири өзүнчө. ⚠️ POULTRY_GEMINI_API_KEY == GOOGLE_API_KEY (bfad643c) —
+  4-өзүнчө долбоор ЭМЕС; колдонуучу секретти жаңы ачкыч менен жаңыртышы керек.
+- Код (2f097d5): `gemini.role_keys` (frame_check/visual_beats → frame, tts → tts, калганы → GOOGLE_API_KEY);
+  ролдун ачкычы бар болсо башкага өтпөйт; квота/четке кагуу долбоор×модель; 📊 логдо долбоор боюнча.
+  Poultry: `llm.tts_api_key()` + `USAGE`. Production workflow'дор жаңы секреттерди БЕРБЕЙТ → жүрүм өзгөргөн жок.
+- Күйгүзүү (колдонуучунун уруксаты менен): make_video.yml / poultry_*.yml env'ине 2 сап кошуу.
+
 ### 8s. 🔑 GEMINI_API_KEY_MOTIVATION текшерүүсү (2026-11-29 03:20 UTC, run #46219899807, окуу гана)
 - Код бул секретти КОЛДОНБОЙТ: `pipeline/gemini.py:370` `GOOGLE_API_KEY` гана окуйт (кадр тандоо да, TTS да).
 - Workflow'до `secrets.GEMINI_API_KEY_MOTIVATION` БОШ келди (set: false) → репонун Actions секреттеринде бул ат

@@ -58,6 +58,9 @@ s9: биринчи фраза даяр үндө ≤5 сек, жалган уба
 | Secret | Милдеттүүбү | Эмне үчүн |
 |---|---|---|
 | `GOOGLE_API_KEY` | ✅ | Gemini: сценарий, үн (TTS), музыка/кадр анализи; AI-сүрөт (СЫНАК) үчүн ачкычтын долбоорунда **billing** күйгүзүлүшү керек |
+| `MOTIVATION_FRAME_API_KEY` | ➖ | Мотивация: кадр тандоо (`frame_check`, `visual_beats`) өз Google долбоорунда. Workflow берсе гана колдонулат (азырынча production'до өчүк) |
+| `MOTIVATION_TTS_API_KEY` | ➖ | Мотивация: Gemini TTS өз долбоорунда (ошондой эле — workflow берсе гана) |
+| `POULTRY_GEMINI_API_KEY` / `POULTRY_TTS_API_KEY` | ➖ | Poultry: текст/Veo/транскрипция жана TTS (TTS ачкычы берилсе гана өзүнчө) |
 | `PIXABAY_API_KEY` | ✅ | видео/сүрөт клиптер |
 | `GDRIVE_CLIENT_ID` | ✅ | Google Drive OAuth |
 | `GDRIVE_CLIENT_SECRET` | ✅ | Google Drive OAuth |
