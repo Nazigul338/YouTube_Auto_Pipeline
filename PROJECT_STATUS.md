@@ -265,6 +265,13 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   фразалардын үнү коңшусун камтыган → «орунга сыйбайт». Оңдоо: (1) `drop_suspicious` — өз текстинен 1.6× узун кесилген бөлүк
   кайра окулат; (2) кыскартуу <80% болсо кабыл алынбайт; (3) QA «кайталанган/ашыкча үн» (угулган/күтүлгөн ≤1.12);
   (4) `dubbing_es/overrides/<аты>.json` — бекитилген котормо (ENIAC 71–84 Gemini'нин толук котормосу кайтарылды).
+- ✅✅ **run #46298779297 (19:05–19:17 UTC): ENIAC ДАЯР, QA 17/17 PASS** — 71–84 толук котормо (overrides), 2 TTS суроо/1509 символ,
+  кыскартуу жок, темп ≤×1.006, drift орточо 0.16/макс 0.43 сек, угулган/күтүлгөн 1507/1501, кайра угуу 97.4%, англисче калдык 0,
+  −14.0 LUFS, 693.200/693.200 сек, 310 МБ. Drive `Dubbing_ES/ENIAC_documentary/`:
+  видео https://drive.google.com/file/d/1JpU1aplzUc1pNAAaomfv2Y4VU2oajoNA/view , SRT 1B0mNxsJ3qXbBwoKOIrBX4eXRQUTzgVVW.
+  Белгилүү кемчиликтер (баштапкы англисче Whisper каталарынан): #34 «Its systems circulating air» (түп текстте сөз түшкөн),
+  #65 «survival of my stunned reporters» (Gemini маанисин туура калыбына келтирди). Адам угуп баалай элек.
+  08:20 UTC эскертмеси (trig_015h…) өчүрүлдү — керек эмес.
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 

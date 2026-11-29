@@ -129,7 +129,7 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
             _jdump(uj, [u.to_dict() for u in units])
             rep["translator"] = {"name": tr.name, "model": getattr(tr, "model", "-"), "usage": ""}
         else:
-            rep["translator"] = {"name": "кэш (мурунку котормо)", "model": cfg.claude_model}
+            rep["translator"] = {"name": "кэш (мурунку котормо)", "model": ""}
         for k, text in ((overrides or {}).get("es") or {}).items():
             u = next((x for x in units if x.id == int(k)), None)
             if u and text.strip() and u.es != text.strip():
