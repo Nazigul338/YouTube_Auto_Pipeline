@@ -222,6 +222,18 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8r. 🔎 Gemini квота анализи — кадр тандоо vs TTS (2026-11-29 ~02:40 UTC; диагностика гана, код өзгөргөн жок)
+- Окуу гана `gemini_quota_report.yml` (run #46216314628): 6 make_video run'дун логу чыпкаланды.
+- Кадр тандоо (s5 `rate_frames` = frame_check, `visual_beats`): `text_models` чынжыры gemini-3.8-flash → 3.5-flash →
+  3.1-flash-lite. TTS: gemini-3.8-flash-tts (запас 2.5-flash-preview-tts). Экөө тең `GOOGLE_API_KEY` → БИР долбоор.
+  Квота `GenerateRequestsPerDayPerProjectPerModel-FreeTier` — ар МОДЕЛГЕ өзүнчө күнүмдүк лимит.
+- 2026-11-28 суроолор: #46125420574 42 (3.5-flash күнүмдүк бүттү), #46131015885 38 (3.5-flash), #46137167431 116
+  жиберилди / 35 ийгиликтүү (3.8-flash ×29 жана 3.5-flash ×29 «КҮНҮМДҮК квота бүттү»). 27-нояб: 50/36/45.
+  PerMinute (RPM/TPM) 429 бир да жолу жок. Лимиттин санын (quotaValue) эски логдор сактаган эмес → 08603aa'дан
+  тартып `🔎 429` сабы жазат; так RPM/TPM/RPD — AI Studio → Rate limits (API ачкыч менен окулбайт).
+- Табылган ысырап: `_call` бардык модель четке кагылганда `or models` менен КҮНҮМДҮК бүткөн моделдерге да кайра
+  суроо жиберет (#46137167431: 58 суроо дароо 429). Оңдоо сунушталды — колдонуучунун уруксаты күтүлөт.
+
 ### 8q. 🎬 Video_006 = Cloudflare FLUX + Remotion + FFmpeg (2026-11-28 ~21:30 UTC) — TEST гана, ЧЫНЫГЫ run ЭРТЕҢ
 - **Код:** `pipeline/remotion_shots.py` (s8'де, `YTA_REMOTION_SHOTS=1` + `remotion_render.active()` = TEST папкасы):
   Cloudflare кадрлары → `depth_layers` → бир жолу `remotion bundle` → ар кадрга `DepthShot` (камера жолу кошуна
