@@ -1,0 +1,36 @@
+{
+  "style": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design",
+  "rules": "Каармандардын көрүнүшү ар кадрда бирдей: ушул файлдагы сыпаттама + character_references/ ичиндеги тандалган эталон кесими (cutout) колдонулат. Бренд/даяр мультфильм каармандары көчүрүлбөйт.",
+  "characters": {
+    "farmer": {
+      "name": "Фермер Асан-байке",
+      "voice": {
+        "tts": "gemini",
+        "voice": "Charon",
+        "pitch": 1.0
+      },
+      "look": "middle-aged Kyrgyz man, kind round face, short black beard, wearing a white Kyrgyz ak-kalpak felt hat with black embroidered pattern, brown quilted vest over a blue checkered shirt, dark trousers",
+      "personality": "тамашакөй, бирок өзүн олуттуу алып жүрөт"
+    },
+    "boss_hen": {
+      "name": "Башкы тоок (Кожоюн)",
+      "voice": {
+        "tts": "gemini",
+        "voice": "Leda",
+        "pitch": 1.12
+      },
+      "look": "plump brown hen with glossy chestnut-brown feathers, small red comb, wearing black rectangular sunglasses, confident boss posture, chest out",
+      "personality": "өзүн ферманын кожоюну сезет, өтө ишенимдүү, тамашакөй"
+    },
+    "white_hen": {
+      "name": "Ак тоок",
+      "voice": {
+        "tts": "gemini",
+        "voice": "Aoede",
+        "pitch": 1.25
+      },
+      "look": "small fluffy white hen with huge round expressive eyes, tiny red comb, always amazed facial expression",
+      "personality": "ар бир окуяга таң калып реакция кылат"
+    }
+  }
+}

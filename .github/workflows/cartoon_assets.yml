@@ -1,0 +1,38 @@
+name: "🐔🎬 Chicken Farm Cartoon — ресурстар (Cloudflare сүрөт + Gemini үн)"
+# Chicken_Farm_Cartoon/requests/<ep>_{images,voice}.go түшкөндө. Өзүнчө долбоор: башка каналдарга тийбейт.
+on:
+  push:
+    branches: [claude/youtube-auto-pipeline-87d41t]
+    paths: [Chicken_Farm_Cartoon/requests/*.go]
+permissions:
+  contents: write
+concurrency: {group: chicken-cartoon-assets, cancel-in-progress: false}
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: ffmpeg
+        timeout-minutes: 6
+        run: bash poultry_ig_agent/tools/ensure_ffmpeg.sh
+      - run: pip install -q -r poultry_ig_agent/requirements.txt requests
+      - name: Ресурстар
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -uo pipefail; rc=0
+          for f in Chicken_Farm_Cartoon/requests/*.go; do
+            b=$(basename "$f" .go); ep=${b%_*}; what=${b##*_}
+            echo "== $what $ep"
+            if python Chicken_Farm_Cartoon/tools/assets.py "$what" "$ep"; then rm -f "$f"; else rc=1; fi
+          done
+          exit $rc
+      - name: Сактоо
+        if: always()
+        run: bash poultry_ig_agent/tools/commit_push.sh "Chicken Farm Cartoon — ресурстар" Chicken_Farm_Cartoon

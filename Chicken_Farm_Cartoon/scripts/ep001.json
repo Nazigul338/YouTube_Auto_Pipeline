@@ -1,0 +1,51 @@
+{
+  "id": "ep001",
+  "title": "Тоок фермада кожоюн ким?",
+  "format": "9:16 1080x1920 30fps",
+  "target_seconds": "20-30",
+  "lines": [
+    {
+      "id": "L1",
+      "who": "boss_hen",
+      "text": "Токтоңуз! Бүгүн биз менен сүйлөшүп албай жем бербейсиз!",
+      "direction": "Bossy, confident, comic: stopping someone like a traffic police officer."
+    },
+    {
+      "id": "L2",
+      "who": "farmer",
+      "text": "Эмне болду дагы?",
+      "direction": "Tired surprise, a little annoyed, comic."
+    },
+    {
+      "id": "L3",
+      "who": "boss_hen",
+      "text": "Биздин эмгек акыбызды көтөрүш керек!",
+      "direction": "Demanding like a union leader, proud."
+    },
+    {
+      "id": "L4",
+      "who": "farmer",
+      "text": "Силерге күн сайын жем берип жатам го!",
+      "direction": "Indignant, defending himself, comic."
+    },
+    {
+      "id": "L5",
+      "who": "boss_hen",
+      "text": "Ал түшкү тамак! Айлык өзүнчө болуш керек!",
+      "direction": "Matter-of-fact, explaining the obvious, sassy."
+    },
+    {
+      "id": "L6",
+      "who": "white_hen",
+      "text": "Туура! Жумуртка тууганыбыз үчүн бонус да керек!",
+      "direction": "Excited, amazed, eager, high energy, nodding."
+    },
+    {
+      "id": "L7",
+      "who": "farmer",
+      "text": "Мен тоок бактым эле... эми профсоюз ачып алышты го!",
+      "direction": "Sighs, looks at the camera, gives up and laughs at himself."
+    }
+  ],
+  "final_text": "Силердин фермада да ушундай кызматкерлер барбы?"
+}

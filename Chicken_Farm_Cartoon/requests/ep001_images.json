@@ -1,0 +1,39 @@
+{
+  "images": [
+    {
+      "id": "farmer",
+      "w": 768,
+      "h": 1344,
+      "n": 2,
+      "prompt": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design. Waist-up portrait of middle-aged Kyrgyz man, kind round face, short black beard, wearing a white Kyrgyz ak-kalpak felt hat with black embroidered pattern, brown quilted vest over a blue checkered shirt, dark trousers, holding a metal bucket of chicken feed, facing camera, mouth closed, neutral slightly surprised expression, isolated on a perfectly flat plain solid chroma-key green background (#00ff00), no shadows on background, no text"
+    },
+    {
+      "id": "boss_hen",
+      "w": 1024,
+      "h": 1024,
+      "n": 2,
+      "prompt": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design. Full body of plump brown hen with glossy chestnut-brown feathers, small red comb, wearing black rectangular sunglasses, confident boss posture, chest out, standing facing camera, beak closed, isolated on a perfectly flat plain solid chroma-key green background (#00ff00), no shadows on background, no text"
+    },
+    {
+      "id": "white_hen",
+      "w": 1024,
+      "h": 1024,
+      "n": 2,
+      "prompt": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design. Full body of small fluffy white hen with huge round expressive eyes, tiny red comb, always amazed facial expression, standing facing camera, beak closed, isolated on a perfectly flat plain solid chroma-key green background (#00ff00), no shadows on background, no text"
+    },
+    {
+      "id": "bg_yard",
+      "w": 768,
+      "h": 1344,
+      "n": 1,
+      "prompt": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design. Empty sunny Kyrgyz village farm yard in the morning, wooden chicken coop, wooden fence, poplar trees and snowy mountains far behind, straw on the ground, no people, no animals, no text, vertical composition"
+    },
+    {
+      "id": "bg_coop",
+      "w": 768,
+      "h": 1344,
+      "n": 1,
+      "prompt": "stylized 3D animated family cartoon render, soft global illumination, warm golden-hour light, expressive appealing character design, smooth subsurface shading, high detail, original character design. Close view of a cozy wooden chicken coop entrance with straw and a feeding trough, warm sunlight, shallow depth of field, no people, no animals, no text, vertical composition"
+    }
+  ]
+}
