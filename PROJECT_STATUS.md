@@ -222,6 +222,14 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8ab. 🇪🇸 EN → ES ВИДЕО ДУБЛЯЖ — жаңы өзүнчө модуль (2026-11-29, branch ccr-c6b4911b-4y8lfx)
+- Код: `dubbing_es/` (README ичинде), workflow `.github/workflows/dub_es.yml`, тест `tests/test_dubbing_es.py` (14, жалган API + чыныгы FFmpeg ✅).
+  Башка агенттерге тийилген жок. Drive тамыры `Dubbing_ES/` (кирүү `Dubbing_ES/Input/`).
+- Ачкычтар: `ANTHROPIC_API_KEY` — GitHub Secrets'те **ЖОК** (колдонуучу кошушу керек). ElevenLabs — учурдагы
+  `POULTRY_ELEVENLABS_API_KEY` (же `DUBBING_ELEVENLABS_API_KEY` кошулса ошол). ElevenLabs аккаунту: free, 2951/10000 символ (29-нояб).
+  Демейки үн: «Brian CM — Young LATAM Spanish Narrator» (`LY1fdYL8QcEDyEkAT4Qq`, аккаунтта бар).
+- Чыныгы API менен ТЕКШЕРИЛЕ ЭЛЕК. Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
+
 ### 8aa. ⏰ 2026-11-30 пландалган TEST run'дар (колдонуучу бекитти 2026-11-29)
 - 00:30 UTC: `full_integration_60s.yml` (60 сек толук интеграция; Cloudflare лимити 00:00 UTC'де жаңыланат; башка агент FLUX колдонсо кайра бүтүшү мүмкүн).
 - 01:30 UTC: `video006_cf_remotion.yml` — Video_006, rerun_from s5_visuals, ai_image_max 24 (экөөнүн neuron суммасы ≤9 000), кадр тандоо

@@ -1,0 +1,8 @@
+# torch/torchaudio CPU workflow'до өзүнчө орнотулат (download.pytorch.org/whl/cpu)
+demucs==4.0.1
+faster-whisper>=1.1
+anthropic>=2.0
+requests>=2.31
+numpy>=1.26,<2.3
+google-api-python-client>=2.100
+google-auth>=2.20

@@ -1,0 +1,89 @@
+name: "🇪🇸 EN → ES видео дубляж"
+# INPUT VIDEO → TRANSCRIPTION (Whisper) → TRANSLATION (Claude) → SPANISH TTS (ElevenLabs) → AUDIO SYNC → VIDEO EXPORT
+# Иштетүү: Actions → ушул workflow → Run workflow; же dubbing_es/run_request.json өзгөртүп push.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Булак: test = 35 сек сынак видео, drive = Drive → Dubbing_ES/Input/, url = түз шилтеме"
+        type: choice
+        default: test
+        options: [test, drive, url]
+      input:
+        description: "drive: файлдын аты (мис. video.mp4) же ID; url: https://… шилтеме"
+        default: ""
+      name:
+        description: "Долбоордун аты (бош = файлдын аты)"
+        default: ""
+      voice_id:
+        description: "ElevenLabs voice_id (бош = демейки испанча эркек диктор)"
+        default: ""
+  push:
+    branches: [ccr-c6b4911b-4y8lfx, claude/youtube-auto-pipeline-87d41t]
+    paths: [dubbing_es/run_request.json]
+permissions:
+  contents: read
+concurrency: {group: dub-es, cancel-in-progress: false}
+jobs:
+  dub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Кэш (pip, Demucs, Whisper моделдери)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/torch
+            ~/.cache/huggingface
+          key: dub-es-v1-${{ hashFiles('dubbing_es/requirements.txt') }}
+      - name: Орнотуу
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r dubbing_es/requirements.txt
+          ffmpeg -version | head -1
+      - name: Параметрлер
+        id: p
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "source=$(jq -r '.source // "test"' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
+            echo "input=$(jq -r '.input // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
+            echo "name=$(jq -r '.name // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
+            echo "voice=$(jq -r '.voice_id // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
+          else
+            echo "source=${{ inputs.source }}" >> "$GITHUB_OUTPUT"
+            echo "input=${{ inputs.input }}" >> "$GITHUB_OUTPUT"
+            echo "name=${{ inputs.name }}" >> "$GITHUB_OUTPUT"
+            echo "voice=${{ inputs.voice_id }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Дубляж
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.DUBBING_ELEVENLABS_API_KEY || secrets.POULTRY_ELEVENLABS_API_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          DUB_SOURCE: ${{ steps.p.outputs.source }}
+          DUB_INPUT: ${{ steps.p.outputs.input }}
+          DUB_NAME: ${{ steps.p.outputs.name }}
+          DUB_VOICE_ID: ${{ steps.p.outputs.voice }}
+        run: python -m dubbing_es.ci
+      - name: Жыйынтык файлдар (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dubbing-es
+          path: |
+            out/*/final_spanish.mp4
+            out/*/spanish_subtitles.srt
+            out/*/spanish_transcript.txt
+            out/*/english_transcript.txt
+            out/*/dubbing_report.txt
+            in/test_en.mp4
+          retention-days: 14
+          if-no-files-found: warn

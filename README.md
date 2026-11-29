@@ -280,3 +280,7 @@ Remotion өзүнчө MP4 клип рендерлейт, FFmpeg аны кади�
   `YTA_REMOTION_LICENSE` аркылуу гана.
 - Claude Code plugin: `claude plugin marketplace add remotion-dev/claude-code-plugin` → `claude plugin install remotion@remotion`
   (skill'дер: best-practices, create, markup (анимация/эффекттер/өтүүлөр), captions, maps, render, multimedia, elements…).
+
+## 🇪🇸 EN → ES видео дубляж (өзүнчө модуль)
+Англисче видеону испанча дубляждоо: Whisper → Claude → ElevenLabs → синхрон → MP4. Толук маалымат:
+[dubbing_es/README.md](dubbing_es/README.md). Workflow: «🇪🇸 EN → ES видео дубляж». Ачкыч: `ANTHROPIC_API_KEY`.
