@@ -1,0 +1,70 @@
+[
+  {
+    "id": "farmer_v2",
+    "k": 0,
+    "file": "character_references/farmer_v2_0.jpg",
+    "params": {
+      "steps": 8
+    },
+    "neurons": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 326.4000244140625
+    }
+  },
+  {
+    "id": "farmer_v2",
+    "k": 1,
+    "file": "character_references/farmer_v2_1.jpg",
+    "params": {
+      "steps": 8
+    },
+    "neurons": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 326.4000244140625
+    }
+  },
+  {
+    "id": "bg_yard",
+    "k": 0,
+    "file": "scenes/bg_yard_0.jpg",
+    "params": {
+      "steps": 8
+    },
+    "neurons": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 326.4000244140625
+    }
+  },
+  {
+    "id": "bg_yard",
+    "k": 1,
+    "file": "scenes/bg_yard_1.jpg",
+    "params": {
+      "steps": 8
+    },
+    "neurons": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 326.4000244140625
+    }
+  }
+]
