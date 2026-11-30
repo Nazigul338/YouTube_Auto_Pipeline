@@ -1,0 +1,53 @@
+name: "🗺 History Map: Gemini TTS (испанча үн)"
+
+# Тарых-карта Shorts'тору үчүн үн: өз ачкычы (HISTORY_MAP_GEMINI_API_KEY, өзүнчө Google долбоору).
+# Негизги конвейерге, Drive'га жана башка ачкычтарга тийбейт. Натыйжа → run'дын Artifacts'ы «history-map-tts».
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Окула турган текст (диктордун сөздөрү гана)"
+        required: true
+      voices:
+        description: "Gemini үндөрү, үтүр менен (мис. Charon,Orus,Fenrir)"
+        required: false
+        default: "Charon,Orus,Fenrir"
+      style:
+        description: "Окуу стили (бош калса — демейки: мексикалык акцент, анимациялык тарых диктору)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: history-map-tts
+  cancel-in-progress: false
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Gemini TTS
+        env:
+          HISTORY_MAP_GEMINI_API_KEY: ${{ secrets.HISTORY_MAP_GEMINI_API_KEY }}
+          TEXT: ${{ inputs.text }}
+          VOICES: ${{ inputs.voices }}
+          STYLE_IN: ${{ inputs.style }}
+        run: |
+          if [ -n "$STYLE_IN" ]; then export STYLE="$STYLE_IN"; fi
+          python -m pipeline.history_map_tts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-map-tts
+          path: out/history_map_tts/
+          if-no-files-found: ignore
+          retention-days: 7

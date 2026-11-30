@@ -61,6 +61,7 @@ s9: биринчи фраза даяр үндө ≤5 сек, жалган уба
 | `MOTIVATION_FRAME_API_KEY` | ➖ | Мотивация: кадр тандоо (`frame_check`, `visual_beats`) өз Google долбоорунда. Workflow берсе гана колдонулат (азырынча production'до өчүк) |
 | `MOTIVATION_TTS_API_KEY` | ➖ | Мотивация: Gemini TTS өз долбоорунда (ошондой эле — workflow берсе гана) |
 | `POULTRY_GEMINI_API_KEY` / `POULTRY_TTS_API_KEY` | ➖ | Poultry: текст/Veo/транскрипция жана TTS (TTS ачкычы берилсе гана өзүнчө) |
+| `HISTORY_MAP_GEMINI_API_KEY` | ➖ | Тарых-карта Shorts'торунун Gemini TTS үнү (өзүнчө Google долбоору; «🗺 History Map: Gemini TTS» гана колдонот, башка квотага тийбейт) |
 | `PIXABAY_API_KEY` | ✅ | видео/сүрөт клиптер |
 | `GDRIVE_CLIENT_ID` | ✅ | Google Drive OAuth |
 | `GDRIVE_CLIENT_SECRET` | ✅ | Google Drive OAuth |
@@ -93,6 +94,7 @@ s9: биринчи фраза даяр үндө ≤5 сек, жалган уба
 | 🔬 Мүмкүнчүлүктөрдү сыноо | Gemini моделдери, TTS, Whisper чынында иштейби |
 | 🎞 Remotion — бир видеолук сынак (TEST гана) | Бир жаңы видео кадимки конвейер менен, 8-этаптагы карточкалар Remotion менен (YouTube_Auto_TEST, production workflow өзгөрбөйт) |
 | 🎞 Remotion сынагы (15 сек, TEST) | Remotion + FFmpeg: 15 сек сынак видео, MP4/шайкештик текшерүү, учурдагы конвейердин тесттери (секретсиз, Drive'га жазбайт) |
+| 🗺 History Map: Gemini TTS (испанча үн) | Тарых-карта Shorts'торунун тексти → Gemini TTS үнү (бир же бир нече үн), WAV+MP3 → run'дын Artifacts'ы `history-map-tts`. Өз ачкычы `HISTORY_MAP_GEMINI_API_KEY`, Drive'га жазбайт, негизги конвейерге тийбейт |
 
 ## Системанын архитектурасы
 
