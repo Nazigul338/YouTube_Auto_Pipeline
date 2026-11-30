@@ -18,7 +18,7 @@ on:
         required: true
         default: s5_visuals
         type: choice
-        options: [s5_visuals, s6_animation, s8_render]
+        options: [s5_visuals, s6_animation, s8_render, s1_script]   # s1 — башка TEST видео (мис. Video_007) толук жасалат
       ai_image_max:
         description: "AI-сүрөттүн эң көп саны (≤72; neuron чеги аны дагы кыскартышы мүмкүн)"
         required: false
@@ -119,6 +119,7 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           # Кадр тандоо (frame_check, visual_beats) өз Google долбоору менен (колдонуучу бекитти 2026-11-29, TEST workflow гана)
           MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}   # s1'ден кайра болсо TTS өз долбоору менен
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}

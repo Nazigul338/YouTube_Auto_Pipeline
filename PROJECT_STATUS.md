@@ -223,6 +223,12 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8ad. ⏰ Cloudflare + Remotion толук видео — Video_007 менен (колдонуучу тандады 2026-11-30: «башка ID», Video_006 сакталат)
+- Video_006 даяр TEST видео — ТИЙИЛБЕЙТ. Video_006'ны клондоо жараксыз (ошол эле сценарий → оригиналдуулук QA өтпөйт).
+- Video_007 («Почему мы откладываем важное», TEST, s1'де токтогон) `video006_cf_remotion.yml` менен s1'ден толук: rerun_from s1_script (опция кошулду),
+  ai_image_max 24, кадр тандоо MOTIVATION_FRAME, TTS MOTIVATION_TTS (env кошулду). Production тийилген жок.
+- Убакыт: 2026-11-30 08:10 UTC (MOTIVATION_FRAME'дин бүгүнкү квотасы Video_006 run'унда 63 суроо менен бүткөн; Gemini 08:00 UTC'де жаңыланат).
+
 ### 8ac. 🎞 60 сек ТОЛУК интеграция — MP4 РЕНДЕРЛЕНДИ, QC 3 белги менен ТОЛУК ӨТКӨН ЖОК (run #46329378834, 2026-11-30 00:32–00:47 UTC, TEST)
 - Файл: Drive YouTube_Auto_TEST/Projects/_full_test_60s/20261130_004624/full_test_60s.mp4 (id 18HhT5CDDzoPUG1KbRoLc7cTlG3TpaB5U, 28.3 МБ, 44 файл).
 - ✅ TTS gemini-3.8-flash-tts (MOTIVATION_TTS из 5e7a8d43, 1 суроо, 58.23 сек, темп ×1.025); Cloudflare 16 суроо/16×HTTP 200, 15 сүрөт (+1 кайра), 2764.8 neuron (ченден 9000 төмөн), $0;
