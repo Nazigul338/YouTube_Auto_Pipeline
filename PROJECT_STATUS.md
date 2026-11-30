@@ -289,6 +289,10 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   Видео: https://drive.google.com/file/d/1JpU1aplzUc1pNAAaomfv2Y4VU2oajoNA/view (адам угуп/көрүп баалай элек).
 - ▶️ 2026-11-30 ~19:15 UTC: 2-видео «El Misterio Sin Resolver de Ana María…» (12:05, 450 МБ, Drive id 11j03UQWuoQoUHdl4wjBRmCM5YAuYrmcn),
   name Ana_Maria_documentary. Файл аты испанча → жаңы коргоо: сүйлөөнүн тили англисче болбосо (Whisper small, ≥50%) токтойт.
+- ⛔ run #46494325616 (19:15–19:44 UTC): Ana María 725.8 сек, тил en 100%, 91 фраза/1495 сөз, котормо 91/91 ✅
+  (3.8/3.5-flash күнүмдүк квота бүткөн — бир бөлүгү 3.1-flash-lite менен, акысыз), TTS 8/8 блок ✅ кэште; окулбай калган
+  фразаларды кайра окууда TTS күнүмдүк квота бүттү → коопсуз токтоду. Калганы: 1 оңдоо TTS + ~25 көрүү суроосу (күйгүзүлгөн
+  текст) + экспорт. Улантуу эскертмеси: 2026-12-01 08:20 UTC (trig_01HmrZh21K3MEfXAzR9t8TZB).
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
