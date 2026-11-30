@@ -1,0 +1,25 @@
+{
+ "chars": 212,
+ "voices": {
+  "Alnilam": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 19.25
+  },
+  "Puck": {
+   "ok": true,
+   "model": "gemini-2.5-flash-preview-tts",
+   "seconds": 17.93
+  },
+  "Algenib": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 19.29
+  },
+  "Rasalgethi": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 20.67
+  }
+ }
+}
