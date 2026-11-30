@@ -120,6 +120,7 @@ jobs:
           # Кадр тандоо (frame_check, visual_beats) өз Google долбоору менен (колдонуучу бекитти 2026-11-29, TEST workflow гана)
           MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
           MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}   # s1'ден кайра болсо TTS өз долбоору менен
+          MOTIVATION_SCRIPT_API: ${{ secrets.MOTIVATION_SCRIPT_API }}   # s1 сценарий өз долбоору менен (TEST)
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}

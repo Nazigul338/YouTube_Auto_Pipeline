@@ -20,7 +20,7 @@ class TestWorkflowSecrets(unittest.TestCase):
     def test_env_name_equals_secret_name_for_gemini_keys(self):
         for n in WF:
             for env, sec in pairs(n):
-                if "GEMINI" in sec or "TTS_API" in sec or "FRAME_API" in sec or sec == "GOOGLE_API_KEY":
+                if "GEMINI" in sec or "TTS_API" in sec or "FRAME_API" in sec or "SCRIPT_API" in sec or sec == "GOOGLE_API_KEY":
                     if n in TEST_WF and env.startswith("K_"):
                         continue
                     self.assertEqual(env, sec, f"{n}: {env} ← {sec}")
@@ -35,7 +35,7 @@ class TestWorkflowSecrets(unittest.TestCase):
             if n in TEST_WF or n == "make_video.yml":
                 continue
             used = {s for _, s in pairs(n)}
-            self.assertFalse(used & {"MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY"}, n)
+            self.assertFalse(used & {"MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY", "MOTIVATION_SCRIPT_API"}, n)
 
     def test_poultry_tts_key_only_in_approved_poultry_workflows(self):
         for n in WF:
@@ -50,13 +50,14 @@ class TestWorkflowSecrets(unittest.TestCase):
         for n in WF:
             if n.startswith("poultry_"):
                 used = {s for _, s in pairs(n)}
-                self.assertFalse(used & {"GOOGLE_API_KEY", "MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY"}, n)
+                self.assertFalse(used & {"GOOGLE_API_KEY", "MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY",
+                                         "MOTIVATION_SCRIPT_API"}, n)
 
     def test_code_reads_only_own_project_keys(self):
         def files(pattern):
             return sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.py")
                           if "node_modules" not in p.parts and "tests" not in p.parts and re.search(pattern, p.read_text(encoding="utf-8")))
-        self.assertEqual([f for f in files(r"MOTIVATION_(FRAME|TTS)_API_KEY") if "key_integration_test" not in f and "full_integration_test" not in f],
+        self.assertEqual([f for f in files(r"MOTIVATION_(FRAME|TTS)_API_KEY|MOTIVATION_SCRIPT_API") if "key_integration_test" not in f and "full_integration_test" not in f],
                          ["pipeline/gemini.py"])
         poultry = [f for f in files(r"POULTRY_(GEMINI|TTS)_API_KEY") if "key_integration_test" not in f and "tts_probe" not in f]
         self.assertTrue(all(f.startswith("poultry_ig_agent/") for f in poultry), poultry)

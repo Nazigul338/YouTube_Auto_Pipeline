@@ -58,15 +58,24 @@ class TestRoles(unittest.TestCase):
         from pipeline import gemini
         cfg = SimpleNamespace(text_models=["m"], tts_models=["t"], embed_model="e")
         with mock.patch.dict(os.environ, {"GOOGLE_API_KEY": "a", "MOTIVATION_FRAME_API_KEY": "",
-                                          "MOTIVATION_TTS_API_KEY": ""}), \
+                                          "MOTIVATION_TTS_API_KEY": "", "MOTIVATION_SCRIPT_API": ""}), \
                 mock.patch.object(gemini, "Gemini") as G:
             gemini.from_config(cfg, log=lambda s: None)
-            self.assertEqual(G.call_args.kwargs["role_keys"], {"frame": None, "tts": None})
+            self.assertEqual(G.call_args.kwargs["role_keys"], {"frame": None, "tts": None, "script": None})
         with mock.patch.dict(os.environ, {"GOOGLE_API_KEY": "a", "MOTIVATION_FRAME_API_KEY": "f",
-                                          "MOTIVATION_TTS_API_KEY": "t"}), \
+                                          "MOTIVATION_TTS_API_KEY": "t", "MOTIVATION_SCRIPT_API": "s"}), \
                 mock.patch.object(gemini, "Gemini") as G:
             gemini.from_config(cfg, log=lambda s: None)
-            self.assertEqual(G.call_args.kwargs["role_keys"], {"frame": "f", "tts": "t"})
+            self.assertEqual(G.call_args.kwargs["role_keys"], {"frame": "f", "tts": "t", "script": "s"})
+
+    def test_script_purposes_use_script_project(self):
+        sc = Client("script")
+        g, main = make(script=sc)
+        g.json("{}", purpose="script_draft")
+        g.json("{}", purpose="format_fix")
+        g.json("{}", purpose="scenes")                     # s2 сахна — негизги ачкыч калат
+        self.assertEqual(len(sc.calls), 2)
+        self.assertEqual(len(main.calls), 1)
 
 
 class TestPoultryKeys(unittest.TestCase):

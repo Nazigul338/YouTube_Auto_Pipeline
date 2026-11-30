@@ -223,6 +223,13 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8ah. 🔑 Сценарий үчүн 6-Google долбоору — `MOTIVATION_SCRIPT_API` (колдонуучу кошту, аты «_KEY»сиз — колдонуучу ушул атты тандады, 2026-12-01)
+- Текшерүү run #46502876461: из 7bc6ff70, models.get/countTokens 200, өзүнчө долбоор (6 топ, бирдей маани жок).
+- Код: `gemini.ROLE_OF` → «script» ролу: s1 сценарий суроолору (script_draft, length, format_map/fix, fact_check, dedupe, retention_*, sources/fact_*,
+  story_*). s2 сахна, QA, обложка, continuity, embedding — GOOGLE_API_KEY'де калды. Секрет берилбесе — мурдагыдай негизги ачкыч.
+- Туташтырылды: TEST `video006_cf_remotion.yml` гана (эртең 08:10 Video_007). `make_video.yml` — колдонуучунун уруксаты менен гана.
+- Тесттер: test_gemini_roles +1, test_workflow_secrets жаңыланды; 464 ✅.
+
 ### 8ag. ❌ Video_007 (Cloudflare+Remotion, TEST) run #46379757930 — s1'де токтоду (2026-11-30 08:12–08:33 UTC)
 - Cloudflare алдын ала: 2 764.8 / 10 000 (24 саат), дагы ~36 сүрөткө орун. Сүрөт ЖАРАТЫЛГАН ЖОК (s5'ке жеткен жок) → 0 neuron.
 - s1: «🔑 Gemini өзүнчө долбоорлор: frame, tts»; 28 суроо (баары негизги ачкыч), 3.8-flash 504 → запас. Сценарий 1035 → 1150 сөз ✅,

@@ -95,7 +95,11 @@ def _short(exc: Exception) -> str:
 
 # Ар ишке өз Google долбоору (колдонуучунун чечими 2026-11-29): ачкычы берилген ролдор ЖАЛГЫЗ ошол ачкычты колдонот
 # (башка ачкычка өтпөйт); берилбесе — негизги ачкыч (мурунку жүрүм). Квота ар долбоорго өзүнчө эсептелет.
-ROLE_OF = {"tts": "tts", "frame_check": "frame", "visual_beats": "frame"}
+ROLE_OF = {"tts": "tts", "frame_check": "frame", "visual_beats": "frame",
+           # s1 сценарий (колдонуучунун ачкычы MOTIVATION_SCRIPT_API, 2026-12-01) — негизги ачкычтын жүгүн азайтуу
+           **{p: "script" for p in ("script_draft", "length", "format_map", "format_fix", "fact_check", "dedupe",
+                                    "retention_review", "retention_fix", "sources_pick", "fact_verify", "fact_fix",
+                                    "story_outline", "story_character", "story_acts", "story_hook_fix")}}
 
 
 class Gemini:
@@ -404,7 +408,8 @@ def from_config(cfg, log: Callable[[str], None] = print) -> Gemini:
     if not key:
         raise StageError("GOOGLE_API_KEY жок (GitHub Secrets'ке кошуңуз)")
     # Өзүнчө долбоорлор: workflow бул секреттерди берсе гана күйөт (берилбесе — мурункудай бир ачкыч)
-    role_keys = {"frame": get_secret("MOTIVATION_FRAME_API_KEY"), "tts": get_secret("MOTIVATION_TTS_API_KEY")}
+    role_keys = {"frame": get_secret("MOTIVATION_FRAME_API_KEY"), "tts": get_secret("MOTIVATION_TTS_API_KEY"),
+                 "script": get_secret("MOTIVATION_SCRIPT_API")}   # колдонуучунун секретинин аты так ушундай (_KEY жок)
     on = [r for r, k in role_keys.items() if k]
     if on:
         log(f"   🔑 Gemini өзүнчө долбоорлор: {', '.join(on)} (калганы — негизги ачкыч)")
