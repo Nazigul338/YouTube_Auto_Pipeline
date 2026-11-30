@@ -585,6 +585,21 @@ class TestFrameGaps(unittest.TestCase):
             self.assertGreaterEqual(n2, 195)
 
 
+class TestLanguageGuard(unittest.TestCase):
+    def test_non_english_audio_stops_before_translation(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            video = make_input(d)
+            cfg = DubConfig()
+            tr = FakeTranslator()
+            sv, _ = services(d, cfg, tr)
+            sv.lang_detect = lambda p: ("es", 0.97)
+            rep = dub(video, d / "out", cfg, sv, log=lambda m: None)
+            self.assertEqual(rep["status"], "FAILED")
+            self.assertIn("англисче эмес", rep["error"])
+            self.assertEqual(tr.calls, 0)
+
+
 class TestGeminiTranslator(unittest.TestCase):
     def test_json_and_delivery(self):
         from dubbing_es.translate import GeminiTranslator

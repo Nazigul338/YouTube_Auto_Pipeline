@@ -58,6 +58,13 @@ def transcribe(path: Path, model: str = "medium.en", language: str = "en",
     return out
 
 
+def detect_language(path: Path, model: str = "small") -> tuple[str, float]:
+    """Аудионун башкы ~60 секундунун тили (multilingual Whisper). -> (код, ыктымалдык)"""
+    audio = media.decode(path, 16000, 1)
+    _, info = _model(model).transcribe(audio[: 16000 * 60], beam_size=1, vad_filter=True)
+    return info.language, float(info.language_probability)
+
+
 END_RE = re.compile(r"[.!?…]['\")\]]*$")
 SOFT_RE = re.compile(r"[,;:—–-]['\")\]]*$")
 

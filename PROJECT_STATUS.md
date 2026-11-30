@@ -287,6 +287,8 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   испанча субтитр + 50 белги, Gemini көрүү «англисче жок», үн/синхрон мурункудай. Баштапкы видеонун өз кемчилиги (оңдолбойт,
   сүрөт маалыматы жок): 235.8–255.4 жана 467.9–503.0 сек сүрөт катат (үн жана испанча субтитр уланат).
   Видео: https://drive.google.com/file/d/1JpU1aplzUc1pNAAaomfv2Y4VU2oajoNA/view (адам угуп/көрүп баалай элек).
+- ▶️ 2026-11-30 ~19:15 UTC: 2-видео «El Misterio Sin Resolver de Ana María…» (12:05, 450 МБ, Drive id 11j03UQWuoQoUHdl4wjBRmCM5YAuYrmcn),
+  name Ana_Maria_documentary. Файл аты испанча → жаңы коргоо: сүйлөөнүн тили англисче болбосо (Whisper small, ≥50%) токтойт.
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 

@@ -31,6 +31,9 @@ class Services:
         self._translator, self._tts = translator, tts
         self.separator = separator or (lambda a, d, log: separate.separate(a, d, cfg.demucs_model, log))
         self.transcriber = transcriber or (lambda p, model, lang, vad=True: asr.transcribe(p, model, lang, vad))
+        # тесттерде (жалган transcriber) тил аныктоо өткөрүлөт
+        self.lang_detect = (lambda p: asr.detect_language(p, cfg.align_whisper_model)) if transcriber is None \
+            else (lambda p: ("en", 1.0))
 
     @property
     def translator(self):
@@ -114,6 +117,12 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         if uj.exists():
             units = [Unit(**d) for d in json.loads(uj.read_text(encoding="utf-8"))]
         else:
+            lang, prob = sv.lang_detect(vocals)
+            rep["source_language"] = f"{lang} ({prob:.2f})"
+            log(f"   сүйлөөнүн тили: {lang} ({prob:.0%})")
+            if lang != "en" and prob >= 0.5:
+                raise DubError(f"видеодогу сүйлөө англисче эмес ({lang}, {prob:.0%}) — EN→ES дубляж жасалган жок. "
+                               "Англисче видео жүктөңүз.")
             words = sv.transcriber(vocals, cfg.whisper_model, "en")
             _jdump(work / "words_en.json", [asdict(w) for w in words])
             units = asr.build_units(words)
