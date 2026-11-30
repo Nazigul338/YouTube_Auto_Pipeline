@@ -1,5 +1,6 @@
 """AI-сүрөттөр — Cloudflare FLUX.1 schnell провайдери (колдонуучунун чечими 2026-11-28, TEST гана). Жалган API."""
 
+import json
 import os
 import subprocess
 import tempfile
@@ -179,6 +180,52 @@ class TestStageCloudflare(unittest.TestCase):
         with mock.patch.object(VisualsStage, "_rate", return_value={}):
             out, info = self.run_stage(cf, {0: 4, 1: 1, 2: 4, 3: 4, 4: 4, 5: 4}, [])
         self.assertTrue(all(r[1].source == "pixabay" for r in out))
+
+    # ── чыгымды азайтуу (колдонуучу 2026-11-30) ─────────────────────────────
+    def test_same_scene_generates_once_and_plan_saved(self):
+        cf = FakeCF(self.data)
+        out, info = self.run_stage(cf, {0: 1, 1: 4, 2: 1, 3: 4, 4: 4, 5: 4}, [4, 4])
+        self.assertEqual(cf.calls, 1)                              # 0 жана 2 — бир сахна → бир сүрөт
+        src = {r[0]: r[1].source for r in out}
+        self.assertEqual((src[0], src[2]), ("cloudflare", "cloudflare"))
+        plan = json.loads((self.d / "proj" / "clips" / "ai_plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["to_generate"], [0])
+        self.assertEqual(plan["same_scene_reuse"], [2])
+        self.assertEqual(plan["new_images"], 1)
+
+    def test_rerun_reuses_scene_image_without_new_neurons(self):
+        first = FakeCF(self.data)
+        self.run_stage(first, {0: 4, 1: 1, 2: 4, 3: 4, 4: 4, 5: 4}, [4])
+        self.assertEqual(first.calls, 1)
+        again = FakeCF(self.data)
+        out, info = self.run_stage(again, {0: 4, 1: 1, 2: 4, 3: 4, 4: 4, 5: 4}, [4])
+        self.assertEqual(again.calls, 0)                           # s5 кайра иштетилди — жаңы сүрөт жок
+        self.assertEqual(info["plan"]["reused_from_earlier"], [1])
+        self.assertEqual({r[0]: r[1].source for r in out}[1], "cloudflare")
+
+    def test_test_mode_cap(self):
+        with mock.patch.dict(os.environ, {"YTA_AI_IMAGE_TEST_MAX": "2"}):
+            self.assertEqual(ai.TEST_MAX(), 2)
+        with mock.patch.dict(os.environ, {"YTA_AI_IMAGE_TEST_MAX": "50"}):
+            self.assertEqual(ai.TEST_MAX(), 3)                     # 3'тен ашпайт
+
+    def test_rejected_has_reason(self):
+        cf = FakeCF(self.data)
+        out, info = self.run_stage(cf, {0: 4, 1: 1, 2: 4, 3: 4, 4: 4, 5: 4}, [1])
+        self.assertIn("3", info["rejected"][0]["reason"])
+
+
+class TestRolling24h(unittest.TestCase):
+    def test_limit_counts_last_24_hours(self):
+        from datetime import datetime, timezone
+        data = {"days": {"2026-11-28": {"requests": [{"t": "12:37:44", "ok": True, "estimate": 4000.0},
+                                                     {"t": "05:00:00", "ok": True, "estimate": 999.0}],
+                                        "images": 2, "local_neurons": 4999.0, "api_neurons": None},
+                         "2026-11-29": {"requests": [{"t": "05:50:00", "ok": True, "estimate": 172.8, "measured": 326.4}],
+                                        "images": 1, "local_neurons": 326.4, "api_neurons": None}}}
+        b = cb.Budget(data, now=lambda: datetime(2026, 11, 29, 6, 13, tzinfo=timezone.utc))
+        self.assertAlmostEqual(b.used(), 4326.4)                   # 28-нояб 05:00 терезеден тышкары
+        self.assertAlmostEqual(b.used("2026-11-29"), 326.4)        # отчет — UTC күнү
 
 
 if __name__ == "__main__":

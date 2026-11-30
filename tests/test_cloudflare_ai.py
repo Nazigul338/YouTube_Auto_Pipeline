@@ -190,7 +190,9 @@ class TestBudget(unittest.TestCase):
         b = cb.Budget(data, now=self.clock(23, 24))
         b.record(True, 57.6)
         b2 = cb.Budget(json.loads(json.dumps(b.to_json())), now=self.clock(0, 25))
-        self.assertEqual(b2.used(), 0.0)                                 # жаңы күн — нөлдөн
+        # 2026-11-30: лимит акыркы 24 саатка эсептелет (Dashboard далили) — түн ортосунан кийин да мурунку суроо эсепте
+        self.assertEqual(b2.used(), 57.6)
+        self.assertEqual(b2.used(b2.today), 0.0)                         # UTC күндүк отчет — нөлдөн
         self.assertIn("2026-11-24", b2.data["days"])                    # тарых сакталды
         self.assertEqual(b2.report()["reset"], "2026-11-26 00:00 UTC")
 

@@ -1,6 +1,7 @@
 """Cloudflare Workers AI — акысыз күнүмдүк лимитти коргоо жана сүрөт бюджети (2026-11-24).
 
-Акысыз лимит: 10 000 neuron / күн, UTC 00:00'дө жаңырат. Акы төлөнүүчү колдонууга ӨТҮЛБӨЙТ:
+Акысыз лимит: 10 000 neuron / күн. Dashboard далили боюнча (2026-11-30) иш жүзүндө АКЫРКЫ 24 СААТ эсептелет —
+текшерүү ошого карай (`used()`); отчеттор UTC күн боюнча калат. Акы төлөнүүчү колдонууга ӨТҮЛБӨЙТ:
   - коопсуздук резерви 10% → иш жүзүндө 9 000 neuron'дон ашпайт;
   - ар бир сүрөттөн МУРУН бюджет текшерилет (колдонулганы + бул сүрөттүн баасы ≤ 9 000), болбосо BudgetExceeded;
   - колдонулган сан = max(жергиликтүү журнал, Cloudflare аналитикасы) — кайсынысы көп болсо ошол (коопсуз жак);
@@ -78,8 +79,38 @@ class Budget:
 
     # ── эсеп ───────────────────────────────────────────────────────────────
     def used(self, d: str | None = None) -> float:
-        x = self.day(d)
-        return max(float(x["local_neurons"]), float(x["api_neurons"] or 0.0))
+        """d берилсе — ошол UTC күнү (отчет); берилбесе — АКЫРКЫ 24 СААТ (лимит текшерүү үчүн).
+        Cloudflare Dashboard (2026-11-30): 29-нояб 06:13'тө ошол күнү 4.24k гана болгондо «daily free allocation used up»
+        чыккан, ал эми 28-нояб 12:37–16:38'де 6.9k колдонулган → лимит календардык күн эмес, 24 саатка эсептелет."""
+        if d is not None:
+            x = self.day(d)
+            return max(float(x["local_neurons"]), float(x["api_neurons"] or 0.0))
+        return max(self.used_24h(), float(self.day()["api_neurons"] or 0.0))
+
+    def used_24h(self) -> float:
+        """Акыркы 24 саатта ийгиликтүү болгон суроолордун neuron'у (өлчөнгөнү, болбосо баалоо). Күндүн Cloudflare
+        аналитикасы журналдан көп болсо (мис. журналга кирбеген кол менен оңдоо), айырмасы да кошулат (коопсуз жак)."""
+        now = self._now()
+        total = 0.0
+        for k in (1, 0):
+            d = utc_day(now - timedelta(days=k))
+            x = self.data["days"].get(d)
+            if not x:
+                continue
+            inside = 0.0
+            for r in x.get("requests", []):
+                if not r.get("ok"):
+                    continue
+                try:
+                    hh, mm, ss = (int(v) for v in str(r.get("t", "00:00:00")).split(":"))
+                except ValueError:
+                    continue
+                t = datetime.strptime(d, "%Y-%m-%d").replace(hour=hh, minute=mm, second=ss, tzinfo=timezone.utc)
+                if now - t <= timedelta(hours=24):
+                    inside += float(r.get("measured") or r.get("estimate") or 0.0)
+            extra = max(0.0, float(x.get("api_neurons") or 0.0) - float(x.get("local_neurons") or 0.0))
+            total += inside + (extra if inside > 0 else 0.0)
+        return round(total, 2)
 
     def avg_per_image(self, d: str | None = None) -> tuple[float, str]:
         """Орточо neuron/сүрөт: чыныгы өлчөнгөндөрдөн (бар болсо), болбосо баалоо."""

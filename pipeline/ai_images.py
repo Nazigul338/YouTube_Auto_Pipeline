@@ -230,6 +230,41 @@ def cache_key(model: str, prompt: str) -> str:
     return hashlib.sha1(f"{model}|{prompt}".encode()).hexdigest()[:16]
 
 
+def TEST_MAX() -> int:
+    """TEST папкасында бир иштетүүгө эң көп жаңы AI-сүрөт (колдонуучу 2026-11-30: «2–3 сүрөттөн ашпасын»)."""
+    try:
+        return max(0, min(3, int(os.environ.get("YTA_AI_IMAGE_TEST_MAX", "3") or 3)))
+    except ValueError:
+        return 3
+
+
+def scene_key(video_id: str, scene_text: str) -> str:
+    """Маани боюнча ачкыч: бир видеонун бир сахнасы (prompt тексти эмес — Gemini ар жолу башкача жазат,
+    ошондон s5'ти кайра иштеткенде сүрөттөр кайра жаратылып, neuron бекер кетчү)."""
+    norm = " ".join((scene_text or "").lower().split())
+    return "scene_" + hashlib.sha1(f"{video_id}|{norm}".encode()).hexdigest()[:16]
+
+
+def reuse_scene(cache: "Cache", sk: str, video_id: str, dest_dir: Path):
+    """Ушул видеонун ушул сахнасына мурун жаратылган сүрөт бар болсо → (Asset, jpg); жок болсо None.
+    Башка видеонукун ЭЧ КАЧАН колдонбойт (оригиналдуулук)."""
+    e = cache.index.get(sk)
+    if not e or e.get("video_id") != video_id:
+        return None
+    out = Path(dest_dir) / e["file"]
+    if not out.exists() and not cache.get(sk, video_id, out):
+        return None
+    return make_asset(e.get("key", sk), e.get("model", CF_MODEL), e.get("prompt", "")), out
+
+
+def remember_scene(cache: "Cache", sk: str, file_name: str, video_id: str) -> None:
+    """Сахна ачкычын ошол эле файлга байлайт (файл кайра жүктөлбөйт — индексте гана жазуу)."""
+    base = next((v for v in cache.index.values() if v.get("file") == file_name and v.get("video_id") == video_id), {})
+    cache.index[sk] = {**{k: v for k, v in base.items() if k in ("model", "prompt", "usd", "created")},
+                       "video_id": video_id, "file": file_name, "semantic": True,
+                       "key": next((k for k, v in cache.index.items() if v is base), sk)}
+
+
 # ---------------------------------------------------------------- кэш (Drive AI_Images/)
 class Cache:
     def __init__(self, store, log: Callable[[str], None] = print):

@@ -416,6 +416,10 @@ class VisualsStage(Stage):
                 ctx.log(f"   🖼 FLUX (Cloudflare): бүгүн журнал боюнча {budget.cf.budget.used():.0f} neuron колдонулган; "
                         f"чекке чейин дагы ~{cap} сүрөт; бул видеого чек {budget.max_images}")
                 limit = min(limit, cap)
+        if cf_mode:
+            from .. import cinematic as _cin
+            if _cin.is_test_root(ctx.store):           # колдонуучу 2026-11-30: тест режиминде 2–3 сүрөттөн ашпайт
+                limit = min(limit, ai.TEST_MAX())
         slots = ai.select_slots(shots, scores, limit, self.LOW_SCORE, only_missing=cf_mode)
         info = {"style": style, "slots": slots, "used": 0, "kept": [], "rejected": [],
                 "provider": ai.provider()}
@@ -425,23 +429,76 @@ class VisualsStage(Stage):
             info.update(budget.report())
             info["cost_usd"] = 0.0
             return results, info
+        cache = ai.Cache(ctx.store, ctx.log)
+        # ── ПЛАН (генерациядан МУРУН): бир сахна = бир сүрөт; ушул видеонун мурунку аракетинде ушул сахнага
+        # жаратылганы бар болсо — кайра жаратылбайт (кэш маани боюнча: video_id + сахнанын тексти)
+        cand: dict = {}
+        reused: list[int] = []
+        lead: dict = {}                                    # сахна → анын биринчи орду (генерация ошол үчүн)
+        for i in slots:
+            sk = ai.scene_key(ctx.video_id, text(i))
+            hit = ai.reuse_scene(cache, sk, ctx.video_id, ctx.path("clips"))
+            if hit is not None:
+                cand[i] = hit
+                reused.append(i)
+                budget.cached += 1
+            else:
+                lead.setdefault(shots[i]["scene"], i)
+        gen_slots = sorted(lead.values())
+        est = getattr(budget.cf, "est", 0.0) if budget.cf is not None else 0.0
+        plan = {"video_id": ctx.video_id, "slots": slots, "scenes": len({shots[i]["scene"] for i in slots}),
+                "reused_from_earlier": reused, "to_generate": gen_slots,
+                "same_scene_reuse": [i for i in slots if i not in reused and i not in gen_slots],
+                "neurons_per_image": est, "neurons_planned": round(est * len(gen_slots), 1)}
+        if cf_mode and budget.cf is not None:
+            cap = budget.cf.capacity()
+            plan["capacity_24h"] = cap
+            if cap < len(gen_slots):                       # лимит жетпейт → калганы кийинки иштетүүгө сакталат
+                plan["pending"] = gen_slots[cap:]
+                gen_slots = gen_slots[:cap]
+        ctx.log(f"   📋 AI-сүрөт планы: орун {len(slots)} ({plan['scenes']} сахна) → жаңы {len(gen_slots)} сүрөт × "
+                f"~{est:.0f} = ~{est * len(gen_slots):.0f} neuron; мурунку аракеттен {len(reused)}; ошол эле сахнадан "
+                f"{len(plan['same_scene_reuse'])}" + (f"; ⏸ кийинкиге калды {len(plan['pending'])}"
+                                                      if plan.get("pending") else ""))
         try:
-            prompts = ai.write_prompts(g, [(i, text(i)) for i in slots], style)
+            prompts = ai.write_prompts(g, [(i, text(i)) for i in gen_slots], style) if gen_slots else {}
         except Exception as e:
             ctx.log(f"   ⚠️ AI-сүрөт prompt'тору жазылган жок ({type(e).__name__}) — сток калат")
             prompts = {}
-        cache = ai.Cache(ctx.store, ctx.log)
-        cand = {}
-        for i in slots:
+        made_before = getattr(budget.cf, "made", 0) if budget.cf is not None else 0
+        per_image = []
+        for i in gen_slots:
             if i not in prompts:
                 continue
+            m0 = getattr(budget.cf, "made", 0) if budget.cf is not None else 0
             got = ai.produce(g, cache, budget, ctx.video_id, prompts[i], ctx.path("clips"), ctx.log)
             if got is None:
                 if budget.stopped:
                     ctx.log(f"   🖼 AI-сүрөт токтоду: {budget.stopped}")
+                    plan.setdefault("pending", []).extend(x for x in gen_slots if x not in cand and x != i)
                     break
                 continue
             cand[i] = got
+            fresh = budget.cf is not None and getattr(budget.cf, "made", 0) > m0
+            n = None
+            if fresh:
+                n = getattr(getattr(budget.cf, "client", None), "last_neurons", None) or est
+            per_image.append({"shot": i, "scene": shots[i]["scene"], "file": got[1].name, "fresh": fresh,
+                              "neurons": round(float(n), 1) if n else 0.0})
+            ai.remember_scene(cache, ai.scene_key(ctx.video_id, text(i)), got[1].name, ctx.video_id)
+        # ошол эле сахнанын калган орундары ушул видеодо жаңы жаратылган сүрөттү кайра колдонот (жаңы neuron жок)
+        by_scene = {shots[i]["scene"]: cand[i] for i in cand}
+        for i in plan["same_scene_reuse"]:
+            if i not in cand and shots[i]["scene"] in by_scene:
+                cand[i] = by_scene[shots[i]["scene"]]
+        plan["per_image"] = per_image
+        plan["neurons_spent"] = round(sum(x["neurons"] for x in per_image), 1)
+        plan["new_images"] = (getattr(budget.cf, "made", 0) - made_before) if budget.cf is not None else 0
+        info["plan"] = plan
+        try:
+            ctx.path("clips", "ai_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
         by_i = {r[0]: r for r in results}
         if cand:
             new = self._rate(ctx, [(i, self._frame(p, "image", 0.0, shots[i]["dur"]), text(i))
@@ -458,6 +515,9 @@ class VisualsStage(Stage):
                         scores[i] = sn
                     info["kept"].append(row)
                 else:
+                    # кайра жаратууну талап кылган себеп (ар четке кагылган сүрөттүн neuron'у бекер кеткен)
+                    row["reason"] = ("Gemini баалай алган жок" if sn is None else
+                                     f"AI баасы {sn}/5 < 3" if sn < 3 else f"стоктон жакшы эмес ({sn} ≤ {old})")
                     info["rejected"].append(row)
         try:
             cache.save(ctx.path("clips"))
@@ -475,8 +535,10 @@ class VisualsStage(Stage):
                                                        encoding="utf-8")
         if cf_mode and budget.cf is not None:
             r = budget.cf.report()
-            cost = (f"~{r['neurons_this_video_estimate']} neuron (баалоо), бүгүн ~{r['day_used_estimate']} / "
-                    f"{r['day_hard_limit']:.0f}; акы $0")
+            pl = info.get("plan") or {}
+            cost = (f"жаңы сүрөт {pl.get('new_images', 0)}, чыныгы {pl.get('neurons_spent', 0)} neuron "
+                    f"(ар бири: {', '.join(str(x['neurons']) for x in pl.get('per_image', []) if x['fresh']) or '-'}); "
+                    f"акыркы 24 саатта ~{r['day_used_estimate']} / {r['day_hard_limit']:.0f}; акы $0")
         else:
             cost = f"чыгым ${budget.spent:.3f} (чек ${budget.max_usd:.2f})"
         ctx.log(f"   🖼 AI-сүрөт ({'FLUX.1 schnell' if cf_mode else 'Gemini'}): орун {len(slots)}, жаратылды "
