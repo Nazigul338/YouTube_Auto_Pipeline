@@ -148,6 +148,27 @@ class GeminiFree:
             return json.loads(m.group(0))
         return self._call(list(models), fn, "текст")
 
+    def vision_json(self, prompt: str, images: list[bytes], models=FREE_TEXT) -> dict:
+        """Сүрөттөр (JPEG) + суроо → JSON. Акысыз текст модели (сүрөт кабыл алат)."""
+        from google.genai import types
+
+        def fn(model):
+            parts = []
+            for i, img in enumerate(images):
+                parts.append(f"Frame {i}:")
+                parts.append(types.Part.from_bytes(data=img, mime_type="image/jpeg"))
+            parts.append(prompt)
+            r = self.text_client.models.generate_content(
+                model=model, contents=parts,
+                config=types.GenerateContentConfig(temperature=0.1, response_mime_type="application/json"))
+            text = r.text or ""
+            m = re.search(r"[\{\[].*[\}\]]", text, re.S)
+            if not m:
+                raise DubError(f"Gemini JSON кайтарган жок: {text[:200]}")
+            data = json.loads(m.group(0))
+            return data if isinstance(data, dict) else {"frames": data}
+        return self._call(list(models), fn, "көрүү")
+
     def tts(self, prompt: str, voice: str, models=FREE_TTS) -> tuple[bytes, int]:
         """-> (PCM s16le моно, жыштык)"""
         from google.genai import types

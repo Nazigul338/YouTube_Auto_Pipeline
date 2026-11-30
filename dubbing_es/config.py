@@ -36,6 +36,8 @@ class DubConfig:
     max_tempo: float = 1.15     # мындан тез — табигый эмес; ашса котормо кыскартылат
     hard_tempo: float = 1.22    # акыркы чек (кыскартуудан кийин да ашса)
     max_drift: float = 1.0      # фраза баштапкы убакытынан канча кечиксе QA FAIL
+    # Видеого күйгүзүлгөн англисче текст: auto (табылса алмаштырат) | off
+    burned_text: str = field(default_factory=lambda: _env("DUB_BURNED_TEXT", "auto"))
     # Аралаштыруу
     target_lufs: float = -14.0
     voice_lufs: float = -16.0

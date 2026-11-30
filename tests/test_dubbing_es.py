@@ -101,7 +101,7 @@ def services(d: Path, cfg, translator=None, tts=None, residual=0):
             return [Word("leak", 0, 0, 0.9)] * residual
         return words_for(LINES)
 
-    return Services(cfg, translator or FakeTranslator(), tts or FakeTTS(), separator, transcriber), state
+    return Services(cfg, translator or FakeTranslator(), tts or FakeTTS(), separator, transcriber, vision=None), state
 
 
 class TestUnits(unittest.TestCase):
@@ -490,6 +490,79 @@ class TestCutsAndGuards(unittest.TestCase):
         info = {"video": {"codec": "h264", "duration": 5.0}, "audio": {"codec": "aac", "duration": 5.0}}
         cs = qa.check_all(DubConfig(), units, pl, info, 5.0, "hola amigos hola amigos", 0, 2, (1.0, 1.0))
         self.assertEqual(next(c for c in cs if "Кайталанган" in c.name).status, qa.FAIL)
+
+
+class FakeVision:
+    """Gemini көрүүнүн ордуна: ар кадрда ылдыйда субтитр, 3–7 сек аралыгында оң жакта сары белги."""
+
+    def __init__(self):
+        self.calls, self.prompts = 0, []
+
+    def vision_json(self, prompt, images):
+        self.calls += 1
+        self.prompts.append(prompt)
+        if "Spanish-dubbed" in prompt:
+            return {"english_found": False, "examples": []}
+        return {"frames": [{"i": i, "subtitle": [800, 250, 870, 750],
+                            "cards": [{"text": "40 Hours", "box": [120, 720, 220, 880], "bg": "#F5C518",
+                                       "fg": "#1A1A1A"}]} for i in range(len(images))]}
+
+    def json(self, prompt, system):
+        return {"es": ["40 horas"]}
+
+
+class TestBurnedText(unittest.TestCase):
+    def test_layout_and_events(self):
+        from dubbing_es import overlays as ov
+        res = {"t": [0.75, 2.25, 3.75, 5.25], "subtitle": [[800, 250, 870, 750]] * 4,
+               "cards": [[], [{"text": "30 Tons", "box": [100, 700, 200, 860], "bg": "#F5C518", "fg": "#000000"}],
+                         [{"text": "30 tons", "box": [102, 700, 198, 862], "bg": "#F5C518", "fg": "#000000"}], []]}
+        ev = ov.card_events(res)
+        self.assertEqual(len(ev), 1)
+        self.assertAlmostEqual(ev[0]["start"], 0.75)
+        self.assertAlmostEqual(ev[0]["end"], 5.25)
+        band = ov.subtitle_band(res)
+        self.assertLess(band[0], 800)
+        self.assertGreater(band[2], 870)
+        ev[0]["es"] = "Treinta toneladas en total"
+        lay = ov.layout_cards(ev, 1920, 1080)[0]
+        self.assertGreaterEqual(lay["px"][3] - lay["px"][1], int(len(ev[0]["es"]) * lay["fs"] * 0.62))
+        self.assertLessEqual(lay["px"][3], 1920)
+
+    def test_burned_text_replaced_end_to_end(self):
+        import numpy as np
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            make_input(d)
+            # англисче субтитр жана сары белги сүрөткө «күйгүзүлгөн» видео
+            media.ff("-i", str(d / "in.mp4"), "-vf",
+                     "drawbox=x=230:y=29:w=51:h=24:color=0xF5C518@1:t=fill:enable='between(t,3,7)',"
+                     "drawtext=text='Hello world':fontcolor=white:fontsize=16:x=(w-tw)/2:y=196",
+                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "copy", str(d / "burned.mp4"))
+            cfg = DubConfig()
+            sv, _ = services(d, cfg)
+            vis = FakeVision()
+            sv._vision = vis
+            rep = dub(d / "burned.mp4", d / "out", cfg, sv, log=lambda m: None)
+            self.assertEqual(rep["status"], "READY", rep.get("error"))
+            self.assertEqual(rep["overlays"]["cards"], [("40 Hours", "40 horas")])
+            self.assertTrue(any("Gemini көрүү" in c.name and c.status == "PASS" for c in rep["checks"]))
+            ass = (d / "out" / "work" / "spanish_burn.ass").read_text()
+            self.assertIn("Hola y bienvenidos", ass)
+            self.assertIn("40 horas", ass)
+            info = media.stream_info(d / "out" / "final_spanish.mp4")
+            self.assertEqual(info["video"]["codec"], "h264")
+            self.assertLess(abs(info["video"]["duration"] - info["audio"]["duration"]), 0.1)
+            # субтитр тилкеси өзгөрдү (бүдөмүк + испанча), белги ордунда бокс бар
+            def frame(path, t):
+                import subprocess
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(path), "-frames:v", "1",
+                                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+                return np.frombuffer(raw, np.uint8).reshape(240, 320, 3).astype(int)
+            a, b = frame(d / "burned.mp4", 2.0), frame(d / "out" / "final_spanish.mp4", 2.0)
+            self.assertGreater(np.abs(a[190:215] - b[190:215]).mean(), 5)
+            box = frame(d / "out" / "final_spanish.mp4", 5.0)[26:30, 228:240]          # белгинин бурчу (тексттен тышкары)
+            self.assertTrue(np.allclose(box.reshape(-1, 3).mean(0), [245, 197, 24], atol=60))
 
 
 class TestGeminiTranslator(unittest.TestCase):

@@ -24,8 +24,10 @@ OUTPUTS = ("final_spanish.mp4", "spanish_subtitles.srt", "spanish_transcript.txt
 class Services:
     """Тышкы кызматтар — тесттерде жалганы менен алмаштырылат."""
 
-    def __init__(self, cfg: DubConfig, translator=None, tts=None, separator=None, transcriber=None):
+    def __init__(self, cfg: DubConfig, translator=None, tts=None, separator=None, transcriber=None,
+                 vision="auto"):
         self.cfg = cfg
+        self._vision = vision          # None = сүрөттөгү текстти текшербөө (тесттер), "auto" = Gemini, же объект
         self._translator, self._tts = translator, tts
         self.separator = separator or (lambda a, d, log: separate.separate(a, d, cfg.demucs_model, log))
         self.transcriber = transcriber or (lambda p, model, lang, vad=True: asr.transcribe(p, model, lang, vad))
@@ -48,6 +50,12 @@ class Services:
             self._tts = GeminiTTS(self.cfg.voice_id, self.cfg.tts_model, gem=self._gem(), asr=self.transcriber,
                                   block_chars=self.cfg.tts_block_chars)
         return self._tts
+
+    @property
+    def vision(self):
+        if self._vision is None or self.cfg.burned_text == "off":
+            return None
+        return self._gem() if self._vision == "auto" else self._vision
 
     def _gem(self):
         if getattr(self, "_gem_client", None) is None:
@@ -189,7 +197,9 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         voice = sync.render_voice(placements, wavs, total, 44100, work / "voice_es_raw.wav")
         voice_n = mix.normalize_voice(voice, work / "voice_es.wav", cfg.voice_lufs)
         mixed = mix.mix(background, voice_n, total, work / "mix.wav", cfg)
-        draft = mix.export(video, mixed, total, work / "final_draft.mp4", info)
+        graph, ov_info = _overlay_graph(sv, video, work, units, placements, info, log)
+        rep["overlays"] = ov_info
+        draft = mix.export(video, mixed, total, work / "final_draft.mp4", info, graph)
         stage("6_sync_mix_export")
         log("6/6 ✓ синхрон, аралаштыруу, экспорт")
 
@@ -207,9 +217,21 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         residual = sum(1 for w in resid if w.prob >= 0.5)
         coverage = qa.speech_coverage(vocals, units)
         final_info = media.stream_info(draft)
+        if ov_info.pop("_gem", None) is not None and ov_info.get("verify_times"):
+            from . import overlays as ov
+            ov_info["verify"] = ov.verify(sv.vision, draft, ov_info["verify_times"], work)
         checks = qa.check_all(cfg, units, placements, final_info, total, back_text, residual, en_words, coverage)
         lufs = round(media.loudness(draft), 1)
         checks += qa.check_audio(cfg, audio_m, lufs)
+        if ov_info.get("verify") is not None:
+            v = ov_info["verify"]
+            if "error" in v:
+                checks.append(qa.Check("Видеодо англисче текст калган жок (Gemini көрүү)", qa.WARN,
+                                       f"текшерилбей калды: {v['error'][:80]}"))
+            else:
+                checks.append(qa.Check("Видеодо англисче текст калган жок (Gemini көрүү)",
+                                       qa.FAIL if v.get("english_found") else qa.PASS,
+                                       "; ".join(map(str, v.get("examples") or []))[:150] or "англисче жок"))
         stage("7_qa")
         rep.update(units=units, placements=placements, checks=checks, final=final_info,
                    lufs=lufs,
@@ -237,6 +259,47 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         rep["total_sec"] = round(time.time() - t0, 1)
         (out_dir / "dubbing_report.txt").write_text(render_report(rep, cfg), encoding="utf-8")
     return rep
+
+
+def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
+    """Күйгүзүлгөн англисче субтитр/белгилерди табуу → испанча алмаштыруунун filter_complex'и (же None)."""
+    from . import overlays as ov
+    gem = sv.vision
+    if gem is None:
+        return None, {"status": "текшерилген жок (өчүк)"}
+    W, H = int(info["video"]["width"]), int(info["video"]["height"])
+    cache = work / "overlays.json"
+    if cache.exists():
+        res = json.loads(cache.read_text(encoding="utf-8"))
+    else:
+        log("   👁 видеодогу күйгүзүлгөн текстти издөө (Gemini көрүү, акысыз) …")
+        frames = ov.sample(video, work / "frames")
+        res = ov.analyze(gem, frames, log)
+        _jdump(cache, res)
+    if res.get("none"):
+        return None, {"status": "күйгүзүлгөн текст жок"}
+    band = ov.subtitle_band(res)
+    events = res.get("events")
+    if events is None:
+        events = ov.card_events(res)
+        ov.translate_cards(gem, events)
+        res["events"] = events
+        _jdump(cache, res)
+    cards = ov.layout_cards(events, W, H)
+    es_of = {u.id: u.es for u in units}
+    items = [(p.start, p.end, es_of[p.id]) for p in placements]
+    spans = [(t - ov.STEP, t + ov.STEP) for t, b in zip(res["t"], res["subtitle"]) if b]
+    spans += [(u.start - 0.6, u.end + 0.6) for u in units]
+    windows = ov._windows(spans)
+    ass = work / "spanish_burn.ass"
+    ass.write_text(ov.build_ass(W, H, band, items, cards), encoding="utf-8")
+    graph = ov.filter_graph(W, H, band, windows, cards, ass)
+    log(f"   ✓ англисче субтитр тилкеси {'табылды' if band else 'жок'}, белгилер: {len(cards)} "
+        f"({', '.join(sorted({c['text'] + ' → ' + c['es'] for c in cards})[:6])})")
+    times = [(c["start"] + c["end"]) / 2 for c in cards[:5]]
+    times += [(p.start + p.end) / 2 for p in placements[:: max(1, len(placements) // 5)]][:5]
+    return graph, {"status": "алмаштырылды", "band": band, "cards": [(c["text"], c["es"]) for c in cards],
+                   "verify_times": times, "_gem": gem}
 
 
 def _shorten(tr, items, cfg) -> dict[int, str]:
@@ -286,6 +349,11 @@ def render_report(rep: dict, cfg: DubConfig) -> str:
     L += ["", "ЭТАПТАРДЫН УБАКТЫСЫ (сек)"] + [f"  {k}: {v}" for k, v in rep["stages"].items()]
     if rep.get("checks"):
         L += ["", "САПАТ ТЕКШЕРҮҮСҮ (QA)"] + [f"  [{c.status}] {c.name}: {c.detail}" for c in rep["checks"]]
+    if rep.get("overlays"):
+        o = rep["overlays"]
+        L += ["", "ВИДЕОДОГУ КҮЙГҮЗҮЛГӨН ТЕКСТ", f"  {o.get('status')}"]
+        if o.get("cards"):
+            L.append("  белгилер: " + "; ".join(f"{a} → {b}" for a, b in sorted(set(map(tuple, o["cards"])))))
     if rep.get("audio"):
         a = rep["audio"]
         L += ["", "АУДИО ӨЛЧӨӨЛӨРҮ",

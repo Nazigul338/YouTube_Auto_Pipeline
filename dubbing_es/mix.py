@@ -25,8 +25,15 @@ def mix(background: Path, voice: Path, total: float, out: Path, cfg) -> Path:
     return out
 
 
-def export(video_in: Path, audio: Path, total: float, out: Path, info: dict) -> Path:
+def export(video_in: Path, audio: Path, total: float, out: Path, info: dict, graph: str | None = None) -> Path:
+    """graph: сүрөттү өзгөртүүчү filter_complex (күйгүзүлгөн англисче текстти алмаштыруу) — болсо кайра кодировка."""
     v = info["video"]
+    if graph:
+        media.ff("-i", str(video_in), "-i", str(audio), "-filter_complex", graph, "-map", "[v]", "-map", "1:a:0",
+                 "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}",
+                 "-movflags", "+faststart", str(out))
+        return out
     copy = v and v["codec"] == "h264" and v.get("pix_fmt") in ("yuv420p", "yuvj420p")
     vargs = ["-c:v", "copy"] if copy else ["-c:v", "libx264", "-preset", "medium", "-crf", "18",
                                            "-pix_fmt", "yuv420p"]
