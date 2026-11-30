@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_MODELS = ("gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts")
+DEFAULT_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts")  # 2.5 биринчи: 3.8 стиль көрсөтмөсүн үн менен окуп коёт (колдонуучу бекитти 2026-11-30)
 DEFAULT_VOICES = ("Algenib",)  # колдонуучу тандады 2026-11-30 (испанча тарых-карта Shorts)
 DEFAULT_STYLE = ("Lee en español latinoamericano, con acento mexicano neutro, como el narrador de un "
                  "video animado de historia: claro, con energía y un toque de humor, sin exagerar")
