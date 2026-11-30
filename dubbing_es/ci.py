@@ -112,6 +112,16 @@ def main() -> int:
         if cache:
             n = dc.download_tree(cache, work)
             log(f"   ⬇ мурунку иштетүүнүн кэши: {n} файл (котормо/TTS кайра төлөнбөйт)")
+    if os.environ.get("DUB_ACTION", "").strip() == "frames":       # диагностика гана: кадрлар Drive'га
+        from .frames import extract
+        times = [float(t) for t in os.environ.get("DUB_FRAME_TIMES", "5 60 120 200 300 450").split()]
+        fr = extract(video, times, out / "_frames")
+        if dc:
+            fid = dc.ensure_path(ROOT_FOLDER, name, "_frames")
+            for f in fr:
+                dc.put_file(f, fid)
+            log(f"   ⬆ {len(fr)} кадр → Drive {ROOT_FOLDER}/{name}/_frames/")
+        return 0
     ov_path = Path(__file__).resolve().parent / "overrides" / f"{name}.json"
     overrides = json.loads(ov_path.read_text(encoding="utf-8")) if ov_path.exists() else None
     if overrides:

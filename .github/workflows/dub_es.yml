@@ -56,6 +56,8 @@ jobs:
             echo "input=$(jq -r '.input // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
             echo "name=$(jq -r '.name // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
             echo "voice=$(jq -r '.voice_id // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
+            echo "action=$(jq -r '.action // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
+            echo "frames=$(jq -r '.frame_times // ""' dubbing_es/run_request.json)" >> "$GITHUB_OUTPUT"
           else
             echo "source=${{ inputs.source }}" >> "$GITHUB_OUTPUT"
             echo "input=${{ inputs.input }}" >> "$GITHUB_OUTPUT"
@@ -73,6 +75,8 @@ jobs:
           DUB_INPUT: ${{ steps.p.outputs.input }}
           DUB_NAME: ${{ steps.p.outputs.name }}
           DUB_VOICE_ID: ${{ steps.p.outputs.voice }}
+          DUB_ACTION: ${{ steps.p.outputs.action }}
+          DUB_FRAME_TIMES: ${{ steps.p.outputs.frames }}
         run: python -m dubbing_es.ci
       - name: Жыйынтык файлдар (artifact)
         if: always()
