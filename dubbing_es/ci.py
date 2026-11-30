@@ -119,6 +119,9 @@ def main() -> int:
                        "format=start_time,duration:stream=index,codec_type,start_time,duration,nb_frames,r_frame_rate,avg_frame_rate",
                        "-of", "compact", str(video)], "ffprobe"))
         times = [float(t) for t in os.environ.get("DUB_FRAME_TIMES", "5 60 120 200 300 450").split()]
+        from .frames import gaps
+        gp, n = gaps(video)
+        log(f"   декоддолгон кадрлар: {n}; тешиктер (>0.5 сек): {[(round(a, 2), round(b, 2)) for a, b in gp][:10]}")
         fr = extract(video, times, out / "_frames")
         if dc:
             fid = dc.ensure_path(ROOT_FOLDER, name, "_frames")

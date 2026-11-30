@@ -222,7 +222,18 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
             ov_info["verify"] = ov.verify(sv.vision, draft, ov_info["verify_times"], work)
         checks = qa.check_all(cfg, units, placements, final_info, total, back_text, residual, en_words, coverage)
         lufs = round(media.loudness(draft), 1)
+        from .frames import gaps
+        src_gaps, _ = gaps(video)
+        out_gaps, n_frames = gaps(draft)
+        rep["frame_gaps"] = {"source": [(round(a, 2), round(b, 2)) for a, b in src_gaps][:10],
+                             "final": [(round(a, 2), round(b, 2)) for a, b in out_gaps][:10], "frames": n_frames}
+        if src_gaps:
+            rep["warnings"].append("баштапкы видеодо кадр тешиги (сүрөт катып калат): "
+                                   + ", ".join(f"{a:.1f}–{b:.1f} сек" for a, b in src_gaps[:5]))
         checks += qa.check_audio(cfg, audio_m, lufs)
+        checks.append(qa.Check("Видеодо кадр тешиги жок (сүрөт катпайт)", qa.FAIL if out_gaps and graph else
+                               (qa.WARN if out_gaps else qa.PASS),
+                               f"{n_frames} кадр; тешиктер: {rep['frame_gaps']['final'][:3] or 'жок'}"))
         if ov_info.get("verify") is not None:
             v = ov_info["verify"]
             if "error" in v:
@@ -293,7 +304,10 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
     windows = ov._windows(spans)
     ass = work / "spanish_burn.ass"
     ass.write_text(ov.build_ass(W, H, band, items, cards), encoding="utf-8")
-    graph = ov.filter_graph(W, H, band, windows, cards, ass)
+    fps = info["video"].get("fps") or "30/1"
+    if fps in ("0/0", ""):
+        fps = "30/1"
+    graph = ov.filter_graph(W, H, band, windows, cards, ass, fps)
     log(f"   ✓ англисче субтитр тилкеси {'табылды' if band else 'жок'}, белгилер: {len(cards)} "
         f"({', '.join(sorted({c['text'] + ' → ' + c['es'] for c in cards})[:6])})")
     times = [(c["start"] + c["end"]) / 2 for c in cards[:5]]

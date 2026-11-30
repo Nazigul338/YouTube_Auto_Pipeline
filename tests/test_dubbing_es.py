@@ -565,6 +565,26 @@ class TestBurnedText(unittest.TestCase):
             self.assertTrue(np.allclose(box.reshape(-1, 3).mean(0), [245, 197, 24], atol=60))
 
 
+class TestFrameGaps(unittest.TestCase):
+    def test_timestamp_hole_is_filled_so_subtitles_keep_changing(self):
+        from dubbing_es import overlays as ov
+        from dubbing_es.frames import gaps
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            # 2–6 сек аралыгында кадр жок видео (убакыт белгиси «тешик»)
+            media.ff("-f", "lavfi", "-i", "testsrc2=s=320x240:r=25:d=8", "-vf", "select='not(between(t,2,6))'",
+                     "-fps_mode", "passthrough", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(d / "hole.mp4"))
+            gp, n = gaps(d / "hole.mp4")
+            self.assertTrue(gp and gp[0][1] - gp[0][0] > 3)
+            ass = d / "s.ass"
+            ass.write_text(ov.build_ass(320, 240, None, [(2.5, 3.5, "Uno"), (4.5, 5.5, "Dos")], []))
+            g = ov.filter_graph(320, 240, None, [], [], ass, "25")
+            media.ff("-i", str(d / "hole.mp4"), "-filter_complex", g, "-map", "[v]", "-c:v", "libx264", str(d / "o.mp4"))
+            gp2, n2 = gaps(d / "o.mp4")
+            self.assertEqual(gp2, [])
+            self.assertGreaterEqual(n2, 195)
+
+
 class TestGeminiTranslator(unittest.TestCase):
     def test_json_and_delivery(self):
         from dubbing_es.translate import GeminiTranslator

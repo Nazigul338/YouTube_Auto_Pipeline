@@ -249,9 +249,12 @@ def _windows(spans: list[tuple[float, float]], merge: float = 2.5) -> list[tuple
 
 
 def filter_graph(W: int, H: int, band: list[float] | None, sub_windows: list[tuple[float, float]],
-                 cards: list[dict], ass_path: Path) -> str:
-    chain = "[0:v]"
-    g = []
+                 cards: list[dict], ass_path: Path, fps: str = "30") -> str:
+    # fps= эң башында: баштапкы файлда убакыт белгиси бузук «тешик» болсо (ENIAC: ~55 сек сүрөт катып калган,
+    # 20796 пакеттен 19160 кадр декоддолгон) — тешик кайталанган кадрлар менен толтурулат, ошондуктан испанча
+    # субтитр/белгилер ал жерде да үн менен бирге алмашат (мурун бир кадрда катып калган).
+    g = [f"[0:v]fps={fps}[v0]"]
+    chain = "[v0]"
     if band and sub_windows:
         by0, bx0 = int(band[0] / 1000 * H), int(band[1] / 1000 * W)
         bh, bw = int((band[2] - band[0]) / 1000 * H), int((band[3] - band[1]) / 1000 * W)
