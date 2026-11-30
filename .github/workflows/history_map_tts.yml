@@ -1,7 +1,8 @@
 name: "🗺 History Map: Gemini TTS (испанча үн)"
 
 # Тарых-карта Shorts'тору үчүн үн: өз ачкычы (HISTORY_MAP_GEMINI_API_KEY, өзүнчө Google долбоору).
-# Негизги конвейерге, Drive'га жана башка ачкычтарга тийбейт. Натыйжа → run'дын Artifacts'ы «history-map-tts».
+# Негизги конвейерге, Drive'га жана башка ачкычтарга тийбейт. Натыйжа → run'дын Artifacts'ы «history-map-tts»
+# жана өзүнчө `history-map-audio` бутагы (run-<id>/ папкасы; негизги бутакка тийбейт).
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +19,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write   # үн файлдарын өзүнчө `history-map-audio` бутагына сактоо үчүн гана
 
 concurrency:
   group: history-map-tts
@@ -51,3 +52,26 @@ jobs:
           path: out/history_map_tts/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Үндү history-map-audio бутагына сактоо
+        if: success()
+        env:
+          RUN_DIR: run-${{ github.run_id }}
+        run: |
+          set -e
+          TMP=$(mktemp -d)
+          cp out/history_map_tts/*.mp3 out/history_map_tts/report.json "$TMP"/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin history-map-audio >/dev/null; then
+            git fetch -q --depth 1 origin history-map-audio
+            git checkout -q -B history-map-audio FETCH_HEAD
+          else
+            git checkout -q --orphan history-map-audio
+            git rm -rqf .
+          fi
+          mkdir -p "$RUN_DIR"
+          cp "$TMP"/* "$RUN_DIR"/
+          git add "$RUN_DIR"
+          git commit -qm "History Map TTS audio: $RUN_DIR"
+          git push -q origin history-map-audio
+          echo "📁 https://github.com/${{ github.repository }}/tree/history-map-audio/$RUN_DIR"
