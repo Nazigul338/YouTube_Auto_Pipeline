@@ -23,7 +23,7 @@ from pathlib import Path
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 DEFAULT_MODELS = ("gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts")
-DEFAULT_VOICES = ("Charon", "Orus", "Fenrir")
+DEFAULT_VOICES = ("Algenib",)  # колдонуучу тандады 2026-11-30 (испанча тарых-карта Shorts)
 DEFAULT_STYLE = ("Lee en español latinoamericano, con acento mexicano neutro, como el narrador de un "
                  "video animado de historia: claro, con energía y un toque de humor, sin exagerar")
 RATE = 24000  # Gemini TTS: PCM s16le, 24 kHz, mono

@@ -10,9 +10,9 @@ on:
         description: "Окула турган текст (диктордун сөздөрү гана)"
         required: true
       voices:
-        description: "Gemini үндөрү, үтүр менен (мис. Charon,Orus,Fenrir)"
+        description: "Gemini үндөрү, үтүр менен (демейки Algenib — колдонуучу тандаган испанча диктор)"
         required: false
-        default: "Charon,Orus,Fenrir"
+        default: "Algenib"
       style:
         description: "Окуу стили (бош калса — демейки: мексикалык акцент, анимациялык тарых диктору)"
         required: false
