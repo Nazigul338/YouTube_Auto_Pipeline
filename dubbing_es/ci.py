@@ -16,6 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import media
 from .config import DubConfig
 from .media import DubError
 from .pipeline import OUTPUTS, dub
@@ -114,6 +115,9 @@ def main() -> int:
             log(f"   ⬇ мурунку иштетүүнүн кэши: {n} файл (котормо/TTS кайра төлөнбөйт)")
     if os.environ.get("DUB_ACTION", "").strip() == "frames":       # диагностика гана: кадрлар Drive'га
         from .frames import extract
+        log(media.run(["ffprobe", "-v", "error", "-show_entries",
+                       "format=start_time,duration:stream=index,codec_type,start_time,duration,nb_frames,r_frame_rate,avg_frame_rate",
+                       "-of", "compact", str(video)], "ffprobe"))
         times = [float(t) for t in os.environ.get("DUB_FRAME_TIMES", "5 60 120 200 300 450").split()]
         fr = extract(video, times, out / "_frames")
         if dc:

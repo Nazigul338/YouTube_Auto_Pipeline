@@ -13,7 +13,8 @@ def extract(video: Path, times: list[float], out: Path) -> list[Path]:
     res = []
     for t in times:
         p = out / f"frame_{t:07.2f}.jpg"
-        media.ff("-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "3", str(p))
+        # -ss -i'ден КИЙИН: так (декоддоп издейт) — киргизүү алдындагы издөө кээ бир файлдарда туура эмес кадр берген
+        media.ff("-i", str(video), "-ss", f"{t:.2f}", "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "3", str(p))
         res.append(p)
     return res
 
