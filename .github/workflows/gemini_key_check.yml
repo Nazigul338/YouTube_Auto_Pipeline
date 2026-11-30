@@ -21,14 +21,14 @@ jobs:
           K_POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
           K_POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
           K_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-          K_MOTIVATION_SCRIPT_API_KEY: ${{ secrets.MOTIVATION_SCRIPT_API_KEY }}
+          K_MOTIVATION_SCRIPT_API: ${{ secrets.MOTIVATION_SCRIPT_API }}
         run: |
           python3 - <<'PY'
           import hashlib, json, os, re, time, urllib.request, urllib.error
           B = "https://generativelanguage.googleapis.com"
           MODEL = {"MOTIVATION_FRAME_API_KEY": "gemini-3.8-flash", "MOTIVATION_TTS_API_KEY": "gemini-3.8-flash-tts",
                    "POULTRY_GEMINI_API_KEY": "gemini-3.8-flash", "POULTRY_TTS_API_KEY": "gemini-3.8-flash-tts",
-                   "GOOGLE_API_KEY": "gemini-3.8-flash", "MOTIVATION_SCRIPT_API_KEY": "gemini-3.8-flash"}
+                   "GOOGLE_API_KEY": "gemini-3.8-flash", "MOTIVATION_SCRIPT_API": "gemini-3.8-flash"}
           fp = lambda v: hashlib.sha256(v.encode()).hexdigest()[:8]
           vals = {n[2:]: os.environ.get(n, "").strip() for n in os.environ if n.startswith("K_")}
           secrets = [v for v in vals.values() if v]
