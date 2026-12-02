@@ -12,120 +12,120 @@
   "shots": [
     {
       "source": "photo",
-      "file": "assets/reels11/img3.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img3.png",
       "motion": "in",
       "visual": "photo img3.png",
       "onscreen": "Бройлер бутуна тура албай калдыбы?",
       "n": 1,
-      "duration": 5.04
+      "duration": 6.45
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img4.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img4.png",
       "motion": "left",
       "visual": "photo img4.png",
       "onscreen": "5 негизги себеп",
       "n": 2,
-      "duration": 3.05
+      "duration": 3.9
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img6.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img6.png",
       "motion": "up",
       "visual": "photo img6.png",
       "onscreen": "1. Өтө тез салмак кошуу",
       "n": 3,
-      "duration": 4.5
+      "duration": 5.76
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img6_close.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img6_close.png",
       "motion": "in",
       "visual": "photo img6_close.png",
       "onscreen": "Сөөк үлгүрбөй калат",
       "n": 4,
-      "duration": 4.5
+      "duration": 5.76
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img1_spoon.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img1_spoon.png",
       "motion": "in",
       "visual": "photo img1_spoon.png",
       "onscreen": "2. Кальций, фосфор, Д витамини аз",
       "n": 5,
-      "duration": 7.18
+      "duration": 8.0
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img2.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img2.png",
       "motion": "down",
       "visual": "photo img2.png",
       "onscreen": "3. Нымдуу, кир төшөнүч",
       "n": 6,
-      "duration": 2.9
+      "duration": 3.71
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img2_legs.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img2_legs.png",
       "motion": "in",
       "visual": "photo img2_legs.png",
       "onscreen": "Буттун териси сезгенет",
       "n": 7,
-      "duration": 2.9
+      "duration": 3.71
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img4.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img4.png",
       "motion": "out",
       "visual": "photo img4.png",
       "onscreen": "4. Инфекция → ветеринарга!",
       "n": 8,
-      "duration": 6.72
+      "duration": 8.0
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img5.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img5.png",
       "motion": "in",
       "visual": "photo img5.png",
       "onscreen": "5. Температура, желдетүү",
       "n": 9,
-      "duration": 7.18
+      "duration": 8.0
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img6_close.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img6_close.png",
       "motion": "right",
       "visual": "photo img6_close.png",
       "onscreen": "✓ Кургак төшөнүч, кенен аянт",
       "n": 10,
-      "duration": 3.59
+      "duration": 4.59
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img1.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img1.png",
       "motion": "up",
       "visual": "photo img1.png",
       "onscreen": "✓ Жем — куракка жараша",
       "n": 11,
-      "duration": 3.59
+      "duration": 4.59
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img1_spoon.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img1_spoon.png",
       "motion": "out",
       "visual": "photo img1_spoon.png",
       "onscreen": "✓ Витамин — адистин кеңеши менен",
       "n": 12,
-      "duration": 3.51
+      "duration": 4.49
     },
     {
       "source": "photo",
-      "file": "assets/reels11/img3.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img3.png",
       "motion": "out",
       "visual": "photo img3.png",
       "onscreen": "Сактап коюңуз!",
       "n": 13,
-      "duration": 5.34
+      "duration": 9.79
     }
   ],
   "fade": 0.25,
@@ -184,7 +184,7 @@
     352519,
     378976
   ],
-  "caption": "Бройлер эмне үчүн бутуна тура албай калат? 5 негизги себеп жана алдын алуу. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска катталуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрация.\n\n⚠️ Бул жалпы маалымат, диагноз же дарылоо кеңеши эмес. Тоок ооруса, дары же витамин керек болсо — ветеринарга кайрылыңыз.\n📌 Бул маалымат — автордун өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен түзүлгөн.",
+  "caption": "Бройлер эмне үчүн бутуна тура албай калат? 5 негизги себеп жана алдын алуу. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска катталуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрация.\n\n⚠️ Бул жалпы маалымат, диагноз же дарылоо кеңеши эмес. Тоок ооруса, дары же витамин керек болсо — ветеринарга кайрылыңыз.\n📌 Бул маалымат — автордун өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен түзүлгөн.\n📌 Бул маалымат — автордун балапан багуудагы өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.",
   "hashtags": [
     "#бройлер",
     "#тоокчарбасы",
@@ -205,8 +205,39 @@
   ],
   "output_name": "Instagram_Reels_11.mp4",
   "needs_vet_review": true,
-  "lint_issues": [],
+  "lint_issues": [
+    "Тыюу салынган сөз/үлгү: «AI»",
+    "Reel узактыгы 76.75с — 15–60с болушу керек"
+  ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-02-57427fba-reel-ky"
+  "id": "2026-12-02-57427fba-reel-ky",
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "F",
+    "bpm": 93,
+    "progression": [
+      0,
+      5,
+      3,
+      0
+    ],
+    "mood": "calm"
+  },
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "warm",
+    "consistency": [
+      {
+        "try": 1,
+        "f0": 116,
+        "centroid": 903,
+        "distance": 0.029
+      }
+    ]
+  },
+  "video": "final.mp4",
+  "video_status": "ready"
 }

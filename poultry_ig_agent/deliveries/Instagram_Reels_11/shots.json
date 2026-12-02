@@ -1,0 +1,119 @@
+[
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img3.png",
+    "motion": "in",
+    "visual": "photo img3.png",
+    "onscreen": "Бройлер бутуна тура албай калдыбы?",
+    "n": 1,
+    "duration": 6.45
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img4.png",
+    "motion": "left",
+    "visual": "photo img4.png",
+    "onscreen": "5 негизги себеп",
+    "n": 2,
+    "duration": 3.9
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img6.png",
+    "motion": "up",
+    "visual": "photo img6.png",
+    "onscreen": "1. Өтө тез салмак кошуу",
+    "n": 3,
+    "duration": 5.76
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img6_close.png",
+    "motion": "in",
+    "visual": "photo img6_close.png",
+    "onscreen": "Сөөк үлгүрбөй калат",
+    "n": 4,
+    "duration": 5.76
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img1_spoon.png",
+    "motion": "in",
+    "visual": "photo img1_spoon.png",
+    "onscreen": "2. Кальций, фосфор, Д витамини аз",
+    "n": 5,
+    "duration": 8.0
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img2.png",
+    "motion": "down",
+    "visual": "photo img2.png",
+    "onscreen": "3. Нымдуу, кир төшөнүч",
+    "n": 6,
+    "duration": 3.71
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img2_legs.png",
+    "motion": "in",
+    "visual": "photo img2_legs.png",
+    "onscreen": "Буттун териси сезгенет",
+    "n": 7,
+    "duration": 3.71
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img4.png",
+    "motion": "out",
+    "visual": "photo img4.png",
+    "onscreen": "4. Инфекция → ветеринарга!",
+    "n": 8,
+    "duration": 8.0
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img5.png",
+    "motion": "in",
+    "visual": "photo img5.png",
+    "onscreen": "5. Температура, желдетүү",
+    "n": 9,
+    "duration": 8.0
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img6_close.png",
+    "motion": "right",
+    "visual": "photo img6_close.png",
+    "onscreen": "✓ Кургак төшөнүч, кенен аянт",
+    "n": 10,
+    "duration": 4.59
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img1.png",
+    "motion": "up",
+    "visual": "photo img1.png",
+    "onscreen": "✓ Жем — куракка жараша",
+    "n": 11,
+    "duration": 4.59
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img1_spoon.png",
+    "motion": "out",
+    "visual": "photo img1_spoon.png",
+    "onscreen": "✓ Витамин — адистин кеңеши менен",
+    "n": 12,
+    "duration": 4.49
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels11/img3.png",
+    "motion": "out",
+    "visual": "photo img3.png",
+    "onscreen": "Сактап коюңуз!",
+    "n": 13,
+    "duration": 9.79
+  }
+]
