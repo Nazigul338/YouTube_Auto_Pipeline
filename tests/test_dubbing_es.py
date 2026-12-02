@@ -419,7 +419,7 @@ class TestRobustness(unittest.TestCase):
         with self.assertRaises(DubError) as cm:
             g2._call(["gemini-3.8-flash", "gemini-3.5-flash"], lambda m: (_ for _ in ()).throw(Err503("x")), "текст")
         self.assertIn("503/504", str(cm.exception))
-        self.assertIn(90, waits)
+        self.assertEqual([w for w in waits if w >= 60], [120, 240, 360])
 
     def test_shorten_many_one_request(self):
         from dubbing_es.translate import GeminiTranslator

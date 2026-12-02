@@ -73,18 +73,23 @@ class GeminiFree:
         self.free_tier_seen = False
         self.quota_events: list[str] = []
 
+    # Сервер жүктөлгөндө (бардык моделдер 503/504) канча жолу, канча күтүп кайталоо. run #46925926600: 503 толкуну
+    # 90 сек'тен узун созулуп, видео бүтпөй калган → 4 айлампа, 2→4→6 мүн (квота эмес — суроолор катка кирбейт).
+    TRANSIENT_WAITS = (120, 240, 360)
+
     def _call(self, models, fn, what: str):
-        try:
-            return self._call_once(models, fn, what)
-        except QuotaExhausted:
-            raise
-        except _AllTransient:
-            self.log(f"   ⏳ Gemini {what}: сервер жүктөлгөн (503/504) — 90 сек күтүп, акыркы жолу кайталайм")
-            self.sleep(90)
+        waits = list(self.TRANSIENT_WAITS)
+        while True:
             try:
                 return self._call_once(models, fn, what)
+            except QuotaExhausted:
+                raise
             except _AllTransient as e:
-                raise DubError(f"Gemini {what}: сервер жүктөлгөн (503/504), кийинчерээк кайра иштетиңиз") from e
+                if not waits:
+                    raise DubError(f"Gemini {what}: сервер жүктөлгөн (503/504), кийинчерээк кайра иштетиңиз") from e
+                w = waits.pop(0)
+                self.log(f"   ⏳ Gemini {what}: сервер жүктөлгөн (503/504) — {w // 60} мүн күтүп кайталайм")
+                self.sleep(w)
 
     def _call_once(self, models, fn, what: str):
         for m in models:
