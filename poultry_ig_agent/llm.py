@@ -22,7 +22,9 @@ USAGE = {"gemini": 0, "tts": 0}
 
 def _report():
     if any(USAGE.values()):
-        print(f"📊 Poultry Gemini суроолору долбоор боюнча: gemini {USAGE['gemini']}, tts {USAGE['tts']}")
+        # stderr'ге: workflow'дор статусту stdout'тун акыркы сабынан окуйт (`| tail -1`) — эсеп аны бузбасын
+        import sys
+        print(f"📊 Poultry Gemini суроолору долбоор боюнча: gemini {USAGE['gemini']}, tts {USAGE['tts']}", file=sys.stderr)
 
 
 import atexit  # noqa: E402
