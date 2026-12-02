@@ -21,11 +21,11 @@ class DubConfig:
     translator: str = field(default_factory=lambda: _env("DUB_TRANSLATOR", "gemini"))
     claude_model: str = field(default_factory=lambda: _env("DUB_CLAUDE_MODEL", "claude-opus-5-5"))
     claude_effort: str = field(default_factory=lambda: _env("DUB_CLAUDE_EFFORT", "high"))
-    chunk_units: int = 40
+    chunk_units: int = 100           # 12 мүн видео (≈90 фраза) = 1 котормо суроосу (мурун 40 → 3 суроо)
     # Gemini TTS (акысыз деңгээл). Orus — бекем, табигый эркек үн (мурунку үн лабораториясында дикция 99%)
     voice_id: str = field(default_factory=lambda: _env("DUB_VOICE_ID", "Orus"))
     tts_model: str = field(default_factory=lambda: _env("DUB_TTS_MODEL", "gemini-3.8-flash-tts"))
-    tts_block_chars: int = 1500      # бир TTS суроосуна канча символ (квотаны үнөмдөө)
+    tts_block_chars: int = field(default_factory=lambda: int(_env("DUB_TTS_BLOCK_CHARS", "3000")))  # ≈3.3 мүн үн/суроо; 12 мүн видео ≈4 суроо (мурун 1500 → 8)
     align_whisper_model: str = field(default_factory=lambda: _env("DUB_ALIGN_WHISPER_MODEL", "small"))
     # Испанча TTS болжолдуу ылдамдыгы (символ/сек) — котормонун көлөмүн пландоо үчүн гана
     es_chars_per_sec: float = 14.5

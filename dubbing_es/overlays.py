@@ -18,8 +18,9 @@ from pathlib import Path
 from . import media
 from .media import DubError
 
-STEP = 1.5
-BATCH = 24
+STEP = 3.0          # кадр аралыгы (мурун 1.5) — белгилер адатта 3+ сек турат
+BATCH = 48          # кадр/суроо (мурун 24): 12 мүн видео ≈5 көрүү суроосу (мурун ≈20)
+VISION_MODELS = ("gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.1-flash-lite")  # 3.8 котормо үчүн сакталат
 
 PROMPT = """These are frames (index given before each image) from a video. Find text that was BURNED INTO the video
 as graphics (subtitles/captions and on-screen labels or title cards). IGNORE text that is physically part of the filmed
@@ -43,7 +44,7 @@ physically part of the filmed scene. Return ONLY JSON: {"english_found": true|fa
 def sample(video: Path, out: Path, step: float = STEP) -> list[tuple[float, Path]]:
     out.mkdir(parents=True, exist_ok=True)
     if not any(out.glob("f_*.jpg")):
-        media.ff("-i", str(video), "-vf", f"fps=1/{step},scale=480:-2", "-q:v", "5", str(out / "f_%05d.jpg"))
+        media.ff("-i", str(video), "-vf", f"fps=1/{step},scale=384:-2", "-q:v", "5", str(out / "f_%05d.jpg"))
     files = sorted(out.glob("f_*.jpg"))
     return [((i + 0.5) * step, f) for i, f in enumerate(files)]
 
@@ -63,14 +64,14 @@ def analyze(gem, frames: list[tuple[float, Path]], log=print, batch: int = BATCH
     res = {"t": [t for t, _ in frames], "subtitle": [None] * len(frames), "cards": [[] for _ in frames]}
     # алдын ала: 6 кадр — текст барбы?
     probe = [frames[int(k * (len(frames) - 1) / 5)] for k in range(6)] if len(frames) >= 6 else frames
-    d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in probe])
+    d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in probe], VISION_MODELS)
     if not any((f.get("subtitle") or f.get("cards")) for f in d.get("frames", [])):
         log("   видеодо күйгүзүлгөн текст табылган жок — сүрөт өзгөртүлбөйт")
         res["none"] = True
         return res
     for i in range(0, len(frames), batch):
         part = frames[i:i + batch]
-        d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in part])
+        d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in part], VISION_MODELS)
         for f in d.get("frames", []):
             try:
                 k = int(f.get("i"))
@@ -282,6 +283,6 @@ def verify(gem, video: Path, times: list[float], work: Path) -> dict:
         media.ff("-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "4", str(p))
         imgs.append(p.read_bytes())
     try:
-        return gem.vision_json(VERIFY, imgs)
+        return gem.vision_json(VERIFY, imgs, VISION_MODELS)
     except DubError as e:
         return {"error": str(e)[:200]}

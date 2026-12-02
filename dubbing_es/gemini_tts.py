@@ -45,7 +45,7 @@ class GeminiTTS:
     name = "gemini"
 
     def __init__(self, voice: str = "Orus", model: str = "gemini-3.8-flash-tts", gem=None, asr=None,
-                 block_chars: int = 1500, log=print):
+                 block_chars: int = 3000, log=print):
         from .gemini_free import FREE_TTS, GeminiFree
         if model not in FREE_TTS:
             raise DubError(f"TTS модели {model} акысыз ак тизмеде жок")

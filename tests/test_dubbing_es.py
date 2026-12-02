@@ -498,7 +498,7 @@ class FakeVision:
     def __init__(self):
         self.calls, self.prompts = 0, []
 
-    def vision_json(self, prompt, images):
+    def vision_json(self, prompt, images, models=None):
         self.calls += 1
         self.prompts.append(prompt)
         if "Spanish-dubbed" in prompt:
@@ -517,7 +517,7 @@ class TestBurnedText(unittest.TestCase):
         res = {"t": [0.75, 2.25, 3.75, 5.25], "subtitle": [[800, 250, 870, 750]] * 4,
                "cards": [[], [{"text": "30 Tons", "box": [100, 700, 200, 860], "bg": "#F5C518", "fg": "#000000"}],
                          [{"text": "30 tons", "box": [102, 700, 198, 862], "bg": "#F5C518", "fg": "#000000"}], []]}
-        ev = ov.card_events(res)
+        ev = ov.card_events(res, step=1.5)
         self.assertEqual(len(ev), 1)
         self.assertAlmostEqual(ev[0]["start"], 0.75)
         self.assertAlmostEqual(ev[0]["end"], 5.25)
@@ -598,6 +598,19 @@ class TestLanguageGuard(unittest.TestCase):
             self.assertEqual(rep["status"], "FAILED")
             self.assertIn("англисче эмес", rep["error"])
             self.assertEqual(tr.calls, 0)
+
+
+class TestQuotaSaving(unittest.TestCase):
+    def test_budget_per_12_min_video(self):
+        from dubbing_es import overlays as ov
+        from dubbing_es.gemini_tts import GeminiTTS
+        cfg = DubConfig()
+        self.assertGreaterEqual(cfg.chunk_units, 91)                     # котормо: 1 суроо
+        us = [Unit(i, 0, 1, "x", "y" * 104) for i in range(91)]          # Ana María: 9 452 символ
+        self.assertLessEqual(len(GeminiTTS(gem=FakeGem(), log=lambda m: None).blocks(us)), 4)
+        frames = int(725 / ov.STEP)
+        self.assertLessEqual(-(-frames // ov.BATCH) + 1, 7)             # көрүү: ≤7 суроо (мурун ≈21)
+        self.assertEqual(ov.VISION_MODELS[0], "gemini-3.5-flash")       # 3.8 котормого сакталат
 
 
 class TestGeminiTranslator(unittest.TestCase):
