@@ -12,7 +12,7 @@
   "shots": [
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/eggs.png",
+      "file": "assets/reels13/eggs.png",
       "motion": "card",
       "visual": "photo assets/reels13/eggs.png",
       "onscreen": "Жумуртка үчүн кайсы тукум?",
@@ -23,7 +23,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/loman.png",
+      "file": "assets/reels13/loman.png",
       "motion": "card",
       "visual": "photo assets/reels13/loman.png",
       "onscreen": "9 белгилүү тукум",
@@ -34,7 +34,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/loman.png",
+      "file": "assets/reels13/loman.png",
       "motion": "card",
       "visual": "photo assets/reels13/loman.png",
       "onscreen": "1. Ломан Браун",
@@ -45,7 +45,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/hisex.png",
+      "file": "assets/reels13/hisex.png",
       "motion": "card",
       "visual": "photo assets/reels13/hisex.png",
       "onscreen": "2. Хайсекс Браун",
@@ -56,7 +56,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/dominant.png",
+      "file": "assets/reels13/dominant.png",
       "motion": "card",
       "visual": "photo assets/reels13/dominant.png",
       "onscreen": "3. Доминант",
@@ -67,7 +67,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/adler.png",
+      "file": "assets/reels13/adler.png",
       "motion": "card",
       "visual": "photo assets/reels13/adler.png",
       "onscreen": "4. Адлер күмүш",
@@ -78,7 +78,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/leghorn.png",
+      "file": "assets/reels13/leghorn.png",
       "motion": "card",
       "visual": "photo assets/reels13/leghorn.png",
       "onscreen": "5. Леггорн",
@@ -89,7 +89,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/isa.png",
+      "file": "assets/reels13/isa.png",
       "motion": "card",
       "visual": "photo assets/reels13/isa.png",
       "onscreen": "6. Иса Браун",
@@ -100,7 +100,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/australorp.png",
+      "file": "assets/reels13/australorp.png",
       "motion": "card",
       "visual": "photo assets/reels13/australorp.png",
       "onscreen": "7. Австралорп",
@@ -111,7 +111,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/sussex.png",
+      "file": "assets/reels13/sussex.png",
       "motion": "card",
       "visual": "photo assets/reels13/sussex.png",
       "onscreen": "8. Суссекс",
@@ -122,7 +122,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/maran.png",
+      "file": "assets/reels13/maran.png",
       "motion": "card",
       "visual": "photo assets/reels13/maran.png",
       "onscreen": "9. Маран",
@@ -133,7 +133,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/eggs.png",
+      "file": "assets/reels13/eggs.png",
       "motion": "card",
       "visual": "photo assets/reels13/eggs.png",
       "onscreen": "Тоют + жарык + шарт = жумуртка",
@@ -144,7 +144,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/isa.png",
+      "file": "assets/reels13/isa.png",
       "motion": "card",
       "visual": "photo assets/reels13/isa.png",
       "onscreen": "Сиз кайсынысын багасыз?",
@@ -237,32 +237,5 @@
   "status": "pending_review",
   "ai_voice": true,
   "id": "2026-12-03-c1168b2e-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "A",
-    "bpm": 93,
-    "progression": [
-      0,
-      4,
-      5,
-      3
-    ],
-    "mood": "warm"
-  },
-  "tts": {
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "style": "warm",
-    "consistency": [
-      {
-        "try": 1,
-        "f0": 128,
-        "centroid": 906,
-        "distance": 0.076
-      }
-    ]
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "tts_per_paragraph": true
 }

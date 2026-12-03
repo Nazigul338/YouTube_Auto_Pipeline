@@ -245,3 +245,21 @@ class AlignExpectedTest(unittest.TestCase):
             shots = [{"n": 1, "seg": 0, "words": 10}, {"n": 2, "seg": 1, "words": 10}]
             self.assertTrue(video.align_to_paragraphs(shots, wav, video.duration(wav)))
             self.assertAlmostEqual(shots[0]["duration"], 4.3, delta=0.2)
+
+
+class PerParagraphTTSTest(unittest.TestCase):
+    def test_exact_paragraph_lengths(self):
+        import subprocess, tempfile
+        from poultry_ig_agent import video
+
+        class FakeTTS:
+            def synth(self, text, out):
+                d = len(text.split()) * 0.5
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f=200:d={d}", "-ar", "24000", out], check=True)
+                return out
+        with tempfile.TemporaryDirectory() as w:
+            v, lens = video.synth_paragraphs(FakeTTS(), "бир эки\n\nүч төрт беш алты", w, gap=0.4, pause=0)
+            self.assertEqual(len(lens), 2)
+            self.assertAlmostEqual(lens[0], 1.4, delta=0.1)
+            self.assertAlmostEqual(lens[1], 2.05, delta=0.1)
+            self.assertAlmostEqual(video.duration(v), sum(lens), delta=0.1)
