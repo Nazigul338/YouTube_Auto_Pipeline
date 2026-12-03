@@ -14,7 +14,11 @@ on:
         required: false
         default: "Algenib"
       style:
-        description: "Окуу стили (бош калса — демейки: мексикалык акцент, анимациялык тарых диктору)"
+        description: "Окуу стили (бош калса — демейки: мексикалык акцент, анимациялык тарых диктору; `none` — стилсиз)"
+        required: false
+        default: ""
+      models:
+        description: "TTS моделдери, үтүр менен (бош калса — демейки тартип)"
         required: false
         default: ""
 
@@ -42,8 +46,10 @@ jobs:
           TEXT: ${{ inputs.text }}
           VOICES: ${{ inputs.voices }}
           STYLE_IN: ${{ inputs.style }}
+          MODELS_IN: ${{ inputs.models }}
         run: |
-          if [ -n "$STYLE_IN" ]; then export STYLE="$STYLE_IN"; fi
+          if [ "$STYLE_IN" = "none" ]; then export STYLE=""; elif [ -n "$STYLE_IN" ]; then export STYLE="$STYLE_IN"; fi
+          if [ -n "$MODELS_IN" ]; then export MODELS="$MODELS_IN"; fi
           python -m pipeline.history_map_tts
       - uses: actions/upload-artifact@v4
         if: always()

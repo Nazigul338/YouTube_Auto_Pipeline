@@ -94,7 +94,7 @@ s9: биринчи фраза даяр үндө ≤5 сек, жалган уба
 | 🔬 Мүмкүнчүлүктөрдү сыноо | Gemini моделдери, TTS, Whisper чынында иштейби |
 | 🎞 Remotion — бир видеолук сынак (TEST гана) | Бир жаңы видео кадимки конвейер менен, 8-этаптагы карточкалар Remotion менен (YouTube_Auto_TEST, production workflow өзгөрбөйт) |
 | 🎞 Remotion сынагы (15 сек, TEST) | Remotion + FFmpeg: 15 сек сынак видео, MP4/шайкештик текшерүү, учурдагы конвейердин тесттери (секретсиз, Drive'га жазбайт) |
-| 🗺 History Map: Gemini TTS (испанча үн) | Тарых-карта Shorts'торунун тексти → Gemini TTS үнү (бир же бир нече үн), WAV+MP3 → run'дын Artifacts'ы `history-map-tts` жана өзүнчө `history-map-audio` бутагы (`run-<id>/`, негизги бутакка тийбейт). Өз ачкычы `HISTORY_MAP_GEMINI_API_KEY`, Drive'га жазбайт, негизги конвейерге тийбейт |
+| 🗺 History Map: Gemini TTS (испанча үн) | Тарых-карта Shorts'торунун тексти → Gemini TTS үнү (бир же бир нече үн), WAV+MP3 → run'дын Artifacts'ы `history-map-tts` жана өзүнчө `history-map-audio` бутагы (`run-<id>/`, негизги бутакка тийбейт). Өз ачкычы `HISTORY_MAP_GEMINI_API_KEY`, Drive'га жазбайт, негизги конвейерге тийбейт Кирүүлөр: `text`, `voices`, `style` (`none` — стилсиз), `models` (бош — демейки тартип). |
 
 ## Системанын архитектурасы
 
