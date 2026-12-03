@@ -495,39 +495,60 @@ def fill_stock(shots, missing, stock, work):
     return lics, still
 
 
-def paragraph_breaks(voice, n_breaks, min_silence=0.35):
-    """Диктордун үнүндөгү эң узун n_breaks тыныгуунун ортолору (абзацтардын чеги), убакыт ирети менен. Табылбаса None."""
+def silences(voice, min_silence=0.25):
+    """Үндөгү тыныгуулар [(башы, аягы)] (ffmpeg silencedetect)."""
+    import re
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", voice, "-af", f"silencedetect=n=-38dB:d={min_silence}", "-f", "null", "-"],
                        capture_output=True, text=True)
-    import re
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", r.stderr)]
     en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
-    sil = [(a, b) for a, b in zip(st, en) if a > 0.3]
+    return [(x, y) for x, y in zip(st, en) if x > 0.3]
+
+
+def paragraph_breaks(voice, n_breaks, expected=None, vlen=None):
+    """Абзацтардын чеги (тыныгуулардын ортосу), убакыт ирети менен. expected (сөз санынан болжолдонгон чектер)
+    берилсе — ар чекке ага эң жакын, узунураак тыныгуу тандалат (сүйлөмдүн ичиндеги узун тыным абзац чеги
+    болуп калбасын); болбосо эң узун n_breaks тыныгуу. Табылбаса None."""
+    sil = silences(voice)
     if len(sil) < n_breaks:
         return None
-    best = sorted(sorted(sil, key=lambda x: x[1] - x[0], reverse=True)[:n_breaks])
-    return [(a + b) / 2 for a, b in best]
+    if not expected:
+        best = sorted(sorted(sil, key=lambda x: x[1] - x[0], reverse=True)[:n_breaks])
+        return [(x + y) / 2 for x, y in best]
+    out, i0 = [], 0
+    win = max(2.5, (vlen or 60) * 0.06)
+    for k, e in enumerate(expected):
+        left = n_breaks - k - 1                                # кийинки чектерге калтыруу керек болгон тыныгуулар
+        cand = [(j, x, y) for j, (x, y) in enumerate(sil) if j >= i0 and j < len(sil) - left]
+        if not cand:
+            return None
+        j, x, y = min(cand, key=lambda c: abs((c[1] + c[2]) / 2 - e) / win - 1.2 * min(c[2] - c[1], 1.0))
+        out.append((x + y) / 2); i0 = j + 1
+    return out
 
 
 def align_to_paragraphs(shots, voice, vlen, pad=0.5):
-    """Кадрлардын «seg» (абзац номери) талаасы болсо: ар абзацтын кадрлары ошол абзац үнү менен так бирге башталат.
-    Абзацтын чеги — үндөгү эң узун тыныгуулар. Ишке ашпаса False (анда fit_durations)."""
+    """Кадрлардын «seg» (абзац номери) талаасы болсо: ар абзацтын кадрлары ошол абзац үнү менен бирге башталат.
+    Чектер — үндөгү тыныгуулар (сөз санынан болжолдонгон убакытка жакыны). Ишенимсиз болсо False (анда fit_durations)."""
     if not shots or any("seg" not in s for s in shots):
         return False
     segs = sorted({s["seg"] for s in shots})
     if segs != list(range(len(segs))):
         return False
-    br = paragraph_breaks(voice, len(segs) - 1) if len(segs) > 1 else []
+    expected = None
+    if all(s.get("words") for s in shots):
+        wseg = [sum(s["words"] for s in shots if s["seg"] == g) for g in segs]
+        acc, expected = 0, []
+        for w in wseg[:-1]:
+            acc += w; expected.append(vlen * acc / sum(wseg))
+    br = paragraph_breaks(voice, len(segs) - 1, expected, vlen) if len(segs) > 1 else []
     if br is None:
         return False
     edges = [0.0] + br + [vlen + pad]
-    words = [s.get("words") for s in shots]
-    if all(words):                       # текшерүү: абзацтын узундугу сөз санынан 2 эседен ашык айырмаланбасын
-        wseg = [sum(s["words"] for s in shots if s["seg"] == g) for g in segs]
-        tot_w = sum(wseg)
+    if expected:                       # текшерүү: абзацтын узундугу сөз санынан 2 эседен ашык айырмаланбасын
+        exp_edges = [0.0] + expected + [vlen + pad]
         for g in segs:
-            exp = (vlen + pad) * wseg[g] / tot_w
-            got = edges[g + 1] - edges[g]
+            exp = exp_edges[g + 1] - exp_edges[g]; got = edges[g + 1] - edges[g]
             if not (0.5 * exp <= got <= 2.0 * exp):
                 log.get().warning("Абзац %d: %.1f сек (күтүлгөн ~%.1f) — тегиздөө ишенимсиз, fit_durations колдонулат", g, got, exp)
                 return False

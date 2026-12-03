@@ -230,3 +230,18 @@ class AlignParagraphsTest(unittest.TestCase):
             self.assertAlmostEqual(starts[1], 2.5, delta=0.15)     # 2-абзац 1 сек тыныгуунун ортосунда
             self.assertAlmostEqual(starts[3], 7.7, delta=0.15)     # кыска (0.2) тыным чек эмес
             self.assertFalse(video.align_to_paragraphs([{"n": 1}], wav, vlen))
+
+
+class AlignExpectedTest(unittest.TestCase):
+    def test_long_pause_inside_paragraph_is_not_a_break(self):
+        import subprocess, tempfile
+        from poultry_ig_agent import video
+        with tempfile.TemporaryDirectory() as d:
+            wav = os.path.join(d, "v.wav")
+            # абзац1: 4 сек | 0.6 тыным | абзац2: 2 сек + 1.2 (сүйлөм ичиндеги узун тыным) + 2 сек
+            f = ("sine=f=300:d=4[a];anullsrc=r=24000:cl=mono,atrim=0:0.6[s1];sine=f=300:d=2[b];"
+                 "anullsrc=r=24000:cl=mono,atrim=0:1.2[s2];sine=f=300:d=2[c];[a][s1][b][s2][c]concat=n=5:v=0:a=1")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-filter_complex", f, "-ac", "1", "-ar", "24000", wav], check=True)
+            shots = [{"n": 1, "seg": 0, "words": 10}, {"n": 2, "seg": 1, "words": 10}]
+            self.assertTrue(video.align_to_paragraphs(shots, wav, video.duration(wav)))
+            self.assertAlmostEqual(shots[0]["duration"], 4.3, delta=0.2)

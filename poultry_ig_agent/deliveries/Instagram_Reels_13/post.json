@@ -236,39 +236,5 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-03-c1168b2e-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "A",
-    "bpm": 93,
-    "progression": [
-      0,
-      4,
-      5,
-      3
-    ],
-    "mood": "warm"
-  },
-  "tts": {
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "style": "warm",
-    "consistency": [
-      {
-        "try": 1,
-        "f0": 121,
-        "centroid": 806,
-        "distance": 0.134
-      },
-      {
-        "try": 2,
-        "f0": 132,
-        "centroid": 1014,
-        "distance": 0.095
-      }
-    ]
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "id": "2026-12-03-c1168b2e-reel-ky"
 }
