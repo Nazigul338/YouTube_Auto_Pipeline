@@ -495,6 +495,52 @@ def fill_stock(shots, missing, stock, work):
     return lics, still
 
 
+def paragraph_breaks(voice, n_breaks, min_silence=0.35):
+    """Диктордун үнүндөгү эң узун n_breaks тыныгуунун ортолору (абзацтардын чеги), убакыт ирети менен. Табылбаса None."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", voice, "-af", f"silencedetect=n=-38dB:d={min_silence}", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    import re
+    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", r.stderr)]
+    en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+    sil = [(a, b) for a, b in zip(st, en) if a > 0.3]
+    if len(sil) < n_breaks:
+        return None
+    best = sorted(sorted(sil, key=lambda x: x[1] - x[0], reverse=True)[:n_breaks])
+    return [(a + b) / 2 for a, b in best]
+
+
+def align_to_paragraphs(shots, voice, vlen, pad=0.5):
+    """Кадрлардын «seg» (абзац номери) талаасы болсо: ар абзацтын кадрлары ошол абзац үнү менен так бирге башталат.
+    Абзацтын чеги — үндөгү эң узун тыныгуулар. Ишке ашпаса False (анда fit_durations)."""
+    if not shots or any("seg" not in s for s in shots):
+        return False
+    segs = sorted({s["seg"] for s in shots})
+    if segs != list(range(len(segs))):
+        return False
+    br = paragraph_breaks(voice, len(segs) - 1) if len(segs) > 1 else []
+    if br is None:
+        return False
+    edges = [0.0] + br + [vlen + pad]
+    words = [s.get("words") for s in shots]
+    if all(words):                       # текшерүү: абзацтын узундугу сөз санынан 2 эседен ашык айырмаланбасын
+        wseg = [sum(s["words"] for s in shots if s["seg"] == g) for g in segs]
+        tot_w = sum(wseg)
+        for g in segs:
+            exp = (vlen + pad) * wseg[g] / tot_w
+            got = edges[g + 1] - edges[g]
+            if not (0.5 * exp <= got <= 2.0 * exp):
+                log.get().warning("Абзац %d: %.1f сек (күтүлгөн ~%.1f) — тегиздөө ишенимсиз, fit_durations колдонулат", g, got, exp)
+                return False
+    for g in segs:
+        mine = [s for s in shots if s["seg"] == g]
+        L = edges[g + 1] - edges[g]
+        w = [float(s.get("weight", 1)) for s in mine]
+        for s, wi in zip(mine, w):
+            s["duration"] = round(max(L * wi / sum(w), 0.8), 3)
+    log.get().info("Кадрлар абзацтарга тегизделди: чектер %s", [round(x, 2) for x in br])
+    return True
+
+
 def fit_durations(shots, voice_seconds, pad=0.5, max_shot=8.0):
     """Кадрлардын узундугун диктордун узундугуна пропорционалдуу тууралайт (акыркы кадр гана узарбасын)."""
     plan = sum(float(s.get("duration", 3)) for s in shots) or 1
@@ -539,7 +585,8 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
             _run(["ffmpeg", "-y", "-v", "error", "-i", voice, "-filter:a", f"atempo={tempo}", fast])
             voice = fast
         vlen = duration(voice)
-        fit_durations(shots, vlen)
+        if not align_to_paragraphs(shots, voice, vlen):
+            fit_durations(shots, vlen)
         clips = []
         style = niche.style_bible if niche else ""
         for s in shots:

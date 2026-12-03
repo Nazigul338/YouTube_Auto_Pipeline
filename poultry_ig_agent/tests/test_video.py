@@ -208,3 +208,25 @@ class CardLayout(unittest.TestCase):
         self.assertEqual((v["width"], v["height"]), (1080, 1920))
         self.assertAlmostEqual(video.duration(out), 2.0, delta=0.15)
         self.assertFalse([f for f in os.listdir(d) if f.endswith(".card.mp4")])
+
+
+class AlignParagraphsTest(unittest.TestCase):
+    def test_shots_start_with_their_paragraph(self):
+        import subprocess, tempfile
+        from poultry_ig_agent import video
+        with tempfile.TemporaryDirectory() as d:
+            wav = os.path.join(d, "v.wav")
+            # 2 сек үн, 1 сек тыным, 3 сек үн, 0.2 сек кыска тыным, 1 сек үн, 1 сек тыным, 2 сек үн
+            f = ("sine=f=300:d=2[a];anullsrc=r=24000:cl=mono,atrim=0:1[s1];sine=f=300:d=3[b];"
+                 "anullsrc=r=24000:cl=mono,atrim=0:0.2[s2];sine=f=300:d=1[c];anullsrc=r=24000:cl=mono,atrim=0:1[s3];"
+                 "sine=f=300:d=2[e];[a][s1][b][s2][c][s3][e]concat=n=7:v=0:a=1,aresample=24000")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-filter_complex", f, "-ac", "1", wav], check=True)
+            shots = [{"n": 1, "seg": 0}, {"n": 2, "seg": 1}, {"n": 3, "seg": 1}, {"n": 4, "seg": 2}]
+            vlen = video.duration(wav)
+            self.assertTrue(video.align_to_paragraphs(shots, wav, vlen))
+            starts = [0.0]
+            for s in shots[:-1]:
+                starts.append(starts[-1] + s["duration"])
+            self.assertAlmostEqual(starts[1], 2.5, delta=0.15)     # 2-абзац 1 сек тыныгуунун ортосунда
+            self.assertAlmostEqual(starts[3], 7.7, delta=0.15)     # кыска (0.2) тыным чек эмес
+            self.assertFalse(video.align_to_paragraphs([{"n": 1}], wav, vlen))
