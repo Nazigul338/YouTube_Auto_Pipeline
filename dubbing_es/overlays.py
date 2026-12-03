@@ -144,19 +144,84 @@ def card_events(res: dict, step: float = STEP) -> list[dict]:
     for e in events:
         box = [statistics.median(b[j] for b in e["boxes"]) for j in range(4)]
         out.append({"text": e["text"], "box": box, "bg": e["bg"], "fg": e["fg"],
-                    "start": max(0.0, res["t"][e["first"]] - step), "end": res["t"][e["last"]] + step})
+                    "t0": res["t"][e["first"]], "t1": res["t"][e["last"]]})
+    out = _merge_fragments(out, step)
+    for e in out:                                       # жарым кадр аралыгы запас (мурун толук step — кабатташчу)
+        e["start"] = max(0.0, e["t0"] - step / 2)
+        e["end"] = e["t1"] + step / 2
+    _split_overlaps(out)
     return out
 
 
-def translate_cards(gem, events: list[dict]) -> None:
-    if not events:
-        return
-    texts = sorted({e["text"] for e in events})
-    d = gem.json(json.dumps({"labels": texts}, ensure_ascii=False), TRANSLATE)
-    es = d.get("es") or []
-    table = {t: (str(es[i]).strip() if i < len(es) and str(es[i]).strip() else t) for i, t in enumerate(texts)}
+def _iou(a, b) -> float:
+    y0, x0 = max(a[0], b[0]), max(a[1], b[1])
+    y1, x1 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, y1 - y0) * max(0.0, x1 - x0)
+    area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+    return inter / max(1e-6, area(a) + area(b) - inter)
+
+
+def _same_place(a, b) -> bool:
+    return _iou(a["box"], b["box"]) > 0.2 or (abs(a["box"][0] - b["box"][0]) < 40 and abs(a["box"][1] - b["box"][1]) < 120)
+
+
+def _merge_fragments(evs: list[dict], step: float) -> list[dict]:
+    """Анимация учурунда жарым окулган белгилерди («ned Tent» ← «Abandoned Tent») толугуна кошот."""
+    evs = sorted(evs, key=lambda e: e["t0"])
+    keep = []
+    for e in evs:
+        host = next((h for h in keep if _same_place(h, e) and e["t0"] - h["t1"] <= 2 * step and h["t0"] - e["t1"] <= 2 * step
+                     and (_norm(e["text"]) in _norm(h["text"]) or _norm(h["text"]) in _norm(e["text"]))), None)
+        if host is None:
+            keep.append(dict(e))
+            continue
+        if len(e["text"]) > len(host["text"]):
+            host.update(text=e["text"], box=e["box"], bg=e["bg"], fg=e["fg"])
+        host["t0"], host["t1"] = min(host["t0"], e["t0"]), max(host["t1"], e["t1"])
+    return keep
+
+
+def _split_overlaps(evs: list[dict]) -> None:
+    """Бир жердеги эки белги бир убакта көрүнбөсүн: убакыттары кесилишсе, ортосунан бөлүнөт.
+    run #47185461905: «Análisis molecular» менен «Grid…» бир кутуда үстү-үстүнө жазылып калган."""
+    evs.sort(key=lambda e: e["start"])
+    for i, a in enumerate(evs):
+        for b in evs[i + 1:]:
+            if b["start"] >= a["end"]:
+                continue
+            if not _same_place(a, b):
+                continue
+            mid = (a["t1"] + b["t0"]) / 2 if b["t0"] > a["t1"] else (a["start"] + b["end"]) / 2
+            a["end"] = min(a["end"], mid - 0.02)
+            b["start"] = max(b["start"], mid)
+    evs[:] = [e for e in evs if e["end"] - e["start"] > 0.2]
+
+
+def overlapping_cards(cards: list[dict]) -> list[tuple[str, str]]:
+    """QA: бир убакта бири-бирин жапкан белгилер (болбошу керек)."""
+    bad = []
+    for i, a in enumerate(cards):
+        for b in cards[i + 1:]:
+            if a["start"] < b["end"] and b["start"] < a["end"]:
+                ya0, xa0, ya1, xa1 = a["px"]
+                yb0, xb0, yb1, xb1 = b["px"]
+                if ya0 < yb1 and yb0 < ya1 and xa0 < xb1 and xb0 < xa1:
+                    bad.append((a["text"], b["text"]))
+    return bad
+
+
+def translate_cards(gem, events: list[dict], known: dict | None = None) -> dict:
+    """Белгилерди которот; `known` — мурун которулгандар (кэш). -> жаңыланган {англисче: испанча}."""
+    known = dict(known or {})
+    texts = sorted({e["text"] for e in events if e["text"] not in known})
+    if texts:
+        d = gem.json(json.dumps({"labels": texts}, ensure_ascii=False), TRANSLATE)
+        es = d.get("es") or []
+        for i, t in enumerate(texts):
+            known[t] = str(es[i]).strip() if i < len(es) and str(es[i]).strip() else t
     for e in events:
-        e["es"] = table[e["text"]]
+        e["es"] = known.get(e["text"], e["text"])
+    return known
 
 
 # ------------------------------------------------------------ рендер

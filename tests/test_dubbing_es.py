@@ -519,8 +519,8 @@ class TestBurnedText(unittest.TestCase):
                          [{"text": "30 tons", "box": [102, 700, 198, 862], "bg": "#F5C518", "fg": "#000000"}], []]}
         ev = ov.card_events(res, step=1.5)
         self.assertEqual(len(ev), 1)
-        self.assertAlmostEqual(ev[0]["start"], 0.75)
-        self.assertAlmostEqual(ev[0]["end"], 5.25)
+        self.assertAlmostEqual(ev[0]["start"], 1.5)
+        self.assertAlmostEqual(ev[0]["end"], 4.5)
         band = ov.subtitle_band(res)
         self.assertLess(band[0], 800)
         self.assertGreater(band[2], 870)
@@ -657,6 +657,24 @@ class TestMixedQuotaAndOverload(unittest.TestCase):
             res = ov.analyze(v2, frames, lambda m: None, batch=4, partial=part)
             self.assertEqual(res["done"], 10)
             self.assertEqual(v2.calls, 2)                                      # калган 6 кадр гана (2 топ)
+
+
+class TestCardOverlap(unittest.TestCase):
+    def test_consecutive_cards_in_same_place_never_overlap_and_fragments_merge(self):
+        from dubbing_es import overlays as ov
+        box = [650, 30, 740, 360]
+        t = [i * 3.0 + 1.5 for i in range(8)]
+        cards = [[{"text": "Grid Searches", "box": box}], [{"text": "Grid Searches", "box": box}],
+                 [{"text": "Molecular Scrutiny", "box": box}], [{"text": "Molecular Scrutiny", "box": box}],
+                 [{"text": "ned Tent", "box": box}], [{"text": "Abandoned Tent", "box": box}],
+                 [{"text": "Abandoned Tent", "box": box}], []]
+        res = {"t": t, "subtitle": [None] * 8, "cards": cards}
+        ev = ov.card_events(res)
+        self.assertEqual([e["text"] for e in ev], ["Grid Searches", "Molecular Scrutiny", "Abandoned Tent"])
+        for e in ev:
+            e["es"] = e["text"]
+        lay = ov.layout_cards(ev, 1920, 1080)
+        self.assertEqual(ov.overlapping_cards(lay), [])
 
 
 class TestSplitOnOverload(unittest.TestCase):

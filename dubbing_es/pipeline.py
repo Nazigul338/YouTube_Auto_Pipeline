@@ -243,6 +243,10 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
         checks.append(qa.Check("Видеодо кадр тешиги жок (сүрөт катпайт)", qa.FAIL if out_gaps and graph else
                                (qa.WARN if out_gaps else qa.PASS),
                                f"{n_frames} кадр; тешиктер: {rep['frame_gaps']['final'][:3] or 'жок'}"))
+        if ov_info.get("status") == "алмаштырылды":
+            ob = ov_info.get("overlap") or []
+            checks.append(qa.Check("Испанча белгилер бири-бирин жаппайт", qa.FAIL if ob else qa.PASS,
+                                   "; ".join(f"{a} × {b}" for a, b in ob[:3]) or "кабатташуу жок"))
         if ov_info.get("verify") is not None:
             v = ov_info["verify"]
             if "error" in v:
@@ -299,13 +303,19 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
     if res.get("none"):
         return None, {"status": "күйгүзүлгөн текст жок"}
     band = ov.subtitle_band(res)
-    events = res.get("events")
-    if events is None:
-        events = ov.card_events(res)
-        ov.translate_cards(gem, events)
-        res["events"] = events
+    # белгилер ар дайым кадр маалыматынан кайра түзүлөт (кесилишүү/фрагмент эрежелери жаңыланса да колдонулат);
+    # котормолор кэште: card_es {англисче: испанча}; эски кэштин "events" ичиндегилер да колдонулат
+    known = dict(res.get("card_es") or {})
+    for e in res.get("events") or []:
+        if e.get("es"):
+            known.setdefault(e["text"], e["es"])
+    events = ov.card_events(res)
+    new_known = ov.translate_cards(gem, events, known)
+    if new_known != res.get("card_es"):
+        res["card_es"] = new_known
         _jdump(cache, res)
     cards = ov.layout_cards(events, W, H)
+    bad = ov.overlapping_cards(cards)
     es_of = {u.id: u.es for u in units}
     items = [(p.start, p.end, es_of[p.id]) for p in placements]
     spans = [(t - ov.STEP, t + ov.STEP) for t, b in zip(res["t"], res["subtitle"]) if b]
@@ -321,7 +331,7 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
         f"({', '.join(sorted({c['text'] + ' → ' + c['es'] for c in cards})[:6])})")
     times = [(c["start"] + c["end"]) / 2 for c in cards[:5]]
     times += [(p.start + p.end) / 2 for p in placements[:: max(1, len(placements) // 5)]][:5]
-    return graph, {"status": "алмаштырылды", "band": band, "cards": [(c["text"], c["es"]) for c in cards],
+    return graph, {"status": "алмаштырылды", "band": band, "cards": [(c["text"], c["es"]) for c in cards], "overlap": bad,
                    "verify_times": times, "_gem": gem}
 
 
