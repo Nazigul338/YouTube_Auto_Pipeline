@@ -72,6 +72,7 @@ class GeminiFree:
         self.requests: dict[str, int] = {}
         self.free_tier_seen = False
         self.quota_events: list[str] = []
+        self.exhausted: set[str] = set()
 
     # Сервер жүктөлгөндө (бардык моделдер 503/504) канча жолу, канча күтүп кайталоо. run #46925926600: 503 толкуну
     # 90 сек'тен узун созулуп, видео бүтпөй калган → 4 айлампа, 2→4→6 мүн (квота эмес — суроолор катка кирбейт).
@@ -95,11 +96,14 @@ class GeminiFree:
         for m in models:
             if m not in FREE_TEXT + FREE_TTS:
                 raise DubError(f"{m} акысыз ак тизмеде жок — чакырылбайт")
-        daily = []
+        daily = [m for m in models if m in self.exhausted]
+        transient_models = []
         # 503/таймаут: запас акысыз модель бар болсо 2 аракеттен кийин ошого өтөт (run #46281829893: 3.8-flash
         # 503 менен котормо 495 сек созулду); TTS'те запас жок (үн бирдейлиги) — 5 аракет
         transient_max = 2 if len(models) > 1 else 5
         for model in models:
+            if model in self.exhausted:            # бүгүн квотасы бүткөн моделге кайра суроо жиберилбейт
+                continue
             transient = 0
             for attempt in range(8):
                 try:
@@ -113,6 +117,7 @@ class GeminiFree:
                         self.quota_events.append(f"{model}: 429 {q['quota']}")
                         if q["per_day"]:
                             daily.append(model)
+                            self.exhausted.add(model)
                             self.log(f"   ⛔ {model}: акысыз КҮНҮМДҮК квота бүттү ({q['quota']})")
                             break
                         w = min(90.0, (q["delay"] or 20.0) + 2)
@@ -123,6 +128,7 @@ class GeminiFree:
                         transient += 1
                         self.quota_events.append(f"{model}: {code or 'timeout'}")
                         if transient >= transient_max:
+                            transient_models.append(model)
                             self.log(f"   ⚠ {model}: {code or 'таймаут'} ×{transient} — кийинки акысыз моделге")
                             break
                         self.sleep(10 * transient)
@@ -131,6 +137,10 @@ class GeminiFree:
                         self.log(f"   ⚠ {model}: модель жеткиликсиз (404)")
                         break
                     raise DubError(f"Gemini {what} катасы ({model}, HTTP {code}): {str(e)[:300]}") from e
+        # Бардык модель КҮНҮМДҮК бүтсө гана токтойт; кээ бири жөн гана жүктөлгөн (503) болсо — күтүп кайталоо.
+        # run #47161514828: 3.8-flash күнүмдүк бүттү, 3.5/3.1-lite 503 эле → жаңылыш «квота бүттү» деп токтогон.
+        if transient_models:
+            raise _AllTransient(f"Gemini {what}: сервер жүктөлгөн ({', '.join(transient_models)})")
         if daily:
             raise QuotaExhausted(
                 f"Gemini акысыз күнүмдүк квотасы бүттү ({', '.join(daily)}). Дубляж ТОКТОДУ — акы төлөнүүчү "

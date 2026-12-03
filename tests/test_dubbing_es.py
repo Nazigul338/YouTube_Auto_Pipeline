@@ -613,6 +613,52 @@ class TestQuotaSaving(unittest.TestCase):
         self.assertEqual(ov.VISION_MODELS[0], "gemini-3.5-flash")       # 3.8 котормого сакталат
 
 
+class TestMixedQuotaAndOverload(unittest.TestCase):
+    def test_one_model_daily_others_overloaded_is_transient_not_quota(self):
+        from dubbing_es.gemini_free import GeminiFree, QuotaExhausted
+        from dubbing_es.media import DubError
+        g = GeminiFree(client=object(), sleep=lambda s: None, log=lambda m: None)
+        calls = []
+
+        def fn(model):
+            calls.append(model)
+            if model == "gemini-3.8-flash":
+                raise Err429("GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+            if len(calls) < 12:
+                raise Err503("busy")
+            return "ok"
+        self.assertEqual(g._call(["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.1-flash-lite"], fn, "көрүү"), "ok")
+        self.assertEqual(calls.count("gemini-3.8-flash"), 1)          # күнүмдүк бүткөн модель кайра суралбайт
+
+    def test_vision_progress_is_resumed(self):
+        from dubbing_es import overlays as ov
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            frames = []
+            for k in range(10):
+                p = d / f"f{k}.jpg"
+                p.write_bytes(b"x")
+                frames.append((k * 3.0, p))
+
+            class Flaky(FakeVision):
+                n = 0
+
+                def vision_json(self, prompt, images, models=None):
+                    Flaky.n += 1
+                    if Flaky.n == 3:                     # алдын ала + 1-топ өттү, 2-топто сервер жүктөлдү
+                        raise DubError("сервер жүктөлгөн (503/504)")
+                    return super().vision_json(prompt, images, models)
+            from dubbing_es.media import DubError
+            part = d / "partial.json"
+            v = Flaky()
+            with self.assertRaises(DubError):
+                ov.analyze(v, frames, lambda m: None, batch=4, partial=part)   # 4 кадр талданып, токтоду
+            v2 = FakeVision()
+            res = ov.analyze(v2, frames, lambda m: None, batch=4, partial=part)
+            self.assertEqual(res["done"], 10)
+            self.assertEqual(v2.calls, 2)                                      # калган 6 кадр гана (2 топ)
+
+
 class TestSplitOnOverload(unittest.TestCase):
     def test_big_chunk_is_split_when_server_overloaded(self):
         from dubbing_es.media import DubError

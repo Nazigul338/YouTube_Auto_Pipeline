@@ -294,7 +294,7 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
     else:
         log("   👁 видеодогу күйгүзүлгөн текстти издөө (Gemini көрүү, акысыз) …")
         frames = ov.sample(video, work / "frames")
-        res = ov.analyze(gem, frames, log)
+        res = ov.analyze(gem, frames, log, partial=work / "overlays_partial.json")
         _jdump(cache, res)
     if res.get("none"):
         return None, {"status": "күйгүзүлгөн текст жок"}

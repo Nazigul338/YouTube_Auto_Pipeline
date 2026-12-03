@@ -59,17 +59,26 @@ def _box(b):
     return [y0, x0, y1, x1]
 
 
-def analyze(gem, frames: list[tuple[float, Path]], log=print, batch: int = BATCH) -> dict:
-    """-> {"t": [..], "subtitle": [box|None], "cards": [[card,..]]} кадр сайын."""
-    res = {"t": [t for t, _ in frames], "subtitle": [None] * len(frames), "cards": [[] for _ in frames]}
-    # алдын ала: 6 кадр — текст барбы?
-    probe = [frames[int(k * (len(frames) - 1) / 5)] for k in range(6)] if len(frames) >= 6 else frames
-    d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in probe], VISION_MODELS)
-    if not any((f.get("subtitle") or f.get("cards")) for f in d.get("frames", [])):
-        log("   видеодо күйгүзүлгөн текст табылган жок — сүрөт өзгөртүлбөйт")
-        res["none"] = True
-        return res
-    for i in range(0, len(frames), batch):
+def analyze(gem, frames: list[tuple[float, Path]], log=print, batch: int = BATCH,
+            partial: Path | None = None) -> dict:
+    """-> {"t": [..], "subtitle": [box|None], "cards": [[card,..]]} кадр сайын.
+    partial: бүткөн топтор ушул файлга сакталат — токтоп калса кийинки иштетүүдө ошол жерден улантат."""
+    import json as _json
+    res = {"t": [t for t, _ in frames], "subtitle": [None] * len(frames), "cards": [[] for _ in frames], "done": 0}
+    if partial and partial.exists():
+        old = _json.loads(partial.read_text(encoding="utf-8"))
+        if len(old.get("t", [])) == len(frames):
+            res = old
+            log(f"   (кэш) кадрлар {res.get('done', 0)}/{len(frames)} мурун талданган")
+    if not res.get("done"):
+        # алдын ала: 6 кадр — текст барбы?
+        probe = [frames[int(k * (len(frames) - 1) / 5)] for k in range(6)] if len(frames) >= 6 else frames
+        d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in probe], VISION_MODELS)
+        if not any((f.get("subtitle") or f.get("cards")) for f in d.get("frames", [])):
+            log("   видеодо күйгүзүлгөн текст табылган жок — сүрөт өзгөртүлбөйт")
+            res["none"] = True
+            return res
+    for i in range(res.get("done", 0), len(frames), batch):
         part = frames[i:i + batch]
         d = gem.vision_json(PROMPT, [p.read_bytes() for _, p in part], VISION_MODELS)
         for f in d.get("frames", []):
@@ -86,7 +95,10 @@ def analyze(gem, frames: list[tuple[float, Path]], log=print, batch: int = BATCH
                 if b and str(c.get("text", "")).strip():
                     cards.append({"text": str(c["text"]).strip(), "box": b, "bg": c.get("bg"), "fg": c.get("fg")})
             res["cards"][i + k] = cards
-        log(f"   👁 кадрлар {min(i + batch, len(frames))}/{len(frames)} талдоо")
+        res["done"] = min(i + batch, len(frames))
+        if partial:
+            partial.write_text(_json.dumps(res, ensure_ascii=False), encoding="utf-8")
+        log(f"   👁 кадрлар {res['done']}/{len(frames)} талдоо")
     return res
 
 
