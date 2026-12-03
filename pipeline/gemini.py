@@ -97,7 +97,7 @@ def _short(exc: Exception) -> str:
 # (башка ачкычка өтпөйт); берилбесе — негизги ачкыч (мурунку жүрүм). Квота ар долбоорго өзүнчө эсептелет.
 ROLE_OF = {"tts": "tts", "frame_check": "frame", "visual_beats": "frame",
            # s1 сценарий (колдонуучунун ачкычы MOTIVATION_SCRIPT_API, 2026-12-01) — негизги ачкычтын жүгүн азайтуу
-           **{p: "script" for p in ("script_draft", "length", "format_map", "format_fix", "fact_check", "dedupe",
+           **{p: "script" for p in ("script_draft", "script_plan", "script_section", "length", "format_map", "format_fix", "fact_check", "dedupe",
                                     "retention_review", "retention_fix", "sources_pick", "fact_verify", "fact_fix",
                                     "story_outline", "story_character", "story_acts", "story_hook_fix")}}
 

@@ -320,7 +320,25 @@ class ScriptStage(Stage):
             prompt = (stl.script_prompt(topic, niche, st["hero"], st["outline"], st["previous"], cfg,
                                         HOOK_TYPES[hook]) if st else
                       build_prompt(topic, niche, styles[style], prev, cfg, hook))
-            draft = g.text(prompt, purpose="script_draft", temperature=0.95)
+            draft = None
+            from .. import sections as _sec_mod
+            if not st and _sec_mod.enabled(cfg):
+                # 2026-12-03: формат конструкциясы менен — план + 7 бөлүк бюджет менен (sectional.py); ката болсо мурунку жол
+                from .. import sectional
+                try:
+                    draft, sinfo = sectional.draft(
+                        g, role=niche.get("script_role", "").strip(), topic=topic, style=styles[style].strip(),
+                        hook=HOOK_TYPES.get(hook, HOOK_TYPES["question"]),
+                        rules="\n".join(f"- {r}" for r in niche.get("script_rules", [])),
+                        avoid="\n".join(f"- «{p['title']}»: {p['hook']}…" for p in prev[:8]) or "- (пока нет)",
+                        banned=", ".join("«" + b + "»" for b in HOOK_BANNED), log=ctx.log,
+                        words_target=(cfg.words_min + cfg.words_max) // 2)
+                    ctx.path("script", "sections_plan.json").write_text(sectional.dump(sinfo), encoding="utf-8")
+                except Exception as e:
+                    ctx.log(f"   ⚠ Бөлүк-бөлүк жазуу ишке ашкан жок ({type(e).__name__}: {str(e)[:120]}) — мурунку жол")
+                    draft = None
+            if draft is None:
+                draft = g.text(prompt, purpose="script_draft", temperature=0.95)
             hook_card, draft_wo = split_hook_card(draft)
             title, body = split_title(draft_wo)
             for fix in range(2 if st else 0):  # кино-окуя: структура (hook, бурулуш, финал) ДАРОО текшерилет
