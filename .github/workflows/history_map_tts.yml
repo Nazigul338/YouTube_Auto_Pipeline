@@ -14,7 +14,7 @@ on:
         required: false
         default: "Algenib"
       style:
-        description: "Окуу стили (бош калса — демейки: мексикалык акцент, анимациялык тарых диктору; `none` — стилсиз)"
+        description: "Окуу стили (бош калса же `none` — стилсиз, демейки)"
         required: false
         default: ""
       models:

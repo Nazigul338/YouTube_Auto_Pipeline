@@ -80,8 +80,9 @@ class HistoryMapTTSTest(unittest.TestCase):
             self.assertAlmostEqual(rep["voices"]["Charon"]["seconds"], 1.0)
             self.assertTrue((Path(d) / "Charon.wav").exists())
 
-    def test_default_model_order_prefers_2_5(self):
-        self.assertTrue(h.DEFAULT_MODELS[0].startswith("gemini-2.5"))
+    def test_default_model_is_stable_and_style_empty(self):
+        self.assertNotIn("preview", h.DEFAULT_MODELS[0])
+        self.assertEqual(h.DEFAULT_STYLE, "")
 
     def test_main_fails_without_key(self):
         with mock.patch.dict(os.environ, {"HISTORY_MAP_GEMINI_API_KEY": "", "TEXT": "Hola"}):
