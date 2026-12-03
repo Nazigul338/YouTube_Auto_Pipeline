@@ -36,9 +36,13 @@ TRANSLATE = """Translate these short on-screen video labels from English into na
 Keep numbers, names and units meaning (convert units only if the label is just a unit expression; keep it short).
 Keep them as short as the original (labels, not sentences). Return ONLY JSON: {"es": ["...", ...]} same order."""
 
-VERIFY = """These frames are from a Spanish-dubbed video. Is any ENGLISH text burned into the video graphics
-(subtitles, captions, labels, title cards)? Ignore proper names (people, places, ENIAC, etc.), numbers, and text that is
-physically part of the filmed scene. Return ONLY JSON: {"english_found": true|false, "examples": ["..."]}."""
+VERIFY = """These frames are from a Spanish-dubbed video. Classify every piece of ENGLISH text you see:
+- "overlay": text added to the video as graphics in post-production — subtitles/captions, on-screen labels, title cards,
+  lower thirds (usually crisp, flat, in a box or with outline, not following the scene's perspective);
+- "scene": text that physically exists in the filmed scene — signs on buildings or vehicles (e.g. POLICE), shop names,
+  posters, screens, clothing, machines.
+Ignore proper names of people/places, numbers and times. Return ONLY JSON:
+{"overlay_english": ["..."], "scene_english": ["..."]}"""
 
 
 def sample(video: Path, out: Path, step: float = STEP) -> list[tuple[float, Path]]:
@@ -360,6 +364,12 @@ def verify(gem, video: Path, times: list[float], work: Path) -> dict:
         media.ff("-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "4", str(p))
         imgs.append(p.read_bytes())
     try:
-        return gem.vision_json(VERIFY, imgs, VISION_MODELS)
+        d = gem.vision_json(VERIFY, imgs, VISION_MODELS)
     except DubError as e:
         return {"error": str(e)[:200]}
+    overlay = [str(x) for x in d.get("overlay_english") or []]
+    if "english_found" in d and "overlay_english" not in d:          # эски формат (тесттер)
+        overlay = [str(x) for x in d.get("examples") or []] if d.get("english_found") else []
+    return {"english_found": bool(overlay), "examples": overlay,
+            "scene": [str(x) for x in d.get("scene_english") or []],
+            "model": getattr(gem, "last_model", "")}

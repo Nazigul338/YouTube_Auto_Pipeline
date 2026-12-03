@@ -73,6 +73,7 @@ class GeminiFree:
         self.free_tier_seen = False
         self.quota_events: list[str] = []
         self.exhausted: set[str] = set()
+        self.last_model = ""
 
     # Сервер жүктөлгөндө (бардык моделдер 503/504) канча жолу, канча күтүп кайталоо. run #46925926600: 503 толкуну
     # 90 сек'тен узун созулуп, видео бүтпөй калган → 4 айлампа, 2→4→6 мүн (квота эмес — суроолор катка кирбейт).
@@ -108,7 +109,9 @@ class GeminiFree:
             for attempt in range(8):
                 try:
                     self.requests[model] = self.requests.get(model, 0) + 1
-                    return fn(model)
+                    out = fn(model)
+                    self.last_model = model
+                    return out
                 except Exception as e:                       # noqa: BLE001
                     code = _code(e)
                     if code == 429:

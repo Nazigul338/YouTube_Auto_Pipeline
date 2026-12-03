@@ -677,6 +677,30 @@ class TestCardOverlap(unittest.TestCase):
         self.assertEqual(ov.overlapping_cards(lay), [])
 
 
+class TestVerifyIgnoresSceneText(unittest.TestCase):
+    def test_scene_signs_do_not_fail_but_overlay_does(self):
+        from dubbing_es import overlays as ov
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            make_input(d)
+
+            class V:
+                last_model = "gemini-3.5-flash"
+
+                def __init__(self, ans):
+                    self.ans = ans
+
+                def vision_json(self, prompt, images, models=None):
+                    return self.ans
+            r = ov.verify(V({"overlay_english": [], "scene_english": ["POLICE", "RESTAURANT LOUNGE"]}),
+                          d / "in.mp4", [1.0, 2.0], d)
+            self.assertFalse(r["english_found"])
+            self.assertEqual(r["scene"], ["POLICE", "RESTAURANT LOUNGE"])
+            r2 = ov.verify(V({"overlay_english": ["The Giant Brain"], "scene_english": []}), d / "in.mp4", [1.0], d)
+            self.assertTrue(r2["english_found"])
+            self.assertEqual(r2["model"], "gemini-3.5-flash")
+
+
 class TestSplitOnOverload(unittest.TestCase):
     def test_big_chunk_is_split_when_server_overloaded(self):
         from dubbing_es.media import DubError

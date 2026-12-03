@@ -253,9 +253,15 @@ def dub(video: Path, out_dir: Path, cfg: DubConfig | None = None, services: Serv
                 checks.append(qa.Check("Видеодо англисче текст калган жок (Gemini көрүү)", qa.WARN,
                                        f"текшерилбей калды: {v['error'][:80]}"))
             else:
-                checks.append(qa.Check("Видеодо англисче текст калган жок (Gemini көрүү)",
-                                       qa.FAIL if v.get("english_found") else qa.PASS,
-                                       "; ".join(map(str, v.get("examples") or []))[:150] or "англисче жок"))
+                found = bool(v.get("english_found"))
+                weak = v.get("model") == "gemini-3.1-flash-lite"   # эң жеңил модель сахнадагы жазууну да санайт
+                status = qa.PASS if not found else (qa.WARN if weak else qa.FAIL)
+                detail = "; ".join(map(str, v.get("examples") or []))[:150] or "англисче графика жок"
+                if v.get("scene"):
+                    detail += f" (сахнадагы жазуулар эсепке алынбады: {'; '.join(v['scene'])[:80]})"
+                if found and weak:
+                    detail += " — жеңил модель (3.1-lite) тапты, адам кадр менен текшериши керек"
+                checks.append(qa.Check("Видеодо англисче текст калган жок (Gemini көрүү)", status, detail))
         stage("7_qa")
         rep.update(units=units, placements=placements, checks=checks, final=final_info,
                    lufs=lufs,
