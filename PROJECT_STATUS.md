@@ -306,6 +306,8 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
   name Panama_Banco_Central_documentary. Колдонуучу 2-видеону да жүктөмөкчү (Drive'га жүктөө кыйынчылыгы болду).
 - ▶️ 2026-12-03 ~17:20 UTC: 4-видео «El Enigma de la Desaparición de María Luisa Q.» (398 МБ, Drive id 1tVMEiKzO8_RFwRLBaRBbJb8vc3fZcAkK),
   name Maria_Luisa_documentary — Panamá run #47159874728'дан кийин кезекте (concurrency dub-es).
+- ⛔ Panamá run #47159874728 (17:13–17:48 UTC): 687.7 сек, en 100%, 88 фраза/1335 сөз ✅ (кэште); котормодо Google 503
+  толкуну 20 мүн (3 акысыз моделдин баары) → токтоду. Оңдоо: 503'тө чоң котормо бөлүгү экиге бөлүнүп кайра суралат (≥20 фраза).
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 

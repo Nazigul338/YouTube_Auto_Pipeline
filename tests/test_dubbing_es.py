@@ -613,6 +613,28 @@ class TestQuotaSaving(unittest.TestCase):
         self.assertEqual(ov.VISION_MODELS[0], "gemini-3.5-flash")       # 3.8 котормого сакталат
 
 
+class TestSplitOnOverload(unittest.TestCase):
+    def test_big_chunk_is_split_when_server_overloaded(self):
+        from dubbing_es.media import DubError
+        from dubbing_es.translate import GeminiTranslator
+        sizes = []
+
+        class G:
+            requests = {}
+
+            def json(self, prompt, system):
+                segs = json.loads(prompt.split("Translate these segments:\n", 1)[1])["segments"]
+                sizes.append(len(segs))
+                if len(segs) > 25:
+                    raise DubError("Gemini текст: сервер жүктөлгөн (503/504), кийинчерээк кайра иштетиңиз")
+                return {"segments": [{"id": s["id"], "es": "es " + s["en"]} for s in segs]}
+        us = [Unit(i + 1, i * 3.0, i * 3.0 + 2, f"line {i}") for i in range(88)]
+        out = GeminiTranslator(G()).translate(us, chunk=100, log=lambda m: None)
+        self.assertEqual(len(out), 88)
+        self.assertEqual(sizes[0], 88)
+        self.assertEqual(sizes, [88, 44, 22, 22, 44, 22, 22])   # 503 → экиге бөлүнүп кайра
+
+
 class TestGeminiTranslator(unittest.TestCase):
     def test_json_and_delivery(self):
         from dubbing_es.translate import GeminiTranslator

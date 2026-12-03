@@ -58,15 +58,26 @@ class _Translator:
     def _ask_json(self, system: str, user: str, context: str = "") -> dict:
         raise NotImplementedError
 
+    MIN_SPLIT = 20
+
     def translate(self, units: list[Unit], chunk: int = 40, cps: float = 14.5, log=print) -> dict[int, str]:
         context = "FULL ENGLISH TRANSCRIPT (for context, tone and continuity):\n" + "\n".join(
             f"[{u.id}] {u.en}" for u in units)
         out: dict[int, str] = {}
         self.delivery: dict[int, str] = {}
         for i in range(0, len(units), chunk):
-            part = units[i:i + chunk]
-            prev = [{"id": u.id, "es": out[u.id]} for u in units[max(0, i - 4):i] if u.id in out]
-            todo = part
+            self._part(units, units[i:i + chunk], out, context, cps, log)
+            log(f"   ✓ {len(out)}/{len(units)} фраза которулду")
+        return out
+
+    def _part(self, units, part, out, context, cps, log) -> None:
+        """Бир бөлүктү которот. Сервер жүктөлгөндө (503/504) чоң бөлүк экиге бөлүнүп кайра суралат —
+        run #47159874728: 88 фразалык бир суроо 20 мүн бою 503 алган; кичине суроолор оңой өтөт."""
+        from .gemini_free import QuotaExhausted
+        i = units.index(part[0])
+        prev = [{"id": u.id, "es": out[u.id]} for u in units[max(0, i - 4):i] if u.id in out]
+        todo = part
+        try:
             for attempt in range(3):
                 payload = {"previous_spanish_lines": prev, "segments": [
                     {"id": u.id, "start": round(u.start, 2), "slot_seconds": round(_slot(units, u), 2),
@@ -84,12 +95,19 @@ class _Translator:
                         self.delivery[u.id] = str(got[u.id].get("delivery", "")).strip()[:60]
                 todo = [u for u in todo if not out.get(u.id)]
                 if not todo:
-                    break
+                    return
                 log(f"   ⚠ {len(todo)} фраза которулган жок — кайра сурайм ({attempt + 1}/3)")
-            if todo:
-                raise DubError(f"Котормо толук эмес: {[u.id for u in todo]}")
-            log(f"   ✓ {min(i + chunk, len(units))}/{len(units)} фраза которулду")
-        return out
+        except QuotaExhausted:
+            raise
+        except DubError as e:
+            if "503/504" not in str(e) or len(todo) <= self.MIN_SPLIT:
+                raise
+            half = len(todo) // 2
+            log(f"   ↘ сервер жүктөлгөн — {len(todo)} фразаны {half}+{len(todo) - half} бөлүккө бөлүп кайра сурайм")
+            self._part(units, todo[:half], out, context, cps, log)
+            self._part(units, todo[half:], out, context, cps, log)
+            return
+        raise DubError(f"Котормо толук эмес: {[u.id for u in todo]}")
 
     def shorten(self, unit: Unit, slot: float, cps: float = 14.5) -> str:
         data = self._ask_json(SHORTEN.format(slot=slot, chars=int(slot * cps), en=unit.en, es=unit.es), "Rewrite.")
