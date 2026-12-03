@@ -335,6 +335,11 @@ class ScriptStage(Stage):
                         words_target=(cfg.words_min + cfg.words_max) // 2)
                     ctx.path("script", "sections_plan.json").write_text(sectional.dump(sinfo), encoding="utf-8")
                 except Exception as e:
+                    from ..errors import QuotaExhausted, TransientError
+                    if isinstance(e, (TransientError, QuotaExhausted)):
+                        # run #47090564863: Gemini 503'тө мурунку жолго өтүп, анын формат оңдоолору 77 суроо жеп, квота
+                        # бүткөн — убактылуу ката/квотада этап токтойт (runner кайра аракет кылат / эртең улантылат)
+                        raise
                     ctx.log(f"   ⚠ Бөлүк-бөлүк жазуу ишке ашкан жок ({type(e).__name__}: {str(e)[:120]}) — мурунку жол")
                     draft = None
             if draft is None:

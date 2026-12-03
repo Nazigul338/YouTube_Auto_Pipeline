@@ -103,6 +103,16 @@ class TestScriptAndScenes(unittest.TestCase):
                          "state.json").read_text(encoding="utf-8"))
         self.assertIn("окшош", st["stages"]["s1_script"]["error"])
 
+    def test_sectional_transient_error_stops_instead_of_old_path(self):
+        from pipeline import sectional
+        from pipeline.errors import TransientError
+        g = FakeGemini()
+        with mock.patch.object(sectional, "draft", side_effect=TransientError("503")), \
+                mock.patch("pipeline.sections.enabled", return_value=True), mock.patch("time.sleep"):
+            code = self.run_video(g, stop="s1_script")
+        self.assertNotEqual(code, 0)
+        self.assertNotIn("script_draft", g.calls)            # мурунку бир суроолуу жолго өткөн жок
+
     def test_length_out_of_range_fails(self):
         g = FakeGemini(words=600)   # кеңейтүү «иштебей» калат (жалган модель текстти өзгөртпөйт)
         self.assertEqual(self.run_video(g, stop="s1_script"), 1)
