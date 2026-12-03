@@ -1,0 +1,110 @@
+[
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/sign_title.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/sign_title.png",
+    "onscreen": "Адлер тооктору",
+    "n": 1,
+    "duration": 3.31
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p01.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p01.png",
+    "onscreen": "Жумуртка үчүн жакшы тукум",
+    "n": 2,
+    "duration": 3.31
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p02.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p02.png",
+    "onscreen": "Сулуу көрүнүшү",
+    "n": 3,
+    "duration": 3.7
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p06.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p06.png",
+    "onscreen": "Ак-кара жүнү",
+    "n": 4,
+    "duration": 3.7
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p03.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p03.png",
+    "onscreen": "Жумуртка берүүсү жакшы",
+    "n": 5,
+    "duration": 3.94
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p04.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p04.png",
+    "onscreen": "Жылына ~180–200 жумуртка",
+    "n": 6,
+    "duration": 3.94
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p08.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p08.png",
+    "onscreen": "Жумурткасы ири",
+    "n": 7,
+    "duration": 2.68
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p07.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p07.png",
+    "onscreen": "Тынч мүнөздүү",
+    "n": 8,
+    "duration": 5.51
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p05.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p05.png",
+    "onscreen": "Балапандары чыйрак",
+    "n": 9,
+    "duration": 3.15
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p09.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p09.png",
+    "onscreen": "Суукка чыдамкай",
+    "n": 10,
+    "duration": 3.94
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p10.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/p10.png",
+    "onscreen": "Жылуу тооккана — баары бир керек",
+    "n": 11,
+    "duration": 3.94
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/full10.png",
+    "motion": "card",
+    "visual": "photo assets/reels12/full10.png",
+    "onscreen": "Баштоочу фермер үчүн жакшы тандоо",
+    "n": 12,
+    "duration": 6.46
+  }
+]
