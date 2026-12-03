@@ -60,7 +60,7 @@
       "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p04.png",
       "motion": "card",
       "visual": "photo assets/reels12/p04.png",
-      "onscreen": "Жылына ~180–200 жумуртка",
+      "onscreen": "~180–200 жумуртка/жыл",
       "n": 6,
       "duration": 3.94
     },
@@ -111,10 +111,10 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/full10.png",
+      "file": "assets/reels12/sign_title.png",
       "motion": "card",
-      "visual": "photo assets/reels12/full10.png",
-      "onscreen": "Баштоочу фермер үчүн жакшы тандоо",
+      "visual": "photo sign_title.png",
+      "onscreen": "Баштоочуга да жакшы тандоо",
       "n": 12,
       "duration": 6.46
     }
@@ -201,33 +201,5 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-03-1c406abe-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "F",
-    "bpm": 89,
-    "progression": [
-      0,
-      5,
-      3,
-      4
-    ],
-    "mood": "warm"
-  },
-  "tts": {
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "style": "warm",
-    "consistency": [
-      {
-        "try": 1,
-        "f0": 119,
-        "centroid": 989,
-        "distance": 0.063
-      }
-    ]
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "id": "2026-12-03-1c406abe-reel-ky"
 }
