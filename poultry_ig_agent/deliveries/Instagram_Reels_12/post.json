@@ -1,0 +1,203 @@
+{
+  "format": "reel",
+  "lang": "ky",
+  "content_type": "education",
+  "purpose": "education",
+  "pillar": "education",
+  "topic_key": "breed_adler",
+  "topic": "Адлер тооктору",
+  "hook": "Жумуртка үчүн кайсы тукумду алсам болот деп ойлонуп жүрөсүзбү?",
+  "hook_onscreen": "Адлер тооктору",
+  "voiceover": "Жумуртка үчүн кайсы тукумду алсам болот деп ойлонуп жүрөсүзбү? Адлер тооктору менен таанышып көрүңүз!\n\nБиринчи өзгөчөлүгү — сулуу көрүнүшү. Ак түстөгү денеси, моюнунда жана куйругунда кара жүнү бар.\n\nЖумуртка берүүсү жакшы. Туура бакканда жылына болжол менен жүз сексен – эки жүз жумуртка берет.\n\nЖумурткасы ири жана даамдуу.\n\nМүнөзү тынч, адамга тез көнөт. Ошондуктан үй чарбасында кармоого ыңгайлуу.\n\nБалапандары чыйрак жана тез чоңоёт.\n\nСуукка чыдамкай — биздин кышыбызга ылайыктуу. Бирок жылуу тооккана жана туура тоют баары бир керек.\n\nАдлер тооктору баштоочу фермер үчүн да жакшы тандоо. Видеону сактап, досторуңузга жөнөтүңүз!",
+  "shots": [
+    {
+      "source": "photo",
+      "file": "assets/reels12/sign_title.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/sign_title.png",
+      "onscreen": "Адлер тооктору",
+      "n": 1,
+      "duration": 3.82
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p01.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p01.png",
+      "onscreen": "Жумуртка үчүн жакшы тукум",
+      "n": 2,
+      "duration": 3.82
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p02.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p02.png",
+      "onscreen": "Сулуу көрүнүшү",
+      "n": 3,
+      "duration": 4.28
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p06.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p06.png",
+      "onscreen": "Ак-кара жүнү",
+      "n": 4,
+      "duration": 4.28
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p03.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p03.png",
+      "onscreen": "Жумуртка берүүсү жакшы",
+      "n": 5,
+      "duration": 4.55
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p04.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p04.png",
+      "onscreen": "Жылына ~180–200 жумуртка",
+      "n": 6,
+      "duration": 4.55
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p08.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p08.png",
+      "onscreen": "Жумурткасы ири",
+      "n": 7,
+      "duration": 3.1
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p07.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p07.png",
+      "onscreen": "Тынч мүнөздүү",
+      "n": 8,
+      "duration": 6.37
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p05.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p05.png",
+      "onscreen": "Балапандары чыйрак",
+      "n": 9,
+      "duration": 3.64
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p09.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p09.png",
+      "onscreen": "Суукка чыдамкай",
+      "n": 10,
+      "duration": 4.55
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p10.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/p10.png",
+      "onscreen": "Жылуу тооккана — баары бир керек",
+      "n": 11,
+      "duration": 4.55
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/full10.png",
+      "motion": "card",
+      "visual": "photo assets/reels12/full10.png",
+      "onscreen": "Баштоочу фермер үчүн жакшы тандоо",
+      "n": 12,
+      "duration": 7.47
+    }
+  ],
+  "fade": 0.2,
+  "text_style": "berry",
+  "music_mood": "warm",
+  "concept": "Порода тааныштыруу: жыгач такта менен ачылат, ар өзгөчөлүк өзүнчө карта, кочкул кызыл фондо ак жазуу, fade, жылуу обон",
+  "originality": {
+    "vs_11": "толук экран Ken Burns + mint → карта + berry; тема — порода (оору эмес)",
+    "vs_9": "amber + кескин → berry + fade"
+  },
+  "exclude_stock_ids": [
+    113,
+    7129,
+    10435,
+    10685,
+    22562,
+    29874,
+    32662,
+    36571,
+    44626,
+    45789,
+    57957,
+    66634,
+    66635,
+    67069,
+    67070,
+    67072,
+    69729,
+    76879,
+    76881,
+    76883,
+    76884,
+    79872,
+    105226,
+    105228,
+    105229,
+    112428,
+    113228,
+    118648,
+    123849,
+    130412,
+    130614,
+    137608,
+    139969,
+    144679,
+    147982,
+    154675,
+    157263,
+    165148,
+    188986,
+    190144,
+    201308,
+    213146,
+    328726,
+    331459,
+    352519,
+    378976
+  ],
+  "caption": "Адлер тооктору — жумуртка үчүн жакшы тукум 🐔 Өзгөчөлүктөрү, мүнөзү жана жумуртка берүүсү. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска катталуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрация.\n\n📌 Жумуртка саны — болжолдуу, тоют, жарык жана шартка жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз практикасынан.\n🎙 Диктордун үнү AI менен түзүлгөн.",
+  "hashtags": [
+    "#адлер",
+    "#тоок",
+    "#тоокчарбасы",
+    "#жумуртка",
+    "#кыргызстан",
+    "#фермер"
+  ],
+  "cta": {
+    "type": "save",
+    "text": "Видеону сактап коюңуз"
+  },
+  "sources": [
+    {
+      "type": "author_experience",
+      "note": "Колдонуучунун коллажы (2026-12-03); 180–200 жумуртка — коллаждан, болжолдуу деп белгиленди; «оорубайт» → «чыдамкай» (ашыкча убада алынды)."
+    }
+  ],
+  "output_name": "Instagram_Reels_12.mp4",
+  "needs_vet_review": false,
+  "lint_issues": [],
+  "status": "pending_review",
+  "ai_voice": true,
+  "id": "2026-12-03-1c406abe-reel-ky"
+}
