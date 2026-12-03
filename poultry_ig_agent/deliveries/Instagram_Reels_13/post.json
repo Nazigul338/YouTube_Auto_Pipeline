@@ -1,0 +1,211 @@
+{
+  "format": "reel",
+  "lang": "ky",
+  "content_type": "education",
+  "purpose": "education",
+  "pillar": "education",
+  "topic_key": "layer_breeds",
+  "topic": "Жумуртка багытындагы 9 тукум",
+  "hook": "Жумуртка үчүн тоок алайын деп жатасызбы?",
+  "hook_onscreen": "Жумуртка үчүн кайсы тукум?",
+  "voiceover": "Жумуртка үчүн тоок алайын деп жатасызбы? Кайсы тукум көбүрөөк жумуртка берет? Жумуртка багытындагы тогуз белгилүү тукумду карап чыгалы!\n\nЛоман Браун — эң продуктивдүү кросстордун бири, фермаларда кеңири колдонулат. Жылына үч жүзгө чейин жана андан көп жумуртка берет.\n\nХайсекс Браун — тез жетилет, жумурткасы ири, багууга жеңил.\n\nДоминант — суукка чыдамкай, үй шартында популярдуу.\n\nАдлер күмүш — жумурткасы чоң, Кыргызстанда кеңири багылат.\n\nЛеггорн — жумуртка берүү боюнча дүйнөдөгү эң белгилүү порода.\n\nИса Браун — эрте жумурткага кирет, өндүрүмү жогору.\n\nАвстралорп — тынч мүнөздүү, шартка жакшы ыңгайлашат.\n\nСуссекс — эт жана жумуртка багытындагы тукум, үй шартына ыңгайлуу.\n\nМаран — кочкул күрөң жумурткасы менен айырмаланат.\n\nЭсиңизде болсун: жумуртканын саны тукумдан гана эмес, тоютка, жарыкка жана шартка да көз каранды. Сиз кайсы тукумду багасыз? Комментарийге жазыңыз!",
+  "shots": [
+    {
+      "source": "photo",
+      "file": "assets/reels13/eggs.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/eggs.png",
+      "onscreen": "Жумуртка үчүн кайсы тукум?",
+      "n": 1,
+      "duration": 3.89
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/loman.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/loman.png",
+      "onscreen": "9 белгилүү тукум",
+      "n": 2,
+      "duration": 3.89
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/loman.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/loman.png",
+      "onscreen": "1. Ломан Браун",
+      "n": 3,
+      "duration": 8.94
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/hisex.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/hisex.png",
+      "onscreen": "2. Хайсекс Браун",
+      "n": 4,
+      "duration": 4.62
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/dominant.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/dominant.png",
+      "onscreen": "3. Доминант",
+      "n": 5,
+      "duration": 3.75
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/adler.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/adler.png",
+      "onscreen": "4. Адлер күмүш",
+      "n": 6,
+      "duration": 4.18
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/leghorn.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/leghorn.png",
+      "onscreen": "5. Леггорн",
+      "n": 7,
+      "duration": 4.62
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/isa.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/isa.png",
+      "onscreen": "6. Иса Браун",
+      "n": 8,
+      "duration": 4.18
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/australorp.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/australorp.png",
+      "onscreen": "7. Австралорп",
+      "n": 9,
+      "duration": 3.75
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/sussex.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/sussex.png",
+      "onscreen": "8. Суссекс",
+      "n": 10,
+      "duration": 5.05
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/maran.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/maran.png",
+      "onscreen": "9. Маран",
+      "n": 11,
+      "duration": 3.75
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/eggs.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/eggs.png",
+      "onscreen": "Тоют + жарык + шарт = жумуртка",
+      "n": 12,
+      "duration": 4.69
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels13/isa.png",
+      "motion": "card",
+      "visual": "photo assets/reels13/isa.png",
+      "onscreen": "Сиз кайсынысын багасыз?",
+      "n": 13,
+      "duration": 4.69
+    }
+  ],
+  "fade": 0.0,
+  "text_style": "plum",
+  "music_mood": "warm",
+  "concept": "Тез тизме (top-list): ар тукум бир кадр, номери менен, кескин кесүү, кызгылт көк фондо ак жазуу, жылуу обон; финал — комментарийге суроо",
+  "originality": {
+    "vs_12": "berry + fade, бир тукум → plum + кескин кесүү, 9 тукумдун тизмеси; CTA — комментарий"
+  },
+  "exclude_stock_ids": [
+    113,
+    7129,
+    10435,
+    10685,
+    22562,
+    29874,
+    32662,
+    36571,
+    44626,
+    45789,
+    57957,
+    66634,
+    66635,
+    67069,
+    67070,
+    67072,
+    69729,
+    76879,
+    76881,
+    76883,
+    76884,
+    79872,
+    105226,
+    105228,
+    105229,
+    112428,
+    113228,
+    118648,
+    123849,
+    130412,
+    130614,
+    137608,
+    139969,
+    144679,
+    147982,
+    154675,
+    157263,
+    165148,
+    188986,
+    190144,
+    201308,
+    213146,
+    328726,
+    331459,
+    352519,
+    378976
+  ],
+  "caption": "Жумуртка багытындагы 9 белгилүү тукум: Ломан Браун, Хайсекс Браун, Доминант, Адлер күмүш, Леггорн, Иса Браун, Австралорп, Суссекс, Маран 🥚 Сиз кайсынысын багасыз? Комментарийге жазыңыз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска катталуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрация.\n\n📌 Жумуртка саны — болжолдуу; тукумга, тоютка, жарыкка жана шартка жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз практикасынан.\n🎙 Диктордун үнү AI менен түзүлгөн.",
+  "hashtags": [
+    "#тоок",
+    "#жумуртка",
+    "#тоокчарбасы",
+    "#тоокферма",
+    "#кыргызстан",
+    "#фермер"
+  ],
+  "cta": {
+    "type": "comment",
+    "text": "Комментарийге жазыңыз"
+  },
+  "sources": [
+    {
+      "type": "author_experience",
+      "note": "Колдонуучунун инфографикасы (2026-12-03); инфографикада «10 порода» деп жазылган, бирок 9 гана — видеодо 9. Сандардын көбү айтылбайт (айрымдары ашыкча көрүнөт; Адлер 250–280 Reels 12'деги 180–200 менен карама-каршы) — Ломан гана, «болжолдуу»."
+    }
+  ],
+  "output_name": "Instagram_Reels_13.mp4",
+  "needs_vet_review": false,
+  "lint_issues": [],
+  "status": "pending_review",
+  "ai_voice": true,
+  "id": "2026-12-03-c1168b2e-reel-ky"
+}
