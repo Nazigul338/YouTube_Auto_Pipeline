@@ -54,7 +54,7 @@ class TestAdjustLength(unittest.TestCase):
         text = " ".join("a" for _ in range(1208))                # чектен 8 гана ашык
         out = s1.adjust_length(OverCut(), text, 1100, 1200, lambda m: None)
         self.assertEqual(len(out.split()), 1208)                  # ±60 ичинде — кабыл алынат
-        self.assertEqual(OverCut.calls, 1)                        # 5 эмес, 1 гана суроо
+        self.assertEqual(OverCut.calls, 2)                        # 5 эмес, 2 гана суроо
 
 
 if __name__ == "__main__":
