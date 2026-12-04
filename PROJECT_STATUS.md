@@ -339,6 +339,9 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - Диагностика run #47307649185: «Diagnostic warning» окуясы БАР (381–393), бирок белги ~379'да чыгат (379.5-кадрда Gemini
   көрбөгөн) → 379–381 англисче. Оңдоо: presence_runs + extend_to_presence — белгинин убакыты түс скан боюнча чыныгы
   көрүнүшүнө кеңейет (ар рендерде, Gemini'сиз); туура келбеген кутучалар гана ask_missed.
+- ✅✅ Panamá run #47308909602 ДАЯР; кадр текшерүүсү run #47313200076: 380/381 сек «Advertencia de diagnóstico» (англисче калган жок).
+  Видео: https://drive.google.com/file/d/1dxbHz5Rc5XIDcFrzk1AKZAp1py9OuIDi/view . María Luisa/Ana María'ны жаңы түс скан менен
+  кайра рендер колдонуучуга сунушталды.
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
