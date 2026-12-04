@@ -216,19 +216,16 @@ def _rgb(hexc):
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
 
-def find_missed_cards(video: Path, events: list[dict], work: Path, gem, log=print,
-                      size=(192, 108), thr: float = 0.35) -> list[dict]:
-    """Gemini 3 сек сайын караганда өткөрүп жиберген белгилерди табат (run #47296725812: «Diagnostic warning»).
-
-    Табылган белгилердин түсү жана орду боюнча видео АР СЕКУНД сайын жергиликтүү текшерилет (Gemini'сиз): ошол жерде
-    ошол түстөгү кутуча бар, бирок эч бир белги ал убакытты камтыбаса — ал кадрлар гана Gemini'ге көрсөтүлөт."""
+def presence_runs(video: Path, events: list[dict], size=(192, 108), thr: float = 0.35) -> list[dict]:
+    """Белгилүү белгилердин түсү/орду боюнча ар секунд жергиликтүү скан (Gemini'сиз).
+    -> [{"box", "rgb", "a", "b"}] — ошол түстөгү кутуча көрүнгөн үзгүлтүксүз аралыктар."""
     import subprocess
 
     import numpy as np
     temps = []
     for e in events:
         rgb = _rgb(e.get("bg"))
-        if rgb and not any(_same_place(t, e) and sum(abs(a - b) for a, b in zip(rgb, t["rgb"])) < 60 for t in temps):
+        if rgb and not any(_same_place(t, e) and sum(abs(x - y) for x, y in zip(rgb, t["rgb"])) < 60 for t in temps):
             temps.append({"box": e["box"], "rgb": rgb})
     if not temps:
         return []
@@ -242,30 +239,55 @@ def find_missed_cards(video: Path, events: list[dict], work: Path, gem, log=prin
         y0, x0, y1, x1 = tp["box"]
         ys, ye = int(y0 / 1000 * h), max(int(y0 / 1000 * h) + 1, int(y1 / 1000 * h))
         xs, xe = int(x0 / 1000 * w), max(int(x0 / 1000 * w) + 1, int(x1 / 1000 * w))
-        reg = frames[:, ys:ye, xs:xe, :]
-        dist = np.abs(reg - np.array(tp["rgb"], dtype=np.int16)).sum(-1)
-        frac = (dist < 60).mean(axis=(1, 2))
+        frac = ((np.abs(frames[:, ys:ye, xs:xe, :] - np.array(tp["rgb"], dtype=np.int16)).sum(-1) < 60)
+                .mean(axis=(1, 2)))
         cur = None
         for i in range(n):
-            t = i + 0.5
-            covered = any(_same_place(tp, e) and e["start"] - 0.5 <= t <= e["end"] + 0.5 for e in events)
-            if frac[i] > thr and not covered:
-                cur = [t, t] if cur is None else [cur[0], t]
+            if frac[i] > thr:
+                cur = [i, i + 1] if cur is None else [cur[0], i + 1]
             elif cur is not None:
-                runs.append(cur)
+                runs.append({"box": tp["box"], "rgb": tp["rgb"], "a": float(cur[0]), "b": float(cur[1])})
                 cur = None
         if cur is not None:
-            runs.append(cur)
-    if not runs:
+            runs.append({"box": tp["box"], "rgb": tp["rgb"], "a": float(cur[0]), "b": float(cur[1])})
+    return runs
+
+
+def extend_to_presence(events: list[dict], runs: list[dict]) -> list[dict]:
+    """Белгинин убакытын ал ЧЫНДАП көрүнгөн аралыкка чейин кеңейтет (Gemini 3 сек сайын караганда башы/аягы
+    калып кетет — run #47303016918: «Diagnostic warning» 379–381 сек англисче калган). Окуя менен кесилишкен
+    run'дун ичинде ошол жердеги башка окуя жок болсо гана кеңейет. -> камтылбай калган run'дар."""
+    missing = []
+    for r in runs:
+        inside = [e for e in events if _same_place(e, r) and e["start"] < r["b"] and r["a"] < e["end"]]
+        if len(inside) == 1:
+            e = inside[0]
+            e["start"], e["end"] = min(e["start"], r["a"]), max(e["end"], r["b"])
+        elif not inside:
+            near = [e for e in events if _same_place(e, r) and (0 <= r["a"] - e["end"] <= 2 or 0 <= e["start"] - r["b"] <= 2)]
+            if len(near) == 1:
+                near[0]["start"], near[0]["end"] = min(near[0]["start"], r["a"]), max(near[0]["end"], r["b"])
+            else:
+                missing.append(r)
+        else:                                   # бир run'да бир нече белги — чек араларын жаңыртабыз (башы/аягы)
+            inside.sort(key=lambda e: e["start"])
+            inside[0]["start"] = min(inside[0]["start"], r["a"])
+            inside[-1]["end"] = max(inside[-1]["end"], r["b"])
+    return missing
+
+
+def ask_missed(gem, video: Path, missing: list[dict], work: Path, log=print) -> list[dict]:
+    """Белгилүү эч бир белгиге туура келбеген кутучаларды Gemini'ден сурайт (бир суроо ≤48 кадр)."""
+    if not missing:
         return []
-    log(f"   🔎 Gemini өткөрүп жиберген болушу мүмкүн белгилер: {len(runs)} жер — кайра каралат")
+    log(f"   🔎 Gemini өткөрүп жиберген болушу мүмкүн белгилер: {len(missing)} жер — кайра каралат")
     out = []
-    for i in range(0, len(runs), BATCH):
-        part = runs[i:i + BATCH]
+    for i in range(0, len(missing), BATCH):
+        part = missing[i:i + BATCH]
         imgs = []
-        for k, (a, b) in enumerate(part):
+        for k, r in enumerate(part):
             p = work / f"missed_{i + k:03d}.jpg"
-            media.ff("-ss", f"{(a + b) / 2:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=480:-2",
+            media.ff("-ss", f"{(r['a'] + r['b']) / 2:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=480:-2",
                      "-q:v", "4", str(p))
             imgs.append(p.read_bytes())
         d = gem.vision_json(PROMPT, imgs, VISION_MODELS)
@@ -276,13 +298,18 @@ def find_missed_cards(video: Path, events: list[dict], work: Path, gem, log=prin
                 continue
             if not 0 <= k < len(part):
                 continue
-            a, b = part[k]
+            r = part[k]
             for c in f.get("cards") or []:
                 bx = _box(c.get("box"))
                 if bx and str(c.get("text", "")).strip():
                     out.append({"text": str(c["text"]).strip(), "box": bx, "bg": c.get("bg"), "fg": c.get("fg"),
-                                "t0": a, "t1": b, "start": max(0.0, a - 0.5), "end": b + 0.5})
+                                "t0": r["a"], "t1": r["b"], "start": r["a"], "end": r["b"]})
     return out
+
+
+def find_missed_cards(video: Path, events: list[dict], work: Path, gem, log=print) -> list[dict]:
+    """presence_runs + extend_to_presence + ask_missed (events ордунда кеңейет). -> жаңы белгилер."""
+    return ask_missed(gem, video, extend_to_presence(events, presence_runs(video, events)), work, log)
 
 
 def overlapping_cards(cards: list[dict]) -> list[tuple[str, str]]:

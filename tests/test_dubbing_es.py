@@ -732,7 +732,7 @@ class TestMissedCards(unittest.TestCase):
                      "drawbox=x=20:y=110:w=100:h=25:color=0x1E2A44@1:t=fill:enable='between(t,1,3)+between(t,7,9)'",
                      "-c:v", "libx264", "-pix_fmt", "yuv420p", str(d / "v.mp4"))
             known = [{"text": "The Giant Brain", "box": [611, 62, 750, 375], "bg": "#1E2A44", "fg": "#FFFFFF",
-                      "t0": 1.5, "t1": 2.5, "start": 1.0, "end": 3.0}]
+                      "t0": 1.5, "t1": 2.5, "start": 1.5, "end": 2.5}]
 
             class V:
                 calls = 0
@@ -745,6 +745,18 @@ class TestMissedCards(unittest.TestCase):
             self.assertEqual(V.calls, 1)
             self.assertEqual([e["text"] for e in extra], ["Diagnostic warning"])
             self.assertTrue(6.0 <= extra[0]["start"] <= 7.5 and 8.5 <= extra[0]["end"] <= 10.0)
+            self.assertLessEqual(known[0]["start"], 1.05)                 # бар белги чыныгы көрүнүшүнө кеңейди
+            self.assertGreaterEqual(known[0]["end"], 2.95)
+
+    def test_card_appearing_earlier_than_sampled_is_extended(self):
+        from dubbing_es import overlays as ov
+        ev = [{"text": "Power surge", "box": [663, 37, 748, 241], "bg": "#1a3250", "start": 363.0, "end": 378.0},
+              {"text": "Diagnostic warning", "box": [663, 37, 748, 325], "bg": "#1a3250", "start": 381.0, "end": 393.0}]
+        runs = [{"box": [663, 37, 748, 241], "rgb": (26, 50, 80), "a": 362.0, "b": 378.0},
+                {"box": [663, 37, 748, 241], "rgb": (26, 50, 80), "a": 379.0, "b": 394.0}]
+        self.assertEqual(ov.extend_to_presence(ev, runs), [])
+        self.assertEqual((ev[1]["start"], ev[1]["end"]), (379.0, 394.0))
+        self.assertEqual(ev[0]["start"], 362.0)
 
 
 class TestSplitOnOverload(unittest.TestCase):

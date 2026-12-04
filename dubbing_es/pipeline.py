@@ -316,12 +316,16 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
         if e.get("es"):
             known.setdefault(e["text"], e["es"])
     events = ov.card_events(res)
-    if "extra_cards" not in res:                       # өткөрүлүп кеткен белгилерди ар секунд сайын издөө (бир жолу)
-        res["extra_cards"] = ov.find_missed_cards(video, events, work, gem, log)
+    # белгинин чыныгы көрүнгөн убактысы ар секунд жергиликтүү скан менен такталат (ар рендерде, Gemini'сиз);
+    # эч бир белгиге туура келбеген кутучалар гана Gemini'ден бир жолу суралат (кэш: extra_cards)
+    runs = ov.presence_runs(video, events)
+    missing = ov.extend_to_presence(events, runs)
+    if "extra_cards2" not in res:
+        res["extra_cards2"] = ov.ask_missed(gem, video, missing, work, log)
         _jdump(cache, res)
-    if res["extra_cards"]:
-        events = events + [dict(e) for e in res["extra_cards"]]
-        ov._split_overlaps(events)
+    if res["extra_cards2"]:
+        events = events + [dict(e) for e in res["extra_cards2"]]
+    ov._split_overlaps(events)
     new_known = ov.translate_cards(gem, events, known)
     if new_known != res.get("card_es"):
         res["card_es"] = new_known
