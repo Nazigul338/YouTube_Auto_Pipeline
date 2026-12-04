@@ -320,6 +320,9 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - run #47197879927 (20:42–21:02): María Luisa кабатташуусуз ✅, бирок QA FAIL: акыркы көрүүнү 3.1-flash-lite жасап, СЦЕНАДАГЫ
   жазууларды (POLICE, RESTAURANT LOUNGE, «Love Always Wins») англисче графика деп санаган. Оңдоо: текшерүү overlay/scene
   ажыратат, FAIL overlay'де гана; 3.1-lite тапса — WARN + кадр текшерүүсү.
+- ✅✅ **run #47203774666: María Luisa ДАЯР** (QA PASS, белгилер кабатташпайт; кадр текшерүүсү run #47208602665 — 6:40/8:40
+  бир гана белги). Видео: https://drive.google.com/file/d/15Qy_3jeJioji_HbjseffDzNyzoJnP2Xu/view . Panamá — 2026-12-04 08:20 UTC
+  эскертмеси (trig_01QQS24ashBePdAPAQjs12Y2).
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
