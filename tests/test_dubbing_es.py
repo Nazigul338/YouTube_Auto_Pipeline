@@ -722,6 +722,31 @@ class TestJsonRobust(unittest.TestCase):
         self.assertEqual(seen[-1], "gemini-3.5-flash")
 
 
+class TestMissedCards(unittest.TestCase):
+    def test_card_missed_by_sampling_is_found_by_color_scan(self):
+        from dubbing_es import overlays as ov
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            # 12 сек видео: навигатор түстөгү белги 1–3 сек жана 7–9 сек (экинчиси Gemini'ге көрүнгөн эмес)
+            media.ff("-f", "lavfi", "-i", "color=c=0x808080:s=320x180:r=25:d=12", "-vf",
+                     "drawbox=x=20:y=110:w=100:h=25:color=0x1E2A44@1:t=fill:enable='between(t,1,3)+between(t,7,9)'",
+                     "-c:v", "libx264", "-pix_fmt", "yuv420p", str(d / "v.mp4"))
+            known = [{"text": "The Giant Brain", "box": [611, 62, 750, 375], "bg": "#1E2A44", "fg": "#FFFFFF",
+                      "t0": 1.5, "t1": 2.5, "start": 1.0, "end": 3.0}]
+
+            class V:
+                calls = 0
+
+                def vision_json(self, prompt, images, models=None):
+                    V.calls += 1
+                    return {"frames": [{"i": i, "cards": [{"text": "Diagnostic warning", "box": [611, 62, 750, 375],
+                                                           "bg": "#1E2A44", "fg": "#FFFFFF"}]} for i in range(len(images))]}
+            extra = ov.find_missed_cards(d / "v.mp4", known, d, V(), log=lambda m: None)
+            self.assertEqual(V.calls, 1)
+            self.assertEqual([e["text"] for e in extra], ["Diagnostic warning"])
+            self.assertTrue(6.0 <= extra[0]["start"] <= 7.5 and 8.5 <= extra[0]["end"] <= 10.0)
+
+
 class TestSplitOnOverload(unittest.TestCase):
     def test_big_chunk_is_split_when_server_overloaded(self):
         from dubbing_es.media import DubError

@@ -316,6 +316,12 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
         if e.get("es"):
             known.setdefault(e["text"], e["es"])
     events = ov.card_events(res)
+    if "extra_cards" not in res:                       # өткөрүлүп кеткен белгилерди ар секунд сайын издөө (бир жолу)
+        res["extra_cards"] = ov.find_missed_cards(video, events, work, gem, log)
+        _jdump(cache, res)
+    if res["extra_cards"]:
+        events = events + [dict(e) for e in res["extra_cards"]]
+        ov._split_overlaps(events)
     new_known = ov.translate_cards(gem, events, known)
     if new_known != res.get("card_es"):
         res["card_es"] = new_known

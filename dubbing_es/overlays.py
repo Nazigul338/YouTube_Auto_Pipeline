@@ -208,6 +208,83 @@ def _split_overlaps(evs: list[dict]) -> None:
     evs[:] = [e for e in evs if e["end"] - e["start"] > 0.2]
 
 
+def _rgb(hexc):
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", (hexc or "").strip())
+    if not m:
+        return None
+    h = m.group(1)
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def find_missed_cards(video: Path, events: list[dict], work: Path, gem, log=print,
+                      size=(192, 108), thr: float = 0.35) -> list[dict]:
+    """Gemini 3 сек сайын караганда өткөрүп жиберген белгилерди табат (run #47296725812: «Diagnostic warning»).
+
+    Табылган белгилердин түсү жана орду боюнча видео АР СЕКУНД сайын жергиликтүү текшерилет (Gemini'сиз): ошол жерде
+    ошол түстөгү кутуча бар, бирок эч бир белги ал убакытты камтыбаса — ал кадрлар гана Gemini'ге көрсөтүлөт."""
+    import subprocess
+
+    import numpy as np
+    temps = []
+    for e in events:
+        rgb = _rgb(e.get("bg"))
+        if rgb and not any(_same_place(t, e) and sum(abs(a - b) for a, b in zip(rgb, t["rgb"])) < 60 for t in temps):
+            temps.append({"box": e["box"], "rgb": rgb})
+    if not temps:
+        return []
+    w, h = size
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"fps=1,scale={w}:{h}",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    frames = np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, h, w, 3).astype(np.int16)
+    runs = []
+    for tp in temps:
+        y0, x0, y1, x1 = tp["box"]
+        ys, ye = int(y0 / 1000 * h), max(int(y0 / 1000 * h) + 1, int(y1 / 1000 * h))
+        xs, xe = int(x0 / 1000 * w), max(int(x0 / 1000 * w) + 1, int(x1 / 1000 * w))
+        reg = frames[:, ys:ye, xs:xe, :]
+        dist = np.abs(reg - np.array(tp["rgb"], dtype=np.int16)).sum(-1)
+        frac = (dist < 60).mean(axis=(1, 2))
+        cur = None
+        for i in range(n):
+            t = i + 0.5
+            covered = any(_same_place(tp, e) and e["start"] - 0.5 <= t <= e["end"] + 0.5 for e in events)
+            if frac[i] > thr and not covered:
+                cur = [t, t] if cur is None else [cur[0], t]
+            elif cur is not None:
+                runs.append(cur)
+                cur = None
+        if cur is not None:
+            runs.append(cur)
+    if not runs:
+        return []
+    log(f"   🔎 Gemini өткөрүп жиберген болушу мүмкүн белгилер: {len(runs)} жер — кайра каралат")
+    out = []
+    for i in range(0, len(runs), BATCH):
+        part = runs[i:i + BATCH]
+        imgs = []
+        for k, (a, b) in enumerate(part):
+            p = work / f"missed_{i + k:03d}.jpg"
+            media.ff("-ss", f"{(a + b) / 2:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=480:-2",
+                     "-q:v", "4", str(p))
+            imgs.append(p.read_bytes())
+        d = gem.vision_json(PROMPT, imgs, VISION_MODELS)
+        for f in d.get("frames", []):
+            try:
+                k = int(f.get("i"))
+            except (TypeError, ValueError):
+                continue
+            if not 0 <= k < len(part):
+                continue
+            a, b = part[k]
+            for c in f.get("cards") or []:
+                bx = _box(c.get("box"))
+                if bx and str(c.get("text", "")).strip():
+                    out.append({"text": str(c["text"]).strip(), "box": bx, "bg": c.get("bg"), "fg": c.get("fg"),
+                                "t0": a, "t1": b, "start": max(0.0, a - 0.5), "end": b + 0.5})
+    return out
+
+
 def overlapping_cards(cards: list[dict]) -> list[tuple[str, str]]:
     """QA: бир убакта бири-бирин жапкан белгилер (болбошу керек)."""
     bad = []
