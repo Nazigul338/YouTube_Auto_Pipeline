@@ -1,0 +1,185 @@
+"""Алмурут сатуу Reels'и (Instagram, 1080×1920, ~20 сек) — колдонуучунун өз видеосу жана сүрөттөрү.
+
+Түзүлүшү: 0–2 сек HOOK (жакын кадр + чоң суроо) → тез алмашкан кадрлар (2–3 сек) + кыска жазуулар →
+акыркы карточка (колдонуучунун «Алмурут сатылат» сүрөтү) + телефон номери менен чакырык.
+Үн: колдонуучунун өз үнү (баштапкы видеодон, 0.3 сек'тен) + ар кесүүдө синтезделген whoosh (лицензиясы таза).
+
+    build(src_dir, out_dir) -> out_dir/alмurut_reels.mp4
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pipeline import sfx_synth  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+PHONE = "0504292989"
+AUDIO_START = 0.3
+FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+         "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"]
+
+# (түрү, булак, баштоо, узундук, жазуу)
+PLAN = [
+    ("vid", "video", 24.6, 2.0, None),                               # HOOK — жазуусу өзүнчө
+    ("vid", "video", 3.3, 2.7, "Сап-сары, тандалган"),
+    ("img", "motion_photo_857", 0, 2.0, "Яшик-яшиги менен"),
+    ("img", "motion_photo_458", 0, 2.0, "Сапатын өзүңүз көрүңүз"),
+    ("vid", "video", 21.5, 3.0, "Жакындан караңыз"),
+    ("vid", "video", 26.6, 2.9, "Буйрутма кабыл алынат"),
+    ("img", "lv_0_", 0, 2.0, "Азыр чалыңыз!"),
+    ("end", "file_", 0, 4.0, None),
+]
+HOOK = "МЫНДАЙ\nАЛМУРУТТУ\nКӨРДҮҢҮЗ БЕЛЕ?"
+HOOK_DUR = 2.0
+
+
+def run(cmd: list[str]) -> None:
+    subprocess.run(cmd, check=True)
+
+
+def font(size: int) -> ImageFont.FreeTypeFont:
+    for f in FONTS:
+        if Path(f).exists():
+            return ImageFont.truetype(f, size)
+    raise FileNotFoundError("калың шрифт табылган жок")
+
+
+def text_png(path: Path, text: str, size: int, fill: str, box: str | None, y: int) -> Path:
+    """Тунук фондо 1080×1920 жазуу (калың контур, керек болсо түстүү плашка)."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    lines = text.split("\n")
+    while True:  # экранга батпаса шрифтти кичирейтебиз (четтен ≥60 px)
+        f = font(size)
+        sizes = [d.textbbox((0, 0), ln, font=f, stroke_width=8) for ln in lines]
+        if max(b[2] - b[0] for b in sizes) <= W - 160 or size <= 40:
+            break
+        size -= 4
+    lh = max(b[3] - b[1] for b in sizes) + 14
+    tw = max(b[2] - b[0] for b in sizes)
+    total = lh * len(lines)
+    if box:
+        pad = 34
+        d.rounded_rectangle([(W - tw) / 2 - pad, y - pad, (W + tw) / 2 + pad, y + total + pad / 2],
+                            radius=36, fill=box)
+    for i, ln in enumerate(lines):
+        b = sizes[i]
+        x = (W - (b[2] - b[0])) / 2
+        d.text((x, y + i * lh), ln, font=f, fill=fill, stroke_width=8, stroke_fill="black")
+    img.save(path)
+    return path
+
+
+def find(src: Path, prefix: str, video: bool = False) -> Path:
+    for p in sorted(src.iterdir()):
+        if video and p.suffix.lower() in (".mp4", ".mov"):
+            return p
+        if not video and p.name.startswith(prefix) and p.suffix.lower() in (".jpg", ".jpeg", ".png"):
+            return p
+    raise FileNotFoundError(prefix)
+
+
+def seg_video(src: Path, ss: float, dur: float, out: Path, zoom: float) -> None:
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+          f"scale=w='trunc({W}*(1+{zoom}*t/{dur})/2)*2':h=-2:eval=frame,crop={W}:{H},"
+          f"fps={FPS},setsar=1,format=yuv420p")
+    run(["ffmpeg", "-y", "-v", "error", "-ss", str(ss), "-t", str(dur), "-i", str(src), "-vf", vf,
+         "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18", str(out)])
+
+
+def seg_image(src: Path, dur: float, out: Path, zoom: float) -> None:
+    n = int(dur * FPS)
+    # Сүрөттү 9:16'га толтуруп кесүү, андан кийин жай жакындатуу (Ken Burns)
+    vf = (f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
+          f"zoompan=z='1+{zoom}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},"
+          "setsar=1,format=yuv420p")
+    run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(src), "-vf", vf, "-frames:v", str(n),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", str(out)])
+
+
+def build(src: Path, out_dir: Path) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = out_dir / "_tmp"
+    tmp.mkdir(exist_ok=True)
+    video = find(src, "", video=True)
+
+    parts, overlays, cuts, t = [], [], [], 0.0
+    for i, (kind, key, ss, dur, cap) in enumerate(PLAN):
+        p = tmp / f"p{i:02d}.mp4"
+        if kind == "vid":
+            seg_video(video, ss, dur, p, 0.10 if i == 0 else 0.05)
+        else:
+            seg_image(find(src, key), dur, p, 0.12 if kind == "img" else 0.06)
+        parts.append(p)
+        if cap:
+            overlays.append((text_png(tmp / f"c{i:02d}.png", cap, 74, "white", "#E63B2Ecc", 330), t, t + dur))
+        if i:
+            cuts.append(t)
+        t += dur
+    total = t
+
+    overlays.insert(0, (text_png(tmp / "hook.png", HOOK, 104, "#FFE14D", "#000000aa", 260), 0, HOOK_DUR))
+    end_start = total - PLAN[-1][3]
+    overlays.append((text_png(tmp / "cta.png", f"ЧАЛЫҢЫЗ:\n{PHONE}", 96, "white", "#1E8E3Ee6", 1430),
+                     end_start + 0.4, total))
+
+    lst = tmp / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    joined = tmp / "joined.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
+
+    # whoosh ар кесүүдө (өзүбүз синтездейбиз — лицензия маселеси жок)
+    wh = tmp / "whoosh.wav"
+    sfx_synth.write_wav(wh, sfx_synth.whoosh(0.45, 0.3, 1, 7) * 0.5)
+
+    inputs = ["-i", str(joined), "-ss", str(AUDIO_START), "-t", f"{total:.2f}", "-i", str(video)]
+    for png, _, _ in overlays:
+        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total:.2f}", "-i", str(png)]
+    for _ in cuts:
+        inputs += ["-i", str(wh)]
+
+    fc, last = [], "[0:v]"
+    for k, (_, a, b) in enumerate(overlays):
+        fade = f"[{2+k}:v]format=rgba,fade=t=in:st={a}:d=0.15:alpha=1[o{k}]"
+        fc.append(fade)
+        nxt = f"[v{k}]"
+        fc.append(f"{last}[o{k}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'{nxt}")
+        last = nxt
+    # 0.15 сек ак жарк hook'тун башында
+    fc.append(f"{last}fade=t=in:st=0:d=0.15:color=white[vout]")
+    base = 2 + len(overlays)
+    amix = ["[1:a]aresample=48000,volume=1.15[a0]"]
+    labels = ["[a0]"]
+    for j, c in enumerate(cuts):
+        ms = int(max(c - 0.3, 0) * 1000)
+        amix.append(f"[{base+j}:a]adelay={ms}|{ms},volume=0.6[w{j}]")
+        labels.append(f"[w{j}]")
+    amix.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,"
+                f"afade=t=out:st={total-1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+    fc += amix
+
+    final = out_dir / "almurut_reels.mp4"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc),
+         "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.2f}",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)])
+    # Instagram'га жүктөөдөн мурун кароо үчүн кадрлар
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vf", "fps=1,scale=216:-2,tile=7x3",
+         "-frames:v", "1", str(out_dir / "almurut_reels_sheet.jpg")])
+    (out_dir / "almurut_reels_info.json").write_text(json.dumps(
+        {"duration": round(total, 2), "hook": HOOK, "plan": PLAN, "phone": PHONE}, ensure_ascii=False, indent=1))
+    for p in tmp.iterdir():
+        p.unlink()
+    tmp.rmdir()
+    return final
+
+
+if __name__ == "__main__":
+    print(build(Path(sys.argv[1]), Path(sys.argv[2])))
