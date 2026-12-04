@@ -21,6 +21,23 @@ FREE_TEXT = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite")
 FREE_TTS = ("gemini-3.8-flash-tts",)
 
 
+class BadOutput(Exception):
+    """Модель туура эмес JSON кайтарды — кайра суралат (503 сыяктуу), видео токтобойт."""
+
+
+def parse_json(text: str):
+    """Жооптогу БИРИНЧИ JSON объектин окуйт; андан кийинки «ашыкча» текст эсепке алынбайт.
+    run #47276650643: 3.1-flash-lite JSON'дон кийин дагы текст кошуп, «Extra data» менен көрүү токтогон."""
+    starts = [i for i in (text.find("{"), text.find("[")) if i >= 0]
+    if not starts:
+        raise BadOutput(f"JSON жок: {text[:120]}")
+    try:
+        data, _ = json.JSONDecoder().raw_decode(text[min(starts):])
+        return data
+    except json.JSONDecodeError as e:
+        raise BadOutput(f"JSON бузук: {e}") from e
+
+
 class _AllTransient(DubError):
     """Бардык моделдер 503/504/таймаут берди (квота эмес)."""
 
@@ -127,9 +144,10 @@ class GeminiFree:
                         self.log(f"   ⏳ {model}: мүнөттүк лимит, {w:.0f} сек күтөм")
                         self.sleep(w)
                         continue
-                    if code in (500, 502, 503, 504) or code is None and "timed out" in str(e).lower():
+                    if isinstance(e, BadOutput) or code in (500, 502, 503, 504) or \
+                            code is None and "timed out" in str(e).lower():
                         transient += 1
-                        self.quota_events.append(f"{model}: {code or 'timeout'}")
+                        self.quota_events.append(f"{model}: {'bad JSON' if isinstance(e, BadOutput) else code or 'timeout'}")
                         if transient >= transient_max:
                             transient_models.append(model)
                             self.log(f"   ⚠ {model}: {code or 'таймаут'} ×{transient} — кийинки акысыз моделге")
@@ -159,11 +177,8 @@ class GeminiFree:
                 model=model, contents=prompt,
                 config=types.GenerateContentConfig(system_instruction=system, temperature=0.4,
                                                    response_mime_type="application/json"))
-            text = r.text or ""
-            m = re.search(r"\{.*\}", text, re.S)
-            if not m:
-                raise DubError(f"Gemini JSON кайтарган жок: {text[:200]}")
-            return json.loads(m.group(0))
+            data = parse_json(r.text or "")
+            return data if isinstance(data, dict) else {"segments": data}
         return self._call(list(models), fn, "текст")
 
     def vision_json(self, prompt: str, images: list[bytes], models=FREE_TEXT) -> dict:
@@ -179,11 +194,7 @@ class GeminiFree:
             r = self.text_client.models.generate_content(
                 model=model, contents=parts,
                 config=types.GenerateContentConfig(temperature=0.1, response_mime_type="application/json"))
-            text = r.text or ""
-            m = re.search(r"[\{\[].*[\}\]]", text, re.S)
-            if not m:
-                raise DubError(f"Gemini JSON кайтарган жок: {text[:200]}")
-            data = json.loads(m.group(0))
+            data = parse_json(r.text or "")
             return data if isinstance(data, dict) else {"frames": data}
         return self._call(list(models), fn, "көрүү")
 

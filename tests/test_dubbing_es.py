@@ -702,6 +702,26 @@ class TestVerifyIgnoresSceneText(unittest.TestCase):
             self.assertEqual(r2["model"], "gemini-3.5-flash")
 
 
+class TestJsonRobust(unittest.TestCase):
+    def test_extra_text_after_json_is_ignored(self):
+        from dubbing_es.gemini_free import parse_json
+        self.assertEqual(parse_json('{"frames": [1]} trailing {"x": 2}'), {"frames": [1]})
+        self.assertEqual(parse_json('```json\n[{"i": 0}]\n``` more'), [{"i": 0}])
+
+    def test_broken_json_retries_next_model(self):
+        from dubbing_es.gemini_free import BadOutput, GeminiFree
+        g = GeminiFree(client=object(), sleep=lambda s: None, log=lambda m: None)
+        seen = []
+
+        def fn(model):
+            seen.append(model)
+            if model == "gemini-3.1-flash-lite":
+                raise BadOutput("JSON бузук")
+            return "ok"
+        self.assertEqual(g._call(["gemini-3.1-flash-lite", "gemini-3.5-flash"], fn, "көрүү"), "ok")
+        self.assertEqual(seen[-1], "gemini-3.5-flash")
+
+
 class TestSplitOnOverload(unittest.TestCase):
     def test_big_chunk_is_split_when_server_overloaded(self):
         from dubbing_es.media import DubError
