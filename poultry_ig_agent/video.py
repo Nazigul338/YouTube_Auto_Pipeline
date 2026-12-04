@@ -495,7 +495,7 @@ def fill_stock(shots, missing, stock, work):
     return lics, still
 
 
-def synth_paragraphs(tts, text, work, gap=0.45, pause=30):
+def synth_paragraphs(tts, text, work, gap=0.45, pause=30, cache_dir=None):
     """Ар абзацты өзүнчө TTS кылып, четтеги тынчтыкты кесип, бирдей тыныгуу менен бириктирет.
     Кайтарат (voice.wav, [ар абзацтын узундугу + тыныгуу]) — кадрлар ушул так узундукка коюлат.
     Квотаны үнөмдөө (бекер TTS: мүнөттүк чек): ConsistentTTS'тин кайра аракеттери КОЛДОНУЛБАЙТ (кыска абзацта тембр
@@ -506,19 +506,33 @@ def synth_paragraphs(tts, text, work, gap=0.45, pause=30):
     parts, lens = [], []
     for i, ptxt in enumerate(paras):
         raw = os.path.join(work, f"par{i:02d}_raw.wav")
-        for attempt in range(3):
-            try:
-                inner.synth(ptxt, raw); break
-            except VideoError as e:
-                if "квота" not in str(e) or attempt == 2:
-                    raise
-                log.get().warning("TTS 429 (абзац %d) — 65 сек күтүп кайра аракет", i + 1); time.sleep(65)
+        cached = None
+        if cache_dir:                                           # жазылган абзац — кийинки аракеттерде кайра жазылбайт
+            import hashlib, shutil
+            key = hashlib.sha1(f"{getattr(inner, 'voice', '')}|{getattr(inner, 'style', '')}|{ptxt}".encode("utf-8")).hexdigest()[:16]
+            cached = os.path.join(cache_dir, key + ".wav")
+            os.makedirs(cache_dir, exist_ok=True)
+        if cached and os.path.exists(cached):
+            shutil.copy(cached, raw)
+            log.get().info("Абзац %d: кэштен (TTS суроосу жок)", i + 1)
+            hit = True
+        else:
+            hit = False
+            for attempt in range(3):
+                try:
+                    inner.synth(ptxt, raw); break
+                except VideoError as e:
+                    if "квота" not in str(e) or attempt == 2:
+                        raise
+                    log.get().warning("TTS 429 (абзац %d) — 65 сек күтүп кайра аракет", i + 1); time.sleep(65)
+            if cached:
+                shutil.copy(raw, cached)
         out = os.path.join(work, f"par{i:02d}.wav")
         af = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
               f"areverse,aresample=24000,apad=pad_dur={gap if i < len(paras) - 1 else 0.05}")
         _run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, "-ac", "1", out])
         parts.append(out); lens.append(duration(out))
-        if i < len(paras) - 1 and pause:
+        if i < len(paras) - 1 and pause and not hit:
             time.sleep(pause)
     lst = os.path.join(work, "par_list.txt")
     with open(lst, "w") as f:
@@ -644,7 +658,8 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
         per_par = post.get("tts_per_paragraph") and shots and all("seg" in s_ for s_ in shots)
         if per_par:
             voice, par_len = synth_paragraphs(tts, post["voiceover"], work, float(post.get("paragraph_gap", 0.45)),
-                                              float(os.environ.get("POULTRY_TTS_PAUSE", "30")))
+                                              float(os.environ.get("POULTRY_TTS_PAUSE", "30")),
+                                              os.environ.get("POULTRY_TTS_CACHE") or None)
         else:
             voice, par_len = tts.synth(post["voiceover"], os.path.join(work, "voice.wav")), None
         tempo = float(post.get("voice_tempo") or 1.0)

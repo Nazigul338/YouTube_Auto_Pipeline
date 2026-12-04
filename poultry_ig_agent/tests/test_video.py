@@ -287,3 +287,27 @@ class ParagraphQuotaTest(unittest.TestCase):
             self.assertEqual(len(lens), 3)
             self.assertEqual(Inner.calls, 4)          # 3 абзац + 1 гана 429 кайталоо; ConsistentTTS кайталоолору жок
             self.assertEqual(Wrap.report[-1]["mode"], "paragraphs")
+
+
+class ParagraphCacheTest(unittest.TestCase):
+    def test_second_run_uses_cache_and_failure_keeps_progress(self):
+        import subprocess, tempfile
+        from unittest import mock
+        from poultry_ig_agent import video
+
+        class Inner:
+            voice = "Charon"; style = "warm"; last_model = "m"; calls = 0; fail_at = None
+            def synth(self, text, out):
+                Inner.calls += 1
+                if Inner.fail_at and Inner.calls >= Inner.fail_at:
+                    raise video.VideoError("TTS квотасы бүттү 429")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=200:d=1", "-ar", "24000", out], check=True)
+        with tempfile.TemporaryDirectory() as w, tempfile.TemporaryDirectory() as c, mock.patch.object(video.time, "sleep"):
+            Inner.fail_at = 3                                    # 3-абзацта квота бүтөт — 2 абзац кэште калат
+            with self.assertRaises(video.VideoError):
+                video.synth_paragraphs(Inner(), "а\n\nб\n\nв\n\nг", w, pause=0, cache_dir=c)
+            self.assertEqual(len(os.listdir(c)), 2)
+            Inner.calls, Inner.fail_at = 0, None                 # кийинки аракет: 2 абзац кэштен, 2 гана жаңы суроо
+            v, lens = video.synth_paragraphs(Inner(), "а\n\nб\n\nв\n\nг", w, pause=0, cache_dir=c)
+            self.assertEqual(Inner.calls, 2)
+            self.assertEqual(len(lens), 4)

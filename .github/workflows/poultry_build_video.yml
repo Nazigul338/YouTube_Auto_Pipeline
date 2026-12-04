@@ -33,6 +33,7 @@ jobs:
           POULTRY_PIXABAY_API_KEY: ${{ secrets.POULTRY_PIXABAY_API_KEY }}
           POULTRY_PEXELS_API_KEY: ${{ secrets.POULTRY_PEXELS_API_KEY }}
           NAMES: ${{ inputs.names }}
+          POULTRY_TTS_CACHE: ${{ github.workspace }}/poultry_ig_agent/tts_cache
         shell: bash
         run: |
           set -uo pipefail
@@ -69,7 +70,7 @@ jobs:
       - name: Натыйжаны commit
         if: always()
         run: |
-          bash poultry_ig_agent/tools/commit_push.sh "Poultry видеолор (сток + Gemini TTS: settings.json үнү)" poultry_ig_agent/deliveries
+          bash poultry_ig_agent/tools/commit_push.sh "Poultry видеолор (сток + Gemini TTS: settings.json үнү)" poultry_ig_agent/deliveries poultry_ig_agent/tts_cache
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: poultry-build-logs, path: poultry_ig_agent/out/logs, if-no-files-found: ignore}
