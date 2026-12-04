@@ -1,0 +1,36 @@
+name: "📱 Reels — Uploads папкасынан"
+
+# Drive: YouTube_Auto/Uploads (колдонуучунун файлдары, окуу гана).
+# preview → Uploads/_preview (кичине көчүрмө), render → Final_Videos/Reels.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview же render"
+        default: render
+  push:
+    branches: [ccr-4a11a64c-mx050f]
+    paths: [".github/workflows/reels_uploads.yml", "tools/reels_uploads.py", "tools/reels_edit.py", "tools/reels_mode.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+      - run: pip install -q google-api-python-client google-auth pillow numpy
+      - name: Reels
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          MODE="${{ inputs.mode }}"
+          [ -z "$MODE" ] && MODE="$(cat tools/reels_mode.txt 2>/dev/null || echo preview)"
+          python tools/reels_uploads.py "$MODE"
