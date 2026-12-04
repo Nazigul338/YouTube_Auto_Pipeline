@@ -331,6 +331,8 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - ⛔ Panamá run #47276650643 (05:49–06:05 UTC): котормо ✅ (3.8/3.5 күнүмдүк бүткөн → 3.1-flash-lite), TTS 5 суроо ✅ кэште;
   көрүүдө 3.1-lite бузук JSON («Extra data») → токтоду. Оңдоо: parse_json (биринчи JSON объект), бузук JSON = кайра суроо.
   Улантуу 08:20 UTC эскертмеси (trig_01QQS24…) — көрүү 3.5-flash менен.
+- ✅ Panamá run #47296725812 (08:21–08:52 UTC): ДАЯР (QA өттү), 52 белги испанча. Видео:
+  https://drive.google.com/file/d/1dxbHz5Rc5XIDcFrzk1AKZAp1py9OuIDi/view . Котормо 3.1-flash-lite менен жасалган (сапатын колдонуучу баалайт).
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
