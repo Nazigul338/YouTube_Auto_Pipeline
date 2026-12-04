@@ -517,7 +517,8 @@ class TestBurnedText(unittest.TestCase):
         res = {"t": [0.75, 2.25, 3.75, 5.25], "subtitle": [[800, 250, 870, 750]] * 4,
                "cards": [[], [{"text": "30 Tons", "box": [100, 700, 200, 860], "bg": "#F5C518", "fg": "#000000"}],
                          [{"text": "30 tons", "box": [102, 700, 198, 862], "bg": "#F5C518", "fg": "#000000"}], []]}
-        ev = ov.card_events(res, step=1.5)
+        self.assertEqual(ov.res_step(res), 1.5)                       # эски кэш (1.5 сек) туура таанылат
+        ev = ov.card_events(res)
         self.assertEqual(len(ev), 1)
         self.assertAlmostEqual(ev[0]["start"], 1.5)
         self.assertAlmostEqual(ev[0]["end"], 4.5)

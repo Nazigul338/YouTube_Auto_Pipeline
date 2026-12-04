@@ -324,7 +324,8 @@ def _overlay_graph(sv, video: Path, work: Path, units, placements, info, log):
     bad = ov.overlapping_cards(cards)
     es_of = {u.id: u.es for u in units}
     items = [(p.start, p.end, es_of[p.id]) for p in placements]
-    spans = [(t - ov.STEP, t + ov.STEP) for t, b in zip(res["t"], res["subtitle"]) if b]
+    st = ov.res_step(res)
+    spans = [(t - st, t + st) for t, b in zip(res["t"], res["subtitle"]) if b]
     spans += [(u.start - 0.6, u.end + 0.6) for u in units]
     windows = ov._windows(spans)
     ass = work / "spanish_burn.ass"

@@ -125,8 +125,15 @@ def _norm(t: str) -> str:
     return re.sub(r"\W+", " ", t.lower()).strip()
 
 
-def card_events(res: dict, step: float = STEP) -> list[dict]:
+def res_step(res: dict) -> float:
+    """Кэштеги кадрлардын чыныгы аралыгы (эски кэш 1.5 сек, жаңысы 3 сек)."""
+    t = res.get("t") or []
+    return round(t[1] - t[0], 3) if len(t) > 1 else STEP
+
+
+def card_events(res: dict, step: float | None = None) -> list[dict]:
     """Катар кадрлардагы бирдей белгилерди бир окуяга бириктирет: текст, бокс (медиана), түстөр, убакыт."""
+    step = step or res_step(res)
     events: list[dict] = []
     open_: list[dict] = []
     for k, cards in enumerate(res["cards"]):

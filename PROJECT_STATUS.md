@@ -323,6 +323,8 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 - ✅✅ **run #47203774666: María Luisa ДАЯР** (QA PASS, белгилер кабатташпайт; кадр текшерүүсү run #47208602665 — 6:40/8:40
   бир гана белги). Видео: https://drive.google.com/file/d/15Qy_3jeJioji_HbjseffDzNyzoJnP2Xu/view . Panamá — 2026-12-04 08:20 UTC
   эскертмеси (trig_01QQS24ashBePdAPAQjs12Y2).
+- ▶️ 2026-12-04 ~03:10 UTC колдонуучу: ENIAC жана Ana María'ны белги кабатташуусуз кайра рендер (кэштен; эски кэштин
+  кадр аралыгы 1.5 сек `res_step` менен таанылат).
 - Кийинки: узун видео (`source: drive`, Drive `Dubbing_ES/Input/`). 8 мүн ≈ 5 TTS суроо.
   Сунуш: өзүнчө акысыз `DUBBING_GEMINI_API_KEY` (башка агенттердин GOOGLE_API_KEY квотасын бөлүшпөө үчүн). Кийинки кадам: ANTHROPIC_API_KEY кошулгандан кийин `source: test` → натыйжаны угуу → узун видео.
 
