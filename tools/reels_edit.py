@@ -2,7 +2,7 @@
 
 Түзүлүшү: 0–2 сек HOOK (жакын кадр + чоң суроо) → тез алмашкан кадрлар (2–3 сек) + кыска жазуулар →
 акыркы карточка (колдонуучунун «Алмурут сатылат» сүрөтү) + телефон номери менен чакырык.
-Үн: колдонуучунун өз үнү (баштапкы видеодон, 0.3 сек'тен) + ар кесүүдө синтезделген whoosh (лицензиясы таза).
+Үн: колдонуучунун өз үнү (баштапкы видеонун үнү ТОЛУК, башынан аягына чейин кесилбейт) + ар кесүүдө синтезделген whoosh (лицензиясы таза).
 
     build(src_dir, out_dir) -> out_dir/alмurut_reels.mp4
 """
@@ -21,7 +21,7 @@ from pipeline import sfx_synth  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 PHONE = "0504292989"
-AUDIO_START = 0.3
+AUDIO_START = 0.0   # колдонуучунун үнү БАШЫНАН АЯГЫНА ЧЕЙИН кесилбейт
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
          "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"]
 
@@ -29,12 +29,16 @@ FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 PLAN = [
     ("vid", "video", 24.6, 2.0, None),                               # HOOK — жазуусу өзүнчө
     ("vid", "video", 3.3, 2.7, "Сап-сары, тандалган"),
-    ("img", "motion_photo_857", 0, 2.0, "Яшик-яшиги менен"),
-    ("img", "motion_photo_458", 0, 2.0, "Сапатын өзүңүз көрүңүз"),
+    ("img", "motion_photo_857", 0, 2.5, "Яшик-яшиги менен"),
+    ("vid", "video", 6.0, 3.0, "Сапатын өзүңүз көрүңүз"),
+    ("img", "motion_photo_458", 0, 2.5, "Ар бири таза"),
+    ("vid", "video", 9.0, 4.0, "Бардыгы ушундай"),
+    ("vid", "video", 14.0, 4.0, "Яшик менен алсаңыз болот"),
+    ("vid", "video", 18.0, 3.5, "Буйрутма кабыл алынат"),
     ("vid", "video", 21.5, 3.0, "Жакындан караңыз"),
-    ("vid", "video", 26.6, 2.9, "Буйрутма кабыл алынат"),
+    ("vid", "video", 26.6, 4.4, "Колго алып тандаңыз"),
     ("img", "lv_0_", 0, 2.0, "Азыр чалыңыз!"),
-    ("end", "file_", 0, 4.0, None),
+    ("end", "file_", 0, 4.4, None),   # узундугу үндүн аягына чейин автоматтык тууралат
 ]
 HOOK = "МЫНДАЙ\nАЛМУРУТТУ\nКӨРДҮҢҮЗ БЕЛЕ?"
 HOOK_DUR = 2.0
@@ -95,7 +99,7 @@ def seg_video(src: Path, ss: float, dur: float, out: Path, zoom: float) -> None:
 
 
 def seg_image(src: Path, dur: float, out: Path, zoom: float) -> None:
-    n = int(dur * FPS)
+    n = int(dur * FPS + 0.999)
     # Сүрөттү 9:16'га толтуруп кесүү, андан кийин жай жакындатуу (Ken Burns)
     vf = (f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
           f"zoompan=z='1+{zoom}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},"
@@ -110,8 +114,15 @@ def build(src: Path, out_dir: Path) -> Path:
     tmp.mkdir(exist_ok=True)
     video = find(src, "", video=True)
 
+    # Видеонун узундугу = баштапкы үндүн толук узундугу (сөз кесилбейт)
+    audio_dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                      "csv=p=0", str(video)], capture_output=True, text=True).stdout.strip())
+    plan = list(PLAN)
+    rest = sum(x[3] for x in plan[:-1])
+    plan[-1] = plan[-1][:3] + (max(3.0, audio_dur - AUDIO_START - rest),) + plan[-1][4:]
+
     parts, overlays, cuts, t = [], [], [], 0.0
-    for i, (kind, key, ss, dur, cap) in enumerate(PLAN):
+    for i, (kind, key, ss, dur, cap) in enumerate(plan):
         p = tmp / f"p{i:02d}.mp4"
         if kind == "vid":
             seg_video(video, ss, dur, p, 0.10 if i == 0 else 0.05)
@@ -126,7 +137,7 @@ def build(src: Path, out_dir: Path) -> Path:
     total = t
 
     overlays.insert(0, (text_png(tmp / "hook.png", HOOK, 104, "#FFE14D", "#000000aa", 260), 0, HOOK_DUR))
-    end_start = total - PLAN[-1][3]
+    end_start = total - plan[-1][3]
     overlays.append((text_png(tmp / "cta.png", f"ЧАЛЫҢЫЗ:\n{PHONE}", 96, "white", "#1E8E3Ee6", 1430),
                      end_start + 0.4, total))
 
@@ -159,10 +170,10 @@ def build(src: Path, out_dir: Path) -> Path:
     labels = ["[a0]"]
     for j, c in enumerate(cuts):
         ms = int(max(c - 0.3, 0) * 1000)
-        amix.append(f"[{base+j}:a]adelay={ms}|{ms},volume=0.6[w{j}]")
+        amix.append(f"[{base+j}:a]adelay={ms}|{ms},volume=0.3[w{j}]")
         labels.append(f"[w{j}]")
     amix.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,"
-                f"afade=t=out:st={total-1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+                f"afade=t=out:st={total-0.25:.2f}:d=0.25,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     fc += amix
 
     final = out_dir / "almurut_reels.mp4"
@@ -174,7 +185,7 @@ def build(src: Path, out_dir: Path) -> Path:
     run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vf", "fps=1,scale=216:-2,tile=7x3",
          "-frames:v", "1", str(out_dir / "almurut_reels_sheet.jpg")])
     (out_dir / "almurut_reels_info.json").write_text(json.dumps(
-        {"duration": round(total, 2), "hook": HOOK, "plan": PLAN, "phone": PHONE}, ensure_ascii=False, indent=1))
+        {"duration": round(total, 2), "hook": HOOK, "plan": plan, "audio": "original, uncut", "phone": PHONE}, ensure_ascii=False, indent=1))
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()
