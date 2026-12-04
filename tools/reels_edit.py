@@ -173,19 +173,34 @@ def build(src: Path, out_dir: Path) -> Path:
         amix.append(f"[{base+j}:a]adelay={ms}|{ms},volume=0.3[w{j}]")
         labels.append(f"[w{j}]")
     amix.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,"
-                f"afade=t=out:st={total-0.25:.2f}:d=0.25,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+                f"loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     fc += amix
 
-    final = out_dir / "almurut_reels.mp4"
+    final = out_dir / "almurut_reels_TOLUK_UN.mp4"   # жаңы ат: Drive эски нускасын көрсөтпөсүн
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc),
          "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.2f}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)])
+    # Үндү текшерүү: даяр видеонун үнү баштапкы үн менен толук дал келиши керек
+    def pcm(path: Path, ss: float = 0.0) -> np.ndarray:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-i", str(path), "-vn", "-ac", "1",
+                              "-ar", "8000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, "<i2").astype(float)
+    a, b = pcm(video, AUDIO_START), pcm(final)
+    n = min(len(a), len(b))
+    corr = [float(np.corrcoef(a[i:i + 8000], b[i:i + 8000])[0, 1]) for i in range(0, n - 8000, 8000)]
+    audio_check = {"orig_sec": round(len(a) / 8000, 2), "final_sec": round(len(b) / 8000, 2),
+                   "min_corr_per_sec": round(min(corr), 3), "corr_per_sec": [round(c, 2) for c in corr]}
+    print("ҮН ТЕКШЕРҮҮ:", audio_check, flush=True)
+    if audio_check["final_sec"] < audio_check["orig_sec"] - 0.1 or min(corr) < 0.8:
+        raise SystemExit(f"Үн кесилген же бузулган: {audio_check}")
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vn", "-c:a", "aac", "-b:a", "64k",
+         str(out_dir / "almurut_reels_UN_TEKSHERUU.m4a")])
     # Instagram'га жүктөөдөн мурун кароо үчүн кадрлар
     run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vf", "fps=1,scale=216:-2,tile=7x3",
          "-frames:v", "1", str(out_dir / "almurut_reels_sheet.jpg")])
     (out_dir / "almurut_reels_info.json").write_text(json.dumps(
-        {"duration": round(total, 2), "hook": HOOK, "plan": plan, "audio": "original, uncut", "phone": PHONE}, ensure_ascii=False, indent=1))
+        {"duration": round(total, 2), "hook": HOOK, "plan": plan, "audio": "original, uncut", "audio_check": audio_check, "phone": PHONE}, ensure_ascii=False, indent=1))
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()
