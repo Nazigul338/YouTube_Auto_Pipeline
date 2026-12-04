@@ -113,6 +113,23 @@ def main() -> int:
         if cache:
             n = dc.download_tree(cache, work)
             log(f"   ⬇ мурунку иштетүүнүн кэши: {n} файл (котормо/TTS кайра төлөнбөйт)")
+    if os.environ.get("DUB_ACTION", "").strip() == "dump" and dc:   # диагностика: кэштеги белгилер (Gemini'сиз)
+        cid = dc.find_path(ROOT_FOLDER, name, "_work")
+        item = dc.find_file("overlays.json", cid) if cid else None
+        if not item:
+            log("overlays.json жок")
+            return 1
+        res = json.loads(dc.download_file(item["id"], Path("dump.json")).read_text(encoding="utf-8"))
+        times = [float(x) for x in os.environ.get("DUB_FRAME_TIMES", "").split()]
+        for t, sub, cards in zip(res["t"], res["subtitle"], res["cards"]):
+            if any(abs(t - x) <= 6 for x in times):
+                log(f"  t={t:.1f} cards={json.dumps(cards, ensure_ascii=False)}")
+        log("extra_cards=" + json.dumps(res.get("extra_cards"), ensure_ascii=False)[:1500])
+        from .overlays import card_events
+        for e in card_events(res):
+            if any(e["start"] - 8 <= x <= e["end"] + 8 for x in times):
+                log(f"  event {e['text']!r} {e['start']:.1f}-{e['end']:.1f} bg={e['bg']} box={[round(v) for v in e['box']]}")
+        return 0
     if os.environ.get("DUB_ACTION", "").strip() == "frames":       # диагностика гана: кадрлар Drive'га
         from .frames import extract
         log(media.run(["ffprobe", "-v", "error", "-show_entries",
