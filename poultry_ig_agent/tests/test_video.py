@@ -263,3 +263,27 @@ class PerParagraphTTSTest(unittest.TestCase):
             self.assertAlmostEqual(lens[0], 1.4, delta=0.1)
             self.assertAlmostEqual(lens[1], 2.05, delta=0.1)
             self.assertAlmostEqual(video.duration(v), sum(lens), delta=0.1)
+
+
+class ParagraphQuotaTest(unittest.TestCase):
+    def test_no_consistency_retries_and_429_retry(self):
+        import subprocess, tempfile
+        from unittest import mock
+        from poultry_ig_agent import video
+
+        class Inner:
+            calls = 0; last_model = "m"
+            def synth(self, text, out):
+                Inner.calls += 1
+                if Inner.calls == 2:
+                    raise video.VideoError("TTS квотасы бүттү (эртең кайра аракет кылыңыз). 429")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=200:d=1", "-ar", "24000", out], check=True)
+
+        class Wrap:                      # ConsistentTTS сыяктуу: ref_path, report, tol, tts
+            tts = Inner(); ref_path = "none.wav"; report = []; tol = 0.1; last_model = None
+        with tempfile.TemporaryDirectory() as w, mock.patch.object(video.time, "sleep"):
+            with mock.patch.object(video, "voice_signature", return_value=None):
+                v, lens = video.synth_paragraphs(Wrap(), "а\n\nб\n\nв", w, gap=0.2, pause=1)
+            self.assertEqual(len(lens), 3)
+            self.assertEqual(Inner.calls, 4)          # 3 абзац + 1 гана 429 кайталоо; ConsistentTTS кайталоолору жок
+            self.assertEqual(Wrap.report[-1]["mode"], "paragraphs")

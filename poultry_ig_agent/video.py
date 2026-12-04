@@ -495,25 +495,45 @@ def fill_stock(shots, missing, stock, work):
     return lics, still
 
 
-def synth_paragraphs(tts, text, work, gap=0.45, pause=20):
+def synth_paragraphs(tts, text, work, gap=0.45, pause=30):
     """Ар абзацты өзүнчө TTS кылып, четтеги тынчтыкты кесип, бирдей тыныгуу менен бириктирет.
-    Кайтарат (voice.wav, [ар абзацтын узундугу + тыныгуу]) — кадрлар ушул так узундукка коюлат."""
+    Кайтарат (voice.wav, [ар абзацтын узундугу + тыныгуу]) — кадрлар ушул так узундукка коюлат.
+    Квотаны үнөмдөө (бекер TTS: мүнөттүк чек): ConsistentTTS'тин кайра аракеттери КОЛДОНУЛБАЙТ (кыска абзацта тембр
+    өлчөмү ишенимсиз, ар абзац 3 суроо жеп салат) — ар абзац бир жолу; тембр бириккен үндө текшерилип отчетко жазылат.
+    429 болсо 65 сек күтүп 2 жолу кайра аракет."""
+    inner = getattr(tts, "tts", tts)                      # ConsistentTTS ичиндеги чыныгы TTS
     paras = [p.strip() for p in text.split("\n\n") if p.strip()]
     parts, lens = [], []
     for i, ptxt in enumerate(paras):
-        raw = tts.synth(ptxt, os.path.join(work, f"par{i:02d}_raw.wav"))
+        raw = os.path.join(work, f"par{i:02d}_raw.wav")
+        for attempt in range(3):
+            try:
+                inner.synth(ptxt, raw); break
+            except VideoError as e:
+                if "квота" not in str(e) or attempt == 2:
+                    raise
+                log.get().warning("TTS 429 (абзац %d) — 65 сек күтүп кайра аракет", i + 1); time.sleep(65)
         out = os.path.join(work, f"par{i:02d}.wav")
         af = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
               f"areverse,aresample=24000,apad=pad_dur={gap if i < len(paras) - 1 else 0.05}")
         _run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, "-ac", "1", out])
         parts.append(out); lens.append(duration(out))
         if i < len(paras) - 1 and pause:
-            time.sleep(pause)                              # бекер TTS мүнөттүк квотасы (429) үчүн
+            time.sleep(pause)
     lst = os.path.join(work, "par_list.txt")
     with open(lst, "w") as f:
         f.write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
     voice = os.path.join(work, "voice.wav")
     _run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "24000", "-ac", "1", voice])
+    if hasattr(tts, "ref_path"):                          # бириккен үндү эталонго салыштыруу (тембр дрейфи)
+        ref, sig = voice_signature(tts.ref_path), voice_signature(voice)
+        d = signature_distance(sig, ref) if (sig and ref) else 0.0
+        tts.report.append({"try": 1, "f0": round(sig[0]) if sig else None, "centroid": round(sig[1]) if sig else None,
+                           "distance": round(d, 3), "mode": "paragraphs"})
+        tts.last_model = getattr(inner, "last_model", None)
+        log.get().info("Үн шайкештиги (бириккен, %d абзац): айырма=%.0f%% (чек %.0f%%)", len(paras), d * 100, tts.tol * 100)
+        if d > tts.tol:
+            log.get().warning("Үн эталондон %.0f%% айырмаланат — кулак менен текшериңиз", d * 100)
     return voice, lens
 
 
@@ -624,7 +644,7 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
         per_par = post.get("tts_per_paragraph") and shots and all("seg" in s_ for s_ in shots)
         if per_par:
             voice, par_len = synth_paragraphs(tts, post["voiceover"], work, float(post.get("paragraph_gap", 0.45)),
-                                              float(os.environ.get("POULTRY_TTS_PAUSE", "20")))
+                                              float(os.environ.get("POULTRY_TTS_PAUSE", "30")))
         else:
             voice, par_len = tts.synth(post["voiceover"], os.path.join(work, "voice.wav")), None
         tempo = float(post.get("voice_tempo") or 1.0)
