@@ -12,123 +12,123 @@
   "shots": [
     {
       "source": "photo",
-      "file": "assets/reels12/sign_title.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/sign_title.png",
       "motion": "card",
       "visual": "photo sign_title.png",
       "onscreen": "Адлер күмүш тоогу",
       "seg": 0,
       "n": 1,
-      "duration": 4.0
+      "duration": 4.331
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p01.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p01.png",
       "motion": "card",
       "visual": "photo p01.png",
       "onscreen": "Жумуртка үчүн кайсы порода?",
       "seg": 0,
       "n": 2,
-      "duration": 4.0
+      "duration": 4.331
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p02.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p02.png",
       "motion": "card",
       "visual": "photo p02.png",
       "onscreen": "Абдан сулуу тоок",
       "seg": 1,
       "n": 3,
-      "duration": 4.0
+      "duration": 3.956
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p06.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p06.png",
       "motion": "card",
       "visual": "photo p06.png",
       "onscreen": "Түсү ак, жүнү кара",
       "seg": 1,
       "n": 4,
-      "duration": 4.0
+      "duration": 3.956
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p03.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p03.png",
       "motion": "card",
       "visual": "photo p03.png",
       "onscreen": "Жумуртка берүүсү жакшы",
       "seg": 2,
       "n": 5,
-      "duration": 4.0
+      "duration": 4.301
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p04.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p04.png",
       "motion": "card",
       "visual": "photo p04.png",
       "onscreen": "Жылына ~180–200 жумуртка",
       "seg": 2,
       "n": 6,
-      "duration": 4.0
+      "duration": 4.301
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p08.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p08.png",
       "motion": "card",
       "visual": "photo p08.png",
       "onscreen": "Жумурткасы чоң",
       "seg": 3,
       "n": 7,
-      "duration": 4.0
+      "duration": 4.822
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p07.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p07.png",
       "motion": "card",
       "visual": "photo p07.png",
       "onscreen": "Тынч мүнөздүү",
       "seg": 4,
       "n": 8,
-      "duration": 4.0
+      "duration": 5.822
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p05.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p05.png",
       "motion": "card",
       "visual": "photo p05.png",
       "onscreen": "Балапандары чыйрак",
       "seg": 5,
       "n": 9,
-      "duration": 4.0
+      "duration": 3.252
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p09.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p09.png",
       "motion": "card",
       "visual": "photo p09.png",
       "onscreen": "Суукка чыдамдуу",
       "seg": 6,
       "n": 10,
-      "duration": 4.0
+      "duration": 4.771
     },
     {
       "source": "photo",
-      "file": "assets/reels12/p10.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p10.png",
       "motion": "card",
       "visual": "photo p10.png",
       "onscreen": "Жылуу тооккана керек",
       "seg": 6,
       "n": 11,
-      "duration": 4.0
+      "duration": 4.771
     },
     {
       "source": "photo",
-      "file": "assets/reels12/sign_title.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/sign_title.png",
       "motion": "card",
       "visual": "photo sign_title.png",
       "onscreen": "Жаңы баштагандарга да ылайыктуу",
       "seg": 7,
       "n": 12,
-      "duration": 4.0
+      "duration": 7.582
     }
   ],
   "fade": 0.2,
@@ -187,7 +187,7 @@
     352519,
     378976
   ],
-  "caption": "Адлер күмүш тоогу — жумуртка үчүн жакшы порода 🐔 Анын өзгөчөлүктөрү, мүнөзү жана жумуртка бериши. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Жумуртканын саны болжолдуу: тоютка, жарыкка жана багуу шартына жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.",
+  "caption": "Адлер күмүш тоогу — жумуртка үчүн жакшы порода 🐔 Анын өзгөчөлүктөрү, мүнөзү жана жумуртка бериши. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Жумуртканын саны болжолдуу: тоютка, жарыкка жана багуу шартына жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.\n\n⚠️ Бул жалпы маалымат, диагноз же дарылоо кеңеши эмес. Тооктор ооруса, дары же эмдөө керек болсо — ветеринарга кайрылыңыз.\n📌 Бул маалымат — автордун балапан багуудагы өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен түзүлгөн.",
   "hashtags": [
     "#адлер",
     "#тоок",
@@ -214,5 +214,34 @@
   "status": "pending_review",
   "ai_voice": true,
   "id": "2026-12-05-8922707c-reel-ky",
-  "tts_per_paragraph": true
+  "tts_per_paragraph": true,
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "E",
+    "bpm": 80,
+    "progression": [
+      0,
+      5,
+      3,
+      4
+    ],
+    "mood": "warm"
+  },
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "warm",
+    "consistency": [
+      {
+        "try": 1,
+        "f0": 124,
+        "centroid": 1001,
+        "distance": 0.076,
+        "mode": "paragraphs"
+      }
+    ]
+  },
+  "video": "final.mp4",
+  "video_status": "ready"
 }
