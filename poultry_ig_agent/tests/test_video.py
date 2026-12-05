@@ -326,3 +326,21 @@ class SubtitlePhraseTest(unittest.TestCase):
         self.assertEqual(len(cues), 2)
         self.assertAlmostEqual(cues[0][1], 12.0, delta=0.01)    # чек 10 + (1.8+2.2)/2
         self.assertAlmostEqual(cues[-1][1], 14.0, delta=0.01)
+
+
+class TTSGlitchGuardTest(unittest.TestCase):
+    def test_repeated_speech_is_retried_once(self):
+        import subprocess, tempfile
+        from unittest import mock
+        from poultry_ig_agent import video
+
+        class Inner:
+            voice = "Charon"; style = "warm"; last_model = "m"; calls = 0
+            def synth(self, text, out):
+                Inner.calls += 1
+                d = 5.0 if Inner.calls == 1 else 2.0           # 1-аракет: 4 сөзгө 5 сек (кайталанган) → 1.25 сек/сөз
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f=200:d={d}", "-ar", "24000", out], check=True)
+        with tempfile.TemporaryDirectory() as w, mock.patch.object(video.time, "sleep"):
+            v, lens = video.synth_paragraphs(Inner(), "бир эки үч төрт", w, gap=0.2, pause=0)
+            self.assertEqual(Inner.calls, 2)
+            self.assertAlmostEqual(lens[0], 2.05, delta=0.15)     # кыскасы алынды

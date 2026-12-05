@@ -580,6 +580,18 @@ def synth_paragraphs(tts, text, work, gap=0.45, pause=30, cache_dir=None):
                     if "квота" not in str(e) or attempt == 2:
                         raise
                     log.get().warning("TTS 429 (абзац %d) — 65 сек күтүп кайра аракет", i + 1); time.sleep(65)
+            wc = len(ptxt.split())
+            if wc >= 3 and duration(raw) / wc > 0.85:           # TTS кемчилиги: сөз кайталанды/узак тыным (норма ≈0.5 сек/сөз)
+                log.get().warning("Абзац %d: %.2f сек/сөз — TTS кайталаган/созгон болушу мүмкүн, 1 жолу кайра жазылат", i + 1, duration(raw) / wc)
+                alt = raw + ".retry.wav"
+                try:
+                    inner.synth(ptxt, alt)
+                    if duration(alt) < duration(raw):
+                        os.replace(alt, raw)
+                except VideoError:
+                    pass
+                if os.path.exists(alt):
+                    os.remove(alt)
             if cached:
                 shutil.copy(raw, cached)
         out = os.path.join(work, f"par{i:02d}.wav")
