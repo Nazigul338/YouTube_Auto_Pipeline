@@ -35,7 +35,7 @@ def probe(path):
 
 class Pure(unittest.TestCase):
     def test_srt(self):
-        s = video.srt("бир эки үч төрт беш алты жети", 7)
+        s = video.srt("Бир эки үч. Төрт беш алты жети.", 7)
         self.assertIn("00:00:00,000 -->", s); self.assertEqual(s.count("-->"), 2)
 
     def test_real_missing_never_silently_ai(self):
@@ -311,3 +311,18 @@ class ParagraphCacheTest(unittest.TestCase):
             v, lens = video.synth_paragraphs(Inner(), "а\n\nб\n\nв\n\nг", w, pause=0, cache_dir=c)
             self.assertEqual(Inner.calls, 2)
             self.assertEqual(len(lens), 4)
+
+
+class SubtitlePhraseTest(unittest.TestCase):
+    def test_sentences_never_mix(self):
+        ph = video.split_phrases("Ломан Браун — эң өндүрүмдүү породалардын бири, фермаларда кеңири колдонулат. Жылына үч жүзгө жакын жумуртка берет.")
+        self.assertTrue(ph[-1].startswith("Жылына"))           # 2-сүйлөм жаңы бөлүктөн башталат
+        self.assertFalse(any("колдонулат. Жылына" in p for p in ph))
+        self.assertTrue(all(len(p.split()) <= 7 for p in ph))
+        self.assertTrue(all(len(p.split()) >= 2 for p in ph))
+
+    def test_snaps_to_real_pause(self):
+        cues = video.paragraph_cues("Бир эки үч төрт. Беш алты жети сегиз.", 10.0, 4.0, [(1.8, 2.2)])
+        self.assertEqual(len(cues), 2)
+        self.assertAlmostEqual(cues[0][1], 12.0, delta=0.01)    # чек 10 + (1.8+2.2)/2
+        self.assertAlmostEqual(cues[-1][1], 14.0, delta=0.01)

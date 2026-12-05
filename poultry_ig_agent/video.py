@@ -10,6 +10,7 @@ import base64
 import glob
 import json
 import os
+import re
 import subprocess
 import tempfile
 import textwrap
@@ -356,15 +357,83 @@ def resolve_shots(post, assets_dir, allow_ai_fallback=False):
     return out, missing
 
 
+def split_phrases(text, max_words=7):
+    """Субтитр бөлүктөрү. Сүйлөм ЭЧ качан башка сүйлөмдүн сөзү менен аралашпайт: адегенде сүйлөмдөргө бөлүнөт;
+    узун сүйлөм (> max_words) үтүр/сызык/чекиттүү үтүр боюнча, андан кийин теңдей бөлүктөргө бөлүнөт."""
+    out = []
+    for sent in re.split(r"(?<=[.!?…])\s+", " ".join(text.split())):
+        words = sent.split()
+        if not words:
+            continue
+        if len(words) <= max_words:
+            out.append(sent); continue
+        clauses, cur = [], []
+        for w in words:
+            cur.append(w)
+            if w.endswith((",", ";", ":")) or w == "—":
+                clauses.append(cur); cur = []
+        if cur:
+            clauses.append(cur)
+        parts, cur = [], []
+        for c in clauses:                                        # жалпы жолу: тактар max_words'ке чейин биригет
+            if len(c) > max_words:
+                if cur:
+                    parts.append(cur); cur = []
+                k = -(-len(c) // max_words)
+                step = -(-len(c) // k)
+                parts += [c[i:i + step] for i in range(0, len(c), step)]
+            elif len(cur) + len(c) <= max_words:
+                cur += c
+            else:
+                parts.append(cur); cur = list(c)
+        if cur:
+            parts.append(cur)
+        merged = []                                              # жалгыз сөз калып калбасын (көрүнбөй калат)
+        for part in parts:
+            if merged and (len(part) < 2 or len(merged[-1]) < 2) and len(merged[-1]) + len(part) <= max_words + 2:
+                merged[-1] = merged[-1] + part
+            else:
+                merged.append(part)
+        parts = merged
+        out += [" ".join(x) for x in parts]
+    return out or [""]
+
+
+def _ts(x):
+    ms = int(round(x * 1000))
+    return f"{ms // 3600000:02}:{ms % 3600000 // 60000:02}:{ms % 60000 // 1000:02},{ms % 1000:03}"
+
+
+def cues_to_srt(cues):
+    return "\n".join(f"{i}\n{_ts(a)} --> {_ts(b)}\n{t}\n" for i, (a, b, t) in enumerate(cues, 1))
+
+
+def paragraph_cues(text, start, speech_len, silences_in=()):
+    """Бир абзацтын субтитрлери: бөлүктөрдүн убакыты тамга санына пропорционал, бирок үндөгү чыныгы
+    тыным (silences_in — абзацтын башынан салыштырмалуу [(башы, аягы)]) жакын болсо — ошол жерге жылдырылат."""
+    ph = split_phrases(text)
+    w = [max(len(x), 1) for x in ph]
+    tot, acc, bounds = sum(w), 0.0, []
+    for wi in w[:-1]:
+        acc += wi
+        bounds.append(speech_len * acc / tot)
+    mids = [(a + b) / 2 for a, b in silences_in]
+    used = set()
+    for i, e in enumerate(bounds):
+        best = None
+        for j, m in enumerate(mids):
+            if j not in used and abs(m - e) <= 0.6 and (best is None or abs(m - e) < abs(mids[best] - e)):
+                best = j
+        if best is not None:
+            used.add(best); bounds[i] = mids[best]
+    bounds = sorted(bounds)
+    edges = [0.0] + bounds + [speech_len]
+    return [(start + edges[i], start + edges[i + 1], ph[i]) for i in range(len(ph))]
+
+
 def srt(voiceover, total):
-    words = voiceover.split()
-    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)] or [""]
-    per, lines, t = total / len(chunks), [], 0.0
-    ts = lambda x: f"{int(x // 3600):02}:{int(x % 3600 // 60):02}:{int(x % 60):02},{int(x % 1 * 1000):03}"
-    for i, c in enumerate(chunks, 1):
-        lines.append(f"{i}\n{ts(t)} --> {ts(t + per)}\n{c}\n")
-        t += per
-    return "\n".join(lines)
+    """Үн убактысы белгисиз болсо: бардык текст total убакытка тамга санына пропорционал бөлүнөт (сүйлөм бүтүн)."""
+    return cues_to_srt(paragraph_cues(voiceover, 0.0, total))
 
 
 # ---------------- монтаж ----------------
@@ -655,6 +724,7 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
     work = os.path.join(post_dir, "work")
     os.makedirs(work, exist_ok=True)
     try:
+        par_cues = None
         per_par = post.get("tts_per_paragraph") and shots and all("seg" in s_ for s_ in shots)
         if per_par:
             voice, par_len = synth_paragraphs(tts, post["voiceover"], work, float(post.get("paragraph_gap", 0.45)),
@@ -675,6 +745,16 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
                 for s_ in mine:
                     s_["duration"] = round(L * k_ / len(mine) + (0.5 / len(mine) if g == len(par_len) - 1 else 0), 3)
             log.get().info("Кадрлар абзацтардын так узундугуна коюлду (ар абзац өзүнчө TTS): %s", [round(x * k_, 2) for x in par_len])
+            par_cues = []
+            gap_ = float(post.get("paragraph_gap", 0.45))
+            t_ = 0.0
+            for g_, (ptxt_, L_) in enumerate(zip([x for x in post["voiceover"].split("\n\n") if x.strip()], par_len)):
+                Lk = L_ * k_
+                speech = max(Lk - (gap_ * k_ if g_ < len(par_len) - 1 else 0.05 * k_), 0.5)
+                pf = os.path.join(work, f"par{g_:02d}.wav")
+                sil = [(x * k_, y * k_) for x, y in silences(pf, 0.15) if y < speech / k_ - 0.05] if os.path.exists(pf) else []
+                par_cues += paragraph_cues(ptxt_, t_, speech, sil)
+                t_ += Lk
         elif not align_to_paragraphs(shots, voice, vlen):
             fit_durations(shots, vlen)
         clips = []
@@ -692,7 +772,7 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
         total = sum(float(s.get("duration", 3)) for s in shots)
         sp = os.path.join(work, "subs.srt")
         with open(sp, "w", encoding="utf-8") as f:
-            f.write(srt(post["voiceover"], total))
+            f.write(cues_to_srt(par_cues) if par_cues else srt(post["voiceover"], total))
         music = next(iter(sorted(glob.glob(os.path.join(assets_dir, "music", "*.mp3")) + glob.glob(os.path.join(assets_dir, "music", "*.wav")))), None)
         music_info = {"source": "file", "path": os.path.basename(music)} if music else None
         mode = post.get("music", settings.load_settings()["video"].get("music", "generated"))

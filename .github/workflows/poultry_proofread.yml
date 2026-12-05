@@ -1,0 +1,28 @@
+name: "✍️ Poultry — кыргызча текстти Gemini менен текшерүү"
+# poultry_ig_agent/inbox/<папка>/proofread_request.txt түшкөндө: *.txt → *.proofread.json (Gemini текст), кайра commit
+on:
+  push:
+    branches: [claude/youtube-auto-pipeline-87d41t]
+    paths: [poultry_ig_agent/inbox/*/proofread_request.txt]
+permissions:
+  contents: write
+concurrency: {group: poultry-proofread, cancel-in-progress: false}
+jobs:
+  proofread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Текшерүү
+        env:
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -uo pipefail; rc=0
+          for f in poultry_ig_agent/inbox/*/proofread_request.txt; do d=$(dirname "$f"); if python -m poultry_ig_agent.tools.proofread "$d"; then rm -f "$f"; else rc=1; fi; done
+          exit $rc
+      - name: Сактоо
+        if: always()
+        run: bash poultry_ig_agent/tools/commit_push.sh "Poultry — кыргызча текст текшерүү (Gemini)" poultry_ig_agent/inbox
