@@ -6,7 +6,7 @@
     "visual": "photo assets/reels13/eggs.png",
     "onscreen": "Жумуртка үчүн кайсы тукум?",
     "n": 1,
-    "duration": 4.159,
+    "duration": 5.071,
     "seg": 0,
     "words": 9.0
   },
@@ -17,7 +17,7 @@
     "visual": "photo assets/reels13/loman.png",
     "onscreen": "9 белгилүү тукум",
     "n": 2,
-    "duration": 4.159,
+    "duration": 5.071,
     "seg": 0,
     "words": 9.0
   },
@@ -28,7 +28,7 @@
     "visual": "photo assets/reels13/loman.png",
     "onscreen": "1. Ломан Браун",
     "n": 3,
-    "duration": 10.594,
+    "duration": 9.302,
     "seg": 1,
     "words": 19.0
   },
@@ -39,7 +39,7 @@
     "visual": "photo assets/reels13/hisex.png",
     "onscreen": "2. Хайсекс Браун",
     "n": 4,
-    "duration": 7.638,
+    "duration": 6.042,
     "seg": 2,
     "words": 9.0
   },
@@ -50,7 +50,7 @@
     "visual": "photo assets/reels13/dominant.png",
     "onscreen": "3. Доминант",
     "n": 5,
-    "duration": 1.865,
+    "duration": 4.622,
     "seg": 3,
     "words": 7.0
   },
@@ -61,7 +61,7 @@
     "visual": "photo assets/reels13/adler.png",
     "onscreen": "4. Адлер күмүш",
     "n": 6,
-    "duration": 3.159,
+    "duration": 5.252,
     "seg": 4,
     "words": 8.0
   },
@@ -72,7 +72,7 @@
     "visual": "photo assets/reels13/leghorn.png",
     "onscreen": "5. Леггорн",
     "n": 7,
-    "duration": 4.806,
+    "duration": 4.602,
     "seg": 5,
     "words": 9.0
   },
@@ -83,7 +83,7 @@
     "visual": "photo assets/reels13/isa.png",
     "onscreen": "6. Иса Браун",
     "n": 8,
-    "duration": 4.304,
+    "duration": 4.442,
     "seg": 6,
     "words": 8.0
   },
@@ -94,7 +94,7 @@
     "visual": "photo assets/reels13/australorp.png",
     "onscreen": "7. Австралорп",
     "n": 9,
-    "duration": 4.495,
+    "duration": 4.502,
     "seg": 7,
     "words": 7.0
   },
@@ -105,7 +105,7 @@
     "visual": "photo assets/reels13/sussex.png",
     "onscreen": "8. Суссекс",
     "n": 10,
-    "duration": 5.381,
+    "duration": 5.632,
     "seg": 8,
     "words": 10.0
   },
@@ -116,7 +116,7 @@
     "visual": "photo assets/reels13/maran.png",
     "onscreen": "9. Маран",
     "n": 11,
-    "duration": 3.73,
+    "duration": 4.342,
     "seg": 9,
     "words": 7.0
   },
@@ -127,7 +127,7 @@
     "visual": "photo assets/reels13/eggs.png",
     "onscreen": "Тоют + жарык + шарт = жумуртка",
     "n": 12,
-    "duration": 5.27,
+    "duration": 6.136,
     "seg": 10,
     "words": 10.0
   },
@@ -138,7 +138,7 @@
     "visual": "photo assets/reels13/isa.png",
     "onscreen": "Сиз кайсынысын багасыз?",
     "n": 13,
-    "duration": 5.27,
+    "duration": 6.136,
     "seg": 10,
     "words": 10.0
   }
