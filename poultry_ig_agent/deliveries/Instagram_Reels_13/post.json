@@ -12,133 +12,133 @@
   "shots": [
     {
       "source": "photo",
-      "file": "assets/reels13/eggs.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/eggs.png",
       "motion": "card",
       "visual": "photo eggs.png",
       "onscreen": "Жумуртка үчүн кайсы порода?",
       "seg": 0,
       "n": 1,
-      "duration": 4.0
+      "duration": 5.516
     },
     {
       "source": "photo",
-      "file": "assets/reels13/grid9.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/grid9.png",
       "motion": "card",
       "visual": "photo grid9.png",
       "onscreen": "9 белгилүү порода",
       "seg": 0,
       "n": 2,
-      "duration": 4.0
+      "duration": 5.516
     },
     {
       "source": "photo",
-      "file": "assets/reels13/loman.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/loman.png",
       "motion": "card",
       "visual": "photo loman.png",
       "onscreen": "1. Ломан Браун",
       "seg": 1,
       "n": 3,
-      "duration": 4.0
+      "duration": 9.322
     },
     {
       "source": "photo",
-      "file": "assets/reels13/hisex.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/hisex.png",
       "motion": "card",
       "visual": "photo hisex.png",
       "onscreen": "2. Хайсекс Браун",
       "seg": 2,
       "n": 4,
-      "duration": 4.0
+      "duration": 6.462
     },
     {
       "source": "photo",
-      "file": "assets/reels13/dominant.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/dominant.png",
       "motion": "card",
       "visual": "photo dominant.png",
       "onscreen": "3. Доминант",
       "seg": 3,
       "n": 5,
-      "duration": 4.0
+      "duration": 5.462
     },
     {
       "source": "photo",
-      "file": "assets/reels13/adler.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/adler.png",
       "motion": "card",
       "visual": "photo adler.png",
       "onscreen": "4. Адлер күмүш",
       "seg": 4,
       "n": 6,
-      "duration": 4.0
+      "duration": 5.932
     },
     {
       "source": "photo",
-      "file": "assets/reels13/leghorn.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/leghorn.png",
       "motion": "card",
       "visual": "photo leghorn.png",
       "onscreen": "5. Леггорн",
       "seg": 5,
       "n": 7,
-      "duration": 4.0
+      "duration": 6.742
     },
     {
       "source": "photo",
-      "file": "assets/reels13/isa.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/isa.png",
       "motion": "card",
       "visual": "photo isa.png",
       "onscreen": "6. Иса Браун",
       "seg": 6,
       "n": 8,
-      "duration": 4.0
+      "duration": 6.332
     },
     {
       "source": "photo",
-      "file": "assets/reels13/australorp.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/australorp.png",
       "motion": "card",
       "visual": "photo australorp.png",
       "onscreen": "7. Австралорп",
       "seg": 7,
       "n": 9,
-      "duration": 4.0
+      "duration": 5.462
     },
     {
       "source": "photo",
-      "file": "assets/reels13/sussex.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/sussex.png",
       "motion": "card",
       "visual": "photo sussex.png",
       "onscreen": "8. Суссекс",
       "seg": 8,
       "n": 10,
-      "duration": 4.0
+      "duration": 6.582
     },
     {
       "source": "photo",
-      "file": "assets/reels13/maran.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/maran.png",
       "motion": "card",
       "visual": "photo maran.png",
       "onscreen": "9. Маран",
       "seg": 9,
       "n": 11,
-      "duration": 4.0
+      "duration": 6.582
     },
     {
       "source": "photo",
-      "file": "assets/reels13/eggs.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/eggs.png",
       "motion": "card",
       "visual": "photo eggs.png",
       "onscreen": "Тоют + жарык + шарт = жумуртка",
       "seg": 10,
       "n": 12,
-      "duration": 4.0
+      "duration": 6.681
     },
     {
       "source": "photo",
-      "file": "assets/reels13/grid9.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/grid9.png",
       "motion": "card",
       "visual": "photo grid9.png",
       "onscreen": "Сиз кайсы породаны багасыз?",
       "seg": 10,
       "n": 13,
-      "duration": 4.0
+      "duration": 6.681
     }
   ],
   "fade": 0.0,
@@ -196,7 +196,7 @@
     352519,
     378976
   ],
-  "caption": "Жумуртка багытындагы 9 белгилүү порода: Ломан Браун, Хайсекс Браун, Доминант, Адлер күмүш, Леггорн, Иса Браун, Австралорп, Суссекс, Маран 🥚 Сиз кайсысын багасыз? Комментарийге жазыңыз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Жумуртканын саны болжолдуу: породага, тоютка, жарыкка жана багуу шартына жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.",
+  "caption": "Жумуртка багытындагы 9 белгилүү порода: Ломан Браун, Хайсекс Браун, Доминант, Адлер күмүш, Леггорн, Иса Браун, Австралорп, Суссекс, Маран 🥚 Сиз кайсысын багасыз? Комментарийге жазыңыз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Жумуртканын саны болжолдуу: породага, тоютка, жарыкка жана багуу шартына жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.\n🎙 Диктордун үнү AI менен түзүлгөн.",
   "hashtags": [
     "#тоок",
     "#жумуртка",
@@ -219,10 +219,39 @@
   "needs_vet_review": false,
   "lint_issues": [
     "Тыюу салынган сөз/үлгү: «AI»",
-    "Reel узактыгы 71.152с — 15–60с болушу керек"
+    "Reel узактыгы 83.272с — 15–60с болушу керек"
   ],
   "status": "pending_review",
   "ai_voice": true,
   "id": "2026-12-05-a165359a-reel-ky",
-  "tts_per_paragraph": true
+  "tts_per_paragraph": true,
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "D",
+    "bpm": 95,
+    "progression": [
+      0,
+      4,
+      5,
+      3
+    ],
+    "mood": "warm"
+  },
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "warm",
+    "consistency": [
+      {
+        "try": 1,
+        "f0": 126,
+        "centroid": 931,
+        "distance": 0.067,
+        "mode": "paragraphs"
+      }
+    ]
+  },
+  "video": "final.mp4",
+  "video_status": "ready"
 }
