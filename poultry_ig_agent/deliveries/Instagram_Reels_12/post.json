@@ -78,7 +78,7 @@
       "onscreen": "Жумурткасы чоң",
       "seg": 3,
       "n": 7,
-      "duration": 4.822
+      "duration": 3.522
     },
     {
       "source": "photo",
@@ -235,9 +235,9 @@
     "consistency": [
       {
         "try": 1,
-        "f0": 124,
-        "centroid": 1001,
-        "distance": 0.076,
+        "f0": 126,
+        "centroid": 1005,
+        "distance": 0.081,
         "mode": "paragraphs"
       }
     ]
