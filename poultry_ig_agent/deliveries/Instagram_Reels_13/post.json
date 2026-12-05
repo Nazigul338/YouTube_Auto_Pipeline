@@ -5,153 +5,140 @@
   "purpose": "education",
   "pillar": "education",
   "topic_key": "layer_breeds",
-  "topic": "Жумуртка багытындагы 9 тукум",
-  "hook": "Жумуртка үчүн тоок алайын деп жатасызбы?",
-  "hook_onscreen": "Жумуртка үчүн кайсы тукум?",
-  "voiceover": "Жумуртка үчүн тоок алайын деп жатасызбы? Кайсы тукум көбүрөөк жумуртка берет? Жумуртка багытындагы тогуз белгилүү тукумду карап чыгалы!\n\nЛоман Браун — эң продуктивдүү кросстордун бири, фермаларда кеңири колдонулат. Жылына үч жүзгө чейин жана андан көп жумуртка берет.\n\nХайсекс Браун — тез жетилет, жумурткасы ири, багууга жеңил.\n\nДоминант — суукка чыдамкай, үй шартында популярдуу.\n\nАдлер күмүш — жумурткасы чоң, Кыргызстанда кеңири багылат.\n\nЛеггорн — жумуртка берүү боюнча дүйнөдөгү эң белгилүү порода.\n\nИса Браун — эрте жумурткага кирет, өндүрүмү жогору.\n\nАвстралорп — тынч мүнөздүү, шартка жакшы ыңгайлашат.\n\nСуссекс — эт жана жумуртка багытындагы тукум, үй шартына ыңгайлуу.\n\nМаран — кочкул күрөң жумурткасы менен айырмаланат.\n\nЭсиңизде болсун: жумуртканын саны тукумдан гана эмес, тоютка, жарыкка жана шартка да көз каранды. Сиз кайсы тукумду багасыз? Комментарийге жазыңыз!",
+  "topic": "Жумуртка багытындагы 9 порода",
+  "hook": "Жумуртка үчүн тоок алгыңыз келип жатабы?",
+  "hook_onscreen": "Жумуртка үчүн кайсы порода?",
+  "voiceover": "Жумуртка үчүн тоок алгыңыз келип жатабы? Анда кайсы порода көбүрөөк жумуртка берерин билип алыңыз. Бүгүн жумуртка багытындагы тогуз белгилүү породаны карап чыгабыз.\n\nБиринчиси — Ломан Браун. Бул — эң өндүрүмдүү породалардын бири, фермаларда кеңири таралган. Жылына үч жүзгө жакын жумуртка берет.\n\nЭкинчиси — Хайсекс Браун. Тез жетилет, жумурткасы ири, багууга оңой.\n\nҮчүнчүсү — Доминант. Суукка чыдамдуу, үй шартында көп багылат.\n\nТөртүнчүсү — Адлер күмүш. Жумурткасы чоң, Кыргызстанда кеңири багылат.\n\nБешинчиси — Леггорн. Жумуртка берүү боюнча дүйнөдө эң белгилүү породалардын бири.\n\nАлтынчысы — Иса Браун. Эрте жумуртка бере баштайт, өндүрүмү жогору.\n\nЖетинчиси — Австралорп. Мүнөзү тынч, шартка жакшы көнөт.\n\nСегизинчиси — Суссекс. Эт жана жумуртка үчүн багылат, үй шартына ылайыктуу.\n\nТогузунчусу — Маран. Жумурткасынын кабыгы кочкул күрөң, суроо-талабы жогору.\n\nЭсиңизде болсун: жумуртканын саны породадан гана эмес, тоюттан, жарыктан жана багуу шартынан да көз каранды. Сиз кайсы породаны багасыз? Комментарийге жазыңыз!",
   "shots": [
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/eggs.png",
+      "file": "assets/reels13/eggs.png",
       "motion": "card",
-      "visual": "photo assets/reels13/eggs.png",
-      "onscreen": "Жумуртка үчүн кайсы тукум?",
+      "visual": "photo eggs.png",
+      "onscreen": "Жумуртка үчүн кайсы порода?",
+      "seg": 0,
       "n": 1,
-      "duration": 5.071,
-      "seg": 0,
-      "words": 9.0
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/loman.png",
+      "file": "assets/reels13/grid9.png",
       "motion": "card",
-      "visual": "photo assets/reels13/loman.png",
-      "onscreen": "9 белгилүү тукум",
+      "visual": "photo grid9.png",
+      "onscreen": "9 белгилүү порода",
+      "seg": 0,
       "n": 2,
-      "duration": 5.071,
-      "seg": 0,
-      "words": 9.0
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/loman.png",
+      "file": "assets/reels13/loman.png",
       "motion": "card",
-      "visual": "photo assets/reels13/loman.png",
+      "visual": "photo loman.png",
       "onscreen": "1. Ломан Браун",
-      "n": 3,
-      "duration": 9.302,
       "seg": 1,
-      "words": 19.0
+      "n": 3,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/hisex.png",
+      "file": "assets/reels13/hisex.png",
       "motion": "card",
-      "visual": "photo assets/reels13/hisex.png",
+      "visual": "photo hisex.png",
       "onscreen": "2. Хайсекс Браун",
-      "n": 4,
-      "duration": 6.042,
       "seg": 2,
-      "words": 9.0
+      "n": 4,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/dominant.png",
+      "file": "assets/reels13/dominant.png",
       "motion": "card",
-      "visual": "photo assets/reels13/dominant.png",
+      "visual": "photo dominant.png",
       "onscreen": "3. Доминант",
-      "n": 5,
-      "duration": 4.622,
       "seg": 3,
-      "words": 7.0
+      "n": 5,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/adler.png",
+      "file": "assets/reels13/adler.png",
       "motion": "card",
-      "visual": "photo assets/reels13/adler.png",
+      "visual": "photo adler.png",
       "onscreen": "4. Адлер күмүш",
-      "n": 6,
-      "duration": 5.252,
       "seg": 4,
-      "words": 8.0
+      "n": 6,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/leghorn.png",
+      "file": "assets/reels13/leghorn.png",
       "motion": "card",
-      "visual": "photo assets/reels13/leghorn.png",
+      "visual": "photo leghorn.png",
       "onscreen": "5. Леггорн",
-      "n": 7,
-      "duration": 4.602,
       "seg": 5,
-      "words": 9.0
+      "n": 7,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/isa.png",
+      "file": "assets/reels13/isa.png",
       "motion": "card",
-      "visual": "photo assets/reels13/isa.png",
+      "visual": "photo isa.png",
       "onscreen": "6. Иса Браун",
-      "n": 8,
-      "duration": 4.442,
       "seg": 6,
-      "words": 8.0
+      "n": 8,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/australorp.png",
+      "file": "assets/reels13/australorp.png",
       "motion": "card",
-      "visual": "photo assets/reels13/australorp.png",
+      "visual": "photo australorp.png",
       "onscreen": "7. Австралорп",
-      "n": 9,
-      "duration": 4.502,
       "seg": 7,
-      "words": 7.0
+      "n": 9,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/sussex.png",
+      "file": "assets/reels13/sussex.png",
       "motion": "card",
-      "visual": "photo assets/reels13/sussex.png",
+      "visual": "photo sussex.png",
       "onscreen": "8. Суссекс",
-      "n": 10,
-      "duration": 5.632,
       "seg": 8,
-      "words": 10.0
+      "n": 10,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/maran.png",
+      "file": "assets/reels13/maran.png",
       "motion": "card",
-      "visual": "photo assets/reels13/maran.png",
+      "visual": "photo maran.png",
       "onscreen": "9. Маран",
-      "n": 11,
-      "duration": 4.342,
       "seg": 9,
-      "words": 7.0
+      "n": 11,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/eggs.png",
+      "file": "assets/reels13/eggs.png",
       "motion": "card",
-      "visual": "photo assets/reels13/eggs.png",
+      "visual": "photo eggs.png",
       "onscreen": "Тоют + жарык + шарт = жумуртка",
-      "n": 12,
-      "duration": 6.136,
       "seg": 10,
-      "words": 10.0
+      "n": 12,
+      "duration": 4.0
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels13/isa.png",
+      "file": "assets/reels13/grid9.png",
       "motion": "card",
-      "visual": "photo assets/reels13/isa.png",
-      "onscreen": "Сиз кайсынысын багасыз?",
-      "n": 13,
-      "duration": 6.136,
+      "visual": "photo grid9.png",
+      "onscreen": "Сиз кайсы породаны багасыз?",
       "seg": 10,
-      "words": 10.0
+      "n": 13,
+      "duration": 4.0
     }
   ],
   "fade": 0.0,
@@ -209,7 +196,7 @@
     352519,
     378976
   ],
-  "caption": "Жумуртка багытындагы 9 белгилүү тукум: Ломан Браун, Хайсекс Браун, Доминант, Адлер күмүш, Леггорн, Иса Браун, Австралорп, Суссекс, Маран 🥚 Сиз кайсынысын багасыз? Комментарийге жазыңыз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска катталуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрация.\n\n📌 Жумуртка саны — болжолдуу; тукумга, тоютка, жарыкка жана шартка жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз практикасынан.\n🎙 Диктордун үнү AI менен түзүлгөн.",
+  "caption": "Жумуртка багытындагы 9 белгилүү порода: Ломан Браун, Хайсекс Браун, Доминант, Адлер күмүш, Леггорн, Иса Браун, Австралорп, Суссекс, Маран 🥚 Сиз кайсысын багасыз? Комментарийге жазыңыз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Жумуртканын саны болжолдуу: породага, тоютка, жарыкка жана багуу шартына жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.",
   "hashtags": [
     "#тоок",
     "#жумуртка",
@@ -236,35 +223,6 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-03-c1168b2e-reel-ky",
-  "tts_per_paragraph": true,
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "A",
-    "bpm": 93,
-    "progression": [
-      0,
-      4,
-      5,
-      3
-    ],
-    "mood": "warm"
-  },
-  "tts": {
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "style": "warm",
-    "consistency": [
-      {
-        "try": 1,
-        "f0": 129,
-        "centroid": 999,
-        "distance": 0.081,
-        "mode": "paragraphs"
-      }
-    ]
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "id": "2026-12-05-a165359a-reel-ky",
+  "tts_per_paragraph": true
 }

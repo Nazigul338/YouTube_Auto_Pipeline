@@ -5,118 +5,130 @@
   "purpose": "education",
   "pillar": "education",
   "topic_key": "breed_adler",
-  "topic": "Адлер тооктору",
-  "hook": "Жумуртка үчүн кайсы тукумду алсам болот деп ойлонуп жүрөсүзбү?",
-  "hook_onscreen": "Адлер тооктору",
-  "voiceover": "Жумуртка үчүн кайсы тукумду алсам болот деп ойлонуп жүрөсүзбү? Адлер тооктору менен таанышып көрүңүз!\n\nБиринчи өзгөчөлүгү — сулуу көрүнүшү. Ак түстөгү денеси, моюнунда жана куйругунда кара жүнү бар.\n\nЖумуртка берүүсү жакшы. Туура бакканда жылына болжол менен жүз сексен – эки жүз жумуртка берет.\n\nЖумурткасы ири жана даамдуу.\n\nМүнөзү тынч, адамга тез көнөт. Ошондуктан үй чарбасында кармоого ыңгайлуу.\n\nБалапандары чыйрак жана тез чоңоёт.\n\nСуукка чыдамкай — биздин кышыбызга ылайыктуу. Бирок жылуу тооккана жана туура тоют баары бир керек.\n\nАдлер тооктору баштоочу фермер үчүн да жакшы тандоо. Видеону сактап, досторуңузга жөнөтүңүз!",
+  "topic": "Адлер күмүш тоогу",
+  "hook": "Жумуртка үчүн кайсы тоокту алсам экен деп ойлонуп жүрөсүзбү?",
+  "hook_onscreen": "Адлер күмүш тоогу",
+  "voiceover": "Жумуртка үчүн кайсы тоокту алсам экен деп ойлонуп жүрөсүзбү? Анда Адлер күмүш породасы менен таанышыңыз.\n\nБиринчиден, бул тоок абдан сулуу. Денеси ак, ал эми моюнунда жана куйругунда кара жүндөрү бар.\n\nЭкинчиден, жумуртка берүүсү жакшы. Туура багылса, жылына болжол менен жүз сексенден эки жүзгө чейин жумуртка берет.\n\nЖумурткасы чоң жана даамдуу.\n\nМүнөзү тынч, адамга тез көнөт. Ошондуктан үй шартында багууга ыңгайлуу.\n\nБалапандары чыйрак жана тез өсөт.\n\nСуукка да чыдамдуу, ошондуктан биздин кышка ылайыктуу. Бирок жылуу тооккана жана туура тоют баары бир керек.\n\nАдлер күмүш — жаңы баштаган фермер үчүн да жакшы тандоо. Видеону сактап коюңуз, достор менен бөлүшүңүз!",
   "shots": [
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/sign_title.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/sign_title.png",
-      "onscreen": "Адлер тооктору",
-      "n": 1,
-      "duration": 3.16
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p01.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p01.png",
-      "onscreen": "Жумуртка үчүн жакшы тукум",
-      "n": 2,
-      "duration": 3.16
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p02.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p02.png",
-      "onscreen": "Сулуу көрүнүшү",
-      "n": 3,
-      "duration": 3.53
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p06.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p06.png",
-      "onscreen": "Ак-кара жүнү",
-      "n": 4,
-      "duration": 3.53
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p03.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p03.png",
-      "onscreen": "Жумуртка берүүсү жакшы",
-      "n": 5,
-      "duration": 3.76
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p04.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p04.png",
-      "onscreen": "~180–200 жумуртка/жыл",
-      "n": 6,
-      "duration": 3.76
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p08.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p08.png",
-      "onscreen": "Жумурткасы ири",
-      "n": 7,
-      "duration": 2.56
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p07.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p07.png",
-      "onscreen": "Тынч мүнөздүү",
-      "n": 8,
-      "duration": 5.25
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p05.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p05.png",
-      "onscreen": "Балапандары чыйрак",
-      "n": 9,
-      "duration": 3.0
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p09.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p09.png",
-      "onscreen": "Суукка чыдамкай",
-      "n": 10,
-      "duration": 3.76
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/p10.png",
-      "motion": "card",
-      "visual": "photo assets/reels12/p10.png",
-      "onscreen": "Жылуу тооккана — баары бир керек",
-      "n": 11,
-      "duration": 3.76
-    },
-    {
-      "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels12/sign_title.png",
+      "file": "assets/reels12/sign_title.png",
       "motion": "card",
       "visual": "photo sign_title.png",
-      "onscreen": "Баштоочуга да жакшы тандоо",
+      "onscreen": "Адлер күмүш тоогу",
+      "seg": 0,
+      "n": 1,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p01.png",
+      "motion": "card",
+      "visual": "photo p01.png",
+      "onscreen": "Жумуртка үчүн кайсы порода?",
+      "seg": 0,
+      "n": 2,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p02.png",
+      "motion": "card",
+      "visual": "photo p02.png",
+      "onscreen": "Абдан сулуу тоок",
+      "seg": 1,
+      "n": 3,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p06.png",
+      "motion": "card",
+      "visual": "photo p06.png",
+      "onscreen": "Түсү ак, жүнү кара",
+      "seg": 1,
+      "n": 4,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p03.png",
+      "motion": "card",
+      "visual": "photo p03.png",
+      "onscreen": "Жумуртка берүүсү жакшы",
+      "seg": 2,
+      "n": 5,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p04.png",
+      "motion": "card",
+      "visual": "photo p04.png",
+      "onscreen": "Жылына ~180–200 жумуртка",
+      "seg": 2,
+      "n": 6,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p08.png",
+      "motion": "card",
+      "visual": "photo p08.png",
+      "onscreen": "Жумурткасы чоң",
+      "seg": 3,
+      "n": 7,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p07.png",
+      "motion": "card",
+      "visual": "photo p07.png",
+      "onscreen": "Тынч мүнөздүү",
+      "seg": 4,
+      "n": 8,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p05.png",
+      "motion": "card",
+      "visual": "photo p05.png",
+      "onscreen": "Балапандары чыйрак",
+      "seg": 5,
+      "n": 9,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p09.png",
+      "motion": "card",
+      "visual": "photo p09.png",
+      "onscreen": "Суукка чыдамдуу",
+      "seg": 6,
+      "n": 10,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/p10.png",
+      "motion": "card",
+      "visual": "photo p10.png",
+      "onscreen": "Жылуу тооккана керек",
+      "seg": 6,
+      "n": 11,
+      "duration": 4.0
+    },
+    {
+      "source": "photo",
+      "file": "assets/reels12/sign_title.png",
+      "motion": "card",
+      "visual": "photo sign_title.png",
+      "onscreen": "Жаңы баштагандарга да ылайыктуу",
+      "seg": 7,
       "n": 12,
-      "duration": 6.16
+      "duration": 4.0
     }
   ],
   "fade": 0.2,
@@ -175,7 +187,7 @@
     352519,
     378976
   ],
-  "caption": "Адлер тооктору — жумуртка үчүн жакшы тукум 🐔 Өзгөчөлүктөрү, мүнөзү жана жумуртка берүүсү. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска катталуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрация.\n\n📌 Жумуртка саны — болжолдуу, тоют, жарык жана шартка жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз практикасынан.\n🎙 Диктордун үнү AI менен түзүлгөн.\n\n⚠️ Бул жалпы маалымат, диагноз же дарылоо кеңеши эмес. Тооктор ооруса, дары же эмдөө керек болсо — ветеринарга кайрылыңыз.\n📌 Бул маалымат — автордун балапан багуудагы өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.",
+  "caption": "Адлер күмүш тоогу — жумуртка үчүн жакшы порода 🐔 Анын өзгөчөлүктөрү, мүнөзү жана жумуртка бериши. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Жумуртканын саны болжолдуу: тоютка, жарыкка жана багуу шартына жараша өзгөрөт (кепилдик эмес). Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.",
   "hashtags": [
     "#адлер",
     "#тоок",
@@ -201,33 +213,6 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-03-1c406abe-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "F",
-    "bpm": 89,
-    "progression": [
-      0,
-      5,
-      3,
-      4
-    ],
-    "mood": "warm"
-  },
-  "tts": {
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "style": "warm",
-    "consistency": [
-      {
-        "try": 1,
-        "f0": 125,
-        "centroid": 849,
-        "distance": 0.087
-      }
-    ]
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "id": "2026-12-05-8922707c-reel-ky",
+  "tts_per_paragraph": true
 }

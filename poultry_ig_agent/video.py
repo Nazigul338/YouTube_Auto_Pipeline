@@ -357,45 +357,31 @@ def resolve_shots(post, assets_dir, allow_ai_fallback=False):
     return out, missing
 
 
-def split_phrases(text, max_words=7):
+def _split_even(words, max_words):
+    """Узун сүйлөмдү теңдей бөлүктөргө бөлөт; бөлүү чекити үтүр/чекиттүү үтүргө (±2 сөз) жакын болсо — ошол жерге."""
+    n = len(words)
+    if n <= max_words:
+        return [words]
+    k = -(-n // max_words)
+    cuts, prev = [], 0
+    for j in range(1, k):
+        target = round(j * n / k)
+        lo, hi = max(prev + 2, target - 2), min(n - 2, target + 2)
+        cands = [q for q in range(lo, hi + 1) if words[q - 1].endswith((",", ";", ":"))]
+        q = min(cands, key=lambda c: abs(c - target)) if cands else max(prev + 2, min(n - 2, target))
+        cuts.append(q); prev = q
+    edges = [0] + cuts + [n]
+    return [words[edges[i]:edges[i + 1]] for i in range(len(edges) - 1) if edges[i + 1] > edges[i]]
+
+
+def split_phrases(text, max_words=6):
     """Субтитр бөлүктөрү. Сүйлөм ЭЧ качан башка сүйлөмдүн сөзү менен аралашпайт: адегенде сүйлөмдөргө бөлүнөт;
-    узун сүйлөм (> max_words) үтүр/сызык/чекиттүү үтүр боюнча, андан кийин теңдей бөлүктөргө бөлүнөт."""
+    узун сүйлөм (> max_words) теңдей бөлүктөргө бөлүнөт, чек мүмкүн болушунча үтүрдөн кийин."""
     out = []
     for sent in re.split(r"(?<=[.!?…])\s+", " ".join(text.split())):
         words = sent.split()
-        if not words:
-            continue
-        if len(words) <= max_words:
-            out.append(sent); continue
-        clauses, cur = [], []
-        for w in words:
-            cur.append(w)
-            if w.endswith((",", ";", ":")) or w == "—":
-                clauses.append(cur); cur = []
-        if cur:
-            clauses.append(cur)
-        parts, cur = [], []
-        for c in clauses:                                        # жалпы жолу: тактар max_words'ке чейин биригет
-            if len(c) > max_words:
-                if cur:
-                    parts.append(cur); cur = []
-                k = -(-len(c) // max_words)
-                step = -(-len(c) // k)
-                parts += [c[i:i + step] for i in range(0, len(c), step)]
-            elif len(cur) + len(c) <= max_words:
-                cur += c
-            else:
-                parts.append(cur); cur = list(c)
-        if cur:
-            parts.append(cur)
-        merged = []                                              # жалгыз сөз калып калбасын (көрүнбөй калат)
-        for part in parts:
-            if merged and (len(part) < 2 or len(merged[-1]) < 2) and len(merged[-1]) + len(part) <= max_words + 2:
-                merged[-1] = merged[-1] + part
-            else:
-                merged.append(part)
-        parts = merged
-        out += [" ".join(x) for x in parts]
+        if words:
+            out += [" ".join(part) for part in _split_even(words, max_words)]
     return out or [""]
 
 
