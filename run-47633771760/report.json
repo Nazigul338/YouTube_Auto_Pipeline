@@ -1,0 +1,10 @@
+{
+ "chars": 923,
+ "voices": {
+  "Algenib": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 62.91
+  }
+ }
+}
