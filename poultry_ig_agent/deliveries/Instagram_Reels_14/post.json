@@ -85,7 +85,7 @@
       "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3_jar.png",
       "motion": "card",
       "visual": "photo r3_jar.png",
-      "onscreen": "Д3 кальцийдин сиңишине жардам берет",
+      "onscreen": "Д3 кальцийге жардам берет",
       "seg": 3,
       "n": 8,
       "duration": 6.456
@@ -142,9 +142,9 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_list.png",
-      "motion": "card",
-      "visual": "photo r4_list.png",
+      "file": "assets/reels14/r4_list_v.png",
+      "motion": "in",
+      "visual": "photo r4_list_v.png",
       "onscreen": "Тең салмактуу тоют",
       "seg": 6,
       "n": 14,
@@ -265,34 +265,5 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-07-80830adb-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "A",
-    "bpm": 81,
-    "progression": [
-      0,
-      3,
-      0,
-      3
-    ],
-    "mood": "calm"
-  },
-  "tts": {
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Charon",
-    "style": "warm",
-    "consistency": [
-      {
-        "try": 1,
-        "f0": 121,
-        "centroid": 973,
-        "distance": 0.046,
-        "mode": "paragraphs"
-      }
-    ]
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "id": "2026-12-07-80830adb-reel-ky"
 }
