@@ -265,5 +265,20 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-07-80830adb-reel-ky"
+  "id": "2026-12-07-80830adb-reel-ky",
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "A",
+    "bpm": 81,
+    "progression": [
+      0,
+      3,
+      0,
+      3
+    ],
+    "mood": "calm"
+  },
+  "video": "final.mp4",
+  "video_status": "ready"
 }
