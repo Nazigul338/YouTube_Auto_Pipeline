@@ -7,7 +7,7 @@
     "onscreen": "Кабыгы жука болуп жатабы?",
     "seg": 0,
     "n": 1,
-    "duration": 4.361
+    "duration": 4.16
   },
   {
     "source": "photo",
@@ -17,7 +17,7 @@
     "onscreen": "5 негизги себеп",
     "seg": 0,
     "n": 2,
-    "duration": 4.361
+    "duration": 4.16
   },
   {
     "source": "photo",
@@ -27,7 +27,7 @@
     "onscreen": "1. Кальций жетишсиз",
     "seg": 1,
     "n": 3,
-    "duration": 6.811
+    "duration": 6.507
   },
   {
     "source": "photo",
@@ -37,7 +37,7 @@
     "onscreen": "Булагы: устрица кабыгы, бор",
     "seg": 1,
     "n": 4,
-    "duration": 6.811
+    "duration": 6.507
   },
   {
     "source": "photo",
@@ -47,7 +47,7 @@
     "onscreen": "2. Фосфор тең салмакта эмес",
     "seg": 2,
     "n": 5,
-    "duration": 5.256
+    "duration": 5.038
   },
   {
     "source": "photo",
@@ -57,7 +57,7 @@
     "onscreen": "Кальций + фосфор тең салмакта",
     "seg": 2,
     "n": 6,
-    "duration": 5.256
+    "duration": 5.038
   },
   {
     "source": "photo",
@@ -67,7 +67,7 @@
     "onscreen": "3. Д3 витамини аз",
     "seg": 3,
     "n": 7,
-    "duration": 6.456
+    "duration": 6.203
   },
   {
     "source": "photo",
@@ -77,7 +77,7 @@
     "onscreen": "Д3 кальцийге жардам берет",
     "seg": 3,
     "n": 8,
-    "duration": 6.456
+    "duration": 6.203
   },
   {
     "source": "photo",
@@ -87,7 +87,7 @@
     "onscreen": "4. Тоюттун курамы",
     "seg": 4,
     "n": 9,
-    "duration": 7.766
+    "duration": 7.52
   },
   {
     "source": "photo",
@@ -97,7 +97,7 @@
     "onscreen": "Дан + жашыл тоют + минералдар",
     "seg": 4,
     "n": 10,
-    "duration": 7.766
+    "duration": 7.52
   },
   {
     "source": "photo",
@@ -107,7 +107,7 @@
     "onscreen": "5. Тооктун жашы",
     "seg": 5,
     "n": 11,
-    "duration": 4.167
+    "duration": 3.995
   },
   {
     "source": "photo",
@@ -117,7 +117,7 @@
     "onscreen": "Улгайган тоок: жука кабык",
     "seg": 5,
     "n": 12,
-    "duration": 4.167
+    "duration": 3.995
   },
   {
     "source": "photo",
@@ -127,7 +127,7 @@
     "onscreen": "Жаш тоок: бекем кабык",
     "seg": 5,
     "n": 13,
-    "duration": 4.167
+    "duration": 3.995
   },
   {
     "source": "photo",
@@ -137,7 +137,7 @@
     "onscreen": "Тең салмактуу тоют",
     "seg": 6,
     "n": 14,
-    "duration": 7.146
+    "duration": 6.882
   },
   {
     "source": "photo",
@@ -147,7 +147,7 @@
     "onscreen": "Кальций, фосфор, Д3",
     "seg": 6,
     "n": 15,
-    "duration": 7.146
+    "duration": 6.882
   },
   {
     "source": "photo",
@@ -157,7 +157,7 @@
     "onscreen": "Кабыгы кандай?",
     "seg": 7,
     "n": 16,
-    "duration": 3.486
+    "duration": 3.273
   },
   {
     "source": "photo",
@@ -167,6 +167,6 @@
     "onscreen": "Комментарийге жазыңыз!",
     "seg": 7,
     "n": 17,
-    "duration": 3.486
+    "duration": 3.273
   }
 ]

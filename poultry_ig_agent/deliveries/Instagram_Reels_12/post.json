@@ -18,7 +18,7 @@
       "onscreen": "Адлер күмүш тоогу",
       "seg": 0,
       "n": 1,
-      "duration": 4.331
+      "duration": 4.111
     },
     {
       "source": "photo",
@@ -28,7 +28,7 @@
       "onscreen": "Жумуртка үчүн кайсы порода?",
       "seg": 0,
       "n": 2,
-      "duration": 4.331
+      "duration": 4.111
     },
     {
       "source": "photo",
@@ -38,7 +38,7 @@
       "onscreen": "Абдан сулуу тоок",
       "seg": 1,
       "n": 3,
-      "duration": 3.956
+      "duration": 3.695
     },
     {
       "source": "photo",
@@ -48,7 +48,7 @@
       "onscreen": "Түсү ак, жүнү кара",
       "seg": 1,
       "n": 4,
-      "duration": 3.956
+      "duration": 3.695
     },
     {
       "source": "photo",
@@ -58,7 +58,7 @@
       "onscreen": "Жумуртка берүүсү жакшы",
       "seg": 2,
       "n": 5,
-      "duration": 4.301
+      "duration": 4.013
     },
     {
       "source": "photo",
@@ -68,7 +68,7 @@
       "onscreen": "Жылына ~180–200 жумуртка",
       "seg": 2,
       "n": 6,
-      "duration": 4.301
+      "duration": 4.013
     },
     {
       "source": "photo",
@@ -78,7 +78,7 @@
       "onscreen": "Жумурткасы чоң",
       "seg": 3,
       "n": 7,
-      "duration": 3.522
+      "duration": 3.03
     },
     {
       "source": "photo",
@@ -88,7 +88,7 @@
       "onscreen": "Тынч мүнөздүү",
       "seg": 4,
       "n": 8,
-      "duration": 5.822
+      "duration": 5.282
     },
     {
       "source": "photo",
@@ -98,7 +98,7 @@
       "onscreen": "Балапандары чыйрак",
       "seg": 5,
       "n": 9,
-      "duration": 3.252
+      "duration": 2.499
     },
     {
       "source": "photo",
@@ -108,7 +108,7 @@
       "onscreen": "Суукка чыдамдуу",
       "seg": 6,
       "n": 10,
-      "duration": 4.771
+      "duration": 4.335
     },
     {
       "source": "photo",
@@ -118,7 +118,7 @@
       "onscreen": "Жылуу тооккана керек",
       "seg": 6,
       "n": 11,
-      "duration": 4.771
+      "duration": 4.335
     },
     {
       "source": "photo",
@@ -128,7 +128,7 @@
       "onscreen": "Жаңы баштагандарга да ылайыктуу",
       "seg": 7,
       "n": 12,
-      "duration": 7.582
+      "duration": 7.125
     }
   ],
   "fade": 0.2,

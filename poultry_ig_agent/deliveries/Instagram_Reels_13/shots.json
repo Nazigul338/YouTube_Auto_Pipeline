@@ -7,7 +7,7 @@
     "onscreen": "Жумуртка үчүн кайсы порода?",
     "seg": 0,
     "n": 1,
-    "duration": 5.516
+    "duration": 5.287
   },
   {
     "source": "photo",
@@ -17,7 +17,7 @@
     "onscreen": "9 белгилүү порода",
     "seg": 0,
     "n": 2,
-    "duration": 5.516
+    "duration": 5.287
   },
   {
     "source": "photo",
@@ -27,7 +27,7 @@
     "onscreen": "1. Ломан Браун",
     "seg": 1,
     "n": 3,
-    "duration": 9.322
+    "duration": 8.724
   },
   {
     "source": "photo",
@@ -37,7 +37,7 @@
     "onscreen": "2. Хайсекс Браун",
     "seg": 2,
     "n": 4,
-    "duration": 6.462
+    "duration": 5.94
   },
   {
     "source": "photo",
@@ -47,7 +47,7 @@
     "onscreen": "3. Доминант",
     "seg": 3,
     "n": 5,
-    "duration": 5.462
+    "duration": 4.937
   },
   {
     "source": "photo",
@@ -57,7 +57,7 @@
     "onscreen": "4. Адлер күмүш",
     "seg": 4,
     "n": 6,
-    "duration": 5.932
+    "duration": 5.284
   },
   {
     "source": "photo",
@@ -67,7 +67,7 @@
     "onscreen": "5. Леггорн",
     "seg": 5,
     "n": 7,
-    "duration": 6.742
+    "duration": 6.137
   },
   {
     "source": "photo",
@@ -77,7 +77,7 @@
     "onscreen": "6. Иса Браун",
     "seg": 6,
     "n": 8,
-    "duration": 6.332
+    "duration": 5.746
   },
   {
     "source": "photo",
@@ -87,7 +87,7 @@
     "onscreen": "7. Австралорп",
     "seg": 7,
     "n": 9,
-    "duration": 5.462
+    "duration": 4.885
   },
   {
     "source": "photo",
@@ -97,7 +97,7 @@
     "onscreen": "8. Суссекс",
     "seg": 8,
     "n": 10,
-    "duration": 6.582
+    "duration": 6.107
   },
   {
     "source": "photo",
@@ -107,7 +107,7 @@
     "onscreen": "9. Маран",
     "seg": 9,
     "n": 11,
-    "duration": 6.582
+    "duration": 6.126
   },
   {
     "source": "photo",
@@ -117,7 +117,7 @@
     "onscreen": "Тоют + жарык + шарт = жумуртка",
     "seg": 10,
     "n": 12,
-    "duration": 6.681
+    "duration": 6.346
   },
   {
     "source": "photo",
@@ -127,6 +127,6 @@
     "onscreen": "Сиз кайсы породаны багасыз?",
     "seg": 10,
     "n": 13,
-    "duration": 6.681
+    "duration": 6.346
   }
 ]
