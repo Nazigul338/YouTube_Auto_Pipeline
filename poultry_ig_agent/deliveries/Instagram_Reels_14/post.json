@@ -155,7 +155,7 @@
       "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_bowls.png",
       "motion": "card",
       "visual": "photo r2_bowls.png",
-      "onscreen": "Кальций + фосфор + Д3",
+      "onscreen": "Кальций, фосфор, Д3",
       "seg": 6,
       "n": 15,
       "duration": 7.146
@@ -265,20 +265,5 @@
   ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-07-80830adb-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "A",
-    "bpm": 81,
-    "progression": [
-      0,
-      3,
-      0,
-      3
-    ],
-    "mood": "calm"
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "id": "2026-12-07-80830adb-reel-ky"
 }
