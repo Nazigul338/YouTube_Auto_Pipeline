@@ -344,3 +344,60 @@ class TTSGlitchGuardTest(unittest.TestCase):
             v, lens = video.synth_paragraphs(Inner(), "бир эки үч төрт", w, gap=0.2, pause=0)
             self.assertEqual(Inner.calls, 2)
             self.assertAlmostEqual(lens[0], 2.05, delta=0.15)     # кыскасы алынды
+
+
+class CleanVoiceTest(unittest.TestCase):
+    def test_removes_head_click_and_tail_junk_keeps_speech(self):
+        import numpy as np, tempfile, wave
+        sr = 24000
+        t = np.arange(int(sr * 2.0)) / sr
+        speech = 0.2 * np.sin(2 * np.pi * 180 * t)
+        head = np.array([0.57, 0.55, -0.7, 0, 0.5, 0.54, 0.85, 0.25], dtype=np.float32)
+        gap = np.zeros(int(sr * 0.03), dtype=np.float32)
+        junk = (0.6 + 0.2 * np.random.default_rng(1).standard_normal(int(sr * 0.09))).astype(np.float32)
+        sig = np.concatenate([head, np.zeros(int(sr * 0.05)), speech, gap, junk]).astype(np.float32)
+        f = os.path.join(tempfile.mkdtemp(), "v.wav")
+        with wave.open(f, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(sig, -1, 1) * 32767).astype("<i2").tobytes())
+        self.assertTrue(video.clean_voice(f))
+        with wave.open(f, "rb") as w:
+            y = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+        self.assertLess(float(np.abs(y[:240]).max()), 0.05)                 # башындагы секирик кетти
+        self.assertLess(float(np.abs(y[-int(sr * 0.02):]).max()), 0.25)       # аягы жумшак (fade)
+        self.assertLess(len(y) / sr, 2.05 + 0.03 + 0.001)                     # 90 мс «чуу» кесилди
+        mid = y[int(sr * 0.5):int(sr * 1.5)]
+        self.assertAlmostEqual(float(np.sqrt(np.mean(mid ** 2))), 0.2 / 1.414, delta=0.01)   # сөз бузулган жок
+
+    def test_real_speech_tail_is_not_cut(self):
+        import numpy as np, tempfile, wave
+        sr = 24000
+        t = np.arange(int(sr * 2.0)) / sr
+        sig = (0.2 * np.sin(2 * np.pi * 180 * t)).astype(np.float32)
+        sig[int(sr * 1.0):int(sr * 1.02)] = 0                                 # сөздүн ортосундагы кыска нөл — кесилбейт
+        f = os.path.join(tempfile.mkdtemp(), "v.wav")
+        with wave.open(f, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((sig * 32767).astype("<i2").tobytes())
+        video.clean_voice(f)
+        with wave.open(f, "rb") as w:
+            n = w.getnframes()
+        self.assertGreater(n / sr, 1.97)
+
+
+class CleanVoiceDoubleBurstTest(unittest.TestCase):
+    def test_two_trailing_bursts_removed(self):
+        import numpy as np, tempfile, wave
+        sr = 24000
+        t = np.arange(int(sr * 1.5)) / sr
+        speech = 0.2 * np.sin(2 * np.pi * 180 * t)
+        rng = np.random.default_rng(2)
+        b1 = (0.55 + 0.1 * rng.standard_normal(int(sr * 0.05))).astype(np.float32)
+        b2 = (0.6 + 0.1 * rng.standard_normal(int(sr * 0.09))).astype(np.float32)
+        sig = np.concatenate([np.zeros(int(sr * 0.04)), speech, np.zeros(int(sr * 0.10)), b1, np.zeros(int(sr * 0.03)), b2]).astype(np.float32)
+        f = os.path.join(tempfile.mkdtemp(), "v.wav")
+        with wave.open(f, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(sig, -1, 1) * 32767).astype("<i2").tobytes())
+        video.clean_voice(f)
+        with wave.open(f, "rb") as w:
+            y = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+        self.assertLess(len(y) / sr, 0.04 + 1.5 + 0.11)                        # екөө тең кесилди
+        self.assertLess(float(np.sqrt(np.mean(y[-int(sr * 0.05):] ** 2))), 0.2)   # аягында «чуу» жок

@@ -551,6 +551,55 @@ def fill_stock(shots, missing, stock, work):
     return lics, still
 
 
+def clean_voice(path, head_ms=10, fade_in_ms=8, fade_out_ms=25):
+    """Gemini TTS кемчилигин тазалайт (өлчөнгөн: Reels 14): башында ~0.3 мс жалган үлгүлөр, аягында ≤100 мс толук күчтөгү «чуу»
+    (алдында санарип тынчтык) — бириктиргенде «чырт» болуп угулат. Аягындагы «чуу» эң акыркы ≥8 мс нөлдүк тынчтыктан кийин,
+    ≤150 мс жана RMS>0.25 болсо кесилет. Анан баш/аягына кичине fade. Файл ордунда жазылат; башка түзүлүштү өзгөртпөйт."""
+    import numpy as np
+    with wave.open(path, "rb") as w:
+        sr, ch, n = w.getframerate(), w.getnchannels(), w.getnframes()
+        raw = np.frombuffer(w.readframes(n), "<i2")
+    if ch != 1 or len(raw) < sr // 4:
+        return False
+    x = raw.astype(np.float32) / 32768
+    x = x[int(sr * head_ms / 1000):]
+    # аягындагы «чуу» (бир нече болушу мүмкүн, ортосунда нөлдүк тынчтык): акыркы 250 мс ичинде эң акыркы ≥8 мс нөлдүк тынчтык [r0, r1);
+    # андан кийинкиси (≤150 мс, RMS>0.25) — жалган үн → кесилет; калбай калганга чейин (≤5 жолу) кайталанат.
+    min_run = int(sr * 0.008)
+    for _ in range(5):
+        win = min(int(sr * 0.25), len(x))
+        off = len(x) - win
+        z = np.abs(x[off:]) < 1.5e-3                       # тынчтык: −56 дБ ичинде (толук нөл эмес, ызы-чуусу болушу мүмкүн)
+        run, i = None, len(z) - 1
+        while i >= 0:
+            if z[i]:
+                j = i
+                while j >= 0 and z[j]:
+                    j -= 1
+                if i - j >= min_run:
+                    run = (off + j + 1, off + i + 1)
+                    break
+                i = j
+            else:
+                i -= 1
+        if run is None:
+            break
+        junk = x[run[1]:]
+        if 0 < len(junk) <= int(sr * 0.15) and float(np.sqrt(np.mean(junk ** 2))) > 0.25:
+            x = x[:run[0]]
+        else:
+            break
+    fi, fo = int(sr * fade_in_ms / 1000), int(sr * fade_out_ms / 1000)
+    if fi and len(x) > fi:
+        x[:fi] *= np.linspace(0, 1, fi)
+    if fo and len(x) > fo:
+        x[-fo:] *= np.linspace(1, 0, fo)
+    out = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
+    return True
+
+
 def synth_paragraphs(tts, text, work, gap=0.45, pause=30, cache_dir=None):
     """Ар абзацты өзүнчө TTS кылып, четтеги тынчтыкты кесип, бирдей тыныгуу менен бириктирет.
     Кайтарат (voice.wav, [ар абзацтын узундугу + тыныгуу]) — кадрлар ушул так узундукка коюлат.
@@ -595,6 +644,7 @@ def synth_paragraphs(tts, text, work, gap=0.45, pause=30, cache_dir=None):
                     os.remove(alt)
             if cached:
                 shutil.copy(raw, cached)
+        clean_voice(raw)                                   # Gemini'нин башы/аягындагы «чырт» кемчилиги
         out = os.path.join(work, f"par{i:02d}.wav")
         af = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
               f"areverse,aresample=24000,apad=pad_dur={gap if i < len(paras) - 1 else 0.05}")
