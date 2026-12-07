@@ -1,0 +1,10 @@
+{
+ "chars": 1273,
+ "voices": {
+  "Fenrir": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 77.93
+  }
+ }
+}
