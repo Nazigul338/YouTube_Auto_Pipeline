@@ -758,7 +758,8 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
             fit_durations(shots, vlen)
         clips = []
         style = niche.style_bible if niche else ""
-        for s in shots:
+        kinetic_mode = post.get("template") == "kinetic"
+        for s in ([] if kinetic_mode else shots):
             sec = float(s.get("duration", 3))
             if s["source"] == "ai":
                 src = veo.generate(f"{style} Scene: {s['visual']}", sec, os.path.join(work, f"ai_{s['n']}.mp4"))
@@ -779,7 +780,12 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
             from . import music_gen
             music = os.path.join(work, "music.wav")
             music_info = music_gen.generate(music, total + 1, post.get("id") or post.get("voiceover", ""), post.get("music_mood", "warm"))
-        out = assemble(clips, voice, sp, os.path.join(post_dir, "final.mp4"), music)
+        if kinetic_mode:
+            from . import kinetic
+            cues = par_cues or paragraph_cues(post["voiceover"].replace("\n\n", " "), 0.0, total)
+            out = kinetic.render(shots, cues, voice, music, os.path.join(post_dir, "final.mp4"), work)
+        else:
+            out = assemble(clips, voice, sp, os.path.join(post_dir, "final.mp4"), music)
     except Exception as e:
         L.error("Видео жасоо ката: %s", e)
         return {"status": "failed", "error": str(e)}

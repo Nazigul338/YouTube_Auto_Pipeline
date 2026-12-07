@@ -19,6 +19,7 @@ MAJOR = [0, 2, 4, 5, 7, 9, 11]
 PROGRESSIONS = {
     "warm": [[0, 4, 5, 3], [0, 5, 3, 4], [0, 3, 0, 4], [5, 3, 0, 4], [0, 3, 5, 4]],
     "calm": [[0, 3, 0, 3], [0, 5, 3, 0], [3, 0, 4, 0]],
+    "bright": [[0, 4, 5, 3], [0, 5, 3, 4], [3, 4, 0, 5]],      # шайыр, ылдам (100–113 bpm) — kinetic шаблонуна
 }
 PATTERNS = [[0, 1, 2, 1, 3, 1, 2, 1], [0, 2, 1, 2, 3, 2, 1, 2], [0, 1, 2, 3, 2, 1, 2, 1], [0, 2, 3, 2, 1, 2, 3, 2]]
 
@@ -59,7 +60,7 @@ def reverb(x, mix=0.25):
 def plan(seed_text, mood="warm"):
     h = int(hashlib.sha1(seed_text.encode("utf-8")).hexdigest(), 16)
     progs = PROGRESSIONS.get(mood, PROGRESSIONS["warm"])
-    return {"key": KEYS[h % len(KEYS)], "bpm": 78 + (h >> 8) % 19, "progression": progs[(h >> 16) % len(progs)],
+    return {"key": KEYS[h % len(KEYS)], "bpm": (100 + (h >> 8) % 14) if mood == "bright" else (78 + (h >> 8) % 19), "progression": progs[(h >> 16) % len(progs)],
             "pattern": PATTERNS[(h >> 24) % len(PATTERNS)], "seed": h % (2 ** 32), "mood": mood}
 
 

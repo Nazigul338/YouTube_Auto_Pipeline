@@ -12,7 +12,7 @@
   "shots": [
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/hen.png",
+      "file": "assets/reels14/hen.png",
       "motion": "in",
       "visual": "photo hen.png",
       "onscreen": "Кабыгы жука болуп жатабы?",
@@ -22,7 +22,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/egg.png",
+      "file": "assets/reels14/egg.png",
       "motion": "card",
       "visual": "photo egg.png",
       "onscreen": "5 негизги себеп",
@@ -32,7 +32,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r1.png",
+      "file": "assets/reels14/r1.png",
       "motion": "card",
       "visual": "photo r1.png",
       "onscreen": "1. Кальций жетишсиз",
@@ -42,7 +42,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r1_bowl.png",
+      "file": "assets/reels14/r1_bowl.png",
       "motion": "card",
       "visual": "photo r1_bowl.png",
       "onscreen": "Булагы: устрица кабыгы, бор",
@@ -52,7 +52,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2.png",
+      "file": "assets/reels14/r2.png",
       "motion": "card",
       "visual": "photo r2.png",
       "onscreen": "2. Фосфор тең салмакта эмес",
@@ -62,7 +62,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_sign.png",
+      "file": "assets/reels14/r2_sign.png",
       "motion": "card",
       "visual": "photo r2_sign.png",
       "onscreen": "Кальций + фосфор тең салмакта",
@@ -72,7 +72,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3.png",
+      "file": "assets/reels14/r3.png",
       "motion": "card",
       "visual": "photo r3.png",
       "onscreen": "3. Д3 витамини аз",
@@ -82,7 +82,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3_jar.png",
+      "file": "assets/reels14/r3_jar.png",
       "motion": "card",
       "visual": "photo r3_jar.png",
       "onscreen": "Д3 кальцийге жардам берет",
@@ -92,7 +92,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4.png",
+      "file": "assets/reels14/r4.png",
       "motion": "card",
       "visual": "photo r4.png",
       "onscreen": "4. Тоюттун курамы",
@@ -102,7 +102,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_woman.png",
+      "file": "assets/reels14/r4_woman.png",
       "motion": "in",
       "visual": "photo r4_woman.png",
       "onscreen": "Дан + жашыл тоют + минералдар",
@@ -112,7 +112,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5.png",
+      "file": "assets/reels14/r5.png",
       "motion": "card",
       "visual": "photo r5.png",
       "onscreen": "5. Тооктун жашы",
@@ -122,7 +122,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5_old.png",
+      "file": "assets/reels14/r5_old.png",
       "motion": "card",
       "visual": "photo r5_old.png",
       "onscreen": "Улгайган тоок: жука кабык",
@@ -132,7 +132,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5_young.png",
+      "file": "assets/reels14/r5_young.png",
       "motion": "card",
       "visual": "photo r5_young.png",
       "onscreen": "Жаш тоок: бекем кабык",
@@ -142,9 +142,9 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_list_v.png",
+      "file": "assets/reels14/r4_list.png",
       "motion": "in",
-      "visual": "photo r4_list_v.png",
+      "visual": "photo r4_list.png",
       "onscreen": "Тең салмактуу тоют",
       "seg": 6,
       "n": 14,
@@ -152,7 +152,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_bowls.png",
+      "file": "assets/reels14/r2_bowls.png",
       "motion": "card",
       "visual": "photo r2_bowls.png",
       "onscreen": "Кальций, фосфор, Д3",
@@ -162,7 +162,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/egg.png",
+      "file": "assets/reels14/egg.png",
       "motion": "card",
       "visual": "photo egg.png",
       "onscreen": "Кабыгы кандай?",
@@ -172,7 +172,7 @@
     },
     {
       "source": "photo",
-      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/hen.png",
+      "file": "assets/reels14/hen.png",
       "motion": "in",
       "visual": "photo hen.png",
       "onscreen": "Комментарийге жазыңыз!",
@@ -182,13 +182,14 @@
     }
   ],
   "fade": 0.25,
-  "text_style": "teal",
-  "music_mood": "calm",
+  "text_style": "dark",
+  "music_mood": "bright",
   "tts_per_paragraph": true,
-  "concept": "Диагностика сыяктуу: көйгөй (сынган жумуртка) → 5 себеп, ар бири толук карта + жакын план (идея кадрлары), көгүлтүр-жашыл фондо ак жазуу, fade, тынч обон; финалда комментарийге суроо",
+  "concept": "Редакциялык kinetic: жарык крем фон, ар себепке өз түсү + фондо чоң номер, рамкада сыдырылып кирген сүрөт, сөз-сөз караоке текст (астыңкы субтитр жок), жогорку прогресс сызыгы, шайыр (bright) музыка",
   "originality": {
     "vs_13": "тизме/порода → себептер/диагностика, туурасынан карталар + портрет жакын пландар, teal",
-    "vs_11": "толук экран сүрөттөр → 16:9 карталар + кесимдер"
+    "vs_11": "толук экран сүрөттөр → 16:9 карталар + кесимдер",
+    "vs_14_old": "бүдөмүк фондогу карта + түстүү жазуу + ак субтитр → жарык крем, рамка, караоке; башка түс/музыка/ыргак"
   },
   "exclude_stock_ids": [
     113,
@@ -266,19 +267,5 @@
   "status": "pending_review",
   "ai_voice": true,
   "id": "2026-12-07-80830adb-reel-ky",
-  "music_info": {
-    "source": "generated",
-    "license": "own composition (poultry_ig_agent/music_gen.py)",
-    "key": "A",
-    "bpm": 81,
-    "progression": [
-      0,
-      3,
-      0,
-      3
-    ],
-    "mood": "calm"
-  },
-  "video": "final.mp4",
-  "video_status": "ready"
+  "template": "kinetic"
 }
