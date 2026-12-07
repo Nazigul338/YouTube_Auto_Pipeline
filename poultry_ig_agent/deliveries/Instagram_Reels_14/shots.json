@@ -131,9 +131,9 @@
   },
   {
     "source": "photo",
-    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_list_v.png",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_list.png",
     "motion": "in",
-    "visual": "photo r4_list_v.png",
+    "visual": "photo r4_list.png",
     "onscreen": "Тең салмактуу тоют",
     "seg": 6,
     "n": 14,
