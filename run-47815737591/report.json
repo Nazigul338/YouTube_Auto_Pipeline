@@ -1,0 +1,10 @@
+{
+ "chars": 870,
+ "voices": {
+  "Kore": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 60.38
+  }
+ }
+}
