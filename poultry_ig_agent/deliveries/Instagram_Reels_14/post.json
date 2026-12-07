@@ -12,173 +12,173 @@
   "shots": [
     {
       "source": "photo",
-      "file": "assets/reels14/hen.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/hen.png",
       "motion": "in",
       "visual": "photo hen.png",
       "onscreen": "Кабыгы жука болуп жатабы?",
       "seg": 0,
       "n": 1,
-      "duration": 4.0
+      "duration": 4.361
     },
     {
       "source": "photo",
-      "file": "assets/reels14/egg.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/egg.png",
       "motion": "card",
       "visual": "photo egg.png",
       "onscreen": "5 негизги себеп",
       "seg": 0,
       "n": 2,
-      "duration": 4.0
+      "duration": 4.361
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r1.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r1.png",
       "motion": "card",
       "visual": "photo r1.png",
       "onscreen": "1. Кальций жетишсиз",
       "seg": 1,
       "n": 3,
-      "duration": 4.0
+      "duration": 6.811
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r1_bowl.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r1_bowl.png",
       "motion": "card",
       "visual": "photo r1_bowl.png",
       "onscreen": "Булагы: устрица кабыгы, бор",
       "seg": 1,
       "n": 4,
-      "duration": 4.0
+      "duration": 6.811
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r2.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2.png",
       "motion": "card",
       "visual": "photo r2.png",
       "onscreen": "2. Фосфор тең салмакта эмес",
       "seg": 2,
       "n": 5,
-      "duration": 4.0
+      "duration": 5.256
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r2_sign.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_sign.png",
       "motion": "card",
       "visual": "photo r2_sign.png",
       "onscreen": "Кальций + фосфор тең салмакта",
       "seg": 2,
       "n": 6,
-      "duration": 4.0
+      "duration": 5.256
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r3.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3.png",
       "motion": "card",
       "visual": "photo r3.png",
       "onscreen": "3. Д3 витамини аз",
       "seg": 3,
       "n": 7,
-      "duration": 4.0
+      "duration": 6.456
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r3_jar.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3_jar.png",
       "motion": "card",
       "visual": "photo r3_jar.png",
       "onscreen": "Д3 кальцийдин сиңишине жардам берет",
       "seg": 3,
       "n": 8,
-      "duration": 4.0
+      "duration": 6.456
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r4.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4.png",
       "motion": "card",
       "visual": "photo r4.png",
       "onscreen": "4. Тоюттун курамы",
       "seg": 4,
       "n": 9,
-      "duration": 4.0
+      "duration": 7.766
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r4_woman.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_woman.png",
       "motion": "in",
       "visual": "photo r4_woman.png",
       "onscreen": "Дан + жашыл тоют + минералдар",
       "seg": 4,
       "n": 10,
-      "duration": 4.0
+      "duration": 7.766
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r5.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5.png",
       "motion": "card",
       "visual": "photo r5.png",
       "onscreen": "5. Тооктун жашы",
       "seg": 5,
       "n": 11,
-      "duration": 4.0
+      "duration": 4.167
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r5_old.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5_old.png",
       "motion": "card",
       "visual": "photo r5_old.png",
       "onscreen": "Улгайган тоок: жука кабык",
       "seg": 5,
       "n": 12,
-      "duration": 4.0
+      "duration": 4.167
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r5_young.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5_young.png",
       "motion": "card",
       "visual": "photo r5_young.png",
       "onscreen": "Жаш тоок: бекем кабык",
       "seg": 5,
       "n": 13,
-      "duration": 4.0
+      "duration": 4.167
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r4_list.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_list.png",
       "motion": "card",
       "visual": "photo r4_list.png",
       "onscreen": "Тең салмактуу тоют",
       "seg": 6,
       "n": 14,
-      "duration": 4.0
+      "duration": 7.146
     },
     {
       "source": "photo",
-      "file": "assets/reels14/r2_bowls.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_bowls.png",
       "motion": "card",
       "visual": "photo r2_bowls.png",
       "onscreen": "Кальций + фосфор + Д3",
       "seg": 6,
       "n": 15,
-      "duration": 4.0
+      "duration": 7.146
     },
     {
       "source": "photo",
-      "file": "assets/reels14/egg.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/egg.png",
       "motion": "card",
       "visual": "photo egg.png",
       "onscreen": "Кабыгы кандай?",
       "seg": 7,
       "n": 16,
-      "duration": 4.0
+      "duration": 3.486
     },
     {
       "source": "photo",
-      "file": "assets/reels14/hen.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/hen.png",
       "motion": "in",
       "visual": "photo hen.png",
       "onscreen": "Комментарийге жазыңыз!",
       "seg": 7,
       "n": 17,
-      "duration": 4.0
+      "duration": 3.486
     }
   ],
   "fade": 0.25,
@@ -238,7 +238,7 @@
     352519,
     378976
   ],
-  "caption": "Тооктун жумурткасынын кабыгы эмне үчүн жука болот? 5 негизги себеп жана эмне кылуу керек. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n⚠️ Бул жалпы маалымат, диагноз же дарылоо кеңеши эмес. Витамин жана минералдардын өлчөмүн ветеринар менен макулдашыңыз. Кабык дагы эле жука болсо — ветеринарга кайрылыңыз.\n📌 Бул маалымат — автордун өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен жасалган.",
+  "caption": "Тооктун жумурткасынын кабыгы эмне үчүн жука болот? 5 негизги себеп жана эмне кылуу керек. Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n⚠️ Бул жалпы маалымат, диагноз же дарылоо кеңеши эмес. Витамин жана минералдардын өлчөмүн ветеринар менен макулдашыңыз. Кабык дагы эле жука болсо — ветеринарга кайрылыңыз.\n📌 Бул маалымат — автордун өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен жасалган.\n📌 Бул маалымат — автордун балапан багуудагы өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен түзүлгөн.",
   "hashtags": [
     "#тоок",
     "#жумуртка",
@@ -259,8 +259,40 @@
   ],
   "output_name": "Instagram_Reels_14.mp4",
   "needs_vet_review": true,
-  "lint_issues": [],
+  "lint_issues": [
+    "Тыюу салынган сөз/үлгү: «AI»",
+    "Reel узактыгы 95.065с — 15–60с болушу керек"
+  ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-07-80830adb-reel-ky"
+  "id": "2026-12-07-80830adb-reel-ky",
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "A",
+    "bpm": 81,
+    "progression": [
+      0,
+      3,
+      0,
+      3
+    ],
+    "mood": "calm"
+  },
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "warm",
+    "consistency": [
+      {
+        "try": 1,
+        "f0": 121,
+        "centroid": 973,
+        "distance": 0.046,
+        "mode": "paragraphs"
+      }
+    ]
+  },
+  "video": "final.mp4",
+  "video_status": "ready"
 }

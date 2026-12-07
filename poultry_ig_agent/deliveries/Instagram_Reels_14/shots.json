@@ -1,0 +1,172 @@
+[
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/hen.png",
+    "motion": "in",
+    "visual": "photo hen.png",
+    "onscreen": "Кабыгы жука болуп жатабы?",
+    "seg": 0,
+    "n": 1,
+    "duration": 4.361
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/egg.png",
+    "motion": "card",
+    "visual": "photo egg.png",
+    "onscreen": "5 негизги себеп",
+    "seg": 0,
+    "n": 2,
+    "duration": 4.361
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r1.png",
+    "motion": "card",
+    "visual": "photo r1.png",
+    "onscreen": "1. Кальций жетишсиз",
+    "seg": 1,
+    "n": 3,
+    "duration": 6.811
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r1_bowl.png",
+    "motion": "card",
+    "visual": "photo r1_bowl.png",
+    "onscreen": "Булагы: устрица кабыгы, бор",
+    "seg": 1,
+    "n": 4,
+    "duration": 6.811
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2.png",
+    "motion": "card",
+    "visual": "photo r2.png",
+    "onscreen": "2. Фосфор тең салмакта эмес",
+    "seg": 2,
+    "n": 5,
+    "duration": 5.256
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_sign.png",
+    "motion": "card",
+    "visual": "photo r2_sign.png",
+    "onscreen": "Кальций + фосфор тең салмакта",
+    "seg": 2,
+    "n": 6,
+    "duration": 5.256
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3.png",
+    "motion": "card",
+    "visual": "photo r3.png",
+    "onscreen": "3. Д3 витамини аз",
+    "seg": 3,
+    "n": 7,
+    "duration": 6.456
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r3_jar.png",
+    "motion": "card",
+    "visual": "photo r3_jar.png",
+    "onscreen": "Д3 кальцийдин сиңишине жардам берет",
+    "seg": 3,
+    "n": 8,
+    "duration": 6.456
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4.png",
+    "motion": "card",
+    "visual": "photo r4.png",
+    "onscreen": "4. Тоюттун курамы",
+    "seg": 4,
+    "n": 9,
+    "duration": 7.766
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_woman.png",
+    "motion": "in",
+    "visual": "photo r4_woman.png",
+    "onscreen": "Дан + жашыл тоют + минералдар",
+    "seg": 4,
+    "n": 10,
+    "duration": 7.766
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5.png",
+    "motion": "card",
+    "visual": "photo r5.png",
+    "onscreen": "5. Тооктун жашы",
+    "seg": 5,
+    "n": 11,
+    "duration": 4.167
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5_old.png",
+    "motion": "card",
+    "visual": "photo r5_old.png",
+    "onscreen": "Улгайган тоок: жука кабык",
+    "seg": 5,
+    "n": 12,
+    "duration": 4.167
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r5_young.png",
+    "motion": "card",
+    "visual": "photo r5_young.png",
+    "onscreen": "Жаш тоок: бекем кабык",
+    "seg": 5,
+    "n": 13,
+    "duration": 4.167
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r4_list.png",
+    "motion": "card",
+    "visual": "photo r4_list.png",
+    "onscreen": "Тең салмактуу тоют",
+    "seg": 6,
+    "n": 14,
+    "duration": 7.146
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/r2_bowls.png",
+    "motion": "card",
+    "visual": "photo r2_bowls.png",
+    "onscreen": "Кальций + фосфор + Д3",
+    "seg": 6,
+    "n": 15,
+    "duration": 7.146
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/egg.png",
+    "motion": "card",
+    "visual": "photo egg.png",
+    "onscreen": "Кабыгы кандай?",
+    "seg": 7,
+    "n": 16,
+    "duration": 3.486
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels14/hen.png",
+    "motion": "in",
+    "visual": "photo hen.png",
+    "onscreen": "Комментарийге жазыңыз!",
+    "seg": 7,
+    "n": 17,
+    "duration": 3.486
+  }
+]
