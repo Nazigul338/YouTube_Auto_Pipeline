@@ -1,0 +1,269 @@
+import os, io, json, time, subprocess
+from pathlib import Path
+import asyncio
+import edge_tts
+import requests
+from PIL import Image, ImageDraw, ImageFont
+from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+VOICE = os.environ.get("VOICE", "ru-RU-DmitryNeural")      # free Microsoft voice (edge-tts)
+VOICE_RATE = os.environ.get("VOICE_RATE", "-5%")
+SCENE_SECONDS = int(os.environ.get("SCENE_SECONDS", "11"))   # longer scene = fewer images = fits free quota
+IMAGE_DELAY = float(os.environ.get("IMAGE_DELAY", "7"))      # pause between images (free per-minute limit)
+
+# ---- settings come from environment (set in the GitHub workflow) ----
+TOPIC = os.environ["TOPIC"]
+LANG_NAME = os.environ.get("LANG_NAME", "Russian")
+DAY_WORD = os.environ.get("DAY_WORD", "ДЕНЬ")
+TARGET_MINUTES = int(os.environ.get("TARGET_MINUTES", "8"))
+MUSIC_PATH = os.environ.get("MUSIC_PATH", "")
+CHARACTER = os.environ.get("CHARACTER",
+    "a round-headed stick-figure man with thin black limbs, mustard-yellow beanie, "
+    "grey hoodie, green backpack, simple dot eyes, worried expression")
+STYLE = os.environ.get("STYLE",
+    "flat 2D cartoon illustration, thick black outlines, muted grey-blue palette "
+    "with yellow and orange accents, clean simple shading, detailed environment")
+TEXT_MODEL = "gemini-2.5-flash"
+IMAGE_MODEL = "gemini-2.5-flash-image"
+WORK = Path("out")
+for d in ["img", "ov", "audio", "clips"]:
+    (WORK / d).mkdir(parents=True, exist_ok=True)
+
+FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def gen_script():
+    f = WORK / "script.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    scenes_n = int(TARGET_MINUTES * 60 / SCENE_SECONDS)
+    words = TARGET_MINUTES * 125
+    prompt = f"""Write an ORIGINAL illustrated survival video script in {LANG_NAME}.
+Premise: {TOPIC}
+Rules:
+- Narration is in SECOND PERSON ("you"), the viewer is the protagonist. Calm, tense, cinematic tone.
+- Structure: strong hook in the first 2 scenes, then Day 1 ... Day 30 with rising tension, a twist around Day 15,
+  and a satisfying ending. Every day must bring a NEW problem and a NEW decision (no repetition).
+- About {words} words of narration in total and exactly about {scenes_n} scenes. Each scene = 2 short sentences (22-30 words), it lasts about {SCENE_SECONDS} seconds.
+- Scenes are numbered by "day" (integer, non-decreasing, 1..30; the hook scenes use day 1).
+- "image_prompt": English, one concrete visual of the moment (setting, action, camera). Do not describe the main
+  character's looks (it is added automatically). No text or letters in the picture.
+- "hud": 2-3 status values shown in a game-style panel, as an object label->value, in {LANG_NAME}
+  (e.g. food, fuel, days left). Keep the SAME labels in every scene and change values as the story goes.
+- Also give "title" (clickable YouTube title, max 70 chars), "description" (3 sentences), "tags" (12 tags),
+  "hud_title" (panel title, 1-2 words), "thumbnail_prompt" (English: split-screen DAY 1 calm vs DAY 30 scary).
+Return ONLY JSON:
+{{"title":"","description":"","tags":[],"hud_title":"","thumbnail_prompt":"",
+"scenes":[{{"day":1,"narration":"","image_prompt":"","hud":{{"label":"value"}}}}]}}"""
+    r = client.models.generate_content(
+        model=TEXT_MODEL, contents=prompt,
+        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.0))
+    data = json.loads(r.text)
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    return data
+
+
+def fit_16_9(img):
+    w, h = img.size
+    target = 16 / 9
+    if w / h > target:
+        nw = int(h * target)
+        img = img.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w / target)
+        img = img.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    return img.resize((1920, 1080), Image.LANCZOS)
+
+
+class QuotaStop(Exception):
+    pass
+
+
+def gen_image(prompt, path, ref=None):
+    if path.exists():
+        return
+    contents = []
+    if ref:
+        contents.append(types.Part.from_bytes(data=ref, mime_type="image/png"))
+    contents.append(prompt)
+    quota_hits = 0
+    for attempt in range(5):
+        try:
+            r = client.models.generate_content(model=IMAGE_MODEL, contents=contents)
+            for p in r.candidates[0].content.parts:
+                if getattr(p, "inline_data", None) and p.inline_data.data:
+                    img = Image.open(io.BytesIO(p.inline_data.data)).convert("RGB")
+                    fit_16_9(img).save(path)
+                    time.sleep(IMAGE_DELAY)
+                    return
+            raise RuntimeError("model returned no image")
+        except Exception as e:
+            msg = str(e)
+            print("  image error:", msg[:160])
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                quota_hits += 1
+                if quota_hits >= 3:
+                    raise QuotaStop("free image quota used up")
+                time.sleep(45)          # per-minute limit: wait and retry
+            else:
+                time.sleep(6 * (attempt + 1))
+    raise RuntimeError(f"image failed: {path.name}")
+
+
+def make_character():
+    p = WORK / "character.png"
+    gen_image(f"{STYLE}. Character reference sheet: {CHARACTER}. Full body, front view, "
+              "plain light background, 16:9, no text.", p)
+    return p.read_bytes()
+
+
+def tts(text, path):
+    if path.exists():
+        return
+    async def _run():
+        await edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(path))
+    for attempt in range(3):
+        try:
+            asyncio.run(_run())
+            if path.exists() and path.stat().st_size > 1000:
+                return
+        except Exception as e:
+            print("  retry tts:", str(e)[:120])
+        time.sleep(4 * (attempt + 1))
+    raise RuntimeError("edge-tts failed")
+
+
+def duration(path):
+    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                   "-of", "default=nw=1:nk=1", str(path)])
+    return float(out.strip())
+
+
+def make_overlay(path, day, show_day, hud_title, hud):
+    im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if hud:
+        rows = list(hud.items())
+        w, h = 520, 80 + len(rows) * 52
+        x0, y0 = 1920 - w - 50, 50
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 18, fill=(16, 26, 60, 235),
+                            outline=(214, 170, 60, 255), width=5)
+        ft, fr = ImageFont.truetype(FONT_B, 34), ImageFont.truetype(FONT_B, 28)
+        tw = d.textlength(str(hud_title).upper(), font=ft)
+        d.text((x0 + (w - tw) / 2, y0 + 14), str(hud_title).upper(), font=ft, fill=(240, 200, 80, 255))
+        for i, (k, v) in enumerate(rows):
+            y = y0 + 78 + i * 52
+            d.rectangle([x0 + 22, y + 6, x0 + 44, y + 28], fill=(90, 190, 110, 255))
+            d.text((x0 + 58, y), str(k).upper(), font=fr, fill=(235, 235, 235, 255))
+            vw = d.textlength(str(v), font=fr)
+            d.text((x0 + w - 24 - vw, y), str(v), font=fr, fill=(255, 255, 255, 255))
+    if show_day:
+        x0, y0, w, h = 50, 50, 230, 250
+        d.rounded_rectangle([x0 + 6, y0 + 8, x0 + w + 6, y0 + h + 8], 24, fill=(0, 0, 0, 90))
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 24, fill=(250, 242, 222, 255),
+                            outline=(30, 30, 30, 255), width=5)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + 70], 24, fill=(214, 60, 48, 255))
+        d.rectangle([x0, y0 + 40, x0 + w, y0 + 70], fill=(214, 60, 48, 255))
+        f1, f2 = ImageFont.truetype(FONT_B, 40), ImageFont.truetype(FONT_B, 140)
+        tw = d.textlength(DAY_WORD, font=f1)
+        d.text((x0 + (w - tw) / 2, y0 + 12), DAY_WORD, font=f1, fill=(255, 255, 255, 255))
+        tw = d.textlength(str(day), font=f2)
+        d.text((x0 + (w - tw) / 2, y0 + 78), str(day), font=f2, fill=(20, 20, 20, 255))
+    im.save(path)
+
+
+def ts(t):
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def make_ass(text, dur, path):
+    text = text.replace("{", "").replace("}", "").replace("\n", " ")
+    chunks, cur = [], []
+    for w in text.split():
+        cur.append(w)
+        if len(cur) >= 3 or (w.endswith((".", ",", "?", "!", ":", ";")) and len(cur) >= 2):
+            chunks.append(" ".join(cur))
+            cur = []
+    if cur:
+        chunks.append(" ".join(cur))
+    total = sum(len(c) for c in chunks) or 1
+    t, lines = 0.0, []
+    for c in chunks:
+        dd = dur * len(c) / total
+        lines.append(f"Dialogue: 0,{ts(t)},{ts(t + dd)},Default,,0,0,0,,{c}")
+        t += dd
+    header = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\n"
+              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+              "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+              "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+              "Style: Default,DejaVu Sans,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,"
+              "0,0,1,6,0,2,120,120,70,1\n\n[Events]\n"
+              "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+    path.write_text(header + "\n".join(lines), encoding="utf-8")
+
+
+def render_scene(i, dur):
+    out = f"clips/c{i:03d}.mp4"
+    if (WORK / out).exists():
+        return
+    frames = int(dur * 30) + 12
+    if i % 2 == 0:
+        z = "min(zoom+0.0004,1.12)"
+    else:
+        z = "if(eq(on,0),1.12,max(zoom-0.0004,1.0))"
+    vf = (f"[0:v]scale=2880:1620,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          f":d={frames}:s=1920x1080:fps=30[bg];[bg][1:v]overlay=0:0,ass=s{i:03d}.ass[v]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error",
+           "-i", f"img/i{i:03d}.png", "-i", f"ov/o{i:03d}.png", "-i", f"audio/a{i:03d}.mp3",
+           "-filter_complex", vf, "-map", "[v]", "-map", "2:a", "-af", "apad",
+           "-t", f"{dur + 0.35:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", out]
+    subprocess.run(cmd, cwd=WORK, check=True)
+
+
+def assemble(n):
+    (WORK / "list.txt").write_text("\n".join(f"file 'clips/c{i:03d}.mp4'" for i in range(n)))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                    "-i", "list.txt", "-c", "copy", "final_nomusic.mp4"], cwd=WORK, check=True)
+    if MUSIC_PATH and os.path.exists(MUSIC_PATH):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "final_nomusic.mp4",
+                        "-stream_loop", "-1", "-i", MUSIC_PATH, "-filter_complex",
+                        "[1:a]volume=0.10[m];[0:a][m]amix=inputs=2:duration=first,volume=1.9[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "final.mp4"],
+                       cwd=WORK, check=True)
+    else:
+        (WORK / "final_nomusic.mp4").replace(WORK / "final.mp4")
+
+
+# ================== RUN ==================
+data = gen_script()
+scenes = data["scenes"]
+print("Title:", data["title"], "| scenes:", len(scenes))
+
+try:
+    char = make_character()
+    for i, sc in enumerate(scenes):
+        print(f"scene {i + 1}/{len(scenes)}")
+        gen_image(f"Use the attached character reference for the main character exactly. {STYLE}. "
+                  f"Wide 16:9 composition. {sc['image_prompt']}. No text, no letters, no captions.",
+                  WORK / f"img/i{i:03d}.png", ref=char)
+        tts(sc["narration"], WORK / f"audio/a{i:03d}.mp3")
+        dur = duration(WORK / f"audio/a{i:03d}.mp3")
+        show_day = i == 0 or sc["day"] != scenes[i - 1]["day"]
+        make_overlay(WORK / f"ov/o{i:03d}.png", sc["day"], show_day, data.get("hud_title", ""), sc.get("hud"))
+        make_ass(sc["narration"], dur, WORK / f"s{i:03d}.ass")
+        render_scene(i, dur)
+
+    assemble(len(scenes))
+    try:
+        gen_image(data["thumbnail_prompt"] + f" {STYLE}. Bold big numbers 1 and 30, no other text.",
+                  WORK / "thumbnail.png", ref=char)
+    except QuotaStop:
+        print("thumbnail skipped (quota)")
+    (WORK / "youtube_meta.txt").write_text(
+        f"{data['title']}\n\n{data['description']}\n\n" + ", ".join(data["tags"]), encoding="utf-8")
+    print("DONE ->", WORK / "final.mp4")
+except QuotaStop as e:
+    print("PAUSED:", e, "- progress is saved, the next run continues from here.")

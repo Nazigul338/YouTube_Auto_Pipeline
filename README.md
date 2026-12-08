@@ -10,6 +10,7 @@
 > (биринчи толук видео чыныгы API менен 2026-11-16 жасалды — ошол файлды караңыз).
 
 ## Документтер
+- 🧍 Stickman (бекер иллюстрациялуу видеолор, өзүнчө): [stickman/README.md](stickman/README.md)
 - 📱 Колдонуу: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
 - 🔧 Бир жолку жөндөө (ачкычтар, Google Drive): [docs/GITHUB_ACTIONS_SETUP.md](docs/GITHUB_ACTIONS_SETUP.md)
 - 📜 Каналдын эрежелери: [docs/VIDEO_RULES.md](docs/VIDEO_RULES.md) ·
