@@ -25,8 +25,9 @@ CHARACTER = os.environ.get("CHARACTER",
 STYLE = os.environ.get("STYLE",
     "flat 2D cartoon illustration, thick black outlines, muted grey-blue palette "
     "with yellow and orange accents, clean simple shading, detailed environment")
-TEXT_MODEL = "gemini-2.5-flash"
-IMAGE_MODEL = "gemini-2.5-flash-image"
+# models are tried in order; older ones get removed for new users (404), so keep fallbacks
+TEXT_MODELS = [m for m in os.environ.get("TEXT_MODELS", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite").split(",") if m]
+IMAGE_MODELS = [m for m in os.environ.get("IMAGE_MODELS", "gemini-2.5-flash-image").split(",") if m]
 WORK = Path("out")
 for d in ["img", "ov", "audio", "clips"]:
     (WORK / d).mkdir(parents=True, exist_ok=True)
@@ -57,9 +58,18 @@ Rules:
 Return ONLY JSON:
 {{"title":"","description":"","tags":[],"hud_title":"","thumbnail_prompt":"",
 "scenes":[{{"day":1,"narration":"","image_prompt":"","hud":{{"label":"value"}}}}]}}"""
-    r = client.models.generate_content(
-        model=TEXT_MODEL, contents=prompt,
-        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.0))
+    r = None
+    for m in TEXT_MODELS:
+        try:
+            r = client.models.generate_content(
+                model=m, contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.0))
+            print("text model:", m)
+            break
+        except Exception as e:
+            print(f"text model {m} failed:", str(e)[:160])
+    if r is None:
+        raise RuntimeError("no text model worked (see log above)")
     data = json.loads(r.text)
     f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     return data
@@ -91,7 +101,7 @@ def gen_image(prompt, path, ref=None):
     quota_hits = 0
     for attempt in range(5):
         try:
-            r = client.models.generate_content(model=IMAGE_MODEL, contents=contents)
+            r = client.models.generate_content(model=IMAGE_MODELS[0], contents=contents)
             for p in r.candidates[0].content.parts:
                 if getattr(p, "inline_data", None) and p.inline_data.data:
                     img = Image.open(io.BytesIO(p.inline_data.data)).convert("RGB")
@@ -102,6 +112,17 @@ def gen_image(prompt, path, ref=None):
         except Exception as e:
             msg = str(e)
             print("  image error:", msg[:160])
+            if ("404" in msg or "NOT_FOUND" in msg) and len(IMAGE_MODELS) > 1:
+                print("  image model", IMAGE_MODELS[0], "unavailable, switching")
+                IMAGE_MODELS.pop(0)
+                continue
+            if "404" in msg or "NOT_FOUND" in msg:
+                try:
+                    names = [m.name for m in client.models.list() if "image" in m.name]
+                    print("  image-capable models for this key:", names[:15])
+                except Exception as e2:
+                    print("  could not list models:", str(e2)[:100])
+                raise QuotaStop("no image model available for this API key")
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
                 quota_hits += 1
                 if quota_hits >= 3:
