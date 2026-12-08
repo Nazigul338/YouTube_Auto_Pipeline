@@ -1,0 +1,10 @@
+{
+ "chars": 2448,
+ "voices": {
+  "Puck": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 149.44
+  }
+ }
+}
