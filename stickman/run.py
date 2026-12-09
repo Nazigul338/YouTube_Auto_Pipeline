@@ -231,29 +231,45 @@ def gemini_tts(text, path):
     raise RuntimeError("gemini tts failed: " + last[:150])
 
 
+EDGE_FAILS = 0
+GTTS_LANG = os.environ.get("GTTS_LANG", "ru")
+
+
 def tts(text, path):
-    global EDGE_OK
+    """Voice chain (all free): edge-tts (2 voices, retries) -> gTTS -> Gemini TTS (tiny daily quota)."""
+    global EDGE_FAILS
     if path.exists():
         if valid_audio(path):
             return
         print("  bad cached audio, redoing:", path.name)
         path.unlink()
-    if EDGE_OK:
-        async def _run():
-            await edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(path))
-        for attempt in range(2):
+    voices = [VOICE] + [v for v in ("ru-RU-DmitryNeural", "ru-RU-SvetlanaNeural") if v != VOICE]
+    if EDGE_FAILS < 3:
+        for attempt in range(4):
+            v = voices[attempt % len(voices)]
             try:
+                async def _run():
+                    await edge_tts.Communicate(text, v, rate=VOICE_RATE).save(str(path))
                 asyncio.run(_run())
                 if path.exists() and valid_audio(path):
+                    EDGE_FAILS = 0
                     return
-                print("  edge-tts gave a broken file, retrying")
+                print("  edge-tts gave a broken file")
             except Exception as e:
-                print("  edge-tts error:", str(e)[:200])
-            if path.exists():
-                path.unlink()
-            time.sleep(3)
-        EDGE_OK = False
-        print("edge-tts unreliable from this server -> using Gemini TTS for the rest")
+                print("  edge-tts error:", str(e)[:90])
+            path.unlink(missing_ok=True)
+            time.sleep(4)
+        EDGE_FAILS += 1
+        print("edge-tts failed for this scene, trying gTTS")
+    try:
+        from gtts import gTTS
+        gTTS(text, lang=GTTS_LANG).save(str(path))
+        if valid_audio(path):
+            return
+        print("  gTTS gave a broken file")
+    except Exception as e:
+        print("  gTTS error:", str(e)[:120])
+    path.unlink(missing_ok=True)
     gemini_tts(text, path)
     if not valid_audio(path):
         path.unlink(missing_ok=True)

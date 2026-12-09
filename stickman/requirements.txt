@@ -2,3 +2,4 @@ google-genai
 pillow
 requests
 edge-tts
+gTTS
