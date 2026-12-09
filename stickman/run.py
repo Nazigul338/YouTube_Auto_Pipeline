@@ -91,9 +91,41 @@ class QuotaStop(Exception):
     pass
 
 
+# Free image provider: Cloudflare Workers AI (FLUX schnell), reuses the main pipeline client.
+# Used when CLOUDFLARE_* secrets exist (Gemini image generation has no free quota on this key: 429).
+CF = None
+if (os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+        and os.environ.get("IMAGE_PROVIDER", "cloudflare") == "cloudflare"):
+    import sys
+    sys.path.insert(0, os.environ.get("REPO_ROOT", ".."))
+    from pipeline.cloudflare_ai import CloudflareAI, QuotaError as CFQuotaError
+    CF = CloudflareAI.from_env(max_images=300)
+print("image provider:", "cloudflare-flux" if CF else "gemini")
+
+
+def scene_prompt(desc):
+    if CF:   # FLUX has no reference image: repeat the character description every time
+        return (f"{STYLE}. Main character: {CHARACTER}. {desc}. Cinematic wide shot, subject in the center "
+                "with empty space above and below, no text, no letters, no captions.")
+    return (f"Use the attached character reference for the main character exactly. {STYLE}. "
+            f"Wide 16:9 composition. {desc}. No text, no letters, no captions.")
+
+
 def gen_image(prompt, path, ref=None):
     if path.exists():
         return
+    if CF:
+        for attempt in range(3):
+            try:
+                raw = CF.generate_image(prompt, steps=4)
+                fit_16_9(Image.open(io.BytesIO(raw)).convert("RGB")).save(path)
+                return
+            except CFQuotaError as e:
+                raise QuotaStop("cloudflare free limit: " + str(e)[:120])
+            except Exception as e:
+                print("  cloudflare image error:", str(e)[:160])
+                time.sleep(5 * (attempt + 1))
+        raise RuntimeError(f"image failed: {path.name}")
     contents = []
     if ref:
         contents.append(types.Part.from_bytes(data=ref, mime_type="image/png"))
@@ -134,6 +166,8 @@ def gen_image(prompt, path, ref=None):
 
 
 def make_character():
+    if CF:
+        return b""
     p = WORK / "character.png"
     gen_image(f"{STYLE}. Character reference sheet: {CHARACTER}. Full body, front view, "
               "plain light background, 16:9, no text.", p)
@@ -267,8 +301,7 @@ try:
     char = make_character()
     for i, sc in enumerate(scenes):
         print(f"scene {i + 1}/{len(scenes)}")
-        gen_image(f"Use the attached character reference for the main character exactly. {STYLE}. "
-                  f"Wide 16:9 composition. {sc['image_prompt']}. No text, no letters, no captions.",
+        gen_image(scene_prompt(sc["image_prompt"]),
                   WORK / f"img/i{i:03d}.png", ref=char)
         tts(sc["narration"], WORK / f"audio/a{i:03d}.mp3")
         dur = duration(WORK / f"audio/a{i:03d}.mp3")
