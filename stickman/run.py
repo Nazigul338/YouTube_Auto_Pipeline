@@ -32,6 +32,7 @@ STYLE = os.environ.get("STYLE",
     "lighting and potted plants, vivid slightly muted colors")
 TEXT_MODELS = [m for m in os.environ.get("TEXT_MODELS", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite").split(",") if m]
 IMAGE_MODELS = [m for m in os.environ.get("IMAGE_MODELS", "gemini-2.5-flash-image").split(",") if m]
+OWN = os.environ.get("OWN_IMAGES", "") == "1"          # use the user's own picture grid (stickman/own/grid.png)
 WORK = Path("out")
 for d in ["img", "ov", "audio", "clips"]:
     (WORK / d).mkdir(parents=True, exist_ok=True)
@@ -45,7 +46,31 @@ def gen_script():
         return json.loads(f.read_text())
     scenes_n = int(TARGET_MINUTES * 60 / SCENE_SECONDS)
     words = TARGET_MINUTES * 125
-    prompt = f"""Write an ORIGINAL illustrated survival video script in {LANG_NAME}.
+    if OWN:
+        prompt = f"""Write an ORIGINAL educational video script in {LANG_NAME} about personal finance.
+Theme: {TOPIC}
+The video shows 9 fixed pictures of one cartoon man (the viewer's alter ego), in this story order:
+1 stormy night, he worries, thought bubble with an empty wallet; 2 he holds his head over a laptop, an expenses
+list (housing -500, food -300, transport -150, other -100, total -1050); 3 he reads the book "Financial literacy";
+4 he writes a PLAN checklist (budget, savings, investments, goals); 5 laptop with a growing green chart, coins,
+growth and sprout icons; 6 he drops coins into three jars: reserve, investments, big goals; 7 he proudly points at
+a board "passive income" with a rising chart; 8 he relaxes at sunset by a house and a car; 9 board "RESULT":
+financial freedom, stable income, investments work, more time for life.
+Rules:
+- Second person ("you"), warm, calm, motivating, concrete and practical; each scene gives a NEW idea or example
+  (budget rules like 50/30/20, pay yourself first, emergency fund of 3-6 months, compound interest explained with a
+  simple illustrative example, diversification, small regular habits). No repetition, no filler.
+- NO promises of guaranteed returns, no specific stocks or products. Say once near the end that this is general
+  education, not financial advice.
+- About {words} words in total, exactly about {scenes_n} scenes, each 2 short sentences (22-30 words).
+- "panel": integer 1..9, NON-DECREASING, the picture that fits the scene; every panel gets roughly equal time
+  (about {max(1, scenes_n // 9)} scenes each) and the narration must match what that picture shows.
+- Also "title" (clickable, max 70 chars, honest), "description" (3 sentences), "tags" (12), "hud_title": "".
+Return ONLY JSON:
+{{"title":"","description":"","tags":[],"hud_title":"","thumbnail_prompt":"",
+"scenes":[{{"panel":1,"narration":""}}]}}"""
+    else:
+      prompt = f"""Write an ORIGINAL illustrated survival video script in {LANG_NAME}.
 Premise: {TOPIC}
 Rules:
 - Narration is in SECOND PERSON ("you"), the viewer is the protagonist. Calm, tense, cinematic tone.
@@ -77,6 +102,25 @@ Return ONLY JSON:
     data = json.loads(r.text)
     f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     return data
+
+
+GRID = Path(__file__).parent / "own" / "grid.png"
+# crop windows inside a panel (x0, y0, x1, y1 as fractions): different framing for every scene of a panel
+VARIANTS = [(0, 0, 1, 1), (0, 0, .7, .7), (.3, 0, 1, .7), (.15, .15, .85, .85), (0, .3, .7, 1), (.3, .3, 1, 1),
+            (.1, 0, .9, .9)]
+
+
+def own_image(panel, k, path):
+    g = Image.open(GRID).convert("RGB")
+    W, H = g.size
+    pw, ph = W / 3, H / 3
+    r, c = divmod(panel - 1, 3)
+    x0, y0 = c * pw + 5, r * ph + 5
+    pan = g.crop((int(x0), int(y0), int(x0 + pw - 10), int(y0 + ph - 10)))
+    fx0, fy0, fx1, fy1 = VARIANTS[k % len(VARIANTS)]
+    w, h = pan.size
+    im = pan.crop((int(fx0 * w), int(fy0 * h), int(fx1 * w), int(fy1 * h)))
+    fit_16_9(im).save(path)
 
 
 def fit_16_9(img):
@@ -428,23 +472,40 @@ scenes = data["scenes"]
 print("Title:", data["title"], "| scenes:", len(scenes))
 
 try:
-    char = make_character()
+    char = None if OWN else make_character()
     for i, sc in enumerate(scenes):
         print(f"scene {i + 1}/{len(scenes)}")
-        gen_image(scene_prompt(sc["image_prompt"]),
-                  WORK / f"img/i{i:03d}.png", ref=char)
+        if OWN:
+            k = sum(1 for j in range(i) if scenes[j]["panel"] == sc["panel"])
+            own_image(sc["panel"], k, WORK / f"img/i{i:03d}.png")
+        else:
+            gen_image(scene_prompt(sc["image_prompt"]),
+                      WORK / f"img/i{i:03d}.png", ref=char)
         tts(sc["narration"], WORK / f"audio/a{i:03d}.mp3")
         dur = duration(WORK / f"audio/a{i:03d}.mp3")
-        show_day = i == 0 or sc["day"] != scenes[i - 1]["day"]
-        make_overlay(WORK / f"ov/o{i:03d}.png", sc["day"], show_day, data.get("hud_title", ""), sc.get("hud"))
+        if OWN:
+            make_overlay(WORK / f"ov/o{i:03d}.png", 0, False, "", None)
+        else:
+            show_day = i == 0 or sc["day"] != scenes[i - 1]["day"]
+            make_overlay(WORK / f"ov/o{i:03d}.png", sc["day"], show_day, data.get("hud_title", ""), sc.get("hud"))
         make_ass(sc["narration"], dur, WORK / f"s{i:03d}.ass")
         render_scene(i, dur)
 
     assemble(len(scenes))
-    try:
+    if OWN:
+        t = Image.open(WORK / "img/i000.png").convert("RGB")
+        d = ImageDraw.Draw(t)
+        f = ImageFont.truetype(FONT_B, 150)
+        for n, line in enumerate(["ДЕНЬГИ ТЕБЕ", "СЛУЖАТ?"]):
+            for dx, dy in [(-6, -6), (6, -6), (-6, 6), (6, 6)]:
+                d.text((70 + dx, 600 + n * 170 + dy), line, font=f, fill=(0, 0, 0))
+            d.text((70, 600 + n * 170), line, font=f, fill=(255, 220, 60))
+        t.save(WORK / "thumbnail.png")
+    else:
+      try:
         gen_image(data["thumbnail_prompt"] + f" {STYLE}. Bold big numbers 1 and 30, no other text.",
                   WORK / "thumbnail.png", ref=char)
-    except QuotaStop:
+      except QuotaStop:
         print("thumbnail skipped (quota)")
     (WORK / "youtube_meta.txt").write_text(
         f"{data['title']}\n\n{data['description']}\n\n" + ", ".join(data["tags"]), encoding="utf-8")

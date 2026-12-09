@@ -6,6 +6,10 @@ on:
       topic:
         description: "Тема (бош калтырсаңыз stickman/topics.txt тин биринчи сабы)"
         required: false
+      own_images:
+        description: "Өз сүрөттөрүңүздү колдонуу (stickman/own/grid.png, 3x3) - AI сүрөт жасалбайт"
+        type: boolean
+        default: true
   # Күн сайын автоулантуу керек болсо, төмөнкү 2 сапты активдештириңиз (Gemini квотасы негизги пайплайн менен бөлүшүлөт):
   # schedule:
   #   - cron: "0 5 * * *"
@@ -68,6 +72,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           REPO_ROOT: ${{ github.workspace }}
+          OWN_IMAGES: ${{ github.event.inputs.own_images == 'false' && '0' || '1' }}
         run: python run.py
 
       - name: Save progress
