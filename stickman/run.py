@@ -7,7 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 from google import genai
 from google.genai import types
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                      http_options=types.HttpOptions(api_version="v1beta", timeout=180000))  # TTS works on v1beta only
 VOICE = os.environ.get("VOICE", "ru-RU-DmitryNeural")      # free Microsoft voice (edge-tts)
 VOICE_RATE = os.environ.get("VOICE_RATE", "-5%")
 SCENE_SECONDS = int(os.environ.get("SCENE_SECONDS", "11"))   # longer scene = fewer images = fits free quota
