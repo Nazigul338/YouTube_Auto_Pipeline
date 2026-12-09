@@ -9,6 +9,10 @@ from google.genai import types
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                       http_options=types.HttpOptions(api_version="v1beta", timeout=180000))  # TTS works on v1beta only
+_tts_key = os.environ.get("TTS_API_KEY", "")
+tts_client = (genai.Client(api_key=_tts_key, http_options=types.HttpOptions(api_version="v1beta", timeout=180000))
+              if _tts_key else client)
+print("tts key:", "separate TTS key" if _tts_key else "main key")
 VOICE = os.environ.get("VOICE", "ru-RU-DmitryNeural")      # free Microsoft voice (edge-tts)
 VOICE_RATE = os.environ.get("VOICE_RATE", "-5%")
 SCENE_SECONDS = int(os.environ.get("SCENE_SECONDS", "11"))   # longer scene = fewer images = fits free quota
@@ -192,10 +196,11 @@ def gemini_tts(text, path):
     import wave
     voice = os.environ.get("TTS_VOICE", "Algenib")
     last = ""
+    quota = False
     for m in TTS_MODELS:
         for attempt in range(2):
             try:
-                r = client.models.generate_content(
+                r = tts_client.models.generate_content(
                     model=m, contents=text,
                     config=types.GenerateContentConfig(
                         response_modalities=["AUDIO"],
@@ -224,19 +229,23 @@ def gemini_tts(text, path):
                 last = str(e)
                 print("  gemini tts error:", last[:140])
                 if "429" in last or "RESOURCE_EXHAUSTED" in last:
-                    raise QuotaStop("gemini tts free limit")
+                    quota = True
+                    break                      # this model's free limit is used: try the next model
                 if "404" in last or "NOT_FOUND" in last:
                     break
                 time.sleep(5)
+    if quota:
+        raise QuotaStop("gemini tts free limit")
     raise RuntimeError("gemini tts failed: " + last[:150])
 
 
 EDGE_FAILS = 0
+GEM_DONE = False
 GTTS_LANG = os.environ.get("GTTS_LANG", "ru")
 
 
 def tts(text, path):
-    """Voice chain (all free): edge-tts (2 voices, retries) -> gTTS -> Gemini TTS (tiny daily quota)."""
+    """Voice chain (all free): edge-tts (2 voices, retries) -> Gemini TTS (own key, small daily quota) -> gTTS."""
     global EDGE_FAILS
     if path.exists():
         if valid_audio(path):
@@ -261,19 +270,28 @@ def tts(text, path):
             time.sleep(4)
         EDGE_FAILS += 1
         print("edge-tts failed for this scene, trying gTTS")
+    global GEM_DONE
+    if not GEM_DONE:
+        try:
+            gemini_tts(text, path)
+            if valid_audio(path):
+                return
+            print("  gemini tts gave a broken file")
+        except QuotaStop:
+            GEM_DONE = True
+            print("gemini tts free limit used -> gTTS for the rest of this run")
+        except Exception as e:
+            print("  gemini tts error:", str(e)[:120])
+        path.unlink(missing_ok=True)
     try:
         from gtts import gTTS
         gTTS(text, lang=GTTS_LANG).save(str(path))
         if valid_audio(path):
             return
-        print("  gTTS gave a broken file")
     except Exception as e:
         print("  gTTS error:", str(e)[:120])
     path.unlink(missing_ok=True)
-    gemini_tts(text, path)
-    if not valid_audio(path):
-        path.unlink(missing_ok=True)
-        raise RuntimeError("tts produced a broken file")
+    raise RuntimeError("all voice engines failed for " + path.name)
 
 
 def duration(path):

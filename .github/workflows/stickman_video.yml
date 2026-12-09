@@ -64,6 +64,7 @@ jobs:
       - name: Make video
         env:
           GEMINI_API_KEY: ${{ secrets.STICKMAN_GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           REPO_ROOT: ${{ github.workspace }}
