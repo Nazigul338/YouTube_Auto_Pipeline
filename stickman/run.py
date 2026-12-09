@@ -107,6 +107,26 @@ if (os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUN
 print("image provider:", "cloudflare-flux" if CF else "gemini")
 
 
+SOFT = {
+    r"\bblood\w*": "dark red paint", r"\bgor\w*": "mess", r"\bdead\b|\bdeath\b|\bcorpse\w*|\bbod(y|ies)\b": "motionless shape",
+    r"\bkill\w*|\bmurder\w*|\bstab\w*|\bknife\b|\bgun\b|\bweapon\w*": "threat", r"\bscream\w*": "shout",
+    r"\bnak\w+": "covered", r"\bskull\w*|\bbones?\b|\bwound\w*|\binjur\w*": "old equipment",
+    r"\bsuffer\w*|\btortur\w*|\bcreep\w*|\bterrifying\b|\bhorrif\w*": "mysterious",
+}
+
+
+def soften(p):
+    import re
+    for pat, rep in SOFT.items():
+        p = re.sub(pat, rep, p, flags=re.I)
+    return p
+
+
+def safe_prompt():
+    return (f"{STYLE}. Main character: {CHARACTER}. Standing in a dim abandoned polar research station room, "
+            "worried face, soft shadows, cinematic wide shot, subject in the center, no text, no letters.")
+
+
 def scene_prompt(desc):
     if CF:   # FLUX has no reference image: repeat the character description every time
         return (f"{STYLE}. Main character: {CHARACTER}. {desc}. Cinematic wide shot, subject in the center "
@@ -119,16 +139,22 @@ def gen_image(prompt, path, ref=None):
     if path.exists():
         return
     if CF:
-        for attempt in range(3):
+        cur, nsfw = prompt, 0
+        for attempt in range(6):
             try:
-                raw = CF.generate_image(prompt, steps=4)
+                raw = CF.generate_image(cur, steps=4)
                 fit_16_9(Image.open(io.BytesIO(raw)).convert("RGB")).save(path)
                 return
             except CFQuotaError as e:
                 raise QuotaStop("cloudflare free limit: " + str(e)[:120])
             except Exception as e:
-                print("  cloudflare image error:", str(e)[:160])
-                time.sleep(5 * (attempt + 1))
+                msg = str(e)
+                print("  cloudflare image error:", msg[:160])
+                if "NSFW" in msg:           # Cloudflare content filter: soften the prompt, then use a safe one
+                    nsfw += 1
+                    cur = soften(prompt) if nsfw == 1 else safe_prompt()
+                    print("  -> retrying with", "softened" if nsfw == 1 else "safe", "prompt")
+                time.sleep(3 * (attempt + 1))
         raise RuntimeError(f"image failed: {path.name}")
     contents = []
     if ref:
