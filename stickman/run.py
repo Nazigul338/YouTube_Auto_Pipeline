@@ -173,6 +173,15 @@ def make_character():
     return p.read_bytes()
 
 
+def valid_audio(path):
+    try:
+        out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                       "-of", "default=nw=1:nk=1", str(path)], stderr=subprocess.DEVNULL)
+        return float(out.strip()) > 0.8
+    except Exception:
+        return False
+
+
 TTS_MODELS = [m for m in os.environ.get("TTS_MODELS", "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",") if m]
 EDGE_OK = True
 
@@ -224,23 +233,30 @@ def gemini_tts(text, path):
 def tts(text, path):
     global EDGE_OK
     if path.exists():
-        return
+        if valid_audio(path):
+            return
+        print("  bad cached audio, redoing:", path.name)
+        path.unlink()
     if EDGE_OK:
         async def _run():
             await edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(path))
         for attempt in range(2):
             try:
                 asyncio.run(_run())
-                if path.exists() and path.stat().st_size > 1000:
+                if path.exists() and valid_audio(path):
                     return
+                print("  edge-tts gave a broken file, retrying")
             except Exception as e:
                 print("  edge-tts error:", str(e)[:200])
+            if path.exists():
+                path.unlink()
             time.sleep(3)
         EDGE_OK = False
-        print("edge-tts is blocked from this server -> using Gemini TTS for the rest")
-        if path.exists():
-            path.unlink()
+        print("edge-tts unreliable from this server -> using Gemini TTS for the rest")
     gemini_tts(text, path)
+    if not valid_audio(path):
+        path.unlink(missing_ok=True)
+        raise RuntimeError("tts produced a broken file")
 
 
 def duration(path):
