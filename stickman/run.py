@@ -421,7 +421,8 @@ def make_ass(text, dur, path):
     t, lines = 0.0, []
     for c in chunks:
         dd = dur * len(c) / total
-        lines.append(f"Dialogue: 0,{ts(t)},{ts(t + dd)},Default,,0,0,0,,{c}")
+        pop = r"{\fad(70,40)\fscx82\fscy82\t(0,130,\fscx100\fscy100)}"
+        lines.append(f"Dialogue: 0,{ts(t)},{ts(t + dd)},Default,,0,0,0,,{pop}{c}")
         t += dd
     header = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\n"
               "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
@@ -433,17 +434,32 @@ def make_ass(text, dur, path):
     path.write_text(header + "\n".join(lines), encoding="utf-8")
 
 
-def render_scene(i, dur):
-    out = f"clips/c{i:03d}.mp4"
+# camera moves: x/y/z expressions for zoompan (N = number of frames); a slow sway keeps the picture "alive"
+SWAY_X, SWAY_Y = "+26*sin(on/37)", "+18*cos(on/29)"
+CX, CY = "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
+MOVES = [
+    ("1+0.14*on/N", CX + SWAY_X, CY + SWAY_Y),                       # push in
+    ("1.14-0.14*on/N", CX + SWAY_X, CY + SWAY_Y),                    # pull out
+    ("1.12", "(iw-iw/zoom)*on/N", CY + SWAY_Y),                      # pan right
+    ("1.12", "(iw-iw/zoom)*(1-on/N)", CY + SWAY_Y),                  # pan left
+    ("1.12", CX + SWAY_X, "(ih-ih/zoom)*(1-on/N)"),                  # tilt up
+    ("1.05+0.1*on/N", "(iw-iw/zoom)*on/N", "(ih-ih/zoom)*on/N"),     # diagonal push
+]
+
+
+def render_scene(i, dur, fade_in=False):
+    out = f"clipsv2/c{i:03d}.mp4"
     if (WORK / out).exists():
         return
+    (WORK / "clipsv2").mkdir(exist_ok=True)
     frames = int(dur * 30) + 12
-    if i % 2 == 0:
-        z = "min(zoom+0.0004,1.12)"
-    else:
-        z = "if(eq(on,0),1.12,max(zoom-0.0004,1.0))"
-    vf = (f"[0:v]scale=2880:1620,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-          f":d={frames}:s=1920x1080:fps=30[bg];[bg][1:v]overlay=0:0,ass=s{i:03d}.ass[v]")
+    zz, xx, yy = MOVES[i % len(MOVES)]
+    rep = lambda e: e.replace("N", str(frames))
+    fade = f",fade=t=in:st=0:d=0.35" if fade_in else ""
+    vf = (f"[0:v]scale=2880:1620,zoompan=z='{rep(zz)}':x='{rep(xx)}':y='{rep(yy)}'"
+          f":d={frames}:s=1920x1080:fps=30[bg];[bg][1:v]overlay=0:0,"
+          f"eq=brightness='0.02*sin(2*PI*t/3.5)':saturation=1.06:eval=frame,vignette=PI/5.5,noise=alls=5:allf=t,"
+          f"ass=s{i:03d}.ass{fade}[v]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-i", f"img/i{i:03d}.png", "-i", f"ov/o{i:03d}.png", "-i", f"audio/a{i:03d}.mp3",
            "-filter_complex", vf, "-map", "[v]", "-map", "2:a", "-af", "apad",
@@ -453,7 +469,7 @@ def render_scene(i, dur):
 
 
 def assemble(n):
-    (WORK / "list.txt").write_text("\n".join(f"file 'clips/c{i:03d}.mp4'" for i in range(n)))
+    (WORK / "list.txt").write_text("\n".join(f"file 'clipsv2/c{i:03d}.mp4'" for i in range(n)))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                     "-i", "list.txt", "-c", "copy", "final_nomusic.mp4"], cwd=WORK, check=True)
     if MUSIC_PATH and os.path.exists(MUSIC_PATH):
@@ -489,7 +505,7 @@ try:
             show_day = i == 0 or sc["day"] != scenes[i - 1]["day"]
             make_overlay(WORK / f"ov/o{i:03d}.png", sc["day"], show_day, data.get("hud_title", ""), sc.get("hud"))
         make_ass(sc["narration"], dur, WORK / f"s{i:03d}.ass")
-        render_scene(i, dur)
+        render_scene(i, dur, fade_in=(i > 0 and scenes[i].get('panel') != scenes[i - 1].get('panel')) or (i > 0 and not OWN and sc['day'] != scenes[i - 1]['day']))
 
     assemble(len(scenes))
     if OWN:
