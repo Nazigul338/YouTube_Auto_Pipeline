@@ -20,12 +20,11 @@ DAY_WORD = os.environ.get("DAY_WORD", "ДЕНЬ")
 TARGET_MINUTES = int(os.environ.get("TARGET_MINUTES", "8"))
 MUSIC_PATH = os.environ.get("MUSIC_PATH", "")
 CHARACTER = os.environ.get("CHARACTER",
-    "a round-headed stick-figure man with thin black limbs, mustard-yellow beanie, "
-    "grey hoodie, green backpack, simple dot eyes, worried expression")
+    "a stick-figure man with a huge round white head, simple black oval eyes and thin eyebrows, "
+    "thin body in a dark navy business suit, white shirt, black tie and white cartoon gloves")
 STYLE = os.environ.get("STYLE",
-    "flat 2D cartoon illustration, thick black outlines, muted grey-blue palette "
-    "with yellow and orange accents, clean simple shading, detailed environment")
-# models are tried in order; older ones get removed for new users (404), so keep fallbacks
+    "clean 2D cartoon illustration, bold black outlines, rich detailed background with warm cinematic "
+    "lighting and potted plants, vivid slightly muted colors")
 TEXT_MODELS = [m for m in os.environ.get("TEXT_MODELS", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite").split(",") if m]
 IMAGE_MODELS = [m for m in os.environ.get("IMAGE_MODELS", "gemini-2.5-flash-image").split(",") if m]
 WORK = Path("out")
@@ -174,20 +173,74 @@ def make_character():
     return p.read_bytes()
 
 
+TTS_MODELS = [m for m in os.environ.get("TTS_MODELS", "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",") if m]
+EDGE_OK = True
+
+
+def gemini_tts(text, path):
+    import re
+    import wave
+    voice = os.environ.get("TTS_VOICE", "Algenib")
+    last = ""
+    for m in TTS_MODELS:
+        for attempt in range(2):
+            try:
+                r = client.models.generate_content(
+                    model=m, contents=text,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice)))))
+                part = r.candidates[0].content.parts[0].inline_data
+                data, mime = part.data or b"", part.mime_type or ""
+                if data[:4] == b"RIFF":
+                    wav = data
+                else:
+                    mm = re.search(r"rate=(\d+)", mime)
+                    buf = io.BytesIO()
+                    with wave.open(buf, "wb") as w:
+                        w.setnchannels(1)
+                        w.setsampwidth(2)
+                        w.setframerate(int(mm.group(1)) if mm else 24000)
+                        w.writeframes(data)
+                    wav = buf.getvalue()
+                tmp = path.with_suffix(".wav")
+                tmp.write_bytes(wav)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp),
+                                "-c:a", "libmp3lame", "-q:a", "3", str(path)], check=True)
+                tmp.unlink()
+                return
+            except Exception as e:
+                last = str(e)
+                print("  gemini tts error:", last[:140])
+                if "429" in last or "RESOURCE_EXHAUSTED" in last:
+                    raise QuotaStop("gemini tts free limit")
+                if "404" in last or "NOT_FOUND" in last:
+                    break
+                time.sleep(5)
+    raise RuntimeError("gemini tts failed: " + last[:150])
+
+
 def tts(text, path):
+    global EDGE_OK
     if path.exists():
         return
-    async def _run():
-        await edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(path))
-    for attempt in range(3):
-        try:
-            asyncio.run(_run())
-            if path.exists() and path.stat().st_size > 1000:
-                return
-        except Exception as e:
-            print("  retry tts:", str(e)[:120])
-        time.sleep(4 * (attempt + 1))
-    raise RuntimeError("edge-tts failed")
+    if EDGE_OK:
+        async def _run():
+            await edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(str(path))
+        for attempt in range(2):
+            try:
+                asyncio.run(_run())
+                if path.exists() and path.stat().st_size > 1000:
+                    return
+            except Exception as e:
+                print("  edge-tts error:", str(e)[:200])
+            time.sleep(3)
+        EDGE_OK = False
+        print("edge-tts is blocked from this server -> using Gemini TTS for the rest")
+        if path.exists():
+            path.unlink()
+    gemini_tts(text, path)
 
 
 def duration(path):
