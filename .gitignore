@@ -13,3 +13,7 @@ node_modules/
 
 # Stickman local output
 stickman/out/
+
+# Stickman Remotion
+/stickman/remotion/node_modules/
+/stickman/remotion/public/img/

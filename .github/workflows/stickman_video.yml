@@ -6,6 +6,10 @@ on:
       topic:
         description: "Тема (бош калтырсаңыз stickman/topics.txt тин биринчи сабы)"
         required: false
+      remotion:
+        description: "Remotion менен монтаж (камера, монета бөлүкчөлөрү, анимациялуу субтитр); ката болсо ffmpeg версиясы калат"
+        type: boolean
+        default: true
       own_images:
         description: "Өз сүрөттөрүңүздү колдонуу (stickman/own/grid.png, 3x3) - AI сүрөт жасалбайт"
         type: boolean
@@ -74,6 +78,23 @@ jobs:
           REPO_ROOT: ${{ github.workspace }}
           OWN_IMAGES: ${{ github.event.inputs.own_images == 'false' && '0' || '1' }}
         run: python run.py
+
+      - uses: actions/setup-node@v4
+        if: github.event.inputs.remotion != 'false' && hashFiles('stickman/out/final.mp4') != ''
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: stickman/remotion/package-lock.json
+
+      - name: Remotion render (animated edit)
+        if: github.event.inputs.remotion != 'false' && hashFiles('stickman/out/final.mp4') != ''
+        continue-on-error: true
+        timeout-minutes: 200
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          (cd remotion && npm ci --no-fund --no-audit && npx remotion browser ensure)
+          python remotion_build.py
 
       - name: Save progress
         if: always()
