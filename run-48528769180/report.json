@@ -1,0 +1,10 @@
+{
+ "chars": 2107,
+ "voices": {
+  "Iapetus": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 115.89
+  }
+ }
+}
