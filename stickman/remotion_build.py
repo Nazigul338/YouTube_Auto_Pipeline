@@ -22,7 +22,7 @@ def main():
         shutil.copy(OUT / f"img/i{i:03d}.png", RM / f"public/img/i{i:03d}.png")
         changed = i > 0 and sc.get("panel") != scenes[i - 1].get("panel")
         data.append({"img": f"img/i{i:03d}.png", "frames": frames, "text": sc["narration"],
-                     "panel": int(sc.get("panel", 1)), "move": (i * 5 + 1) % 6, "overlap": 14 if changed else 5})
+                     "panel": (9 if int(sc.get("panel", 1)) >= 10 else 1) if os.environ.get("OWN_SCRIPT") else int(sc.get("panel", 1)), "move": (i * 5 + 1) % 6, "overlap": 14 if changed else 5})
     props = OUT / "props.json"
     props.write_text(json.dumps({"scenes": data}, ensure_ascii=False), encoding="utf-8")
     total = sum(lens) / FPS

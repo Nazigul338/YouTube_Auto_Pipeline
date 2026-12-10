@@ -6,6 +6,10 @@ on:
       topic:
         description: "Тема (бош калтырсаңыз stickman/topics.txt тин биринчи сабы)"
         required: false
+      own_script:
+        description: "Дайын сценарий (json) - англисче 45 панель: own/debt_script.json. Бош калса - Gemini жазат"
+        type: string
+        default: ""
       remotion:
         description: "Remotion менен монтаж (камера, монета бөлүкчөлөрү, анимациялуу субтитр); ката болсо ffmpeg версиясы калат"
         type: boolean
@@ -77,6 +81,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           REPO_ROOT: ${{ github.workspace }}
           OWN_IMAGES: ${{ github.event.inputs.own_images == 'false' && '0' || '1' }}
+          OWN_SCRIPT: ${{ github.event.inputs.own_script }}
+          VOICE: ${{ github.event.inputs.own_script != '' && 'en-US-AndrewNeural' || 'ru-RU-DmitryNeural' }}
+          VOICE_RATE: ${{ github.event.inputs.own_script != '' && '+0%' || '-5%' }}
+          GTTS_LANG: ${{ github.event.inputs.own_script != '' && 'en' || 'ru' }}
+          LANG_NAME: ${{ github.event.inputs.own_script != '' && 'English' || 'Russian' }}
         run: python run.py
 
       - uses: actions/setup-node@v4

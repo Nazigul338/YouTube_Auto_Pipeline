@@ -32,6 +32,7 @@ STYLE = os.environ.get("STYLE",
     "lighting and potted plants, vivid slightly muted colors")
 TEXT_MODELS = [m for m in os.environ.get("TEXT_MODELS", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite").split(",") if m]
 IMAGE_MODELS = [m for m in os.environ.get("IMAGE_MODELS", "gemini-2.5-flash-image").split(",") if m]
+OWN_SCRIPT = os.environ.get("OWN_SCRIPT", "")           # ready-made script json (own/debt_script.json)
 OWN = os.environ.get("OWN_IMAGES", "") == "1"          # use the user's own picture grid (stickman/own/grid.png)
 WORK = Path("out")
 for d in ["img", "ov", "audio", "clips"]:
@@ -44,6 +45,10 @@ def gen_script():
     f = WORK / "script.json"
     if f.exists():
         return json.loads(f.read_text())
+    if OWN_SCRIPT:
+        d = json.loads((Path(__file__).parent / OWN_SCRIPT).read_text(encoding="utf-8"))
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        return d
     scenes_n = int(TARGET_MINUTES * 60 / SCENE_SECONDS)
     words = TARGET_MINUTES * 125
     if OWN:
@@ -110,7 +115,51 @@ VARIANTS = [(0, 0, 1, 1), (0, 0, .7, .7), (.3, 0, 1, .7), (.15, .15, .85, .85), 
             (.1, 0, .9, .9)]
 
 
+DEBT = Path(__file__).parent / "own" / "debt"
+HEADER = 0.20        # top part of every panel holds a title bar (Kyrgyz text / number): cut it out
+_BOXES = {}
+
+
+def _runs(frac, n=3):
+    """The n widest stretches where the picture is NOT white (white = gutters between panels)."""
+    runs, start = [], None
+    for i, v in enumerate(list(frac) + [1.0]):
+        if v < 0.9 and start is None:
+            start = i
+        elif v >= 0.9 and start is not None:
+            runs.append((start, i))
+            start = None
+    runs = sorted(sorted(runs, key=lambda r: r[1] - r[0], reverse=True)[:n])
+    return runs
+
+
+def _boxes(g, name):
+    if name not in _BOXES:
+        import numpy as np
+        a = np.asarray(g.convert("L")) > 246
+        cols, rows = _runs(a.mean(axis=0)), _runs(a.mean(axis=1))
+        if len(cols) != 3 or len(rows) != 3:      # detection failed: even 3x3 split
+            W, H = g.size
+            cols = [(int(i * W / 3) + 4, int((i + 1) * W / 3) - 4) for i in range(3)]
+            rows = [(int(i * H / 3) + 4, int((i + 1) * H / 3) - 4) for i in range(3)]
+        _BOXES[name] = (cols, rows)
+    return _BOXES[name]
+
+
 def own_image(panel, k, path):
+    if OWN_SCRIPT:
+        n, idx = divmod(panel - 1, 9)
+        g = Image.open(DEBT / f"grid{n + 1}.jpg").convert("RGB")
+        cols, rows = _boxes(g, n)
+        r, c = divmod(idx, 3)
+        (x0, x1), (y0, y1) = cols[c], rows[r]
+        hd = 0.30 if panel == 23 else 0.235 if panel in (28, 29, 30, 37, 38, 39) else HEADER
+        y0 = y0 + int(hd * (y1 - y0))
+        pan = g.crop((x0 + 2, y0, x1 - 2, y1 - 2))
+        fx0, fy0, fx1, fy1 = VARIANTS[k % len(VARIANTS)]
+        w, h = pan.size
+        fit_16_9(pan.crop((int(fx0 * w), int(fy0 * h), int(fx1 * w), int(fy1 * h)))).save(path)
+        return
     g = Image.open(GRID).convert("RGB")
     W, H = g.size
     pw, ph = W / 3, H / 3
@@ -322,7 +371,8 @@ def tts(text, path):
             return
         print("  bad cached audio, redoing:", path.name)
         path.unlink()
-    voices = [VOICE] + [v for v in ("ru-RU-DmitryNeural", "ru-RU-SvetlanaNeural") if v != VOICE]
+    alts = ("en-US-GuyNeural", "en-US-ChristopherNeural") if GTTS_LANG == "en" else ("ru-RU-DmitryNeural", "ru-RU-SvetlanaNeural")
+    voices = [VOICE] + [v for v in alts if v != VOICE]
     if EDGE_FAILS < 3:
         for attempt in range(4):
             v = voices[attempt % len(voices)]
@@ -509,10 +559,14 @@ try:
 
     assemble(len(scenes))
     if OWN:
-        t = Image.open(WORK / "img/i000.png").convert("RGB")
+        if OWN_SCRIPT:
+            own_image(int(data.get("thumb_panel", 1)), 0, WORK / "thumb_base.png")
+            t = Image.open(WORK / "thumb_base.png").convert("RGB")
+        else:
+            t = Image.open(WORK / "img/i000.png").convert("RGB")
         d = ImageDraw.Draw(t)
         f = ImageFont.truetype(FONT_B, 150)
-        for n, line in enumerate(["ДЕНЬГИ ТЕБЕ", "СЛУЖАТ?"]):
+        for n, line in enumerate(data.get("thumb_lines") or ["ДЕНЬГИ ТЕБЕ", "СЛУЖАТ?"]):
             for dx, dy in [(-6, -6), (6, -6), (-6, 6), (6, 6)]:
                 d.text((70 + dx, 600 + n * 170 + dy), line, font=f, fill=(0, 0, 0))
             d.text((70, 600 + n * 170), line, font=f, fill=(255, 220, 60))
