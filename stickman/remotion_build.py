@@ -15,13 +15,23 @@ def dur(p):
 def main():
     scenes = json.loads((OUT / "script.json").read_text(encoding="utf-8"))["scenes"]
     (RM / "public/img").mkdir(parents=True, exist_ok=True)
-    data, lens = [], []
+    DEBT = {5: 41000, 6: 41000, 7: 41000, 8: 38500, 9: 35000, 10: 29000, 11: 20000, 12: 0}   # illustrative story numbers
+    own = bool(os.environ.get("OWN_SCRIPT"))
+    data, lens, prev_debt = [], [], None
     for i, sc in enumerate(scenes):
         frames = round((dur(OUT / f"audio/a{i:03d}.mp3") + 0.35) * FPS)
         lens.append(frames)
         shutil.copy(OUT / f"img/i{i:03d}.png", RM / f"public/img/i{i:03d}.png")
         changed = i > 0 and sc.get("panel") != scenes[i - 1].get("panel")
-        data.append({"img": f"img/i{i:03d}.png", "frames": frames, "text": sc["narration"],
+        pn = int(sc.get("panel", 1))
+        extra = {}
+        if own:
+            extra = {"key": sc.get("key", ""), "step": pn, "stepTotal": 45}
+            if pn in DEBT:
+                extra["debtFrom"] = prev_debt if prev_debt is not None else DEBT[pn]
+                extra["debtTo"] = DEBT[pn]
+                prev_debt = DEBT[pn]
+        data.append({**extra, "img": f"img/i{i:03d}.png", "frames": frames, "text": sc["narration"],
                      "panel": (9 if int(sc.get("panel", 1)) >= 10 else 1) if os.environ.get("OWN_SCRIPT") else int(sc.get("panel", 1)), "move": (i * 5 + 1) % 6, "overlap": 14 if changed else 5})
     props = OUT / "props.json"
     props.write_text(json.dumps({"scenes": data}, ensure_ascii=False), encoding="utf-8")

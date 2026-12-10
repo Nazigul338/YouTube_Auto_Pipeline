@@ -8,6 +8,11 @@ export type SceneData = {
   panel: number;    // which of the user's pictures (1..9) - picks the particles
   move: number;     // camera move 0..5
   overlap: number;  // frames the scene fades in BEFORE its narration starts
+  key?: string;     // short keyword card
+  step?: number;    // "STEP n / total" badge
+  stepTotal?: number;
+  debtFrom?: number; // animated debt counter
+  debtTo?: number;
 };
 export type FilmProps = {scenes: SceneData[]};
 
@@ -128,6 +133,53 @@ const Subtitles: React.FC<{text: string; frames: number; offset: number}> = ({te
   );
 };
 
+// ---------------------------------------------------------------- 2D motion graphics: step badge, keyword card, debt counter
+const StepBadge: React.FC<{step: number; total: number; offset: number}> = ({step, total, offset}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = spring({frame: frame - offset - 4, fps, config: {damping: 11, stiffness: 160}});
+  return (
+    <div style={{position: 'absolute', right: 48, top: 36, transform: `translateY(${(1 - p) * -90}px) scale(${0.8 + 0.2 * p})`,
+      background: '#13233f', border: '4px solid #F2B705', borderRadius: 40, padding: '10px 28px',
+      fontFamily: FONT, fontWeight: 900, fontSize: 40, color: '#fff', letterSpacing: 2}}>
+      STEP <span style={{color: '#FFD83A'}}>{step}</span> / {total}
+    </div>
+  );
+};
+
+const KeyCard: React.FC<{text: string; offset: number; frames: number}> = ({text, offset, frames}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const af = frame - offset;
+  const inP = spring({frame: af - 10, fps, config: {damping: 14, stiffness: 120}});
+  const outP = interpolate(af, [frames - 16, frames - 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const line = interpolate(af, [22, 44], [0, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  if (!text) return null;
+  return (
+    <div style={{position: 'absolute', left: 48, top: 36, transform: `translateX(${(1 - inP) * -700 - outP * 700}px)`,
+      background: 'rgba(19,35,63,0.92)', borderRadius: 18, padding: '14px 34px 18px', boxShadow: '0 8px 24px rgba(0,0,0,0.4)'}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', letterSpacing: 1}}>{text}</div>
+      <div style={{height: 7, width: `${line}%`, background: '#F2B705', borderRadius: 4, marginTop: 6}} />
+    </div>
+  );
+};
+
+const DebtCounter: React.FC<{from: number; to: number; offset: number; frames: number}> = ({from, to, offset, frames}) => {
+  const frame = useCurrentFrame();
+  const af = frame - offset;
+  const v = Math.round(interpolate(af, [8, Math.max(20, frames * 0.7)], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const free = v === 0;
+  const shake = !free && from !== to ? Math.sin(af / 2) * 2 : 0;
+  return (
+    <div style={{position: 'absolute', right: 48, top: 128, transform: `translateX(${shake}px)`, textAlign: 'center',
+      background: free ? '#1c7c3a' : '#a21d1d', border: '4px solid #fff', borderRadius: 16, padding: '8px 26px',
+      fontFamily: FONT, fontWeight: 900, color: '#fff'}}>
+      <div style={{fontSize: 24, letterSpacing: 3}}>{free ? 'DEBT-FREE!' : 'DEBT'}</div>
+      <div style={{fontSize: 54}}>${v.toLocaleString('en-US')}</div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------- one scene
 const Scene: React.FC<{sc: SceneData; index: number}> = ({sc, index}) => {
   const frame = useCurrentFrame();
@@ -142,6 +194,9 @@ const Scene: React.FC<{sc: SceneData; index: number}> = ({sc, index}) => {
       <AbsoluteFill style={{backgroundColor: `rgba(255,226,150,${pulse})`}} />
       <Particles panel={sc.panel} seed={index} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,0.55) 100%)'}} />
+      {sc.step ? <StepBadge step={sc.step} total={sc.stepTotal ?? 45} offset={sc.overlap} /> : null}
+      {sc.key ? <KeyCard text={sc.key} offset={sc.overlap} frames={sc.frames} /> : null}
+      {sc.debtTo !== undefined && sc.debtFrom !== undefined ? <DebtCounter from={sc.debtFrom} to={sc.debtTo} offset={sc.overlap} frames={sc.frames} /> : null}
       <Subtitles text={sc.text} frames={sc.frames} offset={sc.overlap} />
     </AbsoluteFill>
   );
