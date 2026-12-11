@@ -1,0 +1,146 @@
+[
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/cover.png",
+    "motion": "card",
+    "visual": "photo cover",
+    "onscreen": "Тоок жумурткасын кайда тууйт?",
+    "seg": 0,
+    "n": 1,
+    "duration": 5.538
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s9.png",
+    "motion": "card",
+    "visual": "photo s9",
+    "onscreen": "9 себеп",
+    "seg": 0,
+    "n": 2,
+    "duration": 5.538
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s1.png",
+    "motion": "card",
+    "visual": "photo s1",
+    "onscreen": "Уя туура эмес жайгашкан",
+    "seg": 1,
+    "n": 3,
+    "duration": 6.742,
+    "num": 1,
+    "advice": "Уяларды тынч жана ыңгайлуу жерге коюңуз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s2.png",
+    "motion": "card",
+    "visual": "photo s2",
+    "onscreen": "Уя кир же нымдуу",
+    "seg": 2,
+    "n": 4,
+    "duration": 6.434,
+    "num": 2,
+    "advice": "Уяны дайыма тазалап, кургак кармаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s3.png",
+    "motion": "card",
+    "visual": "photo s3",
+    "onscreen": "Жарык өтө күчтүү",
+    "seg": 3,
+    "n": 5,
+    "duration": 5.954,
+    "num": 3,
+    "advice": "Жарыкты азайтыңыз, уя жарым көлөкөдө турсун.",
+    "bulb": [
+      540,
+      470,
+      60
+    ]
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s4.png",
+    "motion": "card",
+    "visual": "photo s4",
+    "onscreen": "Уя жетишсиз",
+    "seg": 4,
+    "n": 6,
+    "duration": 5.256,
+    "num": 4,
+    "advice": "Тооктор үчүн жетиштүү санда уя жасаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s5.png",
+    "motion": "card",
+    "visual": "photo s5",
+    "onscreen": "Ызы-чуу",
+    "seg": 5,
+    "n": 7,
+    "duration": 7.192,
+    "num": 5,
+    "advice": "Фермада тынчтыкты сактаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s6.png",
+    "motion": "card",
+    "visual": "photo s6",
+    "onscreen": "Жаш тооктор уяга көнө элек",
+    "seg": 6,
+    "n": 8,
+    "duration": 6.649,
+    "num": 6,
+    "advice": "Аларга уяны көрсөтүп, үйрөтүңүз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s7.png",
+    "motion": "card",
+    "visual": "photo s7",
+    "onscreen": "Жумуртка тууган учурдагы стресс",
+    "seg": 7,
+    "n": 9,
+    "duration": 9.186,
+    "num": 7,
+    "advice": "Тынчын алган нерселерди азайтыңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s8.png",
+    "motion": "card",
+    "visual": "photo s8",
+    "onscreen": "Кальцийдин жетишсиздиги",
+    "seg": 8,
+    "n": 10,
+    "duration": 7.685,
+    "num": 8,
+    "advice": "Тоокторго майдаланган жумуртка кабыгын же бор бериңиз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s9.png",
+    "motion": "card",
+    "visual": "photo s9",
+    "onscreen": "Туура эмес кам көрүү",
+    "seg": 9,
+    "n": 11,
+    "duration": 7.711,
+    "num": 9,
+    "advice": "Туура тоют, таза суу жана жакшы шарт жогорку натыйжа берет."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/cover.png",
+    "motion": "card",
+    "visual": "photo cover",
+    "onscreen": "Сиздин тооктор кайда тууйт?",
+    "seg": 10,
+    "n": 12,
+    "duration": 6.174,
+    "advice": "Комментарийге жазыңыз!"
+  }
+]

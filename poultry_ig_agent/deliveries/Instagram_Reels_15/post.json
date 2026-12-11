@@ -12,57 +12,57 @@
   "shots": [
     {
       "source": "photo",
-      "file": "assets/reels15/panels/cover.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/cover.png",
       "motion": "card",
       "visual": "photo cover",
       "onscreen": "Тоок жумурткасын кайда тууйт?",
       "seg": 0,
       "n": 1,
-      "duration": 4.0
+      "duration": 5.538
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s9.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s9.png",
       "motion": "card",
       "visual": "photo s9",
       "onscreen": "9 себеп",
       "seg": 0,
       "n": 2,
-      "duration": 4.0
+      "duration": 5.538
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s1.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s1.png",
       "motion": "card",
       "visual": "photo s1",
       "onscreen": "Уя туура эмес жайгашкан",
       "seg": 1,
       "n": 3,
-      "duration": 4.0,
+      "duration": 6.742,
       "num": 1,
       "advice": "Уяларды тынч жана ыңгайлуу жерге коюңуз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s2.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s2.png",
       "motion": "card",
       "visual": "photo s2",
       "onscreen": "Уя кир же нымдуу",
       "seg": 2,
       "n": 4,
-      "duration": 4.0,
+      "duration": 6.434,
       "num": 2,
       "advice": "Уяны дайыма тазалап, кургак кармаңыз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s3.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s3.png",
       "motion": "card",
       "visual": "photo s3",
       "onscreen": "Жарык өтө күчтүү",
       "seg": 3,
       "n": 5,
-      "duration": 4.0,
+      "duration": 5.954,
       "num": 3,
       "advice": "Жарыкты азайтыңыз, уя жарым көлөкөдө турсун.",
       "bulb": [
@@ -73,85 +73,85 @@
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s4.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s4.png",
       "motion": "card",
       "visual": "photo s4",
       "onscreen": "Уя жетишсиз",
       "seg": 4,
       "n": 6,
-      "duration": 4.0,
+      "duration": 5.256,
       "num": 4,
       "advice": "Тооктор үчүн жетиштүү санда уя жасаңыз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s5.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s5.png",
       "motion": "card",
       "visual": "photo s5",
       "onscreen": "Ызы-чуу",
       "seg": 5,
       "n": 7,
-      "duration": 4.0,
+      "duration": 7.192,
       "num": 5,
       "advice": "Фермада тынчтыкты сактаңыз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s6.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s6.png",
       "motion": "card",
       "visual": "photo s6",
       "onscreen": "Жаш тооктор уяга көнө элек",
       "seg": 6,
       "n": 8,
-      "duration": 4.0,
+      "duration": 6.649,
       "num": 6,
       "advice": "Аларга уяны көрсөтүп, үйрөтүңүз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s7.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s7.png",
       "motion": "card",
       "visual": "photo s7",
       "onscreen": "Жумуртка тууган учурдагы стресс",
       "seg": 7,
       "n": 9,
-      "duration": 4.0,
+      "duration": 9.186,
       "num": 7,
       "advice": "Тынчын алган нерселерди азайтыңыз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s8.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s8.png",
       "motion": "card",
       "visual": "photo s8",
       "onscreen": "Кальцийдин жетишсиздиги",
       "seg": 8,
       "n": 10,
-      "duration": 4.0,
+      "duration": 7.685,
       "num": 8,
       "advice": "Тоокторго майдаланган жумуртка кабыгын же бор бериңиз."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/s9.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/s9.png",
       "motion": "card",
       "visual": "photo s9",
       "onscreen": "Туура эмес кам көрүү",
       "seg": 9,
       "n": 11,
-      "duration": 4.0,
+      "duration": 7.711,
       "num": 9,
       "advice": "Туура тоют, таза суу жана жакшы шарт жогорку натыйжа берет."
     },
     {
       "source": "photo",
-      "file": "assets/reels15/panels/cover.png",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels15/panels/cover.png",
       "motion": "card",
       "visual": "photo cover",
       "onscreen": "Сиздин тооктор кайда тууйт?",
       "seg": 10,
       "n": 12,
-      "duration": 4.0,
+      "duration": 6.174,
       "advice": "Комментарийге жазыңыз!"
     }
   ],
@@ -213,7 +213,7 @@
     352519,
     378976
   ],
-  "caption": "Тооктор эмне үчүн жумурткасын уяга эмес, башка жерге тууйт? 9 себеп жана бул маселени кантип чечүү керек 🥚 Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Бул жалпы маалымат. Тоокторуңуз ооруп калса же жумуртка таптакыр туубай калса — ветеринарга кайрылыңыз. Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.",
+  "caption": "Тооктор эмне үчүн жумурткасын уяга эмес, башка жерге тууйт? 9 себеп жана бул маселени кантип чечүү керек 🥚 Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Бул жалпы маалымат. Тоокторуңуз ооруп калса же жумуртка таптакыр туубай калса — ветеринарга кайрылыңыз. Маалымат — автордун өз тажрыйбасынан.\n🎙 Диктордун үнү AI менен жасалган.\n📌 Бул маалымат — автордун балапан багуудагы өз практикасынан. Шартыңызга жараша ветеринар же адис менен кеңешиңиз.\n🎙 Диктордун үнү AI менен түзүлгөн.",
   "hashtags": [
     "#тоок",
     "#жумуртка",
@@ -233,9 +233,41 @@
     }
   ],
   "output_name": "Instagram_Reels_15.mp4",
-  "needs_vet_review": false,
-  "lint_issues": [],
+  "needs_vet_review": true,
+  "lint_issues": [
+    "Тыюу салынган сөз/үлгү: «AI»",
+    "Reel узактыгы 80.059с — 15–60с болушу керек"
+  ],
   "status": "pending_review",
   "ai_voice": true,
-  "id": "2026-12-11-645149aa-reel-ky"
+  "id": "2026-12-11-645149aa-reel-ky",
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "E",
+    "bpm": 90,
+    "progression": [
+      0,
+      3,
+      5,
+      4
+    ],
+    "mood": "warm"
+  },
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "warm",
+    "consistency": [
+      {
+        "try": 1,
+        "f0": 127,
+        "centroid": 973,
+        "distance": 0.071,
+        "mode": "paragraphs"
+      }
+    ]
+  },
+  "video": "final.mp4",
+  "video_status": "ready"
 }
