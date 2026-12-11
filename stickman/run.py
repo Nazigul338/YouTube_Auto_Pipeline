@@ -41,12 +41,40 @@ for d in ["img", "ov", "audio", "clips"]:
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
+def split_scenes(scenes):
+    """Change the picture often: every narration is cut into 2 parts at a sentence/comma near the middle;
+    the second part shows another crop of the same panel (new framing every ~5-6 seconds)."""
+    import re
+    out = []
+    for sc in scenes:
+        words = sc["narration"].split()
+        parts = re.split(r"(?<=[.?!])\s+", sc["narration"])
+        if len(parts) < 2:
+            parts = re.split(r"(?<=,)\s+", sc["narration"])
+        if len(words) < 24 or len(parts) < 2:
+            out.append(sc)
+            continue
+        best, acc = 1, 0
+        for n in range(1, len(parts)):
+            acc = len(" ".join(parts[:n]).split())
+            if acc >= len(words) * 0.4:
+                best = n
+                break
+        else:
+            best = len(parts) - 1
+        a, b = " ".join(parts[:best]), " ".join(parts[best:])
+        out.append({**sc, "narration": a})
+        out.append({**sc, "narration": b, "key": ""})
+    return out
+
+
 def gen_script():
     f = WORK / "script.json"
     if f.exists():
         return json.loads(f.read_text())
     if OWN_SCRIPT:
         d = json.loads((Path(__file__).parent / OWN_SCRIPT).read_text(encoding="utf-8"))
+        d["scenes"] = split_scenes(d["scenes"])
         f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         return d
     scenes_n = int(TARGET_MINUTES * 60 / SCENE_SECONDS)

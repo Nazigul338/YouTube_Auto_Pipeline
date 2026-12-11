@@ -34,7 +34,11 @@ def main():
         data.append({**extra, "img": f"img/i{i:03d}.png", "frames": frames, "text": sc["narration"],
                      "panel": (9 if int(sc.get("panel", 1)) >= 10 else 1) if os.environ.get("OWN_SCRIPT") else int(sc.get("panel", 1)), "move": (i * 5 + 1) % 6, "overlap": 14 if changed else 5})
     props = OUT / "props.json"
-    props.write_text(json.dumps({"scenes": data}, ensure_ascii=False), encoding="utf-8")
+    import hashlib
+    sid = os.environ.get("STYLE_ID", "")
+    style = int(sid) if sid.isdigit() else int(hashlib.sha1(json.dumps(scenes[0]).encode()).hexdigest(), 16) % 6
+    print("montage style:", style)
+    props.write_text(json.dumps({"scenes": data, "style": style}, ensure_ascii=False), encoding="utf-8")
     total = sum(lens) / FPS
     print(f"remotion: {len(data)} scenes, {total:.1f}s, {sum(lens)} frames")
 
