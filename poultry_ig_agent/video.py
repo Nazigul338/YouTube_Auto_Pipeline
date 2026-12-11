@@ -808,7 +808,7 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
             fit_durations(shots, vlen)
         clips = []
         style = niche.style_bible if niche else ""
-        kinetic_mode = post.get("template") == "kinetic"
+        kinetic_mode = post.get("template") in ("kinetic", "living", "remotion")
         for s in ([] if kinetic_mode else shots):
             sec = float(s.get("duration", 3))
             if s["source"] == "ai":
@@ -831,9 +831,16 @@ def build(post, post_dir, veo, tts, assets_dir, allow_ai_fallback=False, niche=N
             music = os.path.join(work, "music.wav")
             music_info = music_gen.generate(music, total + 1, post.get("id") or post.get("voiceover", ""), post.get("music_mood", "warm"))
         if kinetic_mode:
-            from . import kinetic
             cues = par_cues or paragraph_cues(post["voiceover"].replace("\n\n", " "), 0.0, total)
-            out = kinetic.render(shots, cues, voice, music, os.path.join(post_dir, "final.mp4"), work)
+            if post.get("template") == "remotion":
+                from . import remotion_reel
+                out = remotion_reel.render(shots, cues, voice, music, os.path.join(post_dir, "final.mp4"), work)
+            elif post.get("template") == "living":
+                from . import living
+                out = living.render(shots, cues, voice, music, os.path.join(post_dir, "final.mp4"), work)
+            else:
+                from . import kinetic
+                out = kinetic.render(shots, cues, voice, music, os.path.join(post_dir, "final.mp4"), work)
         else:
             out = assemble(clips, voice, sp, os.path.join(post_dir, "final.mp4"), music)
     except Exception as e:

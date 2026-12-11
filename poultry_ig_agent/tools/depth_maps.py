@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 def main(folder):
     import numpy as np
     from PIL import Image
-    from pipeline import depth_layers as dl
+    from poultry_ig_agent import depthlib as dl
     path = dl.ensure_model()
     model = dl.DepthModel(path)
     info = {"model": model.kind, "files": []}

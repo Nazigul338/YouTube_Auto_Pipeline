@@ -1,0 +1,18 @@
+{
+  "name": "poultry-remotion",
+  "private": true,
+  "description": "Poultry Instagram Reels — Remotion visuals (living photos: depth layers, karaoke advice cards). Separate from the YouTube pipeline's tools/remotion. Versions pinned (same as the main project).",
+  "license": "UNLICENSED",
+  "engines": {"node": ">=22"},
+  "scripts": {"compositions": "remotion compositions src/index.ts"},
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -24,6 +24,15 @@ jobs:
         timeout-minutes: 6
         run: bash poultry_ig_agent/tools/ensure_ffmpeg.sh
       - run: pip install -q -r poultry_ig_agent/requirements.txt
+      - uses: actions/setup-node@v4          # Remotion (template="remotion"): өзүнчө проект poultry_ig_agent/remotion
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: poultry_ig_agent/remotion/package-lock.json
+      - name: Remotion орнотуу
+        run: |
+          sudo apt-get install -y -qq fonts-dejavu-core >/dev/null 2>&1 || true
+          cd poultry_ig_agent/remotion && npm ci --no-audit --no-fund --loglevel=error
       - name: Тесттер
         run: python -m unittest discover -s poultry_ig_agent/tests -t .
       - name: Видео жасоо
