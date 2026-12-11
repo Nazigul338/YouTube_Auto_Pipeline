@@ -1,0 +1,27 @@
+name: "🧊 Poultry — сүрөттөрдүн тереңдик карталары (2.5D параллакс)"
+# poultry_ig_agent/assets/<папка>/depth_request.txt түшкөндө: ошол папкадагы *.png → *_depth.png (Depth Anything V2 Small), кайра commit
+on:
+  push:
+    branches: [claude/youtube-auto-pipeline-87d41t]
+    paths: [poultry_ig_agent/assets/*/panels/depth_request.txt]
+permissions:
+  contents: write
+concurrency: {group: poultry-depth, cancel-in-progress: false}
+jobs:
+  depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy pillow opencv-python-headless onnxruntime
+      - name: Тереңдик
+        shell: bash
+        run: |
+          set -uo pipefail; rc=0
+          for f in poultry_ig_agent/assets/*/panels/depth_request.txt; do d=$(dirname "$f"); if python -m poultry_ig_agent.tools.depth_maps "$d"; then rm -f "$f"; else rc=1; fi; done
+          exit $rc
+      - name: Сактоо
+        if: always()
+        run: bash poultry_ig_agent/tools/commit_push.sh "Poultry — тереңдик карталары (Depth Anything V2)" poultry_ig_agent/assets
