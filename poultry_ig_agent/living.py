@@ -86,18 +86,17 @@ def load_layers(path):
 
 
 def grade(rgb):
-    """Жылуу кино-түс: контраст + бир аз кубаттуулук + нукура көлөкө; ийилген көрүнүш үчүн жумшак виньетка."""
+    """Тунук, жандуу түс: контрастты бир аз көтөрөт, каныктыкты +18%, жарыкты +5% (мурунку нускада виньетка+жумшартуу сүрөттү боз кылган);
+    виньетка жок. Кирүү/чыгуу float32 0..255."""
     import cv2
-    x = rgb / 255.0
-    x = np.clip((x - 0.5) * 1.08 + 0.5, 0, 1)
-    x = x * np.array([1.03, 1.0, 0.95], np.float32)                 # жылуу
-    h, w = x.shape[:2]
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    v = 1 - 0.28 * (((xx - w / 2) / (w * 0.75)) ** 2 + ((yy - h * 0.45) / (h * 0.8)) ** 2)
-    x = x * np.clip(v, 0.55, 1)[..., None]
-    soft = cv2.GaussianBlur(x, (0, 0), 1.2)                            # AI-сүрөттү 4.5× чоңойткондон кийинки калдыкты жумшартат
-    x = np.clip(0.6 * x + 0.4 * soft, 0, 1)
-    return (x * 255).astype(np.float32)
+    x = np.clip(rgb / 255.0, 0, 1).astype(np.float32)
+    x = np.clip((x - 0.5) * 1.07 + 0.5 + 0.03, 0, 1)
+    hsv = cv2.cvtColor((x * 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
+    hsv[..., 1] = np.clip(hsv[..., 1] * 1.18, 0, 255)
+    x = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32)
+    soft = cv2.GaussianBlur(x, (0, 0), 1.0)                          # 4.5× чоңойтуунун калдыгын гана жумшартат (түс өчпөйт)
+    x = 0.8 * x + 0.2 * soft
+    return np.clip(x, 0, 255).astype(np.float32)
 
 
 def render_photo(rgb, depth, t, dur, seed, bulb=None, ptcl=None):

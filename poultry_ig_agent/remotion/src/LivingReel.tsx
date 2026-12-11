@@ -42,7 +42,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   const t = frame / fps;
   const p = Math.min(t / Math.max(s.dur, 0.01), 1);
   const phase = s.seed * 1.7;
-  const ox = 22 * Math.sin(2 * Math.PI * (p * 0.5) + phase);          // параллакс (px)
+  const ox = 14 * Math.sin(2 * Math.PI * (p * 0.5) + phase);          // параллакс (px)
   const zoom = 1.06 + 0.07 * p;                                        // дольи
   const over = s.imgH - PH;
   const ty = -(s.tilt === 'down' ? over * (0.55 - 0.4 * p) : over * (0.15 + 0.4 * p));   // тилт
@@ -121,15 +121,15 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
 
   return (
     <AbsoluteFill style={{background: BG, opacity: fadeIn}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: PH, overflow: 'hidden', background: '#000'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: PH, overflow: 'hidden', background: '#000', filter: 'saturate(1.08) contrast(1.05)'}}>
         {layer(s.bg, 0.2)}
         {layer(s.mid, 0.5)}
         {layer(s.near, 0.88, {transform: `translate(${ox * (0.88 - 0.45)}px, ${ty - breathe}px) scale(${zoom * breatheScale})`})}
         {/* жылуу нур */}
         <div style={{
-          position: 'absolute', left: 0, top: 0, height: PH, mixBlendMode: 'screen', opacity: 0.55,
-          background: 'linear-gradient(105deg, rgba(255,200,120,0) 0%, rgba(255,214,140,0.5) 50%, rgba(255,200,120,0) 100%)',
-          transform: `translateX(${bandX}px)`, width: 320,
+          position: 'absolute', left: 0, top: 0, height: PH, mixBlendMode: 'soft-light', opacity: 0.45,
+          background: 'linear-gradient(105deg, rgba(255,200,120,0) 0%, rgba(255,226,170,0.65) 50%, rgba(255,200,120,0) 100%)',
+          transform: `translateX(${bandX}px)`, width: 560,
         }} />
         {s.bulb ? (
           <div style={{
@@ -150,8 +150,8 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
           }} />;
         })}
         {/* виньетка + ылдый караңгылоо */}
-        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
-        <div style={{position: 'absolute', left: 0, bottom: 0, width: W, height: 260, background: `linear-gradient(to bottom, rgba(22,17,13,0), ${BG})`}} />
+        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.14) 100%)'}} />
+        <div style={{position: 'absolute', left: 0, bottom: 0, width: W, height: 150, background: `linear-gradient(to bottom, rgba(22,17,13,0), ${BG})`}} />
       </div>
       {sticker}
       {badge}
