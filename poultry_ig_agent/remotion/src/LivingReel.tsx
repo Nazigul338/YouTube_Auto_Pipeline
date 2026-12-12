@@ -42,7 +42,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   const t = frame / fps;
   const p = Math.min(t / Math.max(s.dur, 0.01), 1);
   const phase = s.seed * 1.7;
-  const ox = 14 * Math.sin(2 * Math.PI * (p * 0.5) + phase);          // параллакс (px)
+  const ox = 4 * Math.sin(2 * Math.PI * (p * 0.5) + phase);          // параллакс (px)
   const zoom = 1.06 + 0.07 * p;                                        // дольи
   const over = s.imgH - PH;
   const ty = -(s.tilt === 'down' ? over * (0.55 - 0.4 * p) : over * (0.15 + 0.4 * p));   // тилт
