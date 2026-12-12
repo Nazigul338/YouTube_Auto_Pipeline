@@ -1,0 +1,10 @@
+{
+ "chars": 1384,
+ "voices": {
+  "Aoede": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 92.47
+  }
+ }
+}
