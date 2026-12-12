@@ -1,0 +1,152 @@
+[
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/cover.png",
+    "motion": "card",
+    "visual": "photo cover",
+    "onscreen": "Тооктор ысыктан стресс болот",
+    "seg": 0,
+    "n": 1,
+    "duration": 5.305
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s6.png",
+    "motion": "card",
+    "visual": "photo s6",
+    "onscreen": "9 себеп",
+    "seg": 0,
+    "n": 2,
+    "duration": 5.305
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s1.png",
+    "motion": "card",
+    "visual": "photo s1",
+    "onscreen": "Ашыкча ысык",
+    "seg": 1,
+    "n": 3,
+    "duration": 8.848,
+    "num": 1,
+    "advice": "Температура отуз градустан жогору болгондо тооктор стресс болот. Көлөкө жасап, суу бериңиз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s2.png",
+    "motion": "card",
+    "visual": "photo s2",
+    "onscreen": "Суу жетишсиз",
+    "seg": 2,
+    "n": 4,
+    "duration": 8.165,
+    "num": 2,
+    "advice": "Суу аз болсо, тооктор тез ысып кетет. Ар дайым таза суу болушун камсыздаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s3.png",
+    "motion": "card",
+    "visual": "photo s3",
+    "onscreen": "Желдетүү жок",
+    "seg": 3,
+    "n": 5,
+    "duration": 7.126,
+    "num": 3,
+    "advice": "Тоокканада аба айланбаса, ысык күчөйт. Желдетүүнү камсыздаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s4.png",
+    "motion": "card",
+    "visual": "photo s4",
+    "onscreen": "Көлөкө жок",
+    "seg": 4,
+    "n": 6,
+    "duration": 7.706,
+    "num": 4,
+    "advice": "Күндүн түз нурларынан тооктор ысып кетет. Көлөкө жасап, күндөн коргоңуз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s5.png",
+    "motion": "card",
+    "visual": "photo s5",
+    "onscreen": "Туура эмес тоют",
+    "seg": 5,
+    "n": 7,
+    "duration": 7.655,
+    "num": 5,
+    "advice": "Өтө белоктуу тоют ысыкта зыян берет. Тең салмактуу тоют бериңиз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s6.png",
+    "motion": "card",
+    "visual": "photo s6",
+    "onscreen": "Стресс факторлору",
+    "seg": 6,
+    "n": 8,
+    "duration": 9.068,
+    "num": 6,
+    "advice": "Үркүү, ызы-чуу жана көп кыймыл дагы стресс жаратат. Тоокканада тынчтыкты сактаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s7.png",
+    "motion": "card",
+    "visual": "photo s7",
+    "onscreen": "Витамин жетишсиз",
+    "seg": 7,
+    "n": 9,
+    "duration": 10.374,
+    "num": 7,
+    "advice": "А жана Е витаминдери аз болсо, тооктор ысыкка туруштук бере албайт. Витамин кошуңуз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s8.png",
+    "motion": "card",
+    "visual": "photo s8",
+    "onscreen": "Нымдуулук жогору",
+    "seg": 8,
+    "n": 10,
+    "duration": 8.502,
+    "num": 8,
+    "advice": "Ашыкча нымдуулук ысыкты күчөтөт. Тооккананы кургак кармаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s9.png",
+    "motion": "card",
+    "visual": "photo s9",
+    "onscreen": "Жаш тооктор",
+    "seg": 9,
+    "n": 11,
+    "duration": 6.643,
+    "num": 9,
+    "advice": "Алар ысыкка өтө сезгич. Аларга өзгөчө кам көрүңүз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/s10.png",
+    "motion": "card",
+    "visual": "photo s10",
+    "onscreen": "Чечим",
+    "seg": 10,
+    "n": 12,
+    "duration": 11.01,
+    "advice": "Көлөкө, суу, тоют, витамин, тынчтык"
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels16/panels/cover.png",
+    "motion": "card",
+    "visual": "photo cover",
+    "onscreen": "Тооктор жайында кантип чыдайт?",
+    "seg": 11,
+    "n": 13,
+    "duration": 6.465,
+    "advice": "Комментарийге жазыңыз!"
+  }
+]
