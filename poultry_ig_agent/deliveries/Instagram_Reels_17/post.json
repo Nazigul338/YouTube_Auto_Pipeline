@@ -1,0 +1,290 @@
+{
+  "format": "reel",
+  "lang": "ky",
+  "content_type": "education",
+  "purpose": "education",
+  "pillar": "education",
+  "topic_key": "winter_care",
+  "topic": "Кышында тооктордун суугунан кантип коргоо керек?",
+  "hook": "Кышында тооктордун суугунан кантип коргоо керек?",
+  "hook_onscreen": "Тооктор суукта",
+  "voiceover": "Кышында тооктордун суукка чыдабай калышы көп кездешет. Бүгүн тооктор кыштан аман чыгышы үчүн он маанилүү кеңешти карап чыгабыз.\n\nБиринчи — жылуулукту сактаңыз. Кышкысын сарайда температура он — он беш градус болушу керек.\n\nЭкинчи — желден коргоңуз. Сарайдын дубалдарын жана тешиктерин бүтөңүз.\n\nҮчүнчү — жылуулук бериңиз. Керек болсо, жылытуу приборлорун колдонуңуз.\n\nТөртүнчү — кургак кармаңыз. Төшөктү дайыма кургак жана таза кармаңыз.\n\nБешинчи — жарыкты көзөмөлдөңүз. Күнүнө он төрт — он алты саат жарык бериңиз.\n\nАлтынчы — сапаттуу тоют бериңиз. Тоютка витамин жана минералдарды кошуңуз.\n\nЖетинчи — суу дайыма болсун. Суу тоңуп калбашы үчүн жылуу суу бериңиз.\n\nСегизинчи — тоокторду стресстен сактаңыз. Катуу ызы-чуудан жана коркунучтан алыс кармаңыз.\n\nТогузунчу — ден соолукка көз салыңыз. Оорунун белгилерин убагында байкап, дарылаңыз.\n\nОнунчу — жумуртка өндүрүүнү көзөмөлдөңүз. Тооктордун абалын жана жумуртка санын көзөмөлдөңүз.\n\nУшуларды аткарсаңыз, тоокторуңуз кышында да соо жана өнүмдүү болот.\n\nВидеону сактап коюңуз. Сиз кышында тоокторду сууктан кантип сактайсыз? Комментарийге жазыңыз!",
+  "shots": [
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/cover.png",
+      "motion": "card",
+      "visual": "photo cover",
+      "onscreen": "Кышында тооктор суукта",
+      "seg": 0,
+      "n": 1,
+      "duration": 6.0
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s3.png",
+      "motion": "card",
+      "visual": "photo s3",
+      "onscreen": "10 кеңеш",
+      "seg": 0,
+      "n": 2,
+      "duration": 6.0
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s1.png",
+      "motion": "card",
+      "visual": "photo s1",
+      "onscreen": "Жылуулук сактаңыз",
+      "seg": 1,
+      "n": 3,
+      "duration": 6.0,
+      "num": 1,
+      "advice": "Кышкысын сарайда температура он — он беш градус болушу керек."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s2.png",
+      "motion": "card",
+      "visual": "photo s2",
+      "onscreen": "Желден коргоңуз",
+      "seg": 2,
+      "n": 4,
+      "duration": 6.0,
+      "num": 2,
+      "advice": "Сарайдын дубалдарын жана тешиктерин бүтөңүз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s3.png",
+      "motion": "card",
+      "visual": "photo s3",
+      "onscreen": "Жылытуу бериңиз",
+      "seg": 3,
+      "n": 5,
+      "duration": 6.0,
+      "num": 3,
+      "advice": "Керек болсо, жылытуу приборлорун колдонуңуз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s4.png",
+      "motion": "card",
+      "visual": "photo s4",
+      "onscreen": "Кургак кармаңыз",
+      "seg": 4,
+      "n": 6,
+      "duration": 6.0,
+      "num": 4,
+      "advice": "Төшөктү дайыма кургак жана таза кармаңыз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s5.png",
+      "motion": "card",
+      "visual": "photo s5",
+      "onscreen": "Жарыкты көзөмөлдөңүз",
+      "seg": 5,
+      "n": 7,
+      "duration": 6.0,
+      "num": 5,
+      "advice": "Күнүнө он төрт — он алты саат жарык бериңиз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s6.png",
+      "motion": "card",
+      "visual": "photo s6",
+      "onscreen": "Сапаттуу тоют",
+      "seg": 6,
+      "n": 8,
+      "duration": 6.0,
+      "num": 6,
+      "advice": "Тоютка витамин жана минералдарды кошуңуз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s7.png",
+      "motion": "card",
+      "visual": "photo s7",
+      "onscreen": "Суу дайыма болсун",
+      "seg": 7,
+      "n": 9,
+      "duration": 6.0,
+      "num": 7,
+      "advice": "Суу тоңуп калбашы үчүн жылуу суу бериңиз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s8.png",
+      "motion": "card",
+      "visual": "photo s8",
+      "onscreen": "Стресстен сактаңыз",
+      "seg": 8,
+      "n": 10,
+      "duration": 6.0,
+      "num": 8,
+      "advice": "Катуу ызы-чуудан жана коркунучтан алыс кармаңыз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s9.png",
+      "motion": "card",
+      "visual": "photo s9",
+      "onscreen": "Ден соолукка көз салыңыз",
+      "seg": 9,
+      "n": 11,
+      "duration": 6.0,
+      "num": 9,
+      "advice": "Оорунун белгилерин убагында байкап, дарылаңыз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s10.png",
+      "motion": "card",
+      "visual": "photo s10",
+      "onscreen": "Жумурткага көз салыңыз",
+      "seg": 10,
+      "n": 12,
+      "duration": 6.0,
+      "num": 10,
+      "advice": "Тооктордун абалын жана жумуртка санын көзөмөлдөңүз."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/s1.png",
+      "motion": "card",
+      "visual": "photo s1",
+      "onscreen": "Жылуу тоок — өнүмдүү тоок",
+      "seg": 11,
+      "n": 13,
+      "duration": 6.0,
+      "advice": "Ушуларды аткарсаңыз, тоокторуңуз кышында да соо жана өнүмдүү болот."
+    },
+    {
+      "source": "photo",
+      "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels17/panels/cover.png",
+      "motion": "card",
+      "visual": "photo cover",
+      "onscreen": "Сиз кандай жылытасыз?",
+      "seg": 12,
+      "n": 14,
+      "duration": 6.0,
+      "advice": "Комментарийге жазыңыз!"
+    }
+  ],
+  "fade": 0.0,
+  "text_style": "dark",
+  "music_mood": "warm",
+  "tts_per_paragraph": true,
+  "template": "remotion",
+  "concept": "Remotion «жандуу сүрөттөр»: тереңдик катмарлары (Depth Anything V2) боюнча 2.5D параллакс, камера орбита+дольи+тилт, тооктун дем алышы, жарык нуру, лампочка жылтылдайт, чаң бөлүкчөлөрү; сары аталык пилюля, кызыл номер, кеңеш картасы — сөз-сөз белгилөө (Reels 16: ысык стресси)",
+  "originality": {
+    "vs_16": "башка тема (кыш), жылуу музыка"
+  },
+  "exclude_stock_ids": [
+    113,
+    7129,
+    10435,
+    10685,
+    22562,
+    29874,
+    32662,
+    36571,
+    44626,
+    45789,
+    57957,
+    66634,
+    66635,
+    67069,
+    67070,
+    67072,
+    69729,
+    76879,
+    76881,
+    76883,
+    76884,
+    79872,
+    105226,
+    105228,
+    105229,
+    112428,
+    113228,
+    118648,
+    123849,
+    130412,
+    130614,
+    137608,
+    139969,
+    144679,
+    147982,
+    154675,
+    157263,
+    165148,
+    188986,
+    190144,
+    201308,
+    213146,
+    328726,
+    331459,
+    352519,
+    378976
+  ],
+  "caption": "Кышында тоокторду сууктан кантип коргоо керек? 10 маанилүү кеңеш ❄🐔 Видеону сактап коюңуз 👇\n\n📚 Курс «Тоок чарбачылыгы: нөлдөн баштап кирешелүү фермага чейин» — 3000 сом. Консультация алуу же курска жазылуу үчүн Direct'ке «КУРС» деп жазыңыз 👇\n🖼 Видеодогу сүрөттөр — AI иллюстрациясы.\n\n📌 Бул жалпы маалымат. Тоокторуңуз ооруп калса — ветеринарга кайрылыңыз.\n🎙 Диктордун үнү AI менен жасалган.",
+  "hashtags": [
+    "#тоок",
+    "#жумуртка",
+    "#тоокчарбасы",
+    "#уя",
+    "#кыргызстан",
+    "#фермер"
+  ],
+  "cta": {
+    "type": "direct",
+    "text": "Direct'ке «КУРС» деп жазыңыз"
+  },
+  "sources": [
+    {
+      "type": "author_experience",
+      "note": "Колдонуучунун коллажы (2026-12-12): 10 кеңеш. Сүрөттөр жазуусуз кесилди, тексттер Gemini редактору менен оңдолду. Дозалар жок (температура/жарык саттары коллажда, фермердин тажрыйбасы)."
+    }
+  ],
+  "output_name": "Instagram_Reels_17.mp4",
+  "needs_vet_review": true,
+  "ai_voice": true,
+  "id": "2026-12-12-winter-reel-ky",
+  "status": "pending_review",
+  "music_info": {
+    "source": "generated",
+    "license": "own composition (poultry_ig_agent/music_gen.py)",
+    "key": "C",
+    "bpm": 86,
+    "progression": [
+      5,
+      3,
+      0,
+      4
+    ],
+    "mood": "warm"
+  },
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "warm",
+    "consistency": [
+      {
+        "try": 1,
+        "f0": 125,
+        "centroid": 1006,
+        "distance": 0.081,
+        "mode": "paragraphs"
+      }
+    ]
+  },
+  "lint_issues": [
+    "Тыюу салынган сөз/үлгү: «AI»",
+    "Reel узактыгы 102.172с — 15–60с болушу керек"
+  ],
+  "video": "final.mp4",
+  "video_status": "ready"
+}
