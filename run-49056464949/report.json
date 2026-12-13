@@ -1,0 +1,10 @@
+{
+ "chars": 1142,
+ "voices": {
+  "Achird": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 66.99
+  }
+ }
+}
