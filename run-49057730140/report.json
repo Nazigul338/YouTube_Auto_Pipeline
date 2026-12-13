@@ -1,0 +1,10 @@
+{
+ "chars": 1253,
+ "voices": {
+  "Sulafat": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 79.53
+  }
+ }
+}
