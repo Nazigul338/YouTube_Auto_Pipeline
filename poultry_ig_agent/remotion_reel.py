@@ -40,7 +40,7 @@ def make_layers(photo, outdir, name):
     rgb = living.grade(rgb).astype(np.uint8)
     lay = dl.split(rgb, depth, near_q=0.78, mid_q=0.45)
     os.makedirs(outdir, exist_ok=True)
-    Image.fromarray(lay["bg"]).save(os.path.join(outdir, f"{name}_bg.jpg"), quality=93)
+    Image.fromarray(rgb).save(os.path.join(outdir, f"{name}_bg.jpg"), quality=93)
     Image.fromarray(lay["mid"]).save(os.path.join(outdir, f"{name}_mid.png"))
     Image.fromarray(lay["near"]).save(os.path.join(outdir, f"{name}_near.png"))
     return rgb.shape[0]

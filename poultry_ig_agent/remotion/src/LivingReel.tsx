@@ -122,9 +122,8 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   return (
     <AbsoluteFill style={{background: BG, opacity: fadeIn}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: PH, overflow: 'hidden', background: '#000', filter: 'saturate(1.08) contrast(1.05)'}}>
-        {layer(s.bg, 0.2)}
-        {layer(s.mid, 0.5)}
-        {layer(s.near, 0.88, {transform: `translate(${ox * (0.88 - 0.45)}px, ${ty - breathe}px) scale(${zoom * breatheScale})`})}
+        {/* бир бүтүн сүрөт (катмарларга бөлүнбөйт — жик/дога жок); жумшак дем алуу + дольи */}
+        {layer(s.bg, 0.45, {transform: `translate(${ox}px, ${ty - breathe * 0.5}px) scale(${zoom * (1 + (breatheScale - 1) * 0.5)})`})}
         {/* жылуу нур */}
         <div style={{
           position: 'absolute', left: 0, top: 0, height: PH, mixBlendMode: 'soft-light', opacity: 0.45,
