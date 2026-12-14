@@ -59,12 +59,13 @@ def wrap_lines(text, font, draw, max_w):
 
 
 # ---------------- сүрөт + тереңдик ----------------
-def load_layers(path):
+def load_layers(path, ph=None):
     """→ (rgb float32 HxWx3 PH+ pano, depth float32 0..1): сүрөт туурасы W, бийиктиги ≥ PH+overscan."""
+    ph = ph or PH
     im = Image.open(path).convert("RGB")
     dp = path[:-4] + "_depth.png"
     s = W / im.width
-    nh = max(int(round(im.height * s)), PH + 140)               # тилт үчүн запас
+    nh = max(int(round(im.height * s)), ph + 140)               # тилт үчүн запас
     if nh / im.height * im.width > W:                            # өтө кең сүрөт — бийиктикке ылайыкташтыр
         s = nh / im.height
     big = im.resize((int(round(im.width * s)), nh), Image.LANCZOS)

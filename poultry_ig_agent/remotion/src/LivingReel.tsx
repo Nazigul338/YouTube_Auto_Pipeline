@@ -7,7 +7,7 @@ import {
 // даярдайт жана убакыттарды props менен берет; үн/музыка — FFmpeg (Python). Бул файл визуалды гана.
 const W = 1080;
 const H = 1920;
-const PH = 1260;                 // сүрөт аймагынын бийиктиги
+const PH = 1920;                 // сүрөт аймагынын бийиктиги
 const BG = '#16110d';
 const YEL = '#ffd600';
 const RED = '#d62027';
@@ -102,7 +102,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   s.wt.forEach(([a], i) => { if (now >= a) active = i; });
   const card = s.advice.length ? (
     <div style={{
-      position: 'absolute', left: 60, width: W - 120, top: PH + 50, transform: `translateY(${(1 - cardIn) * 420}px)`,
+      position: 'absolute', left: 60, width: W - 120, top: 1290, transform: `translateY(${(1 - cardIn) * 420}px)`,
       background: '#fff', borderRadius: 36, padding: '26px 34px 26px 120px', boxShadow: '10px 14px 0 rgba(0,0,0,0.38)',
       fontFamily: FONT, fontWeight: 800, fontSize: 54, lineHeight: 1.3, color: INK, textAlign: 'center',
     }}>
@@ -151,7 +151,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
         })}
         {/* виньетка + ылдый караңгылоо */}
         <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.14) 100%)'}} />
-        <div style={{position: 'absolute', left: 0, bottom: 0, width: W, height: 150, background: `linear-gradient(to bottom, rgba(22,17,13,0), ${BG})`}} />
+        <div style={{position: 'absolute', left: 0, bottom: 0, width: W, height: 800, background: 'linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.5))'}} />
       </div>
       {sticker}
       {badge}

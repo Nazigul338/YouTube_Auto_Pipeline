@@ -30,10 +30,13 @@ def find_browser():
     return None
 
 
+FULL_H = 1920   # сүрөт бүтүн экранды толтурат (астында кара тилке жок)
+
+
 def make_layers(photo, outdir, name):
     """photo → bg.jpg/mid.png/near.png (1080×imgH); кайтарат imgH."""
     from . import depthlib as dl
-    rgb, depth = living.load_layers(photo)
+    rgb, depth = living.load_layers(photo, ph=FULL_H)
     rgb = living.grade(rgb).astype(np.uint8)
     lay = dl.split(rgb, depth, near_q=0.78, mid_q=0.45)
     os.makedirs(outdir, exist_ok=True)
