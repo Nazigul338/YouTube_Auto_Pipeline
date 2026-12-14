@@ -122,8 +122,14 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   return (
     <AbsoluteFill style={{background: BG, opacity: fadeIn}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: PH, overflow: 'hidden', background: '#000', filter: 'saturate(1.08) contrast(1.05)'}}>
-        {/* бир бүтүн сүрөт (катмарларга бөлүнбөйт — жик/дога жок); жумшак дем алуу + дольи */}
-        {layer(s.bg, 0.45, {transform: `translate(${ox}px, ${ty - breathe * 0.5}px) scale(${zoom * (1 + (breatheScale - 1) * 0.5)})`})}
+        {/* фон: ошол эле сүрөт, бүдөмүк (толук экран) */}
+        <Img src={staticFile(s.bg)} style={{position: 'absolute', left: -120, top: -120, width: W + 240, height: PH + 240, objectFit: 'cover', filter: 'blur(46px) brightness(0.72) saturate(1.25)'}} />
+        {/* алдыңкы сүрөт: кесилбейт, табигый өлчөмдө, жумшак дольи */}
+        <Img src={staticFile(s.bg)} style={{
+          position: 'absolute', left: 0, top: Math.max(230, (1290 - s.imgH) / 2 + 80), width: W, height: s.imgH,
+          transform: `scale(${1 + 0.035 * p}) translateY(${-breathe * 0.4}px)`, borderRadius: 26,
+          boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+        }} />
         {/* жылуу нур */}
         <div style={{
           position: 'absolute', left: 0, top: 0, height: PH, mixBlendMode: 'soft-light', opacity: 0.45,

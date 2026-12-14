@@ -34,16 +34,15 @@ FULL_H = 1920   # сүрөт бүтүн экранды толтурат (аст�
 
 
 def make_layers(photo, outdir, name):
-    """photo → bg.jpg/mid.png/near.png (1080×imgH); кайтарат imgH."""
-    from . import depthlib as dl
-    rgb, depth = living.load_layers(photo, ph=FULL_H)
-    rgb = living.grade(rgb).astype(np.uint8)
-    lay = dl.split(rgb, depth, near_q=0.78, mid_q=0.45)
+    """photo → {name}_bg.jpg: сүрөт 1080 туурасында, КЕСИЛБЕЙТ (табигый пропорция, чоңойтуу аз → тунук);
+    фонду Remotion өзү бүдөмүк кылып толтурат. Кайтарат бийиктикти."""
+    im = Image.open(photo).convert("RGB")
+    h = int(round(im.height * 1080 / im.width))
+    big = im.resize((1080, h), Image.LANCZOS)
+    rgb = living.grade(np.asarray(big).astype(np.float32)).astype(np.uint8)
     os.makedirs(outdir, exist_ok=True)
-    Image.fromarray(rgb).save(os.path.join(outdir, f"{name}_bg.jpg"), quality=93)
-    Image.fromarray(lay["mid"]).save(os.path.join(outdir, f"{name}_mid.png"))
-    Image.fromarray(lay["near"]).save(os.path.join(outdir, f"{name}_near.png"))
-    return rgb.shape[0]
+    Image.fromarray(rgb).save(os.path.join(outdir, f"{name}_bg.jpg"), quality=95)
+    return h
 
 
 def advice_times(P_start, P_end, advice_words, cues):
