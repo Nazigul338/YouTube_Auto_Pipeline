@@ -1,0 +1,10 @@
+{
+ "chars": 2198,
+ "voices": {
+  "Schedar": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 131.84
+  }
+ }
+}
