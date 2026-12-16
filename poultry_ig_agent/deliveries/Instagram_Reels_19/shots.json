@@ -1,0 +1,104 @@
+[
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s1.png",
+    "motion": "card",
+    "visual": "photo s1",
+    "onscreen": "Тоокканада жагымсыз жыт",
+    "seg": 0,
+    "n": 1,
+    "duration": 4.927
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s4.png",
+    "motion": "card",
+    "visual": "photo s4",
+    "onscreen": "5 себеп",
+    "seg": 0,
+    "n": 2,
+    "duration": 4.927
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s2.png",
+    "motion": "card",
+    "visual": "photo s2",
+    "onscreen": "Нымдуу төшөлгө",
+    "seg": 1,
+    "n": 3,
+    "duration": 8.198,
+    "num": 1,
+    "advice": "Төшөлгөнү дайыма кургак кармаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s3.png",
+    "motion": "card",
+    "visual": "photo s3",
+    "onscreen": "Кык көп топтолот",
+    "seg": 2,
+    "n": 4,
+    "duration": 8.503,
+    "num": 2,
+    "advice": "Сарайды үзгүлтүксүз тазалаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s4.png",
+    "motion": "card",
+    "visual": "photo s4",
+    "onscreen": "Желдетүү начар",
+    "seg": 3,
+    "n": 5,
+    "duration": 8.755,
+    "num": 3,
+    "advice": "Терезелерди ачып, желдетүүнү жакшыртыңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s1.png",
+    "motion": "card",
+    "visual": "photo s1",
+    "onscreen": "Суу төгүлөт",
+    "seg": 4,
+    "n": 6,
+    "duration": 8.746,
+    "num": 4,
+    "advice": "Суу ичкичтерди оңдоп, суу төгүлүшүнө жол бербеңиз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s5.png",
+    "motion": "card",
+    "visual": "photo s5",
+    "onscreen": "Тазалоо жана дезинфекция",
+    "seg": 5,
+    "n": 7,
+    "duration": 6.204,
+    "num": 5,
+    "advice": "Сарайды үзгүлтүксүз тазалап, дезинфекция жасаңыз."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s5.png",
+    "motion": "card",
+    "visual": "photo s5",
+    "onscreen": "Таза тооккана — дени сак тооктор",
+    "seg": 6,
+    "n": 8,
+    "duration": 5.343,
+    "advice": "Ушуларды аткарсаңыз, тоокканада жыт азайып, тооктор дени сак болот."
+  },
+  {
+    "source": "photo",
+    "file": "/home/runner/work/YouTube_Auto_Pipeline/YouTube_Auto_Pipeline/poultry_ig_agent/assets/reels19/panels/s1.png",
+    "motion": "card",
+    "visual": "photo s1",
+    "onscreen": "Сизде жыт болобу?",
+    "seg": 7,
+    "n": 9,
+    "duration": 5.687,
+    "advice": "Комментарийге жазыңыз!"
+  }
+]
