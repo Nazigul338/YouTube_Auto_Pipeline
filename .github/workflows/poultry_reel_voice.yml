@@ -1,0 +1,40 @@
+name: "🎙 Poultry — сүрөттөн Reel + Gemini TTS диктору (Тооккана жыты)"
+# Колдонуучунун коллажы + кыргызча текст → 9:16 Reel; диктор settings.json → voice (Gemini Charon warm).
+# Натыйжа: poultry_ig_agent/deliveries/Tookkana_jyt_reels/ (commit кылынат).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/youtube-auto-pipeline-87d41t]
+    paths: [poultry_ig_agent/reels_user/tookkana_jyt/**, poultry_ig_agent/tools/reel_with_voice.py, .github/workflows/poultry_reel_voice.yml]
+permissions:
+  contents: write
+concurrency: {group: poultry-reel-voice, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: ffmpeg
+        timeout-minutes: 6
+        run: bash poultry_ig_agent/tools/ensure_ffmpeg.sh
+      - run: pip install -q -r poultry_ig_agent/requirements.txt
+      - name: Тесттер
+        run: python -m unittest poultry_ig_agent.tests.test_reel_with_voice poultry_ig_agent.tests.test_voice -v
+      - name: Reel + диктор
+        env:
+          POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+        run: |
+          set -euo pipefail
+          python -m poultry_ig_agent.tools.reel_with_voice \
+            --dir poultry_ig_agent/reels_user/tookkana_jyt \
+            --outdir poultry_ig_agent/deliveries/Tookkana_jyt_reels
+      - name: Натыйжаны commit
+        if: success()
+        run: bash poultry_ig_agent/tools/commit_push.sh "Тооккана жыты Reel + Gemini TTS диктору" poultry_ig_agent/deliveries/Tookkana_jyt_reels
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tookkana-reel, path: poultry_ig_agent/deliveries/Tookkana_jyt_reels, if-no-files-found: ignore}

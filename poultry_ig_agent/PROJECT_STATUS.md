@@ -118,6 +118,14 @@ seed = пост ID (ар видеого башка тон/темп/аккорд)
 Демейки: settings video.music = "generated". Reels №3'кө кошулду (Instagram_Reels_03.mp4; final.mp4 — музыкасыз).
 Колдонуучунун угуп ырастоосу күтүлүүдө.
 
+## 🎙 Reel «Тооккана жыты» + Gemini TTS (2026-12-17) — ⏳ чыныгы run күтүлүүдө
+Колдонуучунун 5 сүрөттүк коллажы (`reels_user/tookkana_jyt/collage.jpg`) + кыргызча текст → 9:16 Reel, 7 сахна.
+Диктор: settings.json → voice (Gemini Charon warm, ConsistentTTS, запас моделге өтпөйт). Сахна узактыгы диктордун чыныгы узактыгына
+пропорционал (тамга саны), +0.5с кирүү / +0.9с аяктоо. Код: `tools/reel_with_voice.py`, workflow `poultry_reel_voice.yml`
+(push же Run workflow), натыйжа: `deliveries/Tookkana_jyt_reels/` (mp4, voice.mp3, report.json).
+Тесттер: `tests/test_reel_with_voice.py` (3, жасалма TTS + чыныгы ffmpeg/рендер) ✅; poultry сюитасы 155/155 ✅.
+Чыныгы Gemini TTS менен али текшерилген ЭМЕС (run ID төмөнгө жазылат). Музыка кошула элек (music_gen бар, суроо боюнча).
+
 ## 7 API абалы
 Gemini текст ✅ (2026-11-19, run 44533063140) · Veo ❓ · Gemini TTS ✅ (2026-11-19, run 44509150003) · Meta Graph ❓ (❓ = чыныгы чакыруу менен али текшерилген эмес). Secrets: `POULTRY_GEMINI_API_KEY`, `POULTRY_IG_ACCESS_TOKEN`, `POULTRY_IG_USER_ID`.
 
