@@ -1,0 +1,18 @@
+{
+ "name": "Tookkana_jyt_reels",
+ "audio_s": 30.0,
+ "video_s": 31.4,
+ "scene_s": [
+  4.93,
+  5.5,
+  4.57,
+  4.43,
+  4.71,
+  3.21,
+  4.04
+ ],
+ "tts_model": "gemini-3.8-flash-tts",
+ "voice": "Charon",
+ "style": "warm",
+ "chars": 426
+}
