@@ -1,0 +1,43 @@
+name: 📥 Перемонтаж — булак видеону алуу (Drive окуу гана)
+
+# Drive'дан көрсөтүлгөн файлдарды ОКУЙТ (жазбайт, өчүрбөйт, жылдырбайт) жана artifact кылат.
+on:
+  push:
+    branches: [claude/brave-tesla-4j4tfh]
+    paths: ["reedit_input/**"]
+  workflow_dispatch:
+    inputs:
+      file_ids:
+        description: "Drive файл ID'лери (үтүр менен)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Drive'дан окуу
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          INPUT_IDS: ${{ inputs.file_ids }}
+        run: |
+          if [ -n "$INPUT_IDS" ]; then export REEDIT_FILE_IDS="$INPUT_IDS"; else export REEDIT_FILE_IDS="$(cat reedit_input/file_ids.txt)"; fi
+          python -m pipeline.fetch_drive_file
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reedit-source
+          path: reedit_out/
+          retention-days: 2
+          compression-level: 0
