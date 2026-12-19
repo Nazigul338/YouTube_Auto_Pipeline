@@ -1,11 +1,11 @@
-name: "🎙 Poultry — сүрөттөн Reel + Gemini TTS диктору (Тооккана жыты)"
-# Колдонуучунун коллажы + кыргызча текст → 9:16 Reel; диктор settings.json → voice (Gemini Charon warm).
-# Натыйжа: poultry_ig_agent/deliveries/Tookkana_jyt_reels/ (commit кылынат).
+name: "🎙 Poultry — сүрөттөн Reel + Gemini TTS диктору"
+# reels_user/<папка>/reel.json (+ сүрөт) → 9:16 Reel; диктор settings.json → voice (Gemini Charon warm).
+# Даяр deliveries/<name>/<name>.mp4 бар папкалар өткөрүлөт. Натыйжа commit кылынат.
 on:
   workflow_dispatch:
   push:
     branches: [claude/youtube-auto-pipeline-87d41t]
-    paths: [poultry_ig_agent/reels_user/tookkana_jyt/**, poultry_ig_agent/tools/reel_with_voice.py, .github/workflows/poultry_reel_voice.yml]
+    paths: [poultry_ig_agent/reels_user/**, poultry_ig_agent/tools/reel_with_voice.py, .github/workflows/poultry_reel_voice.yml]
 permissions:
   contents: write
 concurrency: {group: poultry-reel-voice, cancel-in-progress: false}
@@ -27,14 +27,18 @@ jobs:
         env:
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
           POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+        shell: bash
         run: |
           set -euo pipefail
-          python -m poultry_ig_agent.tools.reel_with_voice \
-            --dir poultry_ig_agent/reels_user/tookkana_jyt \
-            --outdir poultry_ig_agent/deliveries/Tookkana_jyt_reels
+          FAILED=0
+          for d in poultry_ig_agent/reels_user/*/; do
+            [ -f "$d/reel.json" ] || continue
+            name=$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["name"])' "$d/reel.json")
+            if [ -f "poultry_ig_agent/deliveries/$name/$name.mp4" ]; then echo "өткөрүлдү (даяр): $name"; continue; fi
+            echo "== $name"
+            python -m poultry_ig_agent.tools.reel_with_voice --dir "${d%/}" --outdir "poultry_ig_agent/deliveries/$name" || { echo "::error::$name жасалган жок"; FAILED=1; }
+          done
+          exit $FAILED
       - name: Натыйжаны commit
-        if: success()
-        run: bash poultry_ig_agent/tools/commit_push.sh "Тооккана жыты Reel + Gemini TTS диктору" poultry_ig_agent/deliveries/Tookkana_jyt_reels
-      - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: tookkana-reel, path: poultry_ig_agent/deliveries/Tookkana_jyt_reels, if-no-files-found: ignore}
+        run: bash poultry_ig_agent/tools/commit_push.sh "Reel + Gemini TTS диктору (reels_user)" poultry_ig_agent/deliveries

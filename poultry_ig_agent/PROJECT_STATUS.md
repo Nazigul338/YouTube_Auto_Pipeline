@@ -126,6 +126,12 @@ seed = пост ID (ар видеого башка тон/темп/аккорд)
 Тесттер: `tests/test_reel_with_voice.py` (3, жасалма TTS + чыныгы ffmpeg/рендер) ✅; poultry сюитасы 155/155 ✅.
 Чыныгы Gemini TTS менен али текшерилген ЭМЕС (run ID төмөнгө жазылат). Музыка кошула элек (music_gen бар, суроо боюнча).
 
+## 🎙 Reel «Кобб 500» (2026-12-19) — ⏳ чыныгы run күтүлүүдө
+Колдонуучунун обложкасы (`reels_user/kobb500/cover.png`) Ken Burns менен жакындатылат (сахнага `z0/z1` zoom, 1.0 = бүтүн сүрөт; демейки 1.35→1.59 мурунку көрүнүш).
+Текст фактылары: Cobb500 Performance & Nutrition Supplement 2022, as-hatched: 14 күн 570 г; 35 күн 2521 г (FCR 1.441); 42 күн 3278 г (FCR 1.555).
+Workflow `poultry_reel_voice.yml` эми `reels_user/*/reel.json` баарын кайрат, даяр `deliveries/<name>/<name>.mp4` бар болсо өткөрөт.
+Тесттер: `test_reel_with_voice` (3, жасалма TTS) ✅. Чыныгы Gemini TTS менен run ID ушул жерге жазылат.
+
 ## 7 API абалы
 Gemini текст ✅ (2026-11-19, run 44533063140) · Veo ❓ · Gemini TTS ✅ (2026-11-19, run 44509150003) · Meta Graph ❓ (❓ = чыныгы чакыруу менен али текшерилген эмес). Secrets: `POULTRY_GEMINI_API_KEY`, `POULTRY_IG_ACCESS_TOKEN`, `POULTRY_IG_USER_ID`.
 

@@ -87,7 +87,7 @@ def render_silent(cfg, base_dir, durs, out_mp4):
         left = (bg.width - W) // 2
         bg = np.array(bg.crop((left, 0, left + W, H)).resize((W, H)))
         bg = (cv2.GaussianBlur(bg, (0, 0), 28) * 0.55).astype(np.uint8)
-        big = 1.35
+        big = 2.2   # чоң булак: z1 2.0га чейин курч калсын
         fg_big = np.array(img.resize((int(W * big), int(W * big * img.height / img.width)), Image.LANCZOS))
         fh, fw = fg_big.shape[:2]
         out_h = int(W * img.height / img.width)
@@ -96,10 +96,11 @@ def render_silent(cfg, base_dir, durs, out_mp4):
         ov_rgb, ov_a = ov[..., :3].astype(np.float32), ov[..., 3:4].astype(np.float32) / 255
         n = max(int(round(dur * FPS)), 2)
         fx, fy = sc["focus"]
+        z0, z1 = sc.get("z0", 1.35), sc.get("z1", 1.35 * 1.18)   # демейки = мурунку көрүнүш
         for f in range(n):
             p = f / (n - 1)
-            zoom = 1.0 + 0.18 * p
-            vw, vh = fw / big / zoom, fh / big / zoom
+            zoom = z0 + (z1 - z0) * p
+            vw, vh = fw / zoom, fh / zoom   # zoom 1.0 = сүрөт толугу менен
             x0 = np.clip(fx * fw - vw / 2, 0, fw - vw)
             y0 = np.clip(fy * fh - vh / 2, 0, fh - vh)
             x0 = (fw - vw) / 2 * (1 - p) + x0 * p
