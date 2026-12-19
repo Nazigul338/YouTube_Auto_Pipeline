@@ -1,0 +1,50 @@
+name: 🎙 Studio үнү (Gemini TTS → mp3)
+
+# aiTrends 2D Studio үчүн: берилген текстти Gemini TTS менен үнгө айландырат (MOTIVATION_TTS_API_KEY).
+# Натыйжа: run artifact «studio-voice» (voice.mp3, voice.wav, report.json). Production'го эч нерсе жазылбайт.
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Окула турган текст (сөздөр кыскартылбайт)"
+        required: true
+        type: string
+      lang:
+        description: "Тил (English / Russian ...)"
+        default: "English"
+        type: string
+      voice:
+        description: "Gemini үнү"
+        default: "Algenib"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - name: Gemini TTS
+        env:
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          VOICE_TEXT: ${{ inputs.text }}
+          VOICE_LANG: ${{ inputs.lang }}
+          VOICE_NAME: ${{ inputs.voice }}
+        run: python -m pipeline.studio_voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-voice
+          path: out/
+          retention-days: 3
