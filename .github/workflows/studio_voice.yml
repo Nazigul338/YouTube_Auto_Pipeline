@@ -3,11 +3,15 @@ name: 🎙 Studio үнү (Gemini TTS → mp3)
 # aiTrends 2D Studio үчүн: берилген текстти Gemini TTS менен үнгө айландырат (MOTIVATION_TTS_API_KEY).
 # Натыйжа: run artifact «studio-voice» (voice.mp3, voice.wav, report.json). Production'го эч нерсе жазылбайт.
 on:
+  # Өз бутагында иштетүү үчүн: studio_voice_input/script.txt өзгөрсө (push). Негизги бутакка өткөндөн кийин dispatch да иштейт.
+  push:
+    branches: ["claude/brave-tesla-4j4tfh"]
+    paths: ["studio_voice_input/**"]
   workflow_dispatch:
     inputs:
       text:
-        description: "Окула турган текст (сөздөр кыскартылбайт)"
-        required: true
+        description: "Окула турган текст (сөздөр кыскартылбайт; бош болсо studio_voice_input/script.txt)"
+        required: false
         type: string
       lang:
         description: "Тил (English / Russian ...)"
@@ -40,8 +44,9 @@ jobs:
         env:
           MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
           VOICE_TEXT: ${{ inputs.text }}
-          VOICE_LANG: ${{ inputs.lang }}
-          VOICE_NAME: ${{ inputs.voice }}
+          VOICE_TEXT_FILE: studio_voice_input/script.txt
+          VOICE_LANG: ${{ inputs.lang || 'English' }}
+          VOICE_NAME: ${{ inputs.voice || 'Algenib' }}
         run: python -m pipeline.studio_voice
       - uses: actions/upload-artifact@v4
         with:
