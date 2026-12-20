@@ -33,8 +33,10 @@ jobs:
       - name: Папканы аныктоо
         id: d
         run: |
-          if [ -n "${{ github.event.inputs.name }}" ]; then N="${{ github.event.inputs.name }}"; else N=$(basename "$(dirname "$(git diff --name-only HEAD~1 HEAD | grep request.txt | head -1)")"); fi
-          echo "name=${N:-burnout2}" >> "$GITHUB_OUTPUT"
+          N="${{ github.event.inputs.name }}"
+          [ -z "$N" ] && N=$(sed -n '1p' stickman_tts/active.txt 2>/dev/null)
+          [ -z "$N" ] && N=burnout2
+          echo "name=$N" >> "$GITHUB_OUTPUT"
       - name: Gemini TTS
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
