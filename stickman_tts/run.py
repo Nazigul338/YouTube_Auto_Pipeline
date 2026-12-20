@@ -1,45 +1,51 @@
-"""Stickman видеолору үчүн Gemini TTS: script.json'дун ар сабы үчүн өз үнү/эмоциясы менен mp3.
-Колдонуу: python -m stickman_tts.run stickman_tts/<name>  -> <dir>/out/<id>.mp3 + report.json
-Секреттердин маанилери эч качан басылбайт."""
+"""Stickman видеолору үчүн Gemini TTS (күнүмдүк квотаны үнөмдөө үчүн ТОПТОЛГОН):
+script.json'дун сүйлөмдөрү каармандын үнү боюнча топтолот (ар топто <= CHUNK сап), ар топ = 1 суроо.
+Чыгышы: <dir>/out/<voice>_<n>.wav + chunks.json (кайсы сап кайсы топто). Сапка бөлүү кийин (Deepgram убакыт белгилери).
+Текст таза берилет (TTS нускамасы окулуп калбасын) — эмоция үн тандоосунан. Ачкыч маанилери басылбайт."""
 import json
-import subprocess
 import sys
-import time
+import wave
 from pathlib import Path
 
 from pipeline.config import load_config
 from pipeline.gemini import from_config
 
+CHUNK = 12
+
 
 def main(d: str) -> int:
     base = Path(d)
-    script = json.loads((base / "script.json").read_text())
+    lines = json.loads((base / "script.json").read_text())["lines"]
     out = base / "out"
     out.mkdir(exist_ok=True)
+    groups: dict[str, list[dict]] = {}
+    for l in lines:
+        groups.setdefault(l["voice"], []).append(l)
+    chunks = []
+    for v, ls in groups.items():
+        for i in range(0, len(ls), CHUNK):
+            part = ls[i:i + CHUNK]
+            chunks.append({"file": f"{v}_{i // CHUNK + 1}.wav", "voice": v, "ids": [x["id"] for x in part],
+                           "text": " ".join(x["text"] for x in part)})
+    (out / "chunks.json").write_text(json.dumps(chunks, indent=1))
     gem = from_config(load_config())
-    report, fails = [], 0
-    for l in script["lines"]:
-        f = out / f"{l['id']}.mp3"
-        if f.exists() and f.stat().st_size > 1000:
+    fails = 0
+    for c in chunks:
+        f = out / c["file"]
+        if f.exists() and f.stat().st_size > 5000:
             continue
-        # Gemini TTS: «Say <стиль>:» + таза текст (нускама окулуп калбасын деп кыска жана табигый)
-        prompt = f"Say in a {l['style']} voice: {l['text']}"
         try:
-            pcm, rate = gem.tts(prompt, voice=l["voice"], style=l["style"], variant=2, lang="English")
-            raw = out / f"{l['id']}.pcm"
-            raw.write_bytes(pcm)
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", str(raw),
-                            "-c:a", "libmp3lame", "-q:a", "2", str(f)], check=True)
-            raw.unlink()
-            report.append({"id": l["id"], "voice": l["voice"], "ok": True, "sec": round(len(pcm) / 2 / rate, 2)})
-            print(f"✅ {l['id']} {l['voice']} {report[-1]['sec']}s")
+            pcm, rate = gem.tts(c["text"], voice=c["voice"], style="", variant=2, lang="English")
+            with wave.open(str(f), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(rate)
+                w.writeframes(pcm)
+            print(f"✅ {c['file']} {c['voice']} {len(pcm) / 2 / rate:.1f}s ({len(c['ids'])} сап)")
         except Exception as e:  # noqa: BLE001
             fails += 1
-            report.append({"id": l["id"], "ok": False, "error": str(e)[:300]})
-            print(f"❌ {l['id']}: {str(e)[:200]}")
-            time.sleep(3)
-    (out / "report.json").write_text(json.dumps(report, indent=1))
-    print(f"бүттү: {len(report) - fails} ийгиликтүү, {fails} ката")
+            print(f"❌ {c['file']}: {str(e)[:200]}")
+    print(f"бүттү: {len(chunks) - fails}/{len(chunks)} топ")
     return 0
 
 
