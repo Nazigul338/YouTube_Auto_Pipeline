@@ -4,12 +4,33 @@ import {Card, calculateCardMetadata} from './Card';
 import {calculateDocMetadata, DocFilm} from './DocFilm';
 import {calculateDriftMetadata, PhotoDrift} from './PhotoDrift';
 import {calculateCineMetadata, CineSequence} from './CineSequence';
+import {calculateDiagramMetadata, Diagram} from './Diagram';
 import {calculateDepthMetadata, calculateDepthShotMetadata, DepthCine, DepthShot} from './DepthCine';
 
 // One registration; every real video passes its own props (look, text, route, transitions, captions) from the
 // pipeline's per-video edit concept, so the output is never a fixed template.
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="Diagram"
+      component={Diagram}
+      durationInFrames={240}
+      fps={30}
+      width={1920}
+      height={1080}
+      calculateMetadata={calculateDiagramMetadata}
+      defaultProps={{
+        template: 'cellar' as const,
+        seconds: 8,
+        seed: 'diagram-test',
+        palette: {paper: '#efe3c8', ink: '#2b2118', accent: '#c4552d', accent2: '#d79a3b', soil: '#8a6a46',
+                  soil2: '#6f5236', water: '#3f7fa6'},
+        title: 'Below the frost line',
+        labels: ['Frost line', 'Root cellar', 'Stable and cool'],
+        numbers: ['3–5 ft', '7–21 °C'],
+        events: [],
+      }}
+    />
     <Composition
       id="DocTest"
       component={DocFilm}
