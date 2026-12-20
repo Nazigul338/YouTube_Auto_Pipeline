@@ -46,3 +46,44 @@ class PromptExtra(unittest.TestCase):
         out = doc_script.apply_extra(base, load_config("survival_history").niche_data)
         self.assertIn("STORY BEAT", out)
         self.assertEqual(out.count("RESPONSE FORMAT:"), 1)
+
+
+class HookBlockAndFixExtra(unittest.TestCase):
+    def test_hook_block_replaces_only_for_survival(self):
+        from pipeline import doc_script
+        base = ("A\n\nHOOK — THE FIRST 3 SECONDS:\n- old rule\n\nRETENTION (every 20–40 seconds) x\n\n"
+                "RESPONSE FORMAT:\nT")
+        same = doc_script.apply_extra(base, load_config("tech_history").niche_data, "paradox")
+        self.assertEqual(same, base)
+        out = doc_script.apply_extra(base, load_config("survival_history").niche_data, "a stakes hook")
+        self.assertNotIn("- old rule", out)
+        self.assertIn("a stakes hook", out)
+        self.assertNotIn("{hook}", out)
+        self.assertIn("RETENTION (every", out)
+
+    def test_real_prompt_contains_markers(self):
+        from pipeline import doc_script
+        self.assertIn("HOOK — THE FIRST 3 SECONDS:", doc_script.SCRIPT_PROMPT)
+        self.assertIn("RETENTION (every", doc_script.SCRIPT_PROMPT)
+
+    def test_improve_extra_reaches_fix_prompt_only_when_given(self):
+        from pipeline import retention
+        prompts = []
+
+        class G:
+            def json(self, *a, **k):
+                return {"hook_score": 5, "hook_reason": "x", "hook_on_topic": True, "intro_drag": False,
+                        "promise": "p", "promise_delivered": True, "delivered_quote": "", "false_promises": [],
+                        "repetitions": [], "sag_points": [], "reengagement": [], "ending_score": 4,
+                        "ending_lesson": "l", "retention_strategy": "s"}
+
+            def text(self, prompt, **k):
+                prompts.append(prompt)
+                return "short"
+
+        text = "word " * 400
+        retention.improve(G(), text, "T", "stakes", lambda *_: None, lang="en", extra="CUSTOM {x} RULE")
+        self.assertTrue(any("CUSTOM {x} RULE" in p for p in prompts))
+        prompts.clear()
+        retention.improve(G(), text, "T", "stakes", lambda *_: None, lang="en")
+        self.assertFalse(any("NICHE RULES" in p for p in prompts))

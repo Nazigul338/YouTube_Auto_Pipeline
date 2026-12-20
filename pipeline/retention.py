@@ -250,7 +250,7 @@ def fix_instructions(probs: list[str], lang: str = "ru") -> str:
     return "\n".join(f"- {x}" for x in dict.fromkeys(out))
 
 
-def improve(g, text: str, title: str, hook_type: str, log, lang: str = "ru") -> tuple[str, dict]:
+def improve(g, text: str, title: str, hook_type: str, log, lang: str = "ru", extra: str = "") -> tuple[str, dict]:
     """Текшерет; жетишсиз болсо бир жолу оңдотуп кайра текшерет. → (текст, retention отчету)."""
     loc, rev = local_checks(text, lang), review(g, text, title, hook_type, lang)
     probs = problems(loc, rev)
@@ -260,8 +260,12 @@ def improve(g, text: str, title: str, hook_type: str, log, lang: str = "ru") -> 
     for _ in range(FIX_ROUNDS):
         if not probs:
             break
-        new = g.text((FIX_PROMPT_EN if lang == "en" else FIX_PROMPT).format(fixes=fix_instructions(probs, lang), max_words=HOOK_FIRST_WORDS, title=title,
-                                       hook_type=hook_type, text=text), purpose="retention_fix", temperature=0.6)
+        tmpl = FIX_PROMPT_EN if lang == "en" else FIX_PROMPT
+        if extra.strip() and lang == "en":      # ниша өз эрежесин кошо алат (tech_history: extra бош — өзгөрбөйт)
+            tmpl = tmpl.replace("Return only the full text.", "NICHE RULES (they take priority over the hook rules above):\n"
+                                + extra.strip().replace("{", "{{").replace("}", "}}") + "\n\nReturn only the full text.", 1)
+        new = g.text(tmpl.format(fixes=fix_instructions(probs, lang), max_words=HOOK_FIRST_WORDS, title=title,
+                                 hook_type=hook_type, text=text), purpose="retention_fix", temperature=0.6)
         new = new.strip()
         if word_count(new) >= 0.85 * word_count(text) and new != text.strip():
             loc2, rev2 = local_checks(new, lang), review(g, new, title, hook_type, lang)

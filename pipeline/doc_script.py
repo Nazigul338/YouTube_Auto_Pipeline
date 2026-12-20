@@ -144,8 +144,13 @@ def fix_duplicates(g, text: str) -> str:
     return new if word_count(new) > 0.8 * word_count(text) else text
 
 
-def apply_extra(prompt: str, niche: dict) -> str:
+def apply_extra(prompt: str, niche: dict, hook_text: str = "") -> str:
     """Ниша өз кошумча нускамасын (`prompt_extra`) бере алат; жок болсо промпт өзгөрбөйт (tech_history)."""
+    block = (niche.get("hook_block") or "").strip()
+    if block and "HOOK — THE FIRST 3 SECONDS:" in prompt and "RETENTION (every" in prompt:
+        a = prompt.index("HOOK — THE FIRST 3 SECONDS:")
+        b = prompt.index("RETENTION (every")
+        prompt = prompt[:a] + block.replace("{hook}", hook_text) + "\n\n" + prompt[b:]
     extra = (niche.get("prompt_extra") or "").strip()
     if not extra:
         return prompt
@@ -227,7 +232,7 @@ def run(ctx: Context) -> dict[str, Any]:
                                       rules=rules, wmin=cfg.words_min, wmax=cfg.words_max,
                                       hook=HOOK_TYPES_EN[hook], previous=avoid,
                                       sources=sources.sources_block(arts))
-        prompt = apply_extra(prompt, niche)
+        prompt = apply_extra(prompt, niche, HOOK_TYPES_EN[hook])
         draft = g.text(prompt, purpose="script_draft", temperature=0.85)
         ctx.path("script", f"draft_{round_ + 1}.txt").write_text(draft, encoding="utf-8")
         title, card, text = split_draft(draft)
@@ -245,7 +250,7 @@ def run(ctx: Context) -> dict[str, Any]:
         raise StageError(f"Сценарий мурунку видеого ({sim['closest']}) өтө окшош бойдон калды")
 
     # 2. Hook + retention (англисче катаал көрүүчү)
-    fixed, ret = retention.improve(g, text, title, hook, log, lang="en")
+    fixed, ret = retention.improve(g, text, title, hook, log, lang="en", extra=niche.get("fix_extra", ""))
     if fixed != text:
         fixed = adjust_length(g, clean(fixed), cfg.words_min, cfg.words_max, log)
         if not duplicate_sentences(fixed):

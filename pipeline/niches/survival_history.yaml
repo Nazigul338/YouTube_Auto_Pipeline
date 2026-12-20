@@ -66,4 +66,23 @@ prompt_extra: |
   of places; give at most 2 short examples per method and explain WHY each works.
   ENDING: the final sentence repeats the one rule of the video in plain words (no abstract praise of "human ingenuity").
 
+hook_block: |
+  HOOK — THE FIRST 15 SECONDS (the channel's main requirement):
+  - Open INSIDE one concrete scene taken from the SOURCES: a place, a year, an object, a person doing something
+    specific (for example a ship loaded with something unexpected, a cellar, a market, a laboratory table). The
+    scene is told in 2–4 short sentences and ends on a problem, a danger or a surprising fact.
+  - First sentence: a vivid image, at most 12 words. No greeting, no "in this video", no general statement such as
+    "before electricity / refrigerators people ...".
+  - Do NOT write "By the end of this video you will understand ...". Make the viewer need the answer by ending
+    the hook on the problem; the video must answer it.
+  - The scene you open with MUST be told again in full in the body (that is where the story beat is) or resolved there.
+  - Hook type of this video: {hook}.
+
+fix_extra: |
+  - Hook: if the opening is a general statement, replace it with a short concrete scene that is ALREADY told later
+    in the script (move/condense it; add no new facts) and end it on the problem. Delete any "by the end of this
+    video you will understand" sentence.
+  - Ending: the last sentence repeats the video's one rule in plain words. Remove phrases like "testament to human
+    ingenuity", "human resourcefulness", "proving that".
+
 music_moods: [cinematic, dark_cinematic, dramatic, inspirational, emotional_piano]
