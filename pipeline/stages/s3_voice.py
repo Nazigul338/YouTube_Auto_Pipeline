@@ -23,6 +23,7 @@ from typing import Any
 import difflib
 
 from .. import asr, lang, media
+from .. import elevenlabs_tts as _el
 from ..textutil import word_count
 from .base import Context, Stage, StageError, gemini_of
 
@@ -150,12 +151,21 @@ class VoiceStage(Stage):
         problems = []
         listen = asr.get(ctx)
         expect = [asr.norm_word(w) for w in text.split() if asr.norm_word(w)]
+        el = _el.provider(ctx.cfg.niche_data) == "elevenlabs"
         for attempt, variant in enumerate((0, 2, 0, 2), 1):
-            pcm, rate = g.tts(tts_text or text, voice=ctx.cfg.tts_voice, style=style, variant=variant,
-                              models=[self.pinned] if self.pinned else None,
-                              **({"lang": "English"} if lang.is_en(ctx.cfg) else {}))
-            used = next((u["model"] for u in reversed(getattr(g, "usage", []))
-                         if u.get("purpose") == "tts"), self.pinned or "?")
+            if el:
+                vid, mdl = _el.settings(ctx.cfg.niche_data)
+                try:
+                    pcm, rate = _el.synth(text, vid, mdl)
+                except _el.ElevenLabsError as e:
+                    raise StageError(f"ElevenLabs: {e}")
+                used = f"elevenlabs:{mdl}"
+            else:
+                pcm, rate = g.tts(tts_text or text, voice=ctx.cfg.tts_voice, style=style, variant=variant,
+                                  models=[self.pinned] if self.pinned else None,
+                                  **({"lang": "English"} if lang.is_en(ctx.cfg) else {}))
+                used = next((u["model"] for u in reversed(getattr(g, "usage", []))
+                             if u.get("purpose") == "tts"), self.pinned or "?")
             dur = media.write_wav(wav, pcm, rate)
             wpm = len(expect) / (dur / 60) if dur else 0
             long_sil = [s for s in media.silences(wav, -42, MAX_INNER_SILENCE)
