@@ -1,0 +1,355 @@
+{
+ "voices": {
+  "narrator": "Charon",
+  "ari": "Orus",
+  "dan": "Alnilam",
+  "maya": "Aoede",
+  "doc": "Sulafat"
+ },
+ "lines": [
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Same Ari. Same desk. Two different Mondays.",
+   "style": "low and intriguing",
+   "id": "c1_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "One of them is just tired. The other is burned out. Can you tell which is which?",
+   "style": "curious",
+   "id": "c1_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "dan",
+   "text": "Ari, can you take one more project?",
+   "style": "brisk, distracted and a bit impatient",
+   "id": "c1_3",
+   "voice": "Alnilam"
+  },
+  {
+   "ch": 1,
+   "who": "ari",
+   "text": "Sure, Dan. No problem.",
+   "style": "flat and polite, hiding exhaustion",
+   "id": "c1_4",
+   "voice": "Orus"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Hold on to that sentence. By the end, you will know what it costs.",
+   "style": "serious",
+   "id": "c1_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Myth number one. If you feel exhausted, you just need more sleep.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c2_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Meet Ari. He is an invented character, and this is his hard week.",
+   "style": "warm",
+   "id": "c2_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Late nights. A big deadline. Too much coffee.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c2_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "ari",
+   "text": "Just one more email. Then I will sleep.",
+   "style": "tired but determined",
+   "id": "c2_4",
+   "voice": "Orus"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "On Saturday he sleeps in. He takes a walk with his friend Maya.",
+   "style": "hopeful",
+   "id": "c2_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "maya",
+   "text": "You look better already. Did you actually rest?",
+   "style": "warm, caring and friendly",
+   "id": "c2_6",
+   "voice": "Aoede"
+  },
+  {
+   "ch": 2,
+   "who": "ari",
+   "text": "I did. I think I just needed a weekend.",
+   "style": "relieved and smiling",
+   "id": "c2_7",
+   "voice": "Orus"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "By Sunday evening, he feels like himself again.",
+   "style": "warm and happy",
+   "id": "c2_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "That is ordinary tiredness. You spend energy, you rest, and the energy comes back.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c2_9",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Myth number two. Burnout is just a bad week that lasts a little longer.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c3_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Now imagine a different Ari. Months of pressure. Every weekend he rests, and every Monday he is empty again.",
+   "style": "sad and heavy",
+   "id": "c3_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "maya",
+   "text": "Ari, are you okay? You stopped laughing.",
+   "style": "worried",
+   "id": "c3_3",
+   "voice": "Aoede"
+  },
+  {
+   "ch": 3,
+   "who": "ari",
+   "text": "I am not even angry at work anymore. I just do not care.",
+   "style": "empty, monotone, quiet",
+   "id": "c3_4",
+   "voice": "Orus"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Researchers who study burnout describe three signs.",
+   "style": "thoughtful",
+   "id": "c3_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Deep exhaustion that rest does not fix.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c3_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Feeling distant or cynical about the work.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c3_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "And a sense that nothing you do matters.",
+   "style": "slow and heavy",
+   "id": "c3_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Myth number three. Burnout means you are lazy.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c4_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Look at what Ari does at midnight. He answers messages. He fixes small mistakes. He keeps going.",
+   "style": "quietly tense",
+   "id": "c4_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Burnout is not laziness. It often shows up in people who cared a lot, for a long time.",
+   "style": "soft and understanding",
+   "id": "c4_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "dan",
+   "text": "Everyone is tired, Ari. Just push through.",
+   "style": "dismissive",
+   "id": "c4_4",
+   "voice": "Alnilam"
+  },
+  {
+   "ch": 4,
+   "who": "ari",
+   "text": "This is different, Dan. Sleep does not help anymore.",
+   "style": "tired but honest",
+   "id": "c4_5",
+   "voice": "Orus"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Pushing through can work for tiredness. For burnout, it often makes the problem deeper.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c4_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "So what helps? Tiredness asks for rest. Burnout asks for something harder: change.",
+   "style": "thoughtful, hopeful",
+   "id": "c5_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "maya",
+   "text": "Have you told Dan how much you carry?",
+   "style": "warm, caring and friendly",
+   "id": "c5_2",
+   "voice": "Aoede"
+  },
+  {
+   "ch": 5,
+   "who": "ari",
+   "text": "No. I was afraid he would think I cannot handle it.",
+   "style": "vulnerable and quiet",
+   "id": "c5_3",
+   "voice": "Orus"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "So Ari does something small and brave. He asks for a real conversation.",
+   "style": "warm",
+   "id": "c5_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "ari",
+   "text": "Dan, I need fewer projects, or more time. I cannot keep doing both.",
+   "style": "nervous but steady",
+   "id": "c5_5",
+   "voice": "Orus"
+  },
+  {
+   "ch": 5,
+   "who": "dan",
+   "text": "Thank you for telling me. Let us look at your list together.",
+   "style": "softened, sincere",
+   "id": "c5_6",
+   "voice": "Alnilam"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "Fewer demands. More control over your time. Honest talks with the people around you. And real support.",
+   "style": "warm and hopeful",
+   "id": "c5_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "ari",
+   "text": "Maybe sleeping more was never the whole answer.",
+   "style": "thoughtful, a small smile",
+   "id": "c5_8",
+   "voice": "Orus"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Ari also visits Doctor Lee, because some things are worth checking.",
+   "style": "calm, warm storyteller, gentle pace",
+   "id": "c6_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "doc",
+   "text": "Tell me how long you have felt this way.",
+   "style": "calm, gentle and reassuring",
+   "id": "c6_2",
+   "voice": "Sulafat"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "A professional can check what else is going on and help you plan. This video is general information, not a diagnosis.",
+   "style": "serious and kind",
+   "id": "c6_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Ask yourself one question: after real rest, do I come back? Or do I stay empty?",
+   "style": "soft, reflective",
+   "id": "c6_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "If you come back, you were tired. Be kind to yourself, and rest.",
+   "style": "warm",
+   "id": "c6_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "If you do not, take it seriously, and please talk to a doctor or a therapist.",
+   "style": "serious and caring",
+   "id": "c6_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "And tell me in the comments: what does your tired feel like?",
+   "style": "warm and inviting",
+   "id": "c6_7",
+   "voice": "Charon"
+  }
+ ]
+}

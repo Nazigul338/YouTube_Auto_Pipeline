@@ -35,6 +35,9 @@ class TestWorkflowSecrets(unittest.TestCase):
             if n in TEST_WF or n == "make_video.yml":
                 continue
             used = {s for _, s in pairs(n)}
+            if n == "stickman_tts.yml":   # колдонуучу бекиткен (2026-12-20): Stickman үндөрү ТТС ачкычын гана алат
+                self.assertEqual(used & {"MOTIVATION_FRAME_API_KEY", "MOTIVATION_SCRIPT_API"}, set(), n)
+                continue
             self.assertFalse(used & {"MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY", "MOTIVATION_SCRIPT_API"}, n)
 
     def test_poultry_tts_key_only_in_approved_poultry_workflows(self):
