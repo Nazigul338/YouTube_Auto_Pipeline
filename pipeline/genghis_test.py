@@ -65,7 +65,7 @@ FLUX = {
 SHOTS = [
     ("khan", "flux", None, "-", 0.0),
     ("wall", "flux", ("great",), "dissolve", 0.5),
-    ("envoys", "flux", ("khwar",), "smoothleft", 0.45),
+    ("envoys", "flux", ("envoys",), "smoothleft", 0.45),
     ("caravan", "flux", ("seized",), "wipeleft", 0.4),
     ("mapA", "map", ("declared",), "circleopen", 0.5),
     ("archer", "flux", ("mustered",), "fadewhite", 0.35),
@@ -249,7 +249,7 @@ def assemble(clips: list[Path], plan: list[dict], segs: list[dict], rel: list, n
     fg = OUT / "graph.txt"
     fg.write_text(pre + ";" + xf + ";" + grade, encoding="utf-8")
     video = OUT / "video_only.mp4"
-    cmd = ["ffmpeg", "-y", "-v", "error", *sum([["-i", str(c)] for c in clips], []), "-filter_complex_script", str(fg.name), "-map", "[vout]",
+    cmd = ["ffmpeg", "-y", "-v", "error", *sum([["-i", str(c.resolve())] for c in clips], []), "-filter_complex_script", str(fg.name), "-map", "[vout]",
            "-t", f"{ed.DUR}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "18M", "-bufsize", "36M", "-pix_fmt", "yuv420p", "-r", "30", "-an", str(video.name)]
     r = subprocess.run(cmd, cwd=OUT, capture_output=True, text=True, timeout=3600)
     if r.returncode != 0:

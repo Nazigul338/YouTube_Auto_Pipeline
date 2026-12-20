@@ -45,10 +45,10 @@ jobs:
           path: ~/.cache/yta
           key: depth-anything-v2-small-onnx-v1
       - name: FLUX кадрлар кэши (Cloudflare neuron үнөмдөө)
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: gh_out/flux
-          key: genghis-flux-v1-${{ hashFiles('pipeline/genghis_test.py') }}
+          key: genghis-flux-v1-restore
           restore-keys: genghis-flux-v1-
       - name: Remotion
         working-directory: tools/remotion
@@ -80,6 +80,12 @@ jobs:
             git fetch origin "${GITHUB_REF_NAME}" && git rebase "origin/${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
             sleep 5
           done
+      - name: FLUX кадрларын сактоо (ийгиликсиз болсо да)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: gh_out/flux
+          key: genghis-flux-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
