@@ -238,7 +238,10 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 промпттору «technology-history» → «history» (tech_history өзгөргөн жок, test_tech_history өттү).
 ТЕСТТЕР: жаңылар өттү. Толук топтомдо 21 мурунтан келген ката (test_workflow_secrets 4: stickman_video/poultry_reel_voice;
 test_ai_images, test_gemini_roles, test_drive_upload) — менин өзгөртүүмдөн мурун да бар (git stash менен текшерилди).
-КИЙИНКИ: (1) өз каарман + визуалдык стиль чечими (AI-сүрөттөр өчүк; сток/Cloudflare AI/Remotion тандоо), (2) Actions →
+ЧЫНЫГЫ СЫНАК (2026-12-20, run #50597172894, `stop_after: s1_script`, test_run): s1 ✅ 449 сек, факты текшерүүсү өттү,
+сценарий Drive `YouTube_Auto_SH_TEST`. Workflow'дун тест кадамы continue-on-error (Actions'та 4 мурунтан келген
+test_workflow_secrets катасы). Сапат: hook 7/10 (retention «алсыз» деди), стили лекцияга окшош, терминдер көп — s1 промптун жакшыртуу керек.
+КИЙИНКИ: (0) hook сахналык болсун, жөнөкөй тил, (1) өз каарман + визуалдык стиль чечими (AI-сүрөттөр өчүк; сток/Cloudflare AI/Remotion тандоо), (2) Actions →
 «🇺🇸 Survival History (EN)» `test_run` ✓ менен 1 сынак, (3) QA `facts` өтүшүн текшерүү.
 
 
