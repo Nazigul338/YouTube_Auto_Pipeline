@@ -52,14 +52,13 @@ MAP_RULES = [("C", ("great wall", " jin ", "zhongdu", "beijing", "chinese", "chi
 CAV_WORDS = ("horsemen", "cavalry", "riders", "rider", "mounted", "horde", "charge", "archers", "warriors", "raiders", "galloped", "thundering", "hooves", "army")
 FIRE_WORDS = ("burn", "fire", "siege", "ash", "rubble", "destroyed", "flames", "sack", "crumbled", "reduced")
 STOCK_Q = [(("steppe", "plains", "grass", "nomad", "pastoral"), "steppe grassland wind"), (("horse", "horses", "mare"), "horses galloping field"),
-           (("mountain", "mountains", "passes", "cliffs"), "mountains mist"), (("river", "onon", "water"), "river valley"),
-           (("winter", "frozen", "snow", "cold", "starve", "hunger"), "snow winter landscape"), (("fire", "burn", "flames", "ash", "smoke"), "fire flames night"),
+           (("fire", "burn", "flames", "ash", "smoke"), "fire flames night"),
            (("desert", "arid", "sand", "dunes"), "desert dunes wind"), (("wall", "fortress", "fortified", "stone", "city", "cities", "citadel"), "ancient stone fortress"),
            (("sky", "heaven", "eternal", "clouds"), "clouds sky timelapse"), (("night", "darkness", "moon"), "night sky stars"), (("eagle", "bird", "falcon"), "eagle flying"),
            (("sword", "blade", "weapon", "siege", "catapults"), "sword medieval"), (("tent", "camp", "yurt", "clan", "tribe"), "yurt tent mongolia"),
            (("rain", "storm", "thunder"), "storm clouds lightning"), (("forest", "taiga"), "forest fog")]
-STOCK_FALLBACK = ["mongolia landscape", "wild horses herd", "dramatic clouds", "mountain valley sunrise", "dry grass wind", "sunset silhouette", "misty forest", "rocky canyon",
-                  "campfire embers", "river rapids", "snowy mountains", "dust storm"]
+STOCK_FALLBACK = ["mongolia landscape", "wild horses herd", "dramatic clouds", "steppe grassland wind", "dry grass wind", "campfire embers", "desert dunes wind",
+                  "storm clouds lightning", "yurt tent mongolia", "ancient stone fortress", "eagle flying", "night sky stars"]
 TRANS = ["dissolve", "smoothleft", "wipeleft", "fadeblack", "slideleft", "circleopen", "smoothright", "wiperight", "zoomin", "radial", "fadewhite", "dissolve"]
 ALT_PATH = {"push-depth": "arc-left", "pull-reveal": "arc-right", "crane-up": "truck-parallax", "crane-down": "push-depth", "arc-right": "pull-reveal",
             "arc-left": "crane-up", "truck-parallax": "crane-down", "drift-handheld": "pull-reveal"}
@@ -91,10 +90,26 @@ def prepare(drive, rep: dict) -> tuple[Path, list, float]:
     wav = OUT / "asr16.wav"
     sh("ffmpeg", "-y", "-v", "error", "-i", str(narr), "-ac", "1", "-ar", "16000", str(wav))
     words = [(w, round(s, 3), round(e, 3)) for w, s, e in asr.transcribe(wav, model="small", language="en")]
+    words = fix_tokens(words)
     (OUT / "words.json").write_text(json.dumps(words))
     rep["words"] = len(words)
     log(f"🎙 Баяндама: {len(words)} сөз, {total:.1f} сек")
     return narr, words, total
+
+
+SHORT_OK = set("a an as at be by do he if in is it me my no of on or so to up us we i oh ok".split())
+
+
+def fix_tokens(words: list) -> list:
+    """Whisper белгисиз атты («ayichi») 2–3 кыска сөзгө бөлсө, кайра бириктирет."""
+    out: list = []
+    for w, s, e in words:
+        short = len(w) <= 3 and w.isalpha() and w not in SHORT_OK and w not in ("the", "and", "his", "her", "was", "for", "but", "not", "who", "had", "its", "one", "are", "all")
+        if out and short and out[-1][3] and s - out[-1][2] < 0.15:
+            out[-1] = (out[-1][0] + w, out[-1][1], e, True)
+        else:
+            out.append((w, s, e, short))
+    return [(w, s, e) for w, s, e, _ in out]
 
 
 # ------------------------------------------------------------------ 2. кадрларга бөлүү
@@ -325,7 +340,7 @@ def render_shot(x: dict, sec: float, mp4: Path, ctx: dict, rep_rows: list) -> st
         raw.unlink(missing_ok=True)
         r_ = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", "fps=4,scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True)
         a_ = np.frombuffer(r_.stdout, dtype=np.uint8).reshape(-1, 36, 64).astype(float) if r_.stdout else np.zeros((2, 36, 64))
-        if a_.mean() < 32 or (len(a_) > 1 and np.abs(np.diff(a_, axis=0)).mean() < 0.5):
+        if a_.mean() < 40 or (len(a_) > 1 and np.abs(np.diff(a_, axis=0)).mean() < 0.5):
             ctx["stock"].lic.pop()                                  # жараксыз (караңгы/кыймылсыз) — башкасын ал
             continue
         x["stock"] = got
@@ -403,13 +418,13 @@ def finish_audio_video(chunks: list[Path], shots: list[dict], narr: Path, total:
     mix = OUT / "mix.wav"
     sh("ffmpeg", "-y", "-v", "error", "-i", str(narr), "-i", str(bed), "-filter_complex",
        "[0:a]asplit=2[nar][sc];[1:a][sc]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=450:makeup=1[duck];"
-       f"[nar][duck]amix=inputs=2:normalize=0:duration=longest,atrim=0:{total:.4f},alimiter=limit=0.97[m]", "-map", "[m]", "-ar", "48000", "-c:a", "pcm_s16le", str(mix))
+       f"[nar][duck]amix=inputs=2:normalize=0:duration=longest,atrim=0:{total:.4f},alimiter=limit=0.97:level=disabled[m]", "-map", "[m]", "-ar", "48000", "-c:a", "pcm_s16le", str(mix))
     ld = ed.loudness(mix)
     gain = max(-6.0, min(14.0, -16.0 - float(ld.get("input_i", -16))))
     rep["master"] = {"before_lufs": ld.get("input_i"), "static_gain_db": round(gain, 2),
                      "note": "бир эле туруктуу күчөтүү (компрессиясыз) + пик чектегич; баяндама формасы өзгөрбөйт"}
     mix2 = OUT / "mix_master.wav"
-    sh("ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.66:attack=5:release=80", "-ar", "48000", "-c:a", "pcm_s16le", str(mix2))
+    sh("ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.66:attack=5:release=80:level=disabled", "-ar", "48000", "-c:a", "pcm_s16le", str(mix2))
     final = OUT / "Genghis_FULL_cinematic.mp4"
     sh("ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(mix2), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
        "-t", f"{total:.4f}", "-movflags", "+faststart", str(final))

@@ -1,3 +1,4 @@
 1esRBzcTAYiWMRK7WuHqY3ZhGM_DSR3U6
 # толук монтаж, run 1
 # run 2: кыска кадр, көбүрөөк FLUX, стокко кыймыл/караңгылык текшерүү, TP
+# run 3: үн (alimiter level=disabled), субтитр, сток темасы
