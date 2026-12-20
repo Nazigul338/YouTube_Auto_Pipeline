@@ -56,7 +56,7 @@ class T(unittest.TestCase):
     def test_niche_and_workflow(self):
         import yaml
         d = yaml.safe_load((ROOT / "pipeline/niches/survival_history.yaml").read_text(encoding="utf-8"))
-        self.assertEqual(d["tts_provider"], "elevenlabs")
+        self.assertEqual(d["tts_provider"], "gemini")   # ElevenLabs — запас
         self.assertTrue(d["elevenlabs_voice_id"])
         wf = (ROOT / ".github/workflows/make_video_sh.yml").read_text(encoding="utf-8")
         self.assertIn("SH_ELEVENLABS_API_KEY: ${{ secrets.SH_ELEVENLABS_API_KEY }}", wf)
@@ -65,6 +65,13 @@ class T(unittest.TestCase):
         for p in (ROOT / ".github/workflows").glob("*.yml"):
             if p.name != "make_video_sh.yml":
                 self.assertNotIn("SH_ELEVENLABS_API_KEY", p.read_text(encoding="utf-8"), p.name)
+
+
+class SHKey(unittest.TestCase):
+    def test_sh_tts_key_wired(self):
+        wf = (ROOT / ".github/workflows/make_video_sh.yml").read_text(encoding="utf-8")
+        self.assertIn("SH_TTS_API_KEY: ${{ secrets.SH_TTS_API_KEY }}", wf)
+        self.assertIn('get_secret("SH_TTS_API_KEY")', (ROOT / "pipeline/gemini.py").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

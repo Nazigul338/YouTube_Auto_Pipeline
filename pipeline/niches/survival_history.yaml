@@ -76,8 +76,8 @@ prompt_extra: |
 
 diagrams: true          # түшүндүрмө сахналарына Remotion диаграммалары + Keeper (Remotion иштегенде гана)
 
-# Диктор: ElevenLabs (Gemini TTS квотасы бүттү). Ачкыч — SH_ELEVENLABS_API_KEY (GitHub Secret)
-tts_provider: elevenlabs
+# Диктор: Gemini TTS (өзүнчө долбоордун ачкычы SH_TTS_API_KEY). ElevenLabs'ке өтүү үчүн: tts_provider: elevenlabs
+tts_provider: gemini
 elevenlabs_voice_id: pDmeOK1wphaijj26pOYK   # James — Deep American Storyteller (документалдык баяндоо)
 elevenlabs_model: eleven_multilingual_v2
 
