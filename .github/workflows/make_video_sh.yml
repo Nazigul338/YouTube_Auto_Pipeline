@@ -83,6 +83,14 @@ jobs:
           npx hyperframes --version
           npx hyperframes browser ensure
 
+      - name: Remotion (бекитилген версиялар) + браузер — диаграммалар жана Keeper үчүн
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+
       - name: Тесттер
         continue-on-error: true   # 4 мурунтан келген test_workflow_secrets катасы (stickman/poultry/studio_voice) бул каналга тиешеси жок
         env:
@@ -103,6 +111,8 @@ jobs:
           YTA_CINEMATIC: "1"
           YTA_HYPERFRAMES: "1"
           YTA_SFX: "1"
+          YTA_REMOTION: "1"             # диаграммалар (TEST папкасында гана иштейт — rr.active)
+          REMOTION_DISABLE_TELEMETRY: "1"
           HYPERFRAMES_NO_TELEMETRY: "1"
           DO_NOT_TRACK: "1"
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}

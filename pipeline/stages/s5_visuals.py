@@ -330,6 +330,23 @@ class VisualsStage(Stage):
                              "license_url": a.license_url, "file": path.name,
                              "query": a.query})
 
+        dia: dict = {}
+        from .. import diagrams as _dg
+        if _dg.enabled(ctx):               # Survival History: түшүндүрмө сахналарына өз Remotion диаграммасы (TEST гана)
+            try:
+                from .base import gemini_of
+                specs = _dg.plan(ctx, gemini_of(ctx), list(scenes.values()),
+                                 ctx.path("script", "script.txt").read_text(encoding="utf-8"), log=ctx.log)
+                pal = _dg.pick_palette(ctx.video_id, ctx.registry)
+                dia = _dg.apply(ctx, shots, licenses, specs, pal, log=ctx.log)
+                ctx.registry.setdefault("videos", {}).setdefault(ctx.video_id, {})["diagram_palette"] = pal["name"]
+                ctx.path("clips", "diagrams.json").write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
+                ctx.log(f"   📐 Диаграммалар: {len(dia['diagrams'])} коюлду ({dia['shots_replaced']} кадр), "
+                        f"өткөрүлдү {len(dia['skipped'])}; палитра {dia['palette']}"
+                        + "".join(f"\n      ⚠ сахна {x['scene']}: {x['why']}" for x in dia["skipped"]))
+            except Exception as e:         # диаграмма кошумча: ката болсо сток калат, видео токтобойт
+                ctx.log(f"   ⚠ Диаграммалар өткөрүлдү: {str(e)[:200]}")
+                dia = {}
         out = ctx.path("clips", "shots.json")
         out.write_text(json.dumps({"total": total, "shots": shots}, ensure_ascii=False, indent=1),
                        encoding="utf-8")
@@ -358,6 +375,8 @@ class VisualsStage(Stage):
             res["ai_replaced"] = ai_stats["replaced"]
         if cont and not cont.get("skipped"):
             res["continuity_rate"] = cont.get("rate")
+        if dia:
+            res["diagrams"] = len(dia["diagrams"])
         if ai_img:
             res["ai_images"] = ai_img["used"]
             res["ai_images_cost_usd"] = ai_img["cost_usd"]

@@ -1268,3 +1268,10 @@ commit кылса болот, андан кийин `git fetch && git reset FETC
 
 **Коомдук эрежелер:** `docs/VIDEO_RULES.md` (каналдын эрежелери), `CLAUDE.md` (сессия тартиби).
 Видео YouTube'га автоматтык жарыяланбайт.
+
+### Жаңыртуу 2026-12-20 (UTC) — Survival History: диаграммалар + Keeper интеграциясы
+- `pipeline/diagrams.py` (жаңы): Gemini диаграмма планы, сандар сценарийде бар экени текшерилет (цифра же сөз менен), Remotion `Diagram` MP4 → shots.json'го (source=diagram, license=өз эмгеги). s5 жана s8 (static motion) туташтырылды.
+- Niche `survival_history`: `diagrams: true`. Workflow `make_video_sh.yml`: Remotion орнотуу + `YTA_REMOTION=1` (TEST папкасында гана иштейт).
+- Тесттер: `tests/test_diagrams.py` 13 өттү (жалган Gemini/Remotion менен). Толук топтомдо 21 мурунку ката (өзгөргөн жок).
+- ЧЫНЫГЫ API менен текшерилген ЖОК: s2–s9 бул ниша үчүн, диаграммалар Actions'та. Кийинки кадам: `test_run` менен workflow иштетүү.
+- Колдонуучу ChatGPT'те өз каарманын жасады (кызыл повязка, шарф, рюкзак); ар поза өзүнчө чоң PNG болгондо Keeper'ди алмаштырабыз.

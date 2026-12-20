@@ -88,7 +88,8 @@ export const Keeper: React.FC<{pose: Pose; palette: DiagramPalette; frame: numbe
 };
 
 // Placed on top of a diagram: slides in, stays, slides out.
-export const GuideLayer: React.FC<{pose: Pose; side: 'left' | 'right'; palette: DiagramPalette}> = ({pose, side, palette}) => {
+export const GuideLayer: React.FC<{pose: Pose; side: 'left' | 'right'; palette: DiagramPalette; feetY?: number; scale?: number}> =
+  ({pose, side, palette, feetY = 860, scale = 0.8}) => {
   const f = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const inn = spring({frame: f - 10, fps, config: {damping: 15, stiffness: 110}});
@@ -99,7 +100,7 @@ export const GuideLayer: React.FC<{pose: Pose; side: 'left' | 'right'; palette: 
   return (
     <AbsoluteFill>
       <svg width="1920" height="1080" viewBox="0 0 1920 1080">
-        <g transform={`translate(${x} 1040) scale(${0.95 * flip} 0.95)`}>
+        <g transform={`translate(${x} ${feetY}) scale(${scale * flip} ${scale})`}>
           <Keeper pose={pose} palette={palette} frame={f} />
         </g>
       </svg>

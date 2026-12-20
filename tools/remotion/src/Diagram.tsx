@@ -193,7 +193,9 @@ export const Diagram: React.FC<DiagramProps> = (props) => {
   return (
     <AbsoluteFill style={{opacity: fade, background: '#000'}}>
       {body}
-      {props.guide ? <GuideLayer pose={props.guide.pose} side={props.guide.side} palette={props.palette} /> : null}
+      {props.guide ? (props.template === 'cellar'
+        ? <GuideLayer pose={props.guide.pose} side="left" palette={props.palette} feetY={326} scale={0.7} />
+        : <GuideLayer pose={props.guide.pose} side={props.guide.side} palette={props.palette} feetY={860} scale={0.8} />) : null}
     </AbsoluteFill>
   );
 };
