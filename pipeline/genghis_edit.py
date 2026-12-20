@@ -22,23 +22,31 @@ MIN_SHOT = 2.4
 
 # ------------------------------------------------------------------ терезе жана убакыт сызыгы
 def pick_window(words: list[tuple[str, float, float]], approx: float, dur: float = DUR) -> float:
-    """`yet genghis khan…` сүйлөмүнүн башы; башы жана аягы (start+dur) сөздүн ичине тушпасын (сөз кесилбейт)."""
-    s0 = None
-    for i, (w, s, _e) in enumerate(words):
-        if w == "yet" and abs(s - approx) < 12 and i + 1 < len(words) and words[i + 1][0].startswith("genghis"):
-            s0 = s - 0.25
-            break
-    if s0 is None:
-        s0 = approx
+    """60 сек терезе: башы жана аягы СӨЗДҮН ичине тушпайт, паузага (сүйлөм чегине) жакын; аягы `hubs` сөзүнөн кийин
+    (сүйлөм жарым-жартылай үзүлбөсүн). Башы `yet genghis…` сүйлөмүнүн айланасында (−2.0…+1.0 сек)."""
+    yet = next((s for i, (w, s, _e) in enumerate(words) if w == "yet" and abs(s - approx) < 12 and i + 1 < len(words)
+                and words[i + 1][0].startswith("genghis")), None)
+    base = (yet - 0.25) if yet is not None else approx
+    hubs_end = next((e for w, s, e in words if w == "hubs" and s > base), None)
 
-    def inside(t: float) -> bool:
-        return any(s + 0.04 < t < e - 0.04 for _w, s, e in words)
+    def gap(t: float) -> float:
+        if any(s + 0.02 < t < e - 0.02 for _w, s, e in words):
+            return 0.0
+        prev_end = max((e for _w, _s, e in words if e <= t + 0.02), default=t - 1)
+        next_start = min((s for _w, s, _e in words if s >= t - 0.02), default=t + 1)
+        return max(0.0, min(next_start - prev_end, 2.0))
 
-    for d in sorted((x / 20 for x in range(-30, 31)), key=abs):
-        a = s0 + d
-        if not inside(a) and not inside(a + dur):
-            return round(a, 3)
-    return round(s0, 3)
+    cands = []
+    for k in range(-40, 21):
+        a = base + k * 0.05
+        end = a + dur
+        if hubs_end is not None and end < hubs_end + 0.02:
+            continue
+        gs, ge = gap(a), gap(end)
+        if gs <= 0 or ge <= 0:
+            continue
+        cands.append((min(gs, ge, 0.9) - 0.03 * abs(a - base), a))
+    return round(max(cands)[1], 3) if cands else round(base, 3)
 
 
 def find_phrase(rel: list[tuple[str, float, float]], phrase: tuple[str, ...], after: float) -> float | None:
@@ -106,6 +114,15 @@ def _fmt(t: float) -> str:
 
 
 def ass_from_words(rel: list[tuple[str, float, float]], path: Path, font: str = "DejaVu Sans") -> int:
+    merged: list[tuple[str, float, float]] = []
+    for w, s_, e_ in rel:
+        if merged and merged[-1][0] in ("k", "kh", "khw") and w.startswith(("warazm", "arazm", "warizm")):
+            merged[-1] = ("khwarazmian", merged[-1][1], e_)
+        elif merged and merged[-1][0] == "h" and w.startswith("warazm") and len(merged) > 1 and merged[-2][0] == "k":
+            merged[-2:] = [("khwarazmian", merged[-2][1], e_)]
+        else:
+            merged.append((w, s_, e_))
+    rel = merged
     chunks, cur = [], []
     for w, s, e in rel:
         if cur and (len(cur) >= 6 or s - cur[-1][2] > 0.55):
@@ -128,7 +145,7 @@ def ass_from_words(rel: list[tuple[str, float, float]], path: Path, font: str = 
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,"
             "ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-            f"Style: Main,{font},54,&H00FFFFFF,&H000000FF,&H00101010,&H80000000,-1,0,0,0,100,100,0.5,0,1,3.2,1.4,2,120,120,64,1\n\n"
+            f"Style: Main,{font},66,&H00FFFFFF,&H000000FF,&H00101010,&H80000000,-1,0,0,0,100,100,0.5,0,1,3.6,1.6,2,110,110,70,1\n\n"
             "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     path.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
     return len(lines)

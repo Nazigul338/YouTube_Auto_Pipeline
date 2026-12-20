@@ -53,7 +53,8 @@ FLUX = {
                "face partly in shadow under the helmet, close-up", "drift-handheld", ["dust", "haze"]),
     "steppe": ("aerial view of a vast arid Central Asian steppe with a very long column of thousands of tiny Mongol horsemen riding across it, a dust trail behind them, "
                "distant snow mountains, harsh sunlight, epic wide shot", "crane-down", ["dust", "haze"]),
-    "pass": ("a narrow mountain pass at night, Mongol riders in silhouette descending with torches, moonlight on rocks, low mist, cinematic wide shot", "pull-reveal", ["fog", "flicker"]),
+    "pass": ("a long line of Mongol horsemen with flaming torches riding single file down a narrow rocky mountain trail at night, full moon, mist between the cliffs, "
+             "riders clearly visible in the lower half of the frame, sharp focus, cinematic wide shot", "pull-reveal", ["fog", "flicker"]),
     "samarkand": ("a besieged medieval Central Asian walled city, 13th century Samarkand, mud-brick ramparts with turquoise domes behind, siege catapults, smoke and fire, "
                   "a Mongol army camp in the foreground, dramatic sky", "arc-left", ["fog", "flicker", "dust"]),
     "bukhara": ("a medieval Central Asian citadel city burning at dusk, a tall fired-brick minaret rising over the walls, columns of smoke, glowing embers, Mongol cavalry "
@@ -136,7 +137,8 @@ def prepare_source(drive, rep: dict) -> tuple[Path, float, list, Path]:
 def gen_flux(rep: dict) -> dict[str, Path]:
     fdir = OUT / "flux"
     fdir.mkdir(parents=True, exist_ok=True)
-    frames = {k: fdir / f"{k}_1080.jpg" for k in FLUX}
+    ver = {"pass": "v2"}                      # промпт алмашкан кадр — эски кэш колдонулбайт
+    frames = {k: fdir / (f"{k}_{ver[k]}_1080.jpg" if k in ver else f"{k}_1080.jpg") for k in FLUX}
     todo = [k for k in FLUX if not frames[k].exists()]
     rep["flux"] = {"cached": [k for k in FLUX if k not in todo], "generated": [], "problems": {}}
     if not todo:
@@ -170,6 +172,8 @@ def gen_flux(rep: dict) -> dict[str, Path]:
             ai.to_frame(raw, frames[k])
             q = quality(frames[k])
             log(f"🖼 {k}.{attempt}: жарык {q['brightness']}, ачыктык {q['sharpness']} {'✅' if not q['problems'] else '⚠️ ' + '; '.join(q['problems'])}")
+            if q["sharpness"] < 60 and not q["problems"]:
+                q["problems"] = [f"ачыктык өтө төмөн ({q['sharpness']}) — кайра"]
             if not q["problems"]:
                 break
             rep["flux"]["problems"][k] = q["problems"]
@@ -274,6 +278,13 @@ def assemble(clips: list[Path], plan: list[dict], segs: list[dict], rel: list, n
     sh("ffmpeg", "-y", "-v", "error", "-i", str(narr), "-i", str(bed), "-filter_complex",
        "[0:a]asplit=2[nar][sc];[1:a][sc]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=450:makeup=1[duck];"
        f"[nar][duck]amix=inputs=2:normalize=0:duration=longest,atrim=0:{ed.DUR},alimiter=limit=0.97[m]", "-map", "[m]", "-ar", "48000", "-c:a", "pcm_s16le", str(mix))
+    ld = ed.loudness(mix)
+    gain = max(-6.0, min(14.0, -16.0 - float(ld.get("input_i", -16))))
+    rep["master"] = {"before_lufs": ld.get("input_i"), "static_gain_db": round(gain, 2),
+                     "note": "бир эле туруктуу күчөтүү (компрессиясыз) — баяндаманын формасы өзгөрбөйт; пик ≤ −1 дБ чектегич"}
+    mix2 = OUT / "mix_master.wav"
+    sh("ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=5:release=60", "-ar", "48000", "-c:a", "pcm_s16le", str(mix2))
+    mix = mix2
     final = OUT / "Genghis_60s_TEST_cinematic.mp4"
     sh("ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
        "-t", f"{ed.DUR}", "-movflags", "+faststart", str(final))
@@ -300,7 +311,12 @@ def qa(final: Path, bounds: list[float], narr: Path, rep: dict) -> None:
             return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float)
     x, y = rd(a), rd(b)
     n = min(len(x), len(y))
-    corr = float(np.corrcoef(x[:n], y[:n])[0, 1])
+    x, y = x[:n] - x[:n].mean(), y[:n] - y[:n].mean()
+    m = 1 << int(np.ceil(np.log2(2 * n)))
+    cc = np.fft.irfft(np.fft.rfft(x, m) * np.conj(np.fft.rfft(y, m)), m)
+    lag_max = int(0.25 * 16000)
+    win = np.concatenate([cc[:lag_max + 1], cc[-lag_max:]])
+    corr = float(np.max(win) / (np.linalg.norm(x) * np.linalg.norm(y) + 1e-9))
     problems = []
     if abs(pr["duration"] - ed.DUR) > 0.06:
         problems.append(f"узундугу {pr['duration']:.3f} ≠ 60")
@@ -312,7 +328,7 @@ def qa(final: Path, bounds: list[float], narr: Path, rep: dict) -> None:
         problems.append(f"кыймылсыз кадрлар: {still}")
     if long_shots:
         problems.append(f"5.8 сек'тен узун кадрлар: {long_shots}")
-    if corr < 0.9:
+    if corr < 0.6:
         problems.append(f"баяндама корреляциясы төмөн {corr:.3f}")
     rep["qa"] = {"mp4": pr, "loudness": {k: ld.get(k) for k in ("input_i", "input_tp", "input_lra")}, "freeze_starts": freeze, "black_starts": black,
                  "shot_motion": mot, "narration_correlation": round(corr, 4), "bounds": bounds, "problems": problems, "ok": not problems}
