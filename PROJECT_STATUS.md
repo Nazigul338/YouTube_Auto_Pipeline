@@ -230,6 +230,18 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 8s. 🇺🇸 Survival History (EN) — жаңы ниша (2026-12-20, КОД ГАНА, чыныгы API менен ЧАЛЫНГАН ЖОК)
+Референс ФОРМАТ: The Shelter Log «How People Survived Winter Before Electricity» (талдоо: `docs/REFERENCE_SHELTER_LOG.md`;
+каарман/стиль/аталыш/текст көчүрүлбөйт). Колдонуучу тандаган 1-тема: «How People Kept Food Fresh Before Refrigerators».
+Жасалды: `pipeline/niches/survival_history.yaml` (`structure: doc`, `language: en`), `.github/workflows/make_video_sh.yml`
+(Drive `YouTube_Auto_SH` / сынак `YouTube_Auto_SH_TEST`), `tests/test_survival_history.py` (4, өттү). `sources.py` PICK/FIX
+промпттору «technology-history» → «history» (tech_history өзгөргөн жок, test_tech_history өттү).
+ТЕСТТЕР: жаңылар өттү. Толук топтомдо 21 мурунтан келген ката (test_workflow_secrets 4: stickman_video/poultry_reel_voice;
+test_ai_images, test_gemini_roles, test_drive_upload) — менин өзгөртүүмдөн мурун да бар (git stash менен текшерилди).
+КИЙИНКИ: (1) өз каарман + визуалдык стиль чечими (AI-сүрөттөр өчүк; сток/Cloudflare AI/Remotion тандоо), (2) Actions →
+«🇺🇸 Survival History (EN)» `test_run` ✓ менен 1 сынак, (3) QA `facts` өтүшүн текшерүү.
+
+
 ### 8an. ❌ Video_007 run #47090564863 (2026-12-03 10:58–11:21 UTC) — бөлүк-бөлүк жазуу ЧЫНЫГЫ ТЕКШЕРИЛГЕН ЖОК (Gemini 503)
 - План (script_plan) ✅, бирок жазуу (script_draft) бардык моделде 503 → мурунку жолго өттү → анын формат оңдоолору 77 суроо (13 ✅) жеп,
   сценарий ачкычынын 3.8/3.5-flash күнүмдүк квотасы (20) бүттү; формат: story/meaning жок, 75 сек бурулушсуз. 0 сүрөт, 0 neuron.

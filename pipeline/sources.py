@@ -73,7 +73,7 @@ def clean_extract(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-PICK_PROMPT = """You research a technology-history documentary for YouTube.
+PICK_PROMPT = """You research a history documentary for YouTube.
 Topic: {topic}
 List the English Wikipedia articles that together contain the facts needed for an accurate ~8-minute documentary
 about this topic: the main subject first, then the key company/product/person/event articles.
@@ -240,7 +240,7 @@ def verify(g, script: str, arts: list[dict], log) -> dict:
     return {"source": "gemini", "claims": out, "unsupported": bad, "n": len(out), "n_ok": len(out) - len(bad)}
 
 
-FIX_PROMPT = """You edit a technology-history documentary script. The sentences below contain claims that the SOURCES
+FIX_PROMPT = """You edit a history documentary script. The sentences below contain claims that the SOURCES
 do NOT support. For each one: correct it using ONLY the SOURCES (exact numbers, names, years), or remove the unsupported
 detail, or rewrite the sentence without that fact. Keep everything else word for word, keep the length and the flow.
 Do NOT add any new facts that are not in the SOURCES. Return only the full corrected script.

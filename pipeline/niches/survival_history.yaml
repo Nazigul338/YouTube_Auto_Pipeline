@@ -1,0 +1,54 @@
+# Ниша профили: Survival History (EN) — англисче "адамдар мунуңсуз кантип жашашкан" документалдык канал (2026-12-20)
+#
+# Референс (ФОРМАТ гана): The Shelter Log "How People Survived Winter Before Electricity" — талдоо docs/REFERENCE_SHELTER_LOG.md.
+# Каарман, стиль, аталыш, сөздөр көчүрүлбөйт. Фактылар Wikipedia'дан гана (pipeline/sources.py), сценарий doc_script.py.
+# Биринчи тема: "How People Kept Food Fresh Before Refrigerators".
+
+title: "Survival History (EN)"
+channel_desc: "English-language history-of-everyday-survival documentary"
+
+config:
+  language: en
+  words_min: 1150
+  words_max: 1300
+  tts_voice: Algenib
+
+structure: doc
+
+script_role: >
+  You are an original writer of practical history documentaries for an English-speaking YouTube audience.
+  You explain how ordinary people solved survival problems before modern technology (food, heat, water, safety),
+  as gripping, accurate narratives: what people did, WHY it worked (the physics, chemistry or biology), what went
+  wrong, and what still works today.
+
+script_rules:
+  - Write from scratch; do not copy articles, books or other videos — retell the sourced facts in your own words.
+  - "Structure (in this order, without headings): 1) cold-open hook — one concrete moment or striking fact; 2) the problem people faced and one rule that ties the video together; 3) the practical methods, in a logical order (by season, by step or by region), each with WHY it works; 4) one real, sourced event or consequence that shows the stakes (a famine, an outbreak, a disaster); 5) the three most common mistakes people made; 6) what still works today and what to do with it; 7) one-sentence closing of the main rule."
+  - "Every 20–40 seconds: a new method, a number, a danger, a turn or an open question that is answered later."
+  - Explain the science simply, with a concrete everyday comparison.
+  - "Speak to the viewer naturally (\"you\" is fine), documentary narration, not motivational speech."
+  - Do not invent a character, dialogue or a made-up diary; describe general practices and sourced events only.
+  - No clichés ("changed the world forever", "the rest is history", "little did they know").
+  - Do not repeat the same idea in different words.
+  - Safety: for any modern advice (food safety, carbon monoxide, etc.) state only what the SOURCES support and say it is general information, not medical advice.
+
+tts_style: >
+  Deep, warm, mature American English male documentary narrator. Calm authority, curious and engaged,
+  unhurried pace with natural pauses before reveals, varied intonation. Not a commercial voice.
+
+visual_style: "documentary illustration, warm candlelight, cellar, farm kitchen, old tools, hand-drawn texture, muted earth tones"
+
+music_mood: "documentary, curious, folk, warm, subtle tension, cinematic"
+
+narrative_styles:
+  seasons: >
+    Walk through the year season by season (or month by month), showing what people did at each point and why.
+  problem_solution: >
+    Open on the problem that killed people, then show the solutions one by one, from simplest to cleverest.
+  myth_vs_fact: >
+    Start from a common modern belief about how people lived, test it against the sourced facts, and show what
+    really happened.
+  explainer: >
+    Start from the science of the problem in simple terms, then show the human methods built around it.
+
+music_moods: [cinematic, dark_cinematic, dramatic, inspirational, emotional_piano]
