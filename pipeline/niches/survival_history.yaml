@@ -66,6 +66,8 @@ prompt_extra: |
   of places; give at most 2 short examples per method and explain WHY each works.
   ENDING: the final sentence repeats the one rule of the video in plain words (no abstract praise of "human ingenuity").
 
+fact_rounds: 5          # оңдоо айлампалары (демейки 3): хронологиялык окуя көп факты алып келет
+
 hook_block: |
   HOOK — THE FIRST 15 SECONDS (the channel's main requirement):
   - Open INSIDE one concrete scene taken from the SOURCES: a place, a year, an object, a person doing something

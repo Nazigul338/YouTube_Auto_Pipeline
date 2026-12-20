@@ -87,3 +87,11 @@ class HookBlockAndFixExtra(unittest.TestCase):
         prompts.clear()
         retention.improve(G(), text, "T", "stakes", lambda *_: None, lang="en")
         self.assertFalse(any("NICHE RULES" in p for p in prompts))
+
+
+class FactRounds(unittest.TestCase):
+    def test_rounds_per_niche(self):
+        from pipeline import doc_script
+        self.assertEqual(load_config("survival_history").niche_data["fact_rounds"], 5)
+        self.assertNotIn("fact_rounds", load_config("tech_history").niche_data)
+        self.assertEqual(doc_script.FACT_ROUNDS, 3)

@@ -172,7 +172,7 @@ def facts_pass(g, text: str, arts: list[dict], cfg, log) -> tuple[str, dict, lis
     hist = []
     rep = sources.verify(g, text, arts, log)
     hist.append({k: rep.get(k) for k in ("n", "n_ok", "source")})
-    for rnd in range(FACT_ROUNDS):
+    for rnd in range(int((getattr(cfg, "niche_data", None) or {}).get("fact_rounds", FACT_ROUNDS))):
         log(f"   🔎 Фактылар: {rep['n_ok']}/{rep['n']} булак менен тастыкталды" +
             (f"; тастыкталбаган {len(rep['unsupported'])}: " +
              "; ".join(c['claim'][:60] for c in rep['unsupported'][:4]) if rep["unsupported"] else " ✓"))
