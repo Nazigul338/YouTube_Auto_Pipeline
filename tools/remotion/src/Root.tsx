@@ -4,12 +4,35 @@ import {Card, calculateCardMetadata} from './Card';
 import {calculateDocMetadata, DocFilm} from './DocFilm';
 import {calculateDriftMetadata, PhotoDrift} from './PhotoDrift';
 import {calculateCineMetadata, CineSequence} from './CineSequence';
+import {CavalryShot, calculateCavalryMetadata} from './CavalryShot';
+import {WarMap, calculateWarMapMetadata} from './WarMap';
 import {calculateDepthMetadata, calculateDepthShotMetadata, DepthCine, DepthShot} from './DepthCine';
 
 // One registration; every real video passes its own props (look, text, route, transitions, captions) from the
 // pipeline's per-video edit concept, so the output is never a fixed template.
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="CavalryShot"
+      component={CavalryShot}
+      durationInFrames={120}
+      fps={30}
+      width={1920}
+      height={1080}
+      calculateMetadata={calculateCavalryMetadata}
+      defaultProps={{variant: 'sunset' as const, seconds: 4, seed: 'cav-1', heading: 'right' as const}}
+    />
+    <Composition
+      id="WarMap"
+      component={WarMap}
+      durationInFrames={120}
+      fps={30}
+      width={1920}
+      height={1080}
+      calculateMetadata={calculateWarMapMetadata}
+      defaultProps={{seed: 'map-1', seconds: 4, land: [], lakes: [], regions: [], routes: [], cities: [], dates: [],
+        cam: {z0: 1, z1: 1.1, x0: 960, y0: 540, x1: 960, y1: 540}, title: 'MAP', note: ''}}
+    />
     <Composition
       id="DocTest"
       component={DocFilm}
