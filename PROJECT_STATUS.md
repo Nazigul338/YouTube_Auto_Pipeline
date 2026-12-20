@@ -241,6 +241,9 @@ test_ai_images, test_gemini_roles, test_drive_upload) — менин өзгөр�
 ЧЫНЫГЫ СЫНАК (2026-12-20, run #50597172894, `stop_after: s1_script`, test_run): s1 ✅ 449 сек, факты текшерүүсү өттү,
 сценарий Drive `YouTube_Auto_SH_TEST`. Workflow'дун тест кадамы continue-on-error (Actions'та 4 мурунтан келген
 test_workflow_secrets катасы). Сапат: hook 7/10 (retention «алсыз» деди), стили лекцияга окшош, терминдер көп — s1 промптун жакшыртуу керек.
+2-СЫНАК (run #50599133121, prompt_extra кошулгандан кийин): факты 15/15 ✓, 510 сек. Жакшырды: жөнөкөй тил («bacteria die of thirst»), бир окуя (Appert).
+ЖАКШЫРБАДЫ: hook дагы жалпы («Before modern refrigerators…»), retention hook 7/10, финал 5/10, финал «human ingenuity» штампы.
+Себеп (божомол, текшерилиши керек): базалык промпттун «2–3-сүйлөм — эмнени түшүнөсүң» эрежеси + retention.improve hook'ту өзү кайра жазат.
 КИЙИНКИ: (0) hook сахналык болсун, жөнөкөй тил, (1) өз каарман + визуалдык стиль чечими (AI-сүрөттөр өчүк; сток/Cloudflare AI/Remotion тандоо), (2) Actions →
 «🇺🇸 Survival History (EN)» `test_run` ✓ менен 1 сынак, (3) QA `facts` өтүшүн текшерүү.
 
