@@ -1,12 +1,16 @@
 name: "🔎 Genghis: баяндама + кадрлар (TEST гана)"
 
 # Drive'дагы бир видеону окуйт (өзгөртпөйт): ffprobe, Whisper баяндамасы, кадр барактары → Artifacts.
+# Негизги бутакта жок болгондуктан push менен ишке кирет: jobs/genghis_probe.txt (ичинде Drive файл ID) өзгөрсө.
 on:
+  push:
+    branches: [claude/amazing-fermat-ws7ymr]
+    paths: [jobs/genghis_probe.txt]
   workflow_dispatch:
     inputs:
       file_id:
         description: "Drive файл ID'си"
-        required: true
+        required: false
         type: string
 
 permissions:
@@ -26,11 +30,13 @@ jobs:
       - run: pip install -q -r requirements.txt faster-whisper numpy
       - name: Probe
         env:
-          SRC_FILE_ID: ${{ inputs.file_id }}
+          FILE_ID_IN: ${{ inputs.file_id }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
-        run: python -m pipeline.genghis_probe
+        run: |
+          export SRC_FILE_ID="${FILE_ID_IN:-$(tr -d '[:space:]' < jobs/genghis_probe.txt)}"
+          python -m pipeline.genghis_probe
       - uses: actions/upload-artifact@v4
         if: always()
         with:
