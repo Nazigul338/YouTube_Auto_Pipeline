@@ -1,0 +1,2016 @@
+{
+ "ok": false,
+ "errors": [],
+ "honesty": "FLUX адамдары кыймылдабайт (камера/параллакс); стокто азыркы жерлер/аттар — доордун атмосферасы; карта чек аралары тахминдик.",
+ "source": {
+  "duration": 707.209,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "vcodec": "h264",
+  "acodec": "aac",
+  "mb": 263.5
+ },
+ "words": 1496,
+ "plan": {
+  "map": 9,
+  "cav": 9,
+  "flux": 4,
+  "stock": 121,
+  "flux_images": 4
+ },
+ "flux": {
+  "images": 4,
+  "cached": 0,
+  "generated": 4,
+  "failed": []
+ },
+ "shots": [
+  {
+   "shot": 0,
+   "t0": 0.0,
+   "t1": 5.233333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "-",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:198488",
+    "offset": 4.68,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 1,
+   "t0": 5.233333333333333,
+   "t1": 10.433333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:223666",
+    "offset": 47.73,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 2,
+   "t0": 10.433333333333334,
+   "t1": 15.8,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:7951",
+    "offset": 56.71,
+    "query": "snow winter landscape"
+   }
+  },
+  {
+   "shot": 3,
+   "t0": 15.8,
+   "t1": 21.366666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:318885",
+    "offset": 18.29,
+    "query": "snow winter landscape"
+   }
+  },
+  {
+   "shot": 4,
+   "t0": 21.366666666666667,
+   "t1": 25.733333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:92766",
+    "offset": 25.22,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 5,
+   "t0": 25.733333333333334,
+   "t1": 31.2,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:218714",
+    "offset": 47.12,
+    "query": "sunset silhouette"
+   }
+  },
+  {
+   "shot": 6,
+   "t0": 31.2,
+   "t1": 36.53333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:260138",
+    "offset": 36.21,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 7,
+   "t0": 36.53333333333333,
+   "t1": 42.03333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:78847",
+    "offset": 3.14,
+    "query": "rocky canyon"
+   }
+  },
+  {
+   "shot": 8,
+   "t0": 42.03333333333333,
+   "t1": 46.333333333333336,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:198073",
+    "offset": 70.27,
+    "query": "campfire embers"
+   }
+  },
+  {
+   "shot": 9,
+   "t0": 46.333333333333336,
+   "t1": 50.93333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:351028",
+    "offset": 23.22,
+    "query": "yurt tent mongolia"
+   }
+  },
+  {
+   "shot": 10,
+   "t0": 50.93333333333333,
+   "t1": 56.5,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:1902",
+    "offset": 7.29,
+    "query": "horses galloping field"
+   }
+  },
+  {
+   "shot": 11,
+   "t0": 56.5,
+   "t1": 60.96666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:283428",
+    "offset": 48.54,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 12,
+   "t0": 60.96666666666667,
+   "t1": 64.3,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:201308",
+    "offset": 39.73,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 13,
+   "t0": 64.3,
+   "t1": 69.53333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:111320",
+    "offset": 39.33,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 14,
+   "t0": 69.53333333333333,
+   "t1": 74.96666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:132690",
+    "offset": 44.55,
+    "query": "dramatic clouds"
+   }
+  },
+  {
+   "shot": 15,
+   "t0": 74.96666666666667,
+   "t1": 79.73333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:29314",
+    "offset": 11.55,
+    "query": "snow winter landscape"
+   }
+  },
+  {
+   "shot": 16,
+   "t0": 79.73333333333333,
+   "t1": 84.13333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:117391",
+    "offset": 17.75,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 17,
+   "t0": 84.13333333333334,
+   "t1": 89.66666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:126412",
+    "offset": 61.12,
+    "query": "eagle flying"
+   }
+  },
+  {
+   "shot": 18,
+   "t0": 89.66666666666667,
+   "t1": 95.0,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:133843",
+    "offset": 18.73,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 19,
+   "t0": 95.0,
+   "t1": 100.26666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:209461",
+    "offset": 23.87,
+    "query": "yurt tent mongolia"
+   }
+  },
+  {
+   "shot": 20,
+   "t0": 100.26666666666667,
+   "t1": 105.53333333333333,
+   "planned": "flux",
+   "used": "flux",
+   "transition": "zoomin",
+   "why": "FLUX: the rival tachyad clan hunted the outcasts temujin was captu",
+   "stock": null
+  },
+  {
+   "shot": 21,
+   "t0": 105.53333333333333,
+   "t1": 110.96666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:72599",
+    "offset": 18.97,
+    "query": "river valley"
+   }
+  },
+  {
+   "shot": 22,
+   "t0": 110.96666666666667,
+   "t1": 116.23333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:319621",
+    "offset": 67.63,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 23,
+   "t0": 116.23333333333333,
+   "t1": 121.9,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:211761",
+    "offset": 8.24,
+    "query": "fire flames night"
+   }
+  },
+  {
+   "shot": 24,
+   "t0": 121.9,
+   "t1": 125.7,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:356398",
+    "offset": 25.84,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 25,
+   "t0": 125.7,
+   "t1": 131.13333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:220268",
+    "offset": 22.94,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 26,
+   "t0": 131.13333333333333,
+   "t1": 136.36666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:3520",
+    "offset": 19.55,
+    "query": "steppe grassland wind"
+   }
+  },
+  {
+   "shot": 27,
+   "t0": 136.36666666666667,
+   "t1": 141.66666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:168829",
+    "offset": 9.39,
+    "query": "mountain valley sunrise"
+   }
+  },
+  {
+   "shot": 28,
+   "t0": 141.66666666666666,
+   "t1": 144.93333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:26643",
+    "offset": 24.1,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 29,
+   "t0": 144.93333333333334,
+   "t1": 150.53333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:30218",
+    "offset": 18.71,
+    "query": "clouds sky timelapse"
+   }
+  },
+  {
+   "shot": 30,
+   "t0": 150.53333333333333,
+   "t1": 156.23333333333332,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:173498",
+    "offset": 20.75,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 31,
+   "t0": 156.23333333333332,
+   "t1": 161.96666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:222112",
+    "offset": 10.54,
+    "query": "horses galloping field"
+   }
+  },
+  {
+   "shot": 32,
+   "t0": 161.96666666666667,
+   "t1": 167.7,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «warriors»",
+   "stock": null
+  },
+  {
+   "shot": 33,
+   "t0": 167.7,
+   "t1": 172.43333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:136657",
+    "offset": 22.66,
+    "query": "steppe grassland wind"
+   }
+  },
+  {
+   "shot": 34,
+   "t0": 172.43333333333334,
+   "t1": 176.5,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:205615",
+    "offset": 1.44,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 35,
+   "t0": 176.5,
+   "t1": 181.56666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:70898",
+    "offset": 36.98,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 36,
+   "t0": 181.56666666666666,
+   "t1": 186.8,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:49981",
+    "offset": 3.86,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 37,
+   "t0": 186.8,
+   "t1": 190.23333333333332,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:226956",
+    "offset": 2.39,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 38,
+   "t0": 190.23333333333332,
+   "t1": 195.53333333333333,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «raiders»",
+   "stock": null
+  },
+  {
+   "shot": 39,
+   "t0": 195.53333333333333,
+   "t1": 200.73333333333332,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:90998",
+    "offset": 22.76,
+    "query": "night sky stars"
+   }
+  },
+  {
+   "shot": 40,
+   "t0": 200.73333333333332,
+   "t1": 205.53333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:47669",
+    "offset": 48.04,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 41,
+   "t0": 205.53333333333333,
+   "t1": 209.33333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:203196",
+    "offset": 27.87,
+    "query": "sunset silhouette"
+   }
+  },
+  {
+   "shot": 42,
+   "t0": 209.33333333333334,
+   "t1": 214.3,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadewhite",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:86724",
+    "offset": 33.3,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 43,
+   "t0": 214.3,
+   "t1": 218.86666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:30335",
+    "offset": 25.78,
+    "query": "rocky canyon"
+   }
+  },
+  {
+   "shot": 44,
+   "t0": 218.86666666666667,
+   "t1": 222.2,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:76349",
+    "offset": 6.88,
+    "query": "campfire embers"
+   }
+  },
+  {
+   "shot": 45,
+   "t0": 222.2,
+   "t1": 227.56666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:65504",
+    "offset": 30.12,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 46,
+   "t0": 227.56666666666666,
+   "t1": 231.36666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:205617",
+    "offset": 38.92,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 47,
+   "t0": 231.36666666666667,
+   "t1": 236.93333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:198464",
+    "offset": 9.79,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 48,
+   "t0": 236.93333333333334,
+   "t1": 242.16666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadewhite",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:33194",
+    "offset": 32.71,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 49,
+   "t0": 242.16666666666666,
+   "t1": 248.13333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:380989",
+    "offset": 2.92,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 50,
+   "t0": 248.13333333333333,
+   "t1": 253.9,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:203416",
+    "offset": 17.75,
+    "query": "dramatic clouds"
+   }
+  },
+  {
+   "shot": 51,
+   "t0": 253.9,
+   "t1": 259.4,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:149180",
+    "offset": 3.39,
+    "query": "mountain valley sunrise"
+   }
+  },
+  {
+   "shot": 52,
+   "t0": 259.4,
+   "t1": 265.1666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:197946",
+    "offset": 10.76,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 53,
+   "t0": 265.1666666666667,
+   "t1": 270.7,
+   "planned": "flux",
+   "used": "flux",
+   "transition": "zoomin",
+   "why": "FLUX: it showcased temujin's emergent tactical brilliance and his ",
+   "stock": null
+  },
+  {
+   "shot": 54,
+   "t0": 270.7,
+   "t1": 274.23333333333335,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:26637",
+    "offset": 50.92,
+    "query": "steppe grassland wind"
+   }
+  },
+  {
+   "shot": 55,
+   "t0": 274.23333333333335,
+   "t1": 279.43333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:178941",
+    "offset": 11.64,
+    "query": "rocky canyon"
+   }
+  },
+  {
+   "shot": 56,
+   "t0": 279.43333333333334,
+   "t1": 284.0,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:211585",
+    "offset": 16.9,
+    "query": "yurt tent mongolia"
+   }
+  },
+  {
+   "shot": 57,
+   "t0": 284.0,
+   "t1": 289.7,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:120256",
+    "offset": 52.38,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 58,
+   "t0": 289.7,
+   "t1": 295.1,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:29727",
+    "offset": 3.13,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 59,
+   "t0": 295.1,
+   "t1": 298.5,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:218873",
+    "offset": 28.88,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 60,
+   "t0": 298.5,
+   "t1": 303.4,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:74888",
+    "offset": 17.57,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 61,
+   "t0": 303.4,
+   "t1": 307.8666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:1948",
+    "offset": 19.65,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 62,
+   "t0": 307.8666666666667,
+   "t1": 312.7,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:219864",
+    "offset": 7.32,
+    "query": "dramatic clouds"
+   }
+  },
+  {
+   "shot": 63,
+   "t0": 312.7,
+   "t1": 316.3333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:207310",
+    "offset": 5.85,
+    "query": "mountain valley sunrise"
+   }
+  },
+  {
+   "shot": 64,
+   "t0": 316.3333333333333,
+   "t1": 322.0,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:80200",
+    "offset": 31.46,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 65,
+   "t0": 322.0,
+   "t1": 325.56666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:222039",
+    "offset": 8.72,
+    "query": "sunset silhouette"
+   }
+  },
+  {
+   "shot": 66,
+   "t0": 325.56666666666666,
+   "t1": 330.5,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:147626",
+    "offset": 1.96,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 67,
+   "t0": 330.5,
+   "t1": 335.3666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:223665",
+    "offset": 28.52,
+    "query": "horses galloping field"
+   }
+  },
+  {
+   "shot": 68,
+   "t0": 335.3666666666667,
+   "t1": 339.23333333333335,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:9487",
+    "offset": 12.73,
+    "query": "campfire embers"
+   }
+  },
+  {
+   "shot": 69,
+   "t0": 339.23333333333335,
+   "t1": 344.9,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadewhite",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:119044",
+    "offset": 43.2,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 70,
+   "t0": 344.9,
+   "t1": 350.43333333333334,
+   "planned": "flux",
+   "used": "flux",
+   "transition": "circleopen",
+   "why": "FLUX: brother turned against brother in a brutal conflict that wou",
+   "stock": null
+  },
+  {
+   "shot": 71,
+   "t0": 350.43333333333334,
+   "t1": 355.76666666666665,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:16160",
+    "offset": 24.43,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 72,
+   "t0": 355.76666666666665,
+   "t1": 360.8333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:276646",
+    "offset": 2.32,
+    "query": "steppe grassland wind"
+   }
+  },
+  {
+   "shot": 73,
+   "t0": 360.8333333333333,
+   "t1": 364.56666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:355522",
+    "offset": 6.06,
+    "query": "yurt tent mongolia"
+   }
+  },
+  {
+   "shot": 74,
+   "t0": 364.56666666666666,
+   "t1": 369.0,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:215530",
+    "offset": 16.46,
+    "query": "dramatic clouds"
+   }
+  },
+  {
+   "shot": 75,
+   "t0": 369.0,
+   "t1": 373.93333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:89244",
+    "offset": 4.86,
+    "query": "river valley"
+   }
+  },
+  {
+   "shot": 76,
+   "t0": 373.93333333333334,
+   "t1": 378.1,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:180334",
+    "offset": 9.69,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 77,
+   "t0": 378.1,
+   "t1": 383.6333333333333,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «warriors»",
+   "stock": null
+  },
+  {
+   "shot": 78,
+   "t0": 383.6333333333333,
+   "t1": 387.93333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:122712",
+    "offset": 34.68,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 79,
+   "t0": 387.93333333333334,
+   "t1": 393.1333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:62022",
+    "offset": 13.68,
+    "query": "rocky canyon"
+   }
+  },
+  {
+   "shot": 80,
+   "t0": 393.1333333333333,
+   "t1": 398.4,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:2336",
+    "offset": 48.86,
+    "query": "campfire embers"
+   }
+  },
+  {
+   "shot": 81,
+   "t0": 398.4,
+   "t1": 402.43333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:105584",
+    "offset": 50.14,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 82,
+   "t0": 402.43333333333334,
+   "t1": 407.23333333333335,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:209269",
+    "offset": 31.67,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 83,
+   "t0": 407.23333333333335,
+   "t1": 412.53333333333336,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:223338",
+    "offset": 6.8,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 84,
+   "t0": 412.53333333333336,
+   "t1": 418.06666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:44702",
+    "offset": 13.19,
+    "query": "clouds sky timelapse"
+   }
+  },
+  {
+   "shot": 85,
+   "t0": 418.06666666666666,
+   "t1": 422.73333333333335,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:18462",
+    "offset": 10.69,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 86,
+   "t0": 422.73333333333335,
+   "t1": 428.06666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:321178",
+    "offset": 37.84,
+    "query": "sword medieval"
+   }
+  },
+  {
+   "shot": 87,
+   "t0": 428.06666666666666,
+   "t1": 433.56666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:312257",
+    "offset": 31.31,
+    "query": "mountain valley sunrise"
+   }
+  },
+  {
+   "shot": 88,
+   "t0": 433.56666666666666,
+   "t1": 437.46666666666664,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:10883",
+    "offset": 20.03,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 89,
+   "t0": 437.46666666666664,
+   "t1": 442.3333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:2337",
+    "offset": 6.84,
+    "query": "sunset silhouette"
+   }
+  },
+  {
+   "shot": 90,
+   "t0": 442.3333333333333,
+   "t1": 446.1333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:6411",
+    "offset": 27.16,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 91,
+   "t0": 446.1333333333333,
+   "t1": 451.73333333333335,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:201424",
+    "offset": 4.25,
+    "query": "yurt tent mongolia"
+   }
+  },
+  {
+   "shot": 92,
+   "t0": 451.73333333333335,
+   "t1": 456.53333333333336,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «warriors»",
+   "stock": null
+  },
+  {
+   "shot": 93,
+   "t0": 456.53333333333336,
+   "t1": 462.23333333333335,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:130347",
+    "offset": 33.98,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 94,
+   "t0": 462.23333333333335,
+   "t1": 465.8,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:41896",
+    "offset": 8.81,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 95,
+   "t0": 465.8,
+   "t1": 470.8,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:174996",
+    "offset": 9.71,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 96,
+   "t0": 470.8,
+   "t1": 476.26666666666665,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта D: «yam»",
+   "stock": null
+  },
+  {
+   "shot": 97,
+   "t0": 476.26666666666665,
+   "t1": 482.1333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:119154",
+    "offset": 20.09,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 98,
+   "t0": 482.1333333333333,
+   "t1": 487.56666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadewhite",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:229685",
+    "offset": 17.9,
+    "query": "dramatic clouds"
+   }
+  },
+  {
+   "shot": 99,
+   "t0": 487.56666666666666,
+   "t1": 492.96666666666664,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:210305",
+    "offset": 7.25,
+    "query": "mountain valley sunrise"
+   }
+  },
+  {
+   "shot": 100,
+   "t0": 492.96666666666664,
+   "t1": 496.9,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта C: «jin»",
+   "stock": null
+  },
+  {
+   "shot": 101,
+   "t0": 496.9,
+   "t1": 502.1666666666667,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «warriors»",
+   "stock": null
+  },
+  {
+   "shot": 102,
+   "t0": 502.1666666666667,
+   "t1": 506.46666666666664,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:184487",
+    "offset": 20.56,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 103,
+   "t0": 506.46666666666664,
+   "t1": 512.0333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:125899",
+    "offset": 33.79,
+    "query": "sword medieval"
+   }
+  },
+  {
+   "shot": 104,
+   "t0": 512.0333333333333,
+   "t1": 517.7666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:238543",
+    "offset": 10.94,
+    "query": "sword medieval"
+   }
+  },
+  {
+   "shot": 105,
+   "t0": 517.7666666666667,
+   "t1": 523.8,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «horsemen»",
+   "stock": null
+  },
+  {
+   "shot": 106,
+   "t0": 523.8,
+   "t1": 529.3333333333334,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadeblack",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:4079",
+    "offset": 31.43,
+    "query": "sword medieval"
+   }
+  },
+  {
+   "shot": 107,
+   "t0": 529.3333333333334,
+   "t1": 532.9666666666667,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта C: «great wall»",
+   "stock": null
+  },
+  {
+   "shot": 108,
+   "t0": 532.9666666666667,
+   "t1": 537.5333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "dissolve",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:78778",
+    "offset": 45.24,
+    "query": "fire flames night"
+   }
+  },
+  {
+   "shot": 109,
+   "t0": 537.5333333333333,
+   "t1": 541.0333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:290523",
+    "offset": 19.95,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 110,
+   "t0": 541.0333333333333,
+   "t1": 546.5333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadewhite",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:215149",
+    "offset": 22.97,
+    "query": "dramatic clouds"
+   }
+  },
+  {
+   "shot": 111,
+   "t0": 546.5333333333333,
+   "t1": 552.1666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:207307",
+    "offset": 15.67,
+    "query": "mountain valley sunrise"
+   }
+  },
+  {
+   "shot": 112,
+   "t0": 552.1666666666666,
+   "t1": 557.6333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:91388",
+    "offset": 1.01,
+    "query": "steppe grassland wind"
+   }
+  },
+  {
+   "shot": 113,
+   "t0": 557.6333333333333,
+   "t1": 561.8666666666667,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта C: «jin»",
+   "stock": null
+  },
+  {
+   "shot": 114,
+   "t0": 561.8666666666667,
+   "t1": 567.3666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:143753",
+    "offset": 6.92,
+    "query": "misty forest"
+   }
+  },
+  {
+   "shot": 115,
+   "t0": 567.3666666666667,
+   "t1": 572.7,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:119650",
+    "offset": 2.22,
+    "query": "rocky canyon"
+   }
+  },
+  {
+   "shot": 116,
+   "t0": 572.7,
+   "t1": 578.2,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:24415",
+    "offset": 9.32,
+    "query": "campfire embers"
+   }
+  },
+  {
+   "shot": 117,
+   "t0": 578.2,
+   "t1": 583.7,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта C: «great wall»",
+   "stock": null
+  },
+  {
+   "shot": 118,
+   "t0": 583.7,
+   "t1": 588.7333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:49443",
+    "offset": 20.99,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 119,
+   "t0": 588.7333333333333,
+   "t1": 592.0666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:186245",
+    "offset": 23.22,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 120,
+   "t0": 592.0666666666667,
+   "t1": 595.6666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:204565",
+    "offset": 16.36,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 121,
+   "t0": 595.6666666666666,
+   "t1": 599.3,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «mounted»",
+   "stock": null
+  },
+  {
+   "shot": 122,
+   "t0": 599.3,
+   "t1": 604.8,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:148949",
+    "offset": 62.83,
+    "query": "desert dunes wind"
+   }
+  },
+  {
+   "shot": 123,
+   "t0": 604.8,
+   "t1": 609.7,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта A: «central asia»",
+   "stock": null
+  },
+  {
+   "shot": 124,
+   "t0": 609.7,
+   "t1": 614.9666666666667,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «horde»",
+   "stock": null
+  },
+  {
+   "shot": 125,
+   "t0": 614.9666666666667,
+   "t1": 619.7666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "radial",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:137009",
+    "offset": 2.39,
+    "query": "night sky stars"
+   }
+  },
+  {
+   "shot": 126,
+   "t0": 619.7666666666667,
+   "t1": 625.0666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:86267",
+    "offset": 9.93,
+    "query": "ancient stone fortress"
+   }
+  },
+  {
+   "shot": 127,
+   "t0": 625.0666666666667,
+   "t1": 629.6666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "fadewhite",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:93186",
+    "offset": 4.16,
+    "query": "rocky canyon"
+   }
+  },
+  {
+   "shot": 128,
+   "t0": 629.6666666666666,
+   "t1": 635.1333333333333,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта B: «silk road»",
+   "stock": null
+  },
+  {
+   "shot": 129,
+   "t0": 635.1333333333333,
+   "t1": 639.8666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:121947",
+    "offset": 48.2,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 130,
+   "t0": 639.8666666666667,
+   "t1": 644.9666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:319624",
+    "offset": 35.97,
+    "query": "snowy mountains"
+   }
+  },
+  {
+   "shot": 131,
+   "t0": 644.9666666666667,
+   "t1": 650.3,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:17013",
+    "offset": 7.36,
+    "query": "dust storm"
+   }
+  },
+  {
+   "shot": 132,
+   "t0": 650.3,
+   "t1": 655.6333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "zoomin",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:24216",
+    "offset": 18.7,
+    "query": "mongolia landscape"
+   }
+  },
+  {
+   "shot": 133,
+   "t0": 655.6333333333333,
+   "t1": 661.6666666666666,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wiperight",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:104937",
+    "offset": 1.05,
+    "query": "wild horses herd"
+   }
+  },
+  {
+   "shot": 134,
+   "t0": 661.6666666666666,
+   "t1": 665.7333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:4753",
+    "offset": 19.95,
+    "query": "steppe grassland wind"
+   }
+  },
+  {
+   "shot": 135,
+   "t0": 665.7333333333333,
+   "t1": 670.1666666666666,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта D: «supreme ruler of the world»",
+   "stock": null
+  },
+  {
+   "shot": 136,
+   "t0": 670.1666666666666,
+   "t1": 676.1,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "smoothright",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:29208",
+    "offset": 11.58,
+    "query": "dry grass wind"
+   }
+  },
+  {
+   "shot": 137,
+   "t0": 676.1,
+   "t1": 680.2333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "wipeleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:217850",
+    "offset": 14.73,
+    "query": "sunset silhouette"
+   }
+  },
+  {
+   "shot": 138,
+   "t0": 680.2333333333333,
+   "t1": 685.9333333333333,
+   "planned": "cav",
+   "used": "cav",
+   "transition": "slideleft",
+   "why": "атчан: «thundering»",
+   "stock": null
+  },
+  {
+   "shot": 139,
+   "t0": 685.9333333333333,
+   "t1": 691.3333333333334,
+   "planned": "map",
+   "used": "map",
+   "transition": "circleopen",
+   "why": "карта D: «geopolitical»",
+   "stock": null
+  },
+  {
+   "shot": 140,
+   "t0": 691.3333333333334,
+   "t1": 695.4333333333333,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "circleopen",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:78779",
+    "offset": 26.49,
+    "query": "campfire embers"
+   }
+  },
+  {
+   "shot": 141,
+   "t0": 695.4333333333333,
+   "t1": 700.8666666666667,
+   "planned": "stock",
+   "used": "stock",
+   "transition": "slideleft",
+   "why": "",
+   "stock": {
+    "asset": "pixabay:27100",
+    "offset": 41.31,
+    "query": "river rapids"
+   }
+  },
+  {
+   "shot": 142,
+   "t0": 700.8666666666667,
+   "t1": 707.2,
+   "planned": "flux",
+   "used": "flux",
+   "transition": "smoothright",
+   "why": "FLUX: leaving an indelible mark upon human history that echoes dow",
+   "stock": null
+  }
+ ],
+ "licenses": 121,
+ "bed": {
+  "bed_rms_db": -41.8,
+  "events": {
+   "cav": 9,
+   "siege": 1,
+   "fires": 7,
+   "booms": 9,
+   "whooshes": 142,
+   "drums": 9
+  }
+ },
+ "master": {
+  "before_lufs": "-23.36",
+  "static_gain_db": 7.36,
+  "note": "бир эле туруктуу күчөтүү (компрессиясыз) + пик чектегич; баяндама формасы өзгөрбөйт"
+ },
+ "qa": {
+  "mp4": {
+   "duration": 707.2,
+   "vdur": 707.2,
+   "adur": 707.2,
+   "width": 1920,
+   "height": 1080,
+   "fps": "30/1",
+   "dar": "16:9",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "nframes": "21216",
+   "size_mb": 1625.8
+  },
+  "loudness": {
+   "input_i": "-14.22",
+   "input_tp": "0.53",
+   "input_lra": "2.50"
+  },
+  "freeze_starts": [],
+  "black_starts": [
+   "10.566667",
+   "58.366667",
+   "60.366667"
+  ],
+  "narration_correlation": 0.9807,
+  "shot_count": 143,
+  "shot_len_min_max_mean": [
+   3.27,
+   6.33,
+   4.95
+  ],
+  "used_kinds": {
+   "map": 9,
+   "cav": 9,
+   "flux": 4,
+   "stock": 121
+  },
+  "still_shots": [
+   3,
+   12
+  ],
+  "problems": [
+   "кыймылсыз кадрлар: [3, 12]"
+  ],
+  "ok": false
+ },
+ "drive": {
+  "folder": "1R4Vh21EB-rzBSSKBpvKE5dqASMHSMruL",
+  "files": {
+   "Genghis_FULL_cinematic.mp4": "1UNKleIDtE-4NsUkhBTDBc2sGd0vuMkhf",
+   "sheet_10s.jpg": "1YxSgHnn1h13yFH8qdZVKbXB1BgzRXU3Z",
+   "licenses.json": "187xj6DtMi8kB5X0bVHE2GsrzIcFDDc1d"
+  }
+ }
+}
