@@ -51,4 +51,19 @@ narrative_styles:
   explainer: >
     Start from the science of the problem in simple terms, then show the human methods built around it.
 
+prompt_extra: |
+  HOOK (first 15 seconds): open inside ONE concrete scene from the sources — a named place, a year, a person doing
+  something specific (e.g. a ship, a cellar, a market) — and end the hook on a problem or a surprise, never on a
+  general statement like "before electricity people used...". First sentence: a vivid image, at most 12 words.
+  Do not promise anything the video does not deliver; do not open a question that stays unanswered.
+  PLAIN LANGUAGE: a smart 14-year-old must follow every sentence. Avoid jargon (plasmolysis, pyrolysis, obligate
+  anaerobe, water potential...). If a scientific term is needed, say it ONCE after explaining it with an everyday
+  comparison. Prefer "bacteria cannot drink, so they die of thirst" over technical terms.
+  STORY BEAT: choose ONE sourced event or person from the sources (a famine, an ice-trade voyage, an inventor's
+  experiment, an outbreak) and tell it as a short story in the middle (about 15–25% of the script): what was at stake,
+  what happened, what it taught people. Return to the main thread afterwards. No invented dialogue or thoughts.
+  RHYTHM: no more than two methods in a row without a story beat, a danger or a surprising number. Avoid long lists
+  of places; give at most 2 short examples per method and explain WHY each works.
+  ENDING: the final sentence repeats the one rule of the video in plain words (no abstract praise of "human ingenuity").
+
 music_moods: [cinematic, dark_cinematic, dramatic, inspirational, emotional_piano]

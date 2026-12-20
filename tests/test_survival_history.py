@@ -36,3 +36,13 @@ class SurvivalHistoryNiche(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PromptExtra(unittest.TestCase):
+    def test_extra_only_for_niche_with_it(self):
+        from pipeline import doc_script
+        base = "RULES\n\nRESPONSE FORMAT:\nTITLE:"
+        self.assertEqual(doc_script.apply_extra(base, load_config("tech_history").niche_data), base)
+        out = doc_script.apply_extra(base, load_config("survival_history").niche_data)
+        self.assertIn("STORY BEAT", out)
+        self.assertEqual(out.count("RESPONSE FORMAT:"), 1)

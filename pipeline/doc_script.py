@@ -144,6 +144,14 @@ def fix_duplicates(g, text: str) -> str:
     return new if word_count(new) > 0.8 * word_count(text) else text
 
 
+def apply_extra(prompt: str, niche: dict) -> str:
+    """Ниша өз кошумча нускамасын (`prompt_extra`) бере алат; жок болсо промпт өзгөрбөйт (tech_history)."""
+    extra = (niche.get("prompt_extra") or "").strip()
+    if not extra:
+        return prompt
+    return prompt.replace("RESPONSE FORMAT:", f"NICHE-SPECIFIC REQUIREMENTS (these override the general hook/style rules above where they conflict):\n{extra}\n\nRESPONSE FORMAT:", 1)
+
+
 def choose_hook(registry: dict, video_id: str) -> str:
     from .stages.s1_script import hash_str
     import hashlib
@@ -219,6 +227,7 @@ def run(ctx: Context) -> dict[str, Any]:
                                       rules=rules, wmin=cfg.words_min, wmax=cfg.words_max,
                                       hook=HOOK_TYPES_EN[hook], previous=avoid,
                                       sources=sources.sources_block(arts))
+        prompt = apply_extra(prompt, niche)
         draft = g.text(prompt, purpose="script_draft", temperature=0.85)
         ctx.path("script", f"draft_{round_ + 1}.txt").write_text(draft, encoding="utf-8")
         title, card, text = split_draft(draft)
