@@ -1,0 +1,91 @@
+name: "🎬 Genghis ТОЛУК кинематографиялык монтаж"
+
+# Түп видео Drive'дан ОКУЛАТ (өзгөртүлбөйт/өчүрүлбөйт). Жыйынтык → Drive «Видео монтаж» папкасы + test_reports/genghis_full/ (далилдер).
+# Негизги бутакта жок болгондуктан push менен иштейт: jobs/genghis_full.txt (ичинде түп видеонун Drive ID'си) өзгөрсө.
+on:
+  push:
+    branches: [claude/amazing-fermat-ws7ymr]
+    paths: [jobs/genghis_full.txt]
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "Түп видеонун Drive ID'си"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genghis-full
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/remotion/package-lock.json
+      - name: FFmpeg жана шрифттер
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -q -r requirements.txt faster-whisper numpy onnxruntime==1.20.1 opencv-python-headless==4.10.0.84
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/yta
+          key: depth-anything-v2-small-onnx-v1
+      - name: FLUX кадрлар кэши (Cloudflare neuron үнөмдөө)
+        uses: actions/cache/restore@v4
+        with:
+          path: gh_full/flux
+          key: genghis-flux-v1-restore
+          restore-keys: genghis-flux-v1-
+      - name: Remotion
+        working-directory: tools/remotion
+        env:
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+      - name: Монтаж
+        env:
+          FILE_ID_IN: ${{ inputs.file_id }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          FLUX_MAX: "28"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          REMOTION_DISABLE_TELEMETRY: "1"
+        run: |
+          export SRC_FILE_ID="${FILE_ID_IN:-$(head -n1 jobs/genghis_full.txt | tr -d '[:space:]')}"
+          python -m pipeline.genghis_full
+      - name: Далилдерди бутакка жазуу (кичине JPEG/JSON)
+        if: always()
+        run: |
+          git config user.name "genghis-test-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f test_reports/genghis_full
+          git commit -m "Genghis толук монтаж: отчет жана кадрлар (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}" && git rebase "origin/${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+          done
+      - name: FLUX кадрларын сактоо (ийгиликсиз болсо да)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: gh_full/flux
+          key: genghis-flux-v1-${{ github.run_id }}-${{ github.run_attempt }}

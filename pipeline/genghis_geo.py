@@ -87,6 +87,11 @@ ROUTE_B = [(68.3, 42.85), (65.5, 41.0), (64.42, 39.77), (66.96, 39.65)]         
 SILK_ROAD = [(108.9, 34.3), (101, 37.5), (94.7, 40.1), (84, 41.7), (75.99, 39.47), (66.96, 39.65), (64.42, 39.77), (62.19, 37.66)]
 
 
+JIN_APPROX = [(106, 36), (112, 41.5), (120, 43), (130, 47), (134, 45), (124, 38), (119, 33), (112, 33)]
+MONGOL_1227 = [(60, 44), (70, 50), (88, 54), (110, 54), (130, 50), (124, 38), (120, 35), (108, 35), (95, 37), (80, 37), (68, 38), (62, 40)]
+ROUTE_C = [(108, 48.0), (110, 44.5), (111.2, 41.5), (116.4, 39.9)]                      # Монголия → Улуу Дубал → Чжунду (1211–1215)
+
+
 def P(pts):
     return [list(map(lambda v: round(v, 1), proj(lon, lat))) for lon, lat in pts]
 
@@ -111,6 +116,20 @@ def build_map_props(kind: str, seconds: float, cache: Path, seed: str) -> dict:
                 "cities": [city("otrar", seconds - 1.4, 18, 34)],
                 "dates": [{"text": "1218", "from": 0.2, "to": seconds * 0.5}, {"text": "1219", "from": seconds * 0.5, "to": seconds}],
                 "cam": {"z0": 1.0, "z1": 1.32, "x0": 880, "y0": 520, "x1": 640, "y1": 560}}
+    if kind == "C":     # 1211–1215: Жинь династиясына каршы жортуул
+        return {"seed": seed, "seconds": seconds, "land": land, "lakes": lakes, "title": "THE CAMPAIGN AGAINST THE JIN", "note": note,
+                "regions": [{"label": "MONGOL EMPIRE", "color": "#c0392b", "pts": P(MONGOL_1206), "from": 0.1, "to": 99, "dy": -40},
+                            {"label": "JIN DYNASTY", "color": "#8e6bbf", "pts": P(JIN_APPROX), "from": 0.7, "to": 99}],
+                "routes": [{"pts": P(ROUTE_C), "from": 1.0, "to": seconds - 0.3, "color": "#ff8a3d", "label": "Mongol army", "width": 8}],
+                "cities": [city("zhongdu", seconds - 1.1, 16, 38)],
+                "dates": [{"text": "1211", "from": 0.2, "to": seconds * 0.5}, {"text": "1215", "from": seconds * 0.5, "to": seconds}],
+                "cam": {"z0": 1.0, "z1": 1.38, "x0": 1250, "y0": 520, "x1": 1500, "y1": 590}}
+    if kind == "D":     # c.1227: империянын чеги
+        return {"seed": seed, "seconds": seconds, "land": land, "lakes": lakes, "title": "THE MONGOL EMPIRE · c.1227", "note": note,
+                "regions": [{"label": "MONGOL EMPIRE", "color": "#c0392b", "pts": P(MONGOL_1227), "from": 0.4, "to": 99, "opacity": 0.38}],
+                "routes": [], "cities": [city("samarkand", 1.8, 16, 36), city("zhongdu", 1.2, 16, 38)],
+                "dates": [{"text": "1227", "from": 0.2, "to": seconds}],
+                "cam": {"z0": 1.0, "z1": 1.14, "x0": 1100, "y0": 500, "x1": 1090, "y1": 520}}
     # B: 1220 — Бухара, Самарканд, Жибек жолу
     return {"seed": seed, "seconds": seconds, "land": land, "lakes": lakes, "title": "THE SILK ROAD · 1220", "note": note,
             "regions": [

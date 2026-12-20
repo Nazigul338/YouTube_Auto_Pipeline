@@ -113,7 +113,7 @@ def _fmt(t: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def ass_from_words(rel: list[tuple[str, float, float]], path: Path, font: str = "DejaVu Sans") -> int:
+def ass_from_words(rel: list[tuple[str, float, float]], path: Path, font: str = "DejaVu Sans", tmax: float = DUR) -> int:
     merged: list[tuple[str, float, float]] = []
     for w, s_, e_ in rel:
         if merged and merged[-1][0] in ("k", "kh", "khw") and w.startswith(("warazm", "arazm", "warizm")):
@@ -141,7 +141,7 @@ def ass_from_words(rel: list[tuple[str, float, float]], path: Path, font: str = 
         if k == 0 or words[0][0].islower():
             words[0] = words[0][0].upper() + words[0][1:]
         text = " ".join(words)
-        lines.append(f"Dialogue: 0,{_fmt(a)},{_fmt(min(b, DUR))},Main,,0,0,0,,{{\\fad(80,120)}}{text}")
+        lines.append(f"Dialogue: 0,{_fmt(a)},{_fmt(min(b, tmax))},Main,,0,0,0,,{{\\fad(80,120)}}{text}")
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,"
             "ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
@@ -215,7 +215,8 @@ def make_bed(path: Path, dur: float, plan: dict, narr_rms: float, seed: int = 7)
 
     # 1) дрон (D minor) — жай dynamics: кавалерия/чабуулдарда күчөйт
     inten = np.full(N, 0.35)
-    for a, b in plan["cav"] + [plan["siege"]]:
+    fires = plan.get("fires") or [plan["siege"]]
+    for a, b in plan["cav"] + fires:
         inten += 0.5 * np.clip(np.minimum((t - a + 0.8) / 1.2, (b - t + 0.8) / 1.2), 0, 1)
     drone = np.zeros(N)
     for k, (f, amp) in enumerate(((73.42, 1.0), (110.0, 0.7), (146.83, 0.5), (174.61, 0.33), (220.0, 0.22))):
@@ -237,8 +238,8 @@ def make_bed(path: Path, dur: float, plan: dict, narr_rms: float, seed: int = 7)
     # 4) туяк тагыры (кавалерия кадрлары), от/жалын (курчоо)
     for k, (a, b) in enumerate(plan["cav"]):
         add(_fade(hoof_thunder(b - a + 0.8, seed + 10 + k), 0.5, 0.7), a - 0.3, 0.55)
-    a, b = plan["siege"]
-    add(_fade(fire_crackle(b - a + 1.0, seed + 30), 0.6, 0.8), a - 0.4, 0.45)
+    for k, (a, b) in enumerate(fires):
+        add(_fade(fire_crackle(b - a + 1.0, seed + 30 + k), 0.6, 0.8), a - 0.4, 0.45)
     # 5) акценттер: braam/boom + whoosh (өтүүлөр)
     for tb in plan["booms"]:
         add(_norm(sx.braam(2.6, 55.0, seed + 40), 0.9), tb, 0.5)
