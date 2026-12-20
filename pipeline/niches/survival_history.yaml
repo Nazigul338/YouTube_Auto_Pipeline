@@ -64,6 +64,14 @@ prompt_extra: |
   what happened, what it taught people. Return to the main thread afterwards. No invented dialogue or thoughts.
   RHYTHM: no more than two methods in a row without a story beat, a danger or a surprising number. Avoid long lists
   of places; give at most 2 short examples per method and explain WHY each works.
+  NO EMBELLISHMENT: in every scene, state only what the SOURCES say happened. Do not invent reactions, feelings,
+  facial expressions, crowd behaviour or sensory details ("stared in confusion", "vanished into warm seawater")
+  unless the SOURCES say so; if the sources only say a shipment failed, say that plainly.
+  THREE MISTAKES: each mistake must be something people actually did in the past that harmed people, backed by the
+  SOURCES (a practice, its danger, and why it went wrong). No modern statistics, no modern studies or health agency
+  classifications as a "historical mistake".
+  DATES: mention each event with exactly one date; if the sources give two dates for related steps (an invention and a
+  first use), name both steps explicitly ("invented in X, first tested by the navy in Y") or give only one.
   ENDING: the final sentence repeats the one rule of the video in plain words (no abstract praise of "human ingenuity").
 
 fact_rounds: 5          # оңдоо айлампалары (демейки 3): хронологиялык окуя көп факты алып келет
@@ -84,6 +92,9 @@ fix_extra: |
   - Hook: if the opening is a general statement, replace it with a short concrete scene that is ALREADY told later
     in the script (move/condense it; add no new facts) and end it on the problem. Delete any "by the end of this
     video you will understand" sentence.
+  - Scenes: delete invented reactions, feelings and sensory details that the sources do not state.
+  - Mistakes: if a listed "mistake" is a modern statistic or study, replace it with a historical mistake that is
+    already told or clearly supported in the script, or merge it into the previous mistake.
   - Ending: the last sentence repeats the video's one rule in plain words. Remove phrases like "testament to human
     ingenuity", "human resourcefulness", "proving that".
 
