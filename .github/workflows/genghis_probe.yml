@@ -1,0 +1,39 @@
+name: "🔎 Genghis: баяндама + кадрлар (TEST гана)"
+
+# Drive'дагы бир видеону окуйт (өзгөртпөйт): ffprobe, Whisper баяндамасы, кадр барактары → Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "Drive файл ID'си"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt faster-whisper numpy
+      - name: Probe
+        env:
+          SRC_FILE_ID: ${{ inputs.file_id }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: python -m pipeline.genghis_probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: genghis-probe
+          path: probe_out/
+          retention-days: 7
