@@ -25,3 +25,19 @@ class DiagramFiles(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KeeperGuide(unittest.TestCase):
+    def test_guide_files(self):
+        g = (SRC / "Guide.tsx").read_text(encoding="utf-8")
+        for pose in ("idle", "point", "think", "surprise", "worry", "cheer", "walk"):
+            self.assertIn(f"'{pose}'", g)
+        self.assertIn('id="GuideSheet"', (SRC / "Root.tsx").read_text(encoding="utf-8"))
+        d = (SRC / "Diagram.tsx").read_text(encoding="utf-8")
+        self.assertIn("GuideLayer", d)
+        self.assertIn("guide?:", d)
+
+    def test_original_character_no_external_assets(self):
+        g = (SRC / "Guide.tsx").read_text(encoding="utf-8").lower()
+        for bad in ("<img", "staticfile", "http://", "https://", "bucket", "stick"):
+            self.assertNotIn(bad, g)

@@ -252,7 +252,9 @@ test_workflow_secrets катасы). Сапат: hook 7/10 (retention «алсы
 («In 1802, Thomas Moore invented…» + суроо), Tudor окуясы жок (сынактар ортосунда дисперсия чоң — 1 үлгү менен жыйынтык чыгарбоо керек).
 ВИЗУАЛ (2026-12-20, колдонуучу тандады: B+A = Remotion диаграммалар + сток): `tools/remotion/src/Diagram.tsx` (композиция `Diagram`,
 шаблондор cellar/osmosis/timeline, props: palette/labels/numbers/events; кагаз текстура, кол менен чийилген стиль, лицензия керек эмес).
-Локалдык рендер ✅ (Chromium headless shell, 1920×1080), кадрлар `docs/diagram_preview/`. ИНТЕГРАЦИЯ ЖАСАЛГАН ЭМЕС: s2 диаграмма сахналарын
+Локалдык рендер ✅ (Chromium headless shell, 1920×1080), кадрлар `docs/diagram_preview/`. КААРМАН «The Keeper» (2026-12-20): `tools/remotion/src/Guide.tsx` — оригиналдуу SVG каарман (тегерек баш, чач түйүнү, кызыл шарф, апрон; ЛИЦЕНЗИЯ/сыртқы файл жок),
+7 поза (idle/point/think/surprise/worry/cheer/walk), `Diagram` props `guide:{pose,side}`; кадрлар `docs/diagram_preview/keeper_*.jpg`. Референс каарманына окшошпойт.
+ИНТЕГРАЦИЯ ЖАСАЛГАН ЭМЕС: s2 диаграмма сахналарын
 белгилөө, s5 Remotion клиптерин алуу, s8'ге берүү, фактылар цитата менен — колдонуучунун бекитүүсүнөн кийин.
 КИЙИНКИ: (0) [ЖАБЫЛДЫ 3-сынакта] hook сахналык болсун, жөнөкөй тил, (1) өз каарман + визуалдык стиль чечими (AI-сүрөттөр өчүк; сток/Cloudflare AI/Remotion тандоо), (2) Actions →
 «🇺🇸 Survival History (EN)» `test_run` ✓ менен 1 сынак, (3) QA `facts` өтүшүн текшерүү.

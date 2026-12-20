@@ -1,6 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
+import {GuideLayer} from './Guide';
+import type {Pose} from './Guide';
 
 // Original, data-driven explainer diagrams (no stock, no characters). Every video passes its own palette, labels
 // and numbers, so the same template never produces the same picture twice.
@@ -18,6 +20,7 @@ export type DiagramProps = {
   readonly labels: string[];        // template-specific short labels (cellar: 3, osmosis: 2)
   readonly numbers: string[];       // template-specific short values (cellar: ["3–5 ft","7–21 °C"], osmosis: [])
   readonly events: TimelineEvent[]; // timeline only
+  readonly guide?: {readonly pose: Pose; readonly side: 'left' | 'right'} | null; // optional Keeper character
 };
 
 export const calculateDiagramMetadata: CalculateMetadataFunction<DiagramProps> = ({props}) => ({
@@ -187,5 +190,10 @@ export const Diagram: React.FC<DiagramProps> = (props) => {
   const {durationInFrames} = useVideoConfig();
   const fade = interpolate(f, [0, 8, durationInFrames - 10, durationInFrames], [0, 1, 1, 0],
     {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  return <AbsoluteFill style={{opacity: fade, background: '#000'}}>{body}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{opacity: fade, background: '#000'}}>
+      {body}
+      {props.guide ? <GuideLayer pose={props.guide.pose} side={props.guide.side} palette={props.palette} /> : null}
+    </AbsoluteFill>
+  );
 };

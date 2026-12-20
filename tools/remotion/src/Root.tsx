@@ -5,12 +5,25 @@ import {calculateDocMetadata, DocFilm} from './DocFilm';
 import {calculateDriftMetadata, PhotoDrift} from './PhotoDrift';
 import {calculateCineMetadata, CineSequence} from './CineSequence';
 import {calculateDiagramMetadata, Diagram} from './Diagram';
+import {GuideSheet} from './Guide';
 import {calculateDepthMetadata, calculateDepthShotMetadata, DepthCine, DepthShot} from './DepthCine';
 
 // One registration; every real video passes its own props (look, text, route, transitions, captions) from the
 // pipeline's per-video edit concept, so the output is never a fixed template.
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="GuideSheet"
+      component={GuideSheet}
+      durationInFrames={30}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{
+        palette: {paper: '#efe3c8', ink: '#2b2118', accent: '#c4552d', accent2: '#d79a3b', soil: '#8a6a46',
+                  soil2: '#6f5236', water: '#3f7fa6'},
+      }}
+    />
     <Composition
       id="Diagram"
       component={Diagram}
