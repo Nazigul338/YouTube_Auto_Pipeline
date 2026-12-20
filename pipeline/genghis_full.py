@@ -39,7 +39,7 @@ from .depth_cine_test import near_centre
 OUT = Path(os.environ.get("GH_OUT", "gh_full"))
 REP = Path("test_reports/genghis_full")
 DRIVE_FOLDER_ID = os.environ.get("DRIVE_OUT_FOLDER_ID", "1R4Vh21EB-rzBSSKBpvKE5dqASMHSMruL")
-FLUX_MAX = int(os.environ.get("FLUX_MAX", "28"))
+FLUX_MAX = int(os.environ.get("FLUX_MAX", "24"))
 CHUNK = 12
 FPS = ed.FPS
 
@@ -102,7 +102,7 @@ def segment(words: list, total: float) -> list[dict]:
     cuts, t0, prev_end = [0.0], 0.0, 0.0
     for w, s, e in words:
         gap, dur = s - prev_end, prev_end - t0
-        if (dur >= 3.0 and gap >= 0.25) or (dur >= 4.4 and gap >= 0.08) or dur >= 5.2:
+        if (dur >= 2.7 and gap >= 0.2) or (dur >= 3.8 and gap >= 0.06) or dur >= 4.6:
             c = round((prev_end + s) / 2 * FPS) / FPS
             if c - cuts[-1] >= ed.MIN_SHOT:
                 cuts.append(c)
@@ -168,7 +168,7 @@ def plan_visuals(shots: list[dict], words: list, rep: dict) -> None:
         best = max(cand, key=lambda s: sum(w in s["text"].split() for w in score_words) + min(len(s["text"].split()), 30) / 30)
         flux.append(best)
     for n, s in enumerate(flux):
-        idxs = [x for x in shots if x["t0"] >= s["t0"] - 0.2 and x["t1"] <= s["t1"] + 0.2 and x["kind"] == "stock"]
+        idxs = [x for x in shots if s["t0"] - 0.3 <= (x["t0"] + x["t1"]) / 2 <= s["t1"] + 0.3 and x["kind"] == "stock"]
         if not idxs:
             continue
         for v, x in enumerate(idxs[:3]):
@@ -314,11 +314,20 @@ def render_shot(x: dict, sec: float, mp4: Path, ctx: dict, rep_rows: list) -> st
     # сток (же FLUX жок болсо fallback)
     raw = OUT / "stock_tmp.mp4"
     q = ctx["stock"].query_for(x["text"], x["i"])
-    got = ctx["stock"].clip(q, sec, x["i"], raw)
-    if got:
-        sh("ffmpeg", "-y", "-v", "error", "-ss", f"{got['offset']}", "-t", f"{sec:.4f}", "-i", str(raw), "-vf",
-           "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", str(mp4))
+    for attempt in range(5):
+        got = ctx["stock"].clip(q if attempt < 2 else STOCK_FALLBACK[(x["i"] + attempt) % len(STOCK_FALLBACK)], sec, x["i"], raw)
+        if not got:
+            break
+        sx_ = 1 if x["i"] % 2 else -1
+        vf = ("scale=2112:1188:force_original_aspect_ratio=increase,"
+              f"crop=1920:1080:x='(iw-1920)/2*(1+{sx_}*(t/{max(sec, 1):.3f}*2-1)*0.9)':y='(ih-1080)/2*(1+{-sx_}*(t/{max(sec, 1):.3f}*2-1)*0.5)',fps=30,format=yuv420p")
+        sh("ffmpeg", "-y", "-v", "error", "-ss", f"{got['offset']}", "-t", f"{sec:.4f}", "-i", str(raw), "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", str(mp4))
         raw.unlink(missing_ok=True)
+        r_ = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", "fps=4,scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+        a_ = np.frombuffer(r_.stdout, dtype=np.uint8).reshape(-1, 36, 64).astype(float) if r_.stdout else np.zeros((2, 36, 64))
+        if a_.mean() < 32 or (len(a_) > 1 and np.abs(np.diff(a_, axis=0)).mean() < 0.5):
+            ctx["stock"].lic.pop()                                  # жараксыз (караңгы/кыймылсыз) — башкасын ал
+            continue
         x["stock"] = got
         return "stock"
     rr.render("CavalryShot", {"variant": "dawn", "seconds": sec, "seed": f"fb{x['i']}", "heading": "right"}, mp4, log=lambda *a: None, timeout=900)
@@ -400,7 +409,7 @@ def finish_audio_video(chunks: list[Path], shots: list[dict], narr: Path, total:
     rep["master"] = {"before_lufs": ld.get("input_i"), "static_gain_db": round(gain, 2),
                      "note": "бир эле туруктуу күчөтүү (компрессиясыз) + пик чектегич; баяндама формасы өзгөрбөйт"}
     mix2 = OUT / "mix_master.wav"
-    sh("ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.78:attack=5:release=80", "-ar", "48000", "-c:a", "pcm_s16le", str(mix2))
+    sh("ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.66:attack=5:release=80", "-ar", "48000", "-c:a", "pcm_s16le", str(mix2))
     final = OUT / "Genghis_FULL_cinematic.mp4"
     sh("ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(mix2), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
        "-t", f"{total:.4f}", "-movflags", "+faststart", str(final))

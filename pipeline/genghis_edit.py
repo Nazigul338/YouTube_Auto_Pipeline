@@ -120,6 +120,8 @@ def ass_from_words(rel: list[tuple[str, float, float]], path: Path, font: str = 
             merged[-1] = ("khwarazmian", merged[-1][1], e_)
         elif merged and merged[-1][0] == "h" and w.startswith("warazm") and len(merged) > 1 and merged[-2][0] == "k":
             merged[-2:] = [("khwarazmian", merged[-2][1], e_)]
+        elif merged and len(w) == 1 and len(merged[-1][0]) == 1 and w.isalpha() and merged[-1][0].isalpha() and s_ - merged[-1][2] < 0.3:
+            merged[-1] = (merged[-1][0] + w, merged[-1][1], e_)          # «a y i c h i» → «ayichi»
         else:
             merged.append((w, s_, e_))
     rel = merged
