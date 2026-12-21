@@ -1,0 +1,63 @@
+{
+ "aspect": "9:16",
+ "requested": 6,
+ "done": [
+  {
+   "id": "nap_moscow",
+   "png": "nap_moscow.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "nap_snow",
+   "png": "nap_snow.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "nap_elba",
+   "png": "nap_elba.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "his_palace",
+   "png": "his_palace.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "his_revolt",
+   "png": "his_revolt.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "his_city",
+   "png": "his_city.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  }
+ ],
+ "failed": [],
+ "stopped": null,
+ "est_neurons": 1036.8
+}
