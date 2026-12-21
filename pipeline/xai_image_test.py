@@ -3,7 +3,7 @@ Env: XAI_API_KEY (secret), XAI_MODEL, XAI_PROMPT, XAI_ASPECT, XAI_RES, XAI_QUALI
 import base64, io, json, os, sys, urllib.request, urllib.error
 
 ENDPOINT = "https://api.x.ai/v1/images/generations"
-KEY = os.environ.get("XAI_API_KEY", "")
+KEY = os.environ.get("XAI_API_KEY", "").strip().strip("\"'").strip()  # secret sometimes pasted with newline/quotes
 if not KEY:
     sys.exit("XAI_API_KEY is empty: add it in GitHub -> Settings -> Secrets -> Actions")
 MODEL = os.environ.get("XAI_MODEL") or "grok-imagine-image-2.0"
