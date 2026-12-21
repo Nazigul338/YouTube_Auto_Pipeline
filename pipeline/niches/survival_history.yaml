@@ -9,8 +9,8 @@ channel_desc: "English-language history-of-everyday-survival documentary"
 
 config:
   language: en
-  words_min: 1150
-  words_max: 1300
+  words_min: 1260
+  words_max: 1340
   tts_voice: Algenib
 
 structure: doc

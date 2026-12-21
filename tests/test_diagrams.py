@@ -182,5 +182,20 @@ class Misc(unittest.TestCase):
         self.assertFalse(dg.enabled(ctx2))
 
 
+class RemotionRoots(unittest.TestCase):
+    def test_sh_test_allowed_prod_not(self):
+        import os
+        from pipeline import remotion_render as rr
+        class S:  # noqa
+            def __init__(self, n): self.root_name = n
+        os.environ["YTA_REMOTION"] = "1"
+        try:
+            self.assertTrue(rr.active(S("YouTube_Auto_SH_TEST")))
+            self.assertFalse(rr.active(S("YouTube_Auto_SH")))
+            self.assertFalse(rr.REMOTION_PRODUCTION_APPROVED)
+        finally:
+            os.environ.pop("YTA_REMOTION", None)
+
+
 if __name__ == "__main__":
     unittest.main()

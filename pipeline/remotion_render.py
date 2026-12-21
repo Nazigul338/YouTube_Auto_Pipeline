@@ -40,6 +40,8 @@ W, H = 1920, 1080
 
 # Production папкасында иштөөгө колдонуучунун уруксаты (2026-11-28: али берилген жок — False бойдон).
 REMOTION_PRODUCTION_APPROVED = False
+# Remotion үчүн кошумча TEST папкалар (production эмес): Survival History сынагы
+EXTRA_TEST_ROOTS = ("YouTube_Auto_SH_TEST",)
 CARD_STYLES = ("focus", "mask", "cascade", "frame")
 
 
@@ -51,7 +53,7 @@ def enabled() -> bool:
 def allowed(store=None) -> bool:
     from . import cinematic
 
-    return cinematic.is_test_root(store) or REMOTION_PRODUCTION_APPROVED
+    return cinematic.is_test_root(store) or cinematic.root_name(store) in EXTRA_TEST_ROOTS or REMOTION_PRODUCTION_APPROVED
 
 
 def active(store=None) -> bool:
