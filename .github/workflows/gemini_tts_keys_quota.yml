@@ -9,13 +9,14 @@ on:
     paths: [.github/workflows/gemini_tts_keys_quota.yml]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: TTS квота текшерүү
         env:
           K_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
@@ -29,7 +30,7 @@ jobs:
           K_HISTORY_MAP_GEMINI_API_KEY: ${{ secrets.HISTORY_MAP_GEMINI_API_KEY }}
           K_SH_TTS_API_KEY: ${{ secrets.SH_TTS_API_KEY }}
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' | tee tts_quota_report.txt
           import hashlib, json, os, re, urllib.request, urllib.error
           B = "https://generativelanguage.googleapis.com/v1beta/models"
           MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts"]
@@ -69,3 +70,10 @@ jobs:
               print(f"{name:30s} из {fp(key)}" + (f"  (= {dup} менен БИРДЕЙ ачкыч)" if dup else ""))
               for x in row: print("    ", x)
           PY
+      - name: Отчётту бутакка сактоо
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -f tts_quota_report.txt
+          git commit -m "TTS квота отчёту $(date -u +%F\ %H:%M) UTC" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
