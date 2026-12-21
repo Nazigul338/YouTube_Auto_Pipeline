@@ -1,0 +1,68 @@
+name: "🔑 Gemini TTS: бардык ачкычтын квотасы (ар ачкычка 1 кыска суроо)"
+
+# Диагностика гана. Ачкычтын МААНИСИ чыкпайт (кайтарылгыс из sha256[:8] гана).
+# Ар бар ачкыч × ар TTS модель = 1 өтө кыска суроо ("Привет"). 200 = квота бар, 429 = бүттү (quotaId/retryDelay менен).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: TTS квота текшерүү
+        env:
+          K_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          K_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          K_MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          K_MOTIVATION_FRAME_API_KEY: ${{ secrets.MOTIVATION_FRAME_API_KEY }}
+          K_MOTIVATION_SCRIPT_API: ${{ secrets.MOTIVATION_SCRIPT_API }}
+          K_POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
+          K_POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+          K_STICKMAN_GEMINI_API_KEY: ${{ secrets.STICKMAN_GEMINI_API_KEY }}
+          K_HISTORY_MAP_GEMINI_API_KEY: ${{ secrets.HISTORY_MAP_GEMINI_API_KEY }}
+          K_SH_TTS_API_KEY: ${{ secrets.SH_TTS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, urllib.request, urllib.error
+          B = "https://generativelanguage.googleapis.com/v1beta/models"
+          MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts"]
+          fp = lambda v: hashlib.sha256(v.encode()).hexdigest()[:8]
+          vals = {n[2:]: os.environ[n].strip() for n in os.environ if n.startswith("K_")}
+          secrets = [v for v in vals.values() if v]
+          def clean(t):
+              t = re.sub(r"AIza[0-9A-Za-z_-]{20,}", "***", t)
+              t = re.sub(r"projects/\d+", "projects/***", t)
+              for v in secrets: t = t.replace(v, "***")
+              return t
+          body = json.dumps({"contents": [{"parts": [{"text": "Привет."}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"],
+                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Algenib"}}}}}).encode()
+          seen = {}
+          for name in sorted(vals):
+              key = vals[name]
+              if not key:
+                  print(f"{name:30s} — секрет коюлган эмес/бош"); continue
+              dup = seen.get(key)
+              seen[key] = name
+              row = []
+              for m in MODELS:
+                  r = urllib.request.Request(f"{B}/{m}:generateContent", data=body, method="POST",
+                      headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+                  try:
+                      with urllib.request.urlopen(r, timeout=90) as x:
+                          row.append(f"{m}: 200 ✅")
+                  except urllib.error.HTTPError as e:
+                      t = clean(e.read().decode("utf-8", "replace"))
+                      qid = ",".join(sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', t))))
+                      rd = re.findall(r'"retryDelay":\s*"([^"]+)"', t)
+                      st = re.findall(r'"status":\s*"([^"]+)"', t)
+                      row.append(f"{m}: {e.code} {st[0] if st else ''} {('quota='+qid) if qid else ''} {('retry='+rd[0]) if rd else ''}".strip())
+                  except Exception as e:
+                      row.append(f"{m}: {type(e).__name__}")
+              print(f"{name:30s} из {fp(key)}" + (f"  (= {dup} менен БИРДЕЙ ачкыч)" if dup else ""))
+              for x in row: print("    ", x)
+          PY
