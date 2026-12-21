@@ -1,0 +1,475 @@
+{
+ "voices": {
+  "narrator": "Charon",
+  "ari": "Orus",
+  "dan": "Alnilam",
+  "maya": "Aoede",
+  "doc": "Sulafat"
+ },
+ "lines": [
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Thirty-one days ago, Nina sent Leo a message.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "He read it. He never answered.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Not because he dislikes her.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Not because he is cruel.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "ari",
+   "text": "I will reply tomorrow. I promise.",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c1_5",
+   "voice": "Orus"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Tomorrow became next week.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "That is how most ghosting begins:",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "not with a decision, but with a delay.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Today we ask why kind, thoughtful people disappear on the people they like.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c1_9",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Day one. Nina and Leo met at a party.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "They talked for two hours.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "maya",
+   "text": "Hey Leo! Are you free for coffee on Saturday?",
+   "style": "warm, a little hurt",
+   "id": "c2_3",
+   "voice": "Aoede"
+  },
+  {
+   "ch": 2,
+   "who": "ari",
+   "text": "Oh. Um. Let me check.",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c2_4",
+   "voice": "Orus"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "The truth is more complicated.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "He likes her, but he is exhausted,",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "and he is not sure he has room for anyone right now.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "A quick no feels rude. A long explanation feels like too much.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "So he does nothing. And nothing feels like relief.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_9",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Psychologists call this experiential avoidance.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_10",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Escaping an uncomfortable feeling brings instant relief.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_11",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Your brain remembers that relief, and reaches for it again.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c2_12",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Day six. Now a simple reply needs an apology.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c3_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "ari",
+   "text": "Sorry for the late reply... no. That sounds fake.",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c3_2",
+   "voice": "Orus"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Day nineteen. Now it needs an explanation too.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c3_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "ari",
+   "text": "I have been super busy... no. She will not believe that.",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c3_4",
+   "voice": "Orus"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Every day of silence adds to the price of breaking it.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c3_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "By day thirty-one, Leo is not avoiding Nina anymore.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c3_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "He is hiding from the guilt of having hidden from her.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c3_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Meanwhile, across the city, Nina is checking her phone again.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "maya",
+   "text": "Maybe it did not send. Maybe I said something wrong.",
+   "style": "warm, a little hurt",
+   "id": "c4_2",
+   "voice": "Aoede"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Silence is never neutral for the person waiting.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Psychologist Kipling Williams has studied ostracism for decades.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "In his experiments, people felt real distress",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "when strangers stopped throwing them a ball in a simple online game.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Strangers. A ball.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Then something happens that Leo did not plan.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "ari",
+   "text": "Jake has not answered me in two weeks. Did I do something?",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c4_9",
+   "voice": "Orus"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "And suddenly Leo feels the other side.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_10",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "The silence he thought was harmless",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_11",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "feels like a door closing in his face.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c4_12",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "So what is the alternative? A small, honest message.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c5_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "doc",
+   "text": "Nobody needs a long explanation from you. But they do deserve a clear one.",
+   "style": "calm, kind, reassuring",
+   "id": "c5_2",
+   "voice": "Sulafat"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "Three sentences are enough.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c5_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "Thank them. Say what is true. Close the door gently.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c5_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "ari",
+   "text": "Hi Nina. Thank you for reaching out, and I am sorry I went quiet.",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c5_5",
+   "voice": "Orus"
+  },
+  {
+   "ch": 5,
+   "who": "ari",
+   "text": "I do not think I can meet up, but I wish you the best.",
+   "style": "tired, hesitant, a bit guilty",
+   "id": "c5_6",
+   "voice": "Orus"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "It is not perfect. But it is kind, and the waiting stops for both of you.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c5_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "maya",
+   "text": "I appreciate you being honest. That actually helps.",
+   "style": "warm, a little hurt",
+   "id": "c5_8",
+   "voice": "Aoede"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "If you were the one who got ghosted, remember this.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "The silence says more about the other person's comfort than about your worth.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Do not chase.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Write your own ending, and move on.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "One exception.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "If someone makes you feel unsafe, you owe them no reply at all.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Protect yourself first.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "So who is waiting for an answer from you today?",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Tell us in the comments.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_9",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Leo and Nina are invented characters, and this video is general information, not therapy.",
+   "style": "calm, thoughtful documentary narrator",
+   "id": "c6_10",
+   "voice": "Charon"
+  }
+ ]
+}
