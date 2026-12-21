@@ -10,7 +10,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write   # сүрөттөрдү өзүнчө `history-map-images` бутагына сактоо үчүн гана (негизги бутакка тийбейт)
 
 concurrency:
   group: cloudflare-ai-test
@@ -39,3 +39,26 @@ jobs:
           path: out/hm_images/
           if-no-files-found: ignore
           retention-days: 14
+      - name: Сүрөттөрдү history-map-images бутагына сактоо
+        if: success()
+        env:
+          RUN_DIR: run-${{ github.run_id }}
+        run: |
+          set -e
+          TMP=$(mktemp -d)
+          cp out/hm_images/*.png out/hm_images/report.json "$TMP"/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin history-map-images >/dev/null; then
+            git fetch -q --depth 1 origin history-map-images
+            git checkout -q -B history-map-images FETCH_HEAD
+          else
+            git checkout -q --orphan history-map-images
+            git rm -rqf .
+          fi
+          mkdir -p "$RUN_DIR"
+          cp "$TMP"/* "$RUN_DIR"/
+          git add "$RUN_DIR"
+          git commit -qm "History Map AI images: $RUN_DIR"
+          git push -q origin history-map-images
+          echo "📁 https://github.com/${{ github.repository }}/tree/history-map-images/$RUN_DIR"
