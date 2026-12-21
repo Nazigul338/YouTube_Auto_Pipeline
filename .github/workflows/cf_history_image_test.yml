@@ -1,0 +1,42 @@
+name: "🏛 Cloudflare FLUX тарыхый иллюстрация (1 сүрөт, PNG)"
+
+# Бир тесттик сүрөт (~173 neuron). Секреттер: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (логго чыкпайт).
+# Башка workflow'лорго жана карта анимациясына тийбейт.
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Англисче промпт (бош — демейки: 18-кылым деңиз гравюрасы)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ai-test
+  cancel-in-progress: false
+
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pillow
+      - name: FLUX schnell → PNG
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROMPT: ${{ inputs.prompt }}
+        run: python -m pipeline.cf_history_image_test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf-history-test
+          path: out/cf_history_test/
+          if-no-files-found: ignore
+          retention-days: 7
