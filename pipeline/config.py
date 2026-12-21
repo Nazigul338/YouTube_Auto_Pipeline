@@ -90,6 +90,8 @@ def load_config(niche: str = "motivation", drive_root: str | None = None,
             raise KeyError(f"{niche}.yaml: белгисиз параметр '{key}'")
         setattr(cfg, key, value)
 
+    apply_target_minutes(cfg)
+
     root = drive_root or os.environ.get("YTA_DRIVE_ROOT")
     if root:
         cfg.drive_root = root
@@ -99,6 +101,29 @@ def load_config(niche: str = "motivation", drive_root: str | None = None,
             raise KeyError(f"Белгисиз параметр: '{key}'")
         setattr(cfg, key, value)
     return cfg
+
+
+WPM_TARGET = 148   # Gemini TTS (Algenib) орточо ылдамдыгы, сөз/мүн (Video_007 өлчөмү)
+
+
+def apply_target_minutes(cfg: Config) -> bool:
+    """YTA_TARGET_MINUTES=2 → кыска видео: сөз саны жана минималдуу узактык ошого жараша (1–15 мүн).
+
+    Бош/жок болсо — ниша профили өзгөрүүсүз (8 мүн). Туура эмес маани — жимжирт эмес, ката."""
+    raw = os.environ.get("YTA_TARGET_MINUTES", "").strip()
+    if not raw:
+        return False
+    try:
+        m = float(raw.replace(",", "."))
+    except ValueError:
+        raise ValueError(f"YTA_TARGET_MINUTES='{raw}' — сан керек (мис. 2)")
+    if not 1 <= m <= 15:
+        raise ValueError(f"YTA_TARGET_MINUTES={m}: 1–15 мүнөт аралыгында болушу керек")
+    mid = m * WPM_TARGET
+    cfg.words_min = int(mid * 0.95)
+    cfg.words_max = int(mid * 1.08)
+    cfg.min_duration_sec = int(m * 60 * 0.92)      # 2 мүн → 1:50
+    return True
 
 
 def get_secret(name: str) -> str | None:

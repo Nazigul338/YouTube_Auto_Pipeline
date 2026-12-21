@@ -132,7 +132,7 @@ class QAStage(Stage):
         rep.add("frames", "Кадрлардын саны видеонун узактыгына дал келет (30 fps)",
                 ok_frames, note_frames)
         dur = min(v_dur, a_dur) if a_dur else v_dur        # «чыныгы» узактык — кыскасы
-        rep.add("duration", "Узактыгы 8 мүнөттөн ашат (кыска агым боюнча)",
+        rep.add("duration", f"Узактыгы {cfg.min_duration_sec // 60 if cfg.min_duration_sec < 400 else 8} мүнөттөн ашат (кыска агым боюнча)",
                 cfg.min_duration_sec <= dur <= MAX_DURATION,
                 f"{int(dur // 60)}:{int(dur % 60):02d} (керек ≥ {cfg.min_duration_sec // 60}:"
                 f"{cfg.min_duration_sec % 60:02d})")

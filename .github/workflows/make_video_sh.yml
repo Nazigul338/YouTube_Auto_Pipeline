@@ -20,6 +20,11 @@ on:
         type: choice
         options: [none, s1_script, s2_scenes, s3_voice, s4_subtitles, s5_visuals,
                   s6_animation, s7_music, s8_render, s9_qa]
+      target_minutes:
+        description: "Видеонун узактыгы мүнөт менен (мис. 2). Бош калтырсаңыз — 8 мүнөт"
+        required: false
+        default: ""
+        type: string
       test_run:
         description: "Сынак режими: YouTube_Auto_EN_TEST/ папкасына жазат"
         required: false
@@ -105,6 +110,7 @@ jobs:
           VIDEO_NICHE: survival_history
           VIDEO_RERUN_FROM: ${{ inputs.rerun_from }}
           VIDEO_STOP_AFTER: ${{ inputs.stop_after }}
+          YTA_TARGET_MINUTES: ${{ inputs.target_minutes }}
           YTA_DRIVE_FOLDER: ${{ inputs.test_run && 'YouTube_Auto_SH_TEST' || 'YouTube_Auto_SH' }}
           # Колдонуучу бекитти (2026-11-20): cinematic монтаж, угулуучу музыка, үн эффекттери, мотивациялык диктор.
           # AI-сүрөттөр өчүк (billing жок).
