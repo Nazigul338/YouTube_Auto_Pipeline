@@ -116,6 +116,7 @@ jobs:
           HYPERFRAMES_NO_TELEMETRY: "1"
           DO_NOT_TRACK: "1"
           SH_TTS_API_KEY: ${{ secrets.SH_TTS_API_KEY }}
+          MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}   # Motivation токтотулган: SH_TTS жок болсо ушул ачкыч
           SH_ELEVENLABS_API_KEY: ${{ secrets.SH_ELEVENLABS_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
