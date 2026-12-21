@@ -88,6 +88,15 @@ class VoiceStage(Stage):
 
         pin_file = cdir / "model.txt"
         self.pinned = pin_file.read_text().strip() if pin_file.exists() else None
+        if self.pinned and not any(
+                (cdir / f"chunk_{i:02d}.json").exists() and
+                json.loads((cdir / f"chunk_{i:02d}.json").read_text()).get("text") == t
+                for i, t in enumerate(chunks, 1)):
+            # Мурунку текстти айтуу үчүн бекитилген модель; азыркы текстке даяр бөлүк жок → бекитүү күчүн жоготту
+            # (мисалы сценарий кайра жазылды, ал модельдин квотасы бүттү) — модель кайра тандалат.
+            ctx.log(f"   Мурунку бекитүү ({self.pinned}) — азыркы текстке даяр бөлүк жок, модель кайра тандалат")
+            self.pinned = None
+            pin_file.unlink(missing_ok=True)
         if self.pinned:
             ctx.log(f"   Бул видеонун TTS модели бекитилген: {self.pinned}")
         report = []
