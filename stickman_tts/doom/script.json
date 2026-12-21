@@ -1,0 +1,333 @@
+{
+ "title": "Doomscrolling: Why You Cannot Stop",
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "It is 11 PM. Ari only wants to check one thing.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Five minutes. That is the plan.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "ari",
+   "text": "Just one more video. Then I will sleep.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "It is now 2 AM. Ari cannot remember what he watched.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Sound familiar? Let us bust three myths about doomscrolling.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Myth number one. Scrolling is a good way to relax.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Ari thinks so too. After a long day, the phone feels like rest.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "maya",
+   "text": "Hey Ari, how was your evening?",
+   "style": "",
+   "voice": "Aoede"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "ari",
+   "text": "Honestly, I do not know. I was on my phone.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "maya",
+   "text": "Do you feel rested?",
+   "style": "",
+   "voice": "Aoede"
+  },
+  {
+   "id": "c2_6",
+   "ch": 2,
+   "who": "ari",
+   "text": "No. I feel more tired, and a little anxious.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c2_7",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Real rest leaves you lighter. Endless bad news keeps your mind on alert, so it never switches off.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_8",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Relaxing feels calm afterward. Doomscrolling does not.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Myth number two. If I stop scrolling, I will miss something important.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "ari",
+   "text": "What if something happens and I do not know?",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "So Ari checks the news again, and again, and again.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "dan",
+   "text": "Ari, did you see the report I sent?",
+   "style": "",
+   "voice": "Alnilam"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "ari",
+   "text": "Sorry, Dan. I was reading the news. I lost track of time.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Being informed means knowing what matters, once or twice a day. Not every new headline, every minute.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_7",
+   "ch": 3,
+   "who": "narrator",
+   "text": "The important things will still find you.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Myth number three. If I had more willpower, I would simply stop.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "But Ari's feed is built to keep him there. New videos load by themselves. Nothing ever ends.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "ari",
+   "text": "Why can't I just put it down?",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "maya",
+   "text": "Maybe it is not about willpower. Maybe the app is designed to keep you.",
+   "style": "",
+   "voice": "Aoede"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "That is not a weakness. It is a design. And design can be changed.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "So what actually helps? Make it harder to scroll.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "ari",
+   "text": "I put my phone in the kitchen tonight.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "maya",
+   "text": "Good. What will you do instead?",
+   "style": "",
+   "voice": "Aoede"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "ari",
+   "text": "Read a few pages. Or just look out of the window.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Set a time limit. Turn off notifications. Switch the screen to grayscale.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Pick your news times, say morning and evening, and then close it.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_7",
+   "ch": 5,
+   "who": "maya",
+   "text": "Try one small thing, not ten.",
+   "style": "",
+   "voice": "Aoede"
+  },
+  {
+   "id": "c5_8",
+   "ch": 5,
+   "who": "ari",
+   "text": "Okay. Tonight, the phone sleeps first.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "If scrolling leaves you anxious, sleepless or empty, it may be more than a habit.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "doc",
+   "text": "Tell me, how has your sleep been lately?",
+   "style": "",
+   "voice": "Sulafat"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "ari",
+   "text": "Not great. But I am working on it.",
+   "style": "",
+   "voice": "Orus"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "doc",
+   "text": "Talking about it is a good first step. We can make a plan together.",
+   "style": "",
+   "voice": "Sulafat"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "This video is general information, not medical advice. If it affects your sleep or mood for weeks, please talk to a professional.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "So tonight, when you pick up your phone, ask one question.",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Am I looking for something, or running away from something?",
+   "style": "",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Tell us in the comments: what time did you last put your phone down?",
+   "style": "",
+   "voice": "Charon"
+  }
+ ]
+}
