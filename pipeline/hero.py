@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 from typing import Callable
 
@@ -23,6 +24,9 @@ PROPS = ("jar", "ice", "barrel", "lantern", "cabbage")
 MAX_SPAN = 12.0
 TAIL = 0.9
 MAX_CAPTION_WORDS = 8
+SHOTS = ("wide", "medium", "close", "insert", "silhouette")
+MOVES = ("push", "pull", "panl", "panr")
+CUT_MIN, CUT_MAX = 3.0, 5.0          # бир кадрдын узактыгы (референс: орточо 3.5 сек)
 
 PROMPT = """You direct an animated documentary about everyday survival history. One hero character (a young traveller
 in a winter jacket and red headband) appears in EVERY scene. For each numbered scene pick how the scene is drawn.
@@ -62,6 +66,60 @@ def validate(spec: dict, text: str) -> dict:
     cap = str(spec.get("caption") or "").strip()
     cap = cap if caption_ok(cap, text) else ""
     return {"scene": int(spec["scene"]), "bg": bg, "sprite": sprite, "side": side, "props": props, "caption": cap}
+
+
+def plan_cuts(span: float, spec: dict, seed: str, prev: dict | None = None) -> list[dict]:
+    """Кадр грамматикасы: клипти 3–5 сек кадрларга бөлөт (wide/medium/close/insert/silhouette), ар кадрга камера кыймылы.
+    Детерминдүү (seed боюнча), Gemini'ге көз каранды эмес. `prev` — мурунку кадр {shot, side, move}: катар кайталанбайт.
+    Акыркы кадр клиптин куйругун (TAIL) да камтыйт."""
+    total = span + TAIL
+    n_min = max(1, -(-int(round(span * 100)) // int(CUT_MAX * 100)))      # ceil(span/5)
+    n_max = max(n_min, int(span // CUT_MIN))
+    n = min(max(round(span / 4.0), n_min), n_max)
+    rnd = random.Random(seed)
+    base = span / n
+    durs = [base] * n
+    for k in range(n - 1):                                         # жеңил ритм өзгөрүүсү, сумма сакталат
+        d = rnd.uniform(-0.35, 0.35)
+        if CUT_MIN <= durs[k] + d <= CUT_MAX and CUT_MIN <= durs[k + 1] - d <= CUT_MAX:
+            durs[k] += d
+            durs[k + 1] -= d
+    durs[-1] += TAIL
+    props = bool(spec.get("props"))
+    last_shot = (prev or {}).get("shot")
+    last_side = (prev or {}).get("side")
+    last_move = (prev or {}).get("move")
+    out, at = [], 0.0
+    for k in range(n):
+        pool = [x for x in SHOTS if x != last_shot and (x != "insert" or props)]
+        if k == 0 and not prev:
+            pool = [x for x in pool if x in ("wide", "medium")]
+        # эң сейрек колдонулган эмес — айлампа менен ар түрдүүлүк; seed боюнча тандоо
+        shot = rnd.choice(pool)
+        moves = [m for m in MOVES if m != last_move]
+        move = rnd.choice(moves)
+        sides = [x for x in SIDES if x != last_side] if shot not in ("insert",) else [spec["side"]]
+        side = rnd.choice(sides) if k or prev else spec["side"]
+        sprite = "back" if shot in ("wide", "silhouette") and spec["sprite"] != "back" else spec["sprite"]
+        out.append({"at": round(at, 2), "dur": round(durs[k], 2), "shot": shot, "move": move, "sprite": sprite, "side": side})
+        at += durs[k]
+        last_shot, last_side, last_move = shot, side, move
+    assert abs(sum(c["dur"] for c in out) - total) < 0.1
+    return out
+
+
+def check_cuts(cuts: list[dict], total: float) -> list[str]:
+    """QA: кадр 5 сек'тен узун эмес, катар бирдей (shot, side) эмес, жалпы убакыт толук. Кемчиликтер тизмеси."""
+    bad = []
+    for c in cuts:
+        if c["dur"] > CUT_MAX + 0.9 + 0.05:                        # акыркы кадр TAIL менен
+            bad.append(f"кадр {c['at']}с: {c['dur']}с өтө узун")
+    for a, b in zip(cuts, cuts[1:]):
+        if (a["shot"], a["side"]) == (b["shot"], b["side"]):
+            bad.append(f"катар бирдей композиция {b['at']}с")
+    if cuts and abs(cuts[-1]["at"] + cuts[-1]["dur"] - total) > 0.15:
+        bad.append("кадрлар клипти толук жаппайт")
+    return bad
 
 
 def plan(ctx, g, scenes: list[dict], log=print) -> list[dict]:
@@ -106,6 +164,7 @@ def apply(ctx, shots: list[dict], licenses: list[dict], specs: list[dict], skip:
     lic_by_shot = {l["shot"]: l for l in licenses}
     cdir = ctx.path("clips")
     done, skipped, replaced = [], [], 0
+    prev = None                                                    # мурунку кадр (сахналар аралыгында да кайталанбасын)
     for spec in specs:
         sid = spec["scene"]
         if sid in skip:
@@ -123,8 +182,10 @@ def apply(ctx, shots: list[dict], licenses: list[dict], specs: list[dict], skip:
         for c, (take, span) in enumerate(chunks):
             name = f"hero_{ctx.video_id}_s{sid}_{c}.mp4"
             out = cdir / name
+            cuts = plan_cuts(span, spec, f"{ctx.video_id}-{sid}-{c}", prev)
             props = {"seconds": round(span + TAIL, 2), "bg": spec["bg"], "sprite": spec["sprite"], "side": spec["side"],
-                     "caption": spec["caption"] if c == 0 else "", "props": spec["props"], "seed": f"{ctx.video_id}-{sid}-{c}"}
+                     "caption": spec["caption"] if c == 0 else "", "props": spec["props"], "seed": f"{ctx.video_id}-{sid}-{c}",
+                     "cuts": cuts}
             try:
                 render("HeroScene", props, out, log=log)
             except Exception as e:
@@ -144,6 +205,7 @@ def apply(ctx, shots: list[dict], licenses: list[dict], specs: list[dict], skip:
                                             "license_url": "", "file": name, "query": f"{spec['bg']}/{spec['sprite']}"})
                 t0 += s["dur"]
                 replaced += 1
+            prev = cuts[-1]
             done.append({"scene": sid, "bg": spec["bg"], "sprite": spec["sprite"], "shots": [s["i"] for s in take],
-                         "seconds": round(span, 2), "file": name})
+                         "seconds": round(span, 2), "file": name, "cuts": [(k["shot"], k["move"], k["dur"]) for k in cuts]})
     return {"scenes": done, "skipped": skipped, "shots_replaced": replaced}

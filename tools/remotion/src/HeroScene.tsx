@@ -6,6 +6,16 @@ import type {CalculateMetadataFunction} from 'remotion';
 // sprite with a gentle bob/breath. Backgrounds and props come from the scene description; nothing is copied.
 export type HeroSprite = 'chop' | 'fire' | 'run' | 'map' | 'stand' | 'back';
 export type HeroBg = 'winter' | 'cellar' | 'cabin' | 'sea';
+export type HeroShot = 'wide' | 'medium' | 'close' | 'insert' | 'silhouette';
+export type HeroMove = 'push' | 'pull' | 'panl' | 'panr';
+export type HeroCut = {
+  readonly at: number;      // seconds from clip start
+  readonly dur: number;
+  readonly shot: HeroShot;
+  readonly move: HeroMove;
+  readonly sprite: HeroSprite;
+  readonly side: 'left' | 'right' | 'center';
+};
 export type HeroProps = {
   readonly seconds: number;
   readonly bg: HeroBg;
@@ -14,6 +24,7 @@ export type HeroProps = {
   readonly caption: string;
   readonly props: string[];    // small icons: jar, ice, barrel, lantern, cabbage
   readonly seed: string;
+  readonly cuts?: HeroCut[];   // shot grammar: several 3–5 s shots inside one clip (absent → one legacy shot)
 };
 export const calculateHeroMetadata: CalculateMetadataFunction<HeroProps> = ({props}) => ({
   durationInFrames: Math.max(60, Math.round(props.seconds * 30)),
@@ -74,33 +85,52 @@ const ICONS: Record<string, React.ReactNode> = {
   cabbage: <g><circle cx={0} cy={-45} r={42} fill="#8dbd6b" stroke="#2b2118" strokeWidth={5} /><path d="M-20 -60 Q0 -20 20 -60" stroke="#2b2118" strokeWidth={4} fill="none" /></g>,
 };
 
-export const HeroScene: React.FC<HeroProps> = ({bg, sprite, side, caption, props}) => {
+export const HeroScene: React.FC<HeroProps> = ({bg, sprite, side, caption, props, cuts}) => {
   const f = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const {durationInFrames, fps} = useVideoConfig();
   const fade = interpolate(f, [0, 10, durationInFrames - 10, durationInFrames], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const enter = interpolate(f, [0, 24], [60, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const list: HeroCut[] = cuts && cuts.length ? cuts : [{at: 0, dur: durationInFrames / fps, shot: 'medium', move: 'push', sprite, side}];
+  const sec = f / fps;
+  let ci = 0;
+  list.forEach((c, k) => { if (sec >= c.at - 1e-6) ci = k; });
+  const cut = list[ci];
+  const lf = f - Math.round(cut.at * fps);                       // frame inside the current shot
+  const p = Math.min(1, Math.max(0, lf / Math.max(1, cut.dur * fps)));
+  const cutIn = interpolate(lf, [0, 5], [0, 1], {extrapolateRight: 'clamp'});   // quick dip so a hard cut is not a flash
+  const enter = interpolate(lf, [0, 20], [50, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const bob = Math.sin(f / 14) * 6;
   const breath = 1 + Math.sin(f / 18) * 0.012;
-  const cx = side === 'left' ? 640 : side === 'right' ? 1280 : 960;
+  const cx = cut.side === 'left' ? 640 : cut.side === 'right' ? 1280 : 960;
+  const walk = (cut.side === 'left' ? 1 : -1) * (p - 0.5) * 110;   // the hero keeps moving inside the shot
   // sprite files are 2x upscaled crops; target on-screen heights keep the feet above the subtitle band
   const H_PX: Record<HeroSprite, number> = {chop: 584, fire: 544, run: 616, map: 612, stand: 780, back: 776};
   const TARGET: Record<HeroSprite, number> = {chop: 560, fire: 520, run: 560, map: 560, stand: 620, back: 620};
-  const sc = TARGET[sprite] / H_PX[sprite];
-  const push = interpolate(f, [0, durationInFrames], [1, 1.05]);
+  const kShot = cut.shot === 'wide' ? 0.62 : cut.shot === 'silhouette' ? 0.42 : 1;
+  const sc = (TARGET[cut.sprite] / H_PX[cut.sprite]) * kShot;
+  const feet = cut.shot === 'silhouette' ? 400 : cut.shot === 'wide' ? 330 : 280;
+  // camera: base zoom per shot type, then the move
+  const z0 = cut.shot === 'close' ? 1.55 : cut.shot === 'insert' ? 2.7 : 1.0;
+  const zk = cut.move === 'push' ? interpolate(p, [0, 1], [1, 1.1]) : cut.move === 'pull' ? interpolate(p, [0, 1], [1.1, 1]) : 1.06;
+  const tx = cut.move === 'panl' ? interpolate(p, [0, 1], [30, -60]) : cut.move === 'panr' ? interpolate(p, [0, 1], [-30, 60]) : 0;
+  const propX = (i: number) => (cut.side === 'left' ? 1180 + i * 150 : 260 + i * 150);
+  const propY = bg === 'cellar' ? 520 : 800;
+  const ox = cut.shot === 'insert' ? propX(0) : cx;
+  const oy = cut.shot === 'close' ? 430 : cut.shot === 'insert' ? propY - 50 : 700;
+  const showHero = cut.shot !== 'insert';
+  const wob = cut.shot === 'insert' ? Math.sin(f / 10) * 4 : 0;
   return (
     <AbsoluteFill style={{background: '#111', opacity: fade}}>
-      <AbsoluteFill style={{transform: `scale(${push})`}}>
+      <AbsoluteFill style={{opacity: cutIn, transform: `translateX(${tx}px) scale(${z0 * zk})`, transformOrigin: `${ox}px ${oy}px`}}>
         <Background bg={bg} t={f} />
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-          {props.slice(0, 4).map((p, i) => {
-            const x = side === 'left' ? 1180 + i * 150 : 260 + i * 150;
-            return <g key={i} transform={`translate(${x} ${bg === 'cellar' ? 520 : 800})`}>{ICONS[p] ?? ICONS.jar}</g>;
-          })}
-          <ellipse cx={cx} cy={800} rx={210} ry={26} fill="#000" opacity={0.25} />
+          {props.slice(0, 4).map((pp, i) => (
+            <g key={i} transform={`translate(${propX(i)} ${propY + (i === 0 ? wob : 0)})`}>{ICONS[pp] ?? ICONS.jar}</g>))}
+          {showHero && <ellipse cx={cx + walk} cy={1080 - feet + 20} rx={210 * kShot} ry={26 * kShot} fill="#000" opacity={0.25} />}
         </svg>
-        <Img src={staticFile(`hero/${sprite}.png`)}
-             style={{position: 'absolute', left: cx, bottom: 280 - bob + enter, transform: `translateX(-50%) scale(${sc * breath})`, transformOrigin: '50% 100%',
-                     filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.35))'}} />
+        {showHero && <Img src={staticFile(`hero/${cut.sprite}.png`)}
+             style={{position: 'absolute', left: cx + walk, bottom: feet - bob + enter, transform: `translateX(-50%) scale(${sc * breath})`, transformOrigin: '50% 100%',
+                     filter: cut.shot === 'silhouette' ? 'brightness(0.12) contrast(1.1)' : 'drop-shadow(0 8px 10px rgba(0,0,0,.35))',
+                     opacity: cut.shot === 'silhouette' ? 0.9 : 1}} />}
       </AbsoluteFill>
       <div style={{position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center', fontFamily: FONT, fontSize: 56, fontWeight: 700,
                    color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.7)', padding: '0 160px'}}>{caption}</div>

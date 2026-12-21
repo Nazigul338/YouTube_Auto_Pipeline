@@ -114,3 +114,61 @@ class Wiring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShotGrammar(unittest.TestCase):
+    SPEC = {"scene": 1, "bg": "winter", "sprite": "stand", "side": "left", "props": ["jar"], "caption": ""}
+
+    def test_durations_in_range_and_cover_clip(self):
+        for span in (2.0, 3.0, 5.0, 6.5, 9.0, 12.0):
+            cuts = hero.plan_cuts(span, self.SPEC, f"v-{span}")
+            self.assertAlmostEqual(sum(c["dur"] for c in cuts), span + hero.TAIL, places=1)
+            for c in cuts[:-1]:
+                self.assertTrue(hero.CUT_MIN - 0.01 <= c["dur"] <= hero.CUT_MAX + 0.01 or span < 3, (span, c))
+            self.assertEqual(hero.check_cuts(cuts, span + hero.TAIL), [], (span, cuts))
+
+    def test_no_repeat_across_many_seeds_and_scenes(self):
+        prev = None
+        for k in range(60):
+            cuts = hero.plan_cuts(9.0, self.SPEC, f"Video_X-{k}-0", prev)
+            seq = ([prev] if prev else []) + cuts
+            for a, b in zip(seq, seq[1:]):
+                self.assertNotEqual((a["shot"], a["side"]), (b["shot"], b["side"]))
+                self.assertNotEqual(a["shot"], b["shot"])
+            prev = cuts[-1]
+
+    def test_variety_and_determinism(self):
+        shots = set()
+        for k in range(30):
+            shots |= {c["shot"] for c in hero.plan_cuts(12.0, self.SPEC, f"s{k}")}
+        self.assertTrue({"wide", "medium", "close", "silhouette", "insert"} <= shots)
+        self.assertEqual(hero.plan_cuts(8.0, self.SPEC, "same"), hero.plan_cuts(8.0, self.SPEC, "same"))
+
+    def test_insert_only_with_props(self):
+        spec = dict(self.SPEC, props=[])
+        for k in range(40):
+            self.assertNotIn("insert", [c["shot"] for c in hero.plan_cuts(12.0, spec, f"n{k}")])
+
+    def test_first_cut_is_establishing(self):
+        for k in range(30):
+            self.assertIn(hero.plan_cuts(8.0, self.SPEC, f"f{k}")[0]["shot"], ("wide", "medium"))
+
+    def test_check_cuts_flags_problems(self):
+        bad = [{"at": 0, "dur": 9.0, "shot": "wide", "side": "left", "move": "push", "sprite": "back"},
+               {"at": 9.0, "dur": 3.0, "shot": "wide", "side": "left", "move": "pull", "sprite": "back"}]
+        self.assertGreaterEqual(len(hero.check_cuts(bad, 12.0)), 2)
+
+    def test_apply_passes_cuts_to_render(self):
+        seen = {}
+        def fake(comp, props, out, log=print):
+            seen["props"] = props
+            Path(out).write_bytes(b"x")
+        with tempfile.TemporaryDirectory() as t:
+            ctx = make_ctx(t)
+            shots = [{"i": i, "scene": 4, "dur": 3.5, "start": i * 3.5, "kind": "video", "asset": f"p{i}", "file": "f.mp4",
+                      "source": "pixabay"} for i in range(3)]
+            lic = [{"shot": i} for i in range(3)]
+            hero.apply(ctx, shots, lic, [dict(self.SPEC, scene=4)], set(), log=lambda *_: None, render=fake)
+        cuts = seen["props"]["cuts"]
+        self.assertGreaterEqual(len(cuts), 2)
+        self.assertEqual(hero.check_cuts(cuts, seen["props"]["seconds"]), [])
