@@ -39,3 +39,24 @@ class HmImages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RunPlan(unittest.TestCase):
+    def test_run_with_fake_cf(self):
+        from pathlib import Path
+        from pipeline import hm_images_run as hr
+        from pipeline.cloudflare_ai import QuotaError
+
+        class Fake:
+            def __init__(s, n): s.n = n
+            def generate_image(s, prompt, steps=4):
+                s.n -= 1
+                if s.n < 0: raise QuotaError("limit")
+                return _img()
+        plan = {"aspect": "16:9", "images": [{"id": "a b!", "prompt": "x"}, {"id": "b", "prompt": "y"}, {"id": "c", "prompt": "z"}]}
+        with tempfile.TemporaryDirectory() as d:
+            rep = hr.run(plan, Path(d), cf=Fake(2))
+            self.assertEqual(len(rep["done"]), 2); self.assertIn("quota", rep["stopped"])
+            self.assertEqual(Image.open(os.path.join(d, "ab.png")).size, (1920, 1080))
+            with self.assertRaises(SystemExit): hr.run({"aspect": "1:1", "images": [{"prompt": "x"}]}, Path(d), cf=Fake(1))
+            with self.assertRaises(SystemExit): hr.run({"images": []}, Path(d), cf=Fake(1))

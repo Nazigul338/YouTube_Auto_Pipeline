@@ -1,0 +1,41 @@
+name: "🎨 History Map: AI иллюстрациялар (Cloudflare FLUX, PNG)"
+
+# План (JSON) боюнча ≤8 сүрөт жаратат, PNG кылып 9:16 же 16:9ге кесет. Ар сүрөт ~173 neuron (акысыз лимит 10 000/күн).
+# Секреттер: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (логго чыкпайт). Видео pipeline'га жана карта анимациясына тийбейт.
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'JSON: {"aspect":"9:16","images":[{"id":"img01","prompt":"..."}]} (≤8)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ai-test
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pillow
+      - name: FLUX schnell → PNG
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          HM_PLAN: ${{ inputs.plan }}
+        run: python -m pipeline.hm_images_run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hm-images
+          path: out/hm_images/
+          if-no-files-found: ignore
+          retention-days: 14
