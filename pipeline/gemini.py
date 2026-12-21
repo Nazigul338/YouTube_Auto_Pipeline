@@ -408,7 +408,7 @@ def from_config(cfg, log: Callable[[str], None] = print) -> Gemini:
     if not key:
         raise StageError("GOOGLE_API_KEY жок (GitHub Secrets'ке кошуңуз)")
     # Өзүнчө долбоорлор: workflow бул секреттерди берсе гана күйөт (берилбесе — мурункудай бир ачкыч)
-    role_keys = {"frame": get_secret("MOTIVATION_FRAME_API_KEY"), "tts": get_secret("MOTIVATION_TTS_API_KEY") or get_secret("SH_TTS_API_KEY"),   # SH_ — Survival History өзүнчө Gemini долбоору
+    role_keys = {"frame": get_secret("MOTIVATION_FRAME_API_KEY"), "tts": get_secret("SH_TTS_API_KEY") or get_secret("MOTIVATION_TTS_API_KEY"),   # SH_ — Survival History өзүнчө Gemini долбоору
                 
                  "script": get_secret("MOTIVATION_SCRIPT_API")}   # колдонуучунун секретинин аты так ушундай (_KEY жок)
     on = [r for r, k in role_keys.items() if k]
