@@ -1,0 +1,61 @@
+name: "🖼 xAI Image test (тарыхый иллюстрация, PNG)"
+
+# Бир тесттик сүрөт. Ачкыч: Secrets → XAI_API_KEY (логго/файлга чыкпайт). Башка workflow'лорго, карта анимациясына тийбейт.
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Сүрөттүн сүрөттөмөсү (бош калса — демейки тарыхый гравюра)"
+        required: false
+        default: ""
+      model:
+        description: "xAI модели"
+        required: false
+        default: "grok-imagine-image-2.0"
+      aspect:
+        description: "aspect_ratio (9:16 — Shorts, 16:9 — long)"
+        required: false
+        default: "9:16"
+      resolution:
+        description: "resolution (1k / 2k) — бош калса демейки"
+        required: false
+        default: ""
+      quality:
+        description: "quality (low / medium) — бош калса демейки"
+        required: false
+        default: "low"
+
+permissions:
+  contents: read
+
+jobs:
+  xai-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pillow
+      - name: Secret бар экенин текшерүү (мааниси көрсөтүлбөйт)
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          if [ -n "$XAI_API_KEY" ]; then echo "XAI_API_KEY: бар (узундугу жашырылган)"; else echo "::error::XAI_API_KEY бош"; exit 1; fi
+      - name: xAI сүрөт жаратуу → PNG
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ inputs.model }}
+          XAI_PROMPT: ${{ inputs.prompt }}
+          XAI_ASPECT: ${{ inputs.aspect }}
+          XAI_RES: ${{ inputs.resolution }}
+          XAI_QUALITY: ${{ inputs.quality }}
+        run: python pipeline/xai_image_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xai-image-test
+          path: out/xai_image_test/
+          if-no-files-found: ignore
+          retention-days: 7
