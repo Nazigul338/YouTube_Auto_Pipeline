@@ -4,6 +4,9 @@ name: "🔑 Gemini TTS: бардык ачкычтын квотасы (ар ач�
 # Ар бар ачкыч × ар TTS модель = 1 өтө кыска суроо ("Привет"). 200 = квота бар, 429 = бүттү (quotaId/retryDelay менен).
 on:
   workflow_dispatch: {}
+  push:
+    branches: [claude/vibrant-mccarthy-gps20h]
+    paths: [.github/workflows/gemini_tts_keys_quota.yml]
 
 permissions:
   contents: read
