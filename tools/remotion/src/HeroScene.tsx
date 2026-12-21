@@ -4,7 +4,7 @@ import type {CalculateMetadataFunction} from 'remotion';
 
 // Animated story scene: an original illustrated background (SVG, drawn here, no stock) + the channel hero as a
 // sprite with a gentle bob/breath. Backgrounds and props come from the scene description; nothing is copied.
-export type HeroSprite = 'chop' | 'fire' | 'run' | 'map' | 'stand' | 'front';
+export type HeroSprite = 'chop' | 'fire' | 'run' | 'map' | 'stand' | 'back';
 export type HeroBg = 'winter' | 'cellar' | 'cabin' | 'sea';
 export type HeroProps = {
   readonly seconds: number;
@@ -82,7 +82,10 @@ export const HeroScene: React.FC<HeroProps> = ({bg, sprite, side, caption, props
   const bob = Math.sin(f / 14) * 6;
   const breath = 1 + Math.sin(f / 18) * 0.012;
   const cx = side === 'left' ? 640 : side === 'right' ? 1280 : 960;
-  const sc = sprite === 'stand' || sprite === 'front' ? 2.3 : 2.5;
+  // sprite files are 2x upscaled crops; target on-screen heights keep the feet above the subtitle band
+  const H_PX: Record<HeroSprite, number> = {chop: 584, fire: 544, run: 616, map: 612, stand: 780, back: 776};
+  const TARGET: Record<HeroSprite, number> = {chop: 560, fire: 520, run: 560, map: 560, stand: 620, back: 620};
+  const sc = TARGET[sprite] / H_PX[sprite];
   const push = interpolate(f, [0, durationInFrames], [1, 1.05]);
   return (
     <AbsoluteFill style={{background: '#111', opacity: fade}}>
@@ -91,15 +94,15 @@ export const HeroScene: React.FC<HeroProps> = ({bg, sprite, side, caption, props
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           {props.slice(0, 4).map((p, i) => {
             const x = side === 'left' ? 1180 + i * 150 : 260 + i * 150;
-            return <g key={i} transform={`translate(${x} ${bg === 'cellar' ? 520 : 840})`}>{ICONS[p] ?? ICONS.jar}</g>;
+            return <g key={i} transform={`translate(${x} ${bg === 'cellar' ? 520 : 800})`}>{ICONS[p] ?? ICONS.jar}</g>;
           })}
-          <ellipse cx={cx} cy={930} rx={210} ry={26} fill="#000" opacity={0.25} />
+          <ellipse cx={cx} cy={800} rx={210} ry={26} fill="#000" opacity={0.25} />
         </svg>
         <Img src={staticFile(`hero/${sprite}.png`)}
-             style={{position: 'absolute', left: cx, bottom: 150 - bob + enter, transform: `translateX(-50%) scale(${sc * breath})`, transformOrigin: '50% 100%',
+             style={{position: 'absolute', left: cx, bottom: 280 - bob + enter, transform: `translateX(-50%) scale(${sc * breath})`, transformOrigin: '50% 100%',
                      filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.35))'}} />
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 60, textAlign: 'center', fontFamily: FONT, fontSize: 52, fontWeight: 700,
+      <div style={{position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center', fontFamily: FONT, fontSize: 56, fontWeight: 700,
                    color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.7)', padding: '0 160px'}}>{caption}</div>
     </AbsoluteFill>
   );

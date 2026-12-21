@@ -374,7 +374,7 @@ class RenderStage(Stage):
             for sh in grp:
                 d = sh["dur"] + (ext if sh is last else 0.0)
                 m = motions[sh["i"]]
-                dg = sh.get("source") == "diagram"        # өз диаграммабыз: кыймылсыз (Ken Burns макетти бузат)
+                dg = sh.get("source") in ("diagram", "hero")        # өз диаграммабыз: кыймылсыз (Ken Burns макетти бузат)
                 jobs.append((ctx.path("clips", sh["file"]), sdir / f"shot_{sh['i']:03d}.mp4",
                              sh["kind"], sh.get("offset", 0.0), d, "static" if dg else m["motion"],
                              0.0 if dg else m["intensity"]))

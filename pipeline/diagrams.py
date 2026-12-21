@@ -194,7 +194,7 @@ def plan(ctx, g, scenes: list[dict], script: str, log=print) -> list[dict]:
 
 
 def apply(ctx, shots: list[dict], licenses: list[dict], specs: list[dict], palette: dict, log=print,
-          render: Callable[..., Path] | None = None) -> dict:
+          render: Callable[..., Path] | None = None, guide: bool = True) -> dict:
     """Диаграмма сахналарынын кадрларын алмаштырат (shots жана licenses ТҮЗ өзгөрөт). → отчет."""
     render = render or rr.render
     lic_by_shot = {l["shot"]: l for l in licenses}
@@ -216,7 +216,7 @@ def apply(ctx, shots: list[dict], licenses: list[dict], specs: list[dict], palet
         props = {"template": spec["template"], "seconds": round(span + TAIL, 2),
                  "seed": f"{ctx.video_id}-{spec['scene']}", "palette": {k: v for k, v in palette.items() if k != "name"},
                  "title": spec["title"], "labels": spec["labels"], "numbers": spec["numbers"],
-                 "events": spec["events"], "guide": {"pose": spec["pose"], "side": spec["side"]}}
+                 "events": spec["events"], "guide": {"pose": spec["pose"], "side": spec["side"]} if guide else None}
         try:
             render("Diagram", props, out, log=log)
         except Exception as e:                       # рендер иштебесе — сток калат, видео токтобойт

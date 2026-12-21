@@ -338,7 +338,8 @@ class VisualsStage(Stage):
                 specs = _dg.plan(ctx, gemini_of(ctx), list(scenes.values()),
                                  ctx.path("script", "script.txt").read_text(encoding="utf-8"), log=ctx.log)
                 pal = _dg.pick_palette(ctx.video_id, ctx.registry)
-                dia = _dg.apply(ctx, shots, licenses, specs, pal, log=ctx.log)
+                from .. import hero as _hero
+                dia = _dg.apply(ctx, shots, licenses, specs, pal, log=ctx.log, guide=not _hero.enabled(ctx))
                 ctx.registry.setdefault("videos", {}).setdefault(ctx.video_id, {})["diagram_palette"] = pal["name"]
                 ctx.path("clips", "diagrams.json").write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
                 ctx.log(f"   📐 Диаграммалар: {len(dia['diagrams'])} коюлду ({dia['shots_replaced']} кадр), "
@@ -347,6 +348,19 @@ class VisualsStage(Stage):
             except Exception as e:         # диаграмма кошумча: ката болсо сток калат, видео токтобойт
                 ctx.log(f"   ⚠ Диаграммалар өткөрүлдү: {str(e)[:200]}")
                 dia = {}
+        from .. import hero as _hero
+        if _hero.enabled(ctx):             # Анимациялык режим: каарман + SVG фон ар сахнада (диаграмма алганы тышкары)
+            try:
+                from .base import gemini_of
+                hplan = _hero.plan(ctx, gemini_of(ctx), list(scenes.values()), log=ctx.log)
+                skip = {d["scene"] for d in (dia.get("diagrams") or [])}
+                hres = _hero.apply(ctx, shots, licenses, hplan, skip, log=ctx.log)
+                ctx.path("clips", "hero.json").write_text(json.dumps(hres, ensure_ascii=False, indent=1), encoding="utf-8")
+                ctx.log(f"   🎭 Hero сахналар: {len(hres['scenes'])} клип ({hres['shots_replaced']} кадр), "
+                        f"өткөрүлдү {len(hres['skipped'])}"
+                        + "".join(f"\n      ⚠ сахна {x['scene']}: {x['why']}" for x in hres["skipped"]))
+            except Exception as e:         # кошумча: ката болсо сток калат
+                ctx.log(f"   ⚠ Hero сахналар өткөрүлдү: {str(e)[:200]}")
         out = ctx.path("clips", "shots.json")
         out.write_text(json.dumps({"total": total, "shots": shots}, ensure_ascii=False, indent=1),
                        encoding="utf-8")

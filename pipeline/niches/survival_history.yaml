@@ -74,6 +74,7 @@ prompt_extra: |
   first use), name both steps explicitly ("invented in X, first tested by the navy in Y") or give only one.
   ENDING: the final sentence repeats the one rule of the video in plain words (no abstract praise of "human ingenuity").
 
+hero: true       # анимациялык сахналар: каарман + SVG фон (stock ордуна), Remotion керек (TEST)
 diagrams: true          # түшүндүрмө сахналарына Remotion диаграммалары + Keeper (Remotion иштегенде гана)
 
 # Диктор: Gemini TTS (өзүнчө долбоордун ачкычы SH_TTS_API_KEY). ElevenLabs'ке өтүү үчүн: tts_provider: elevenlabs
