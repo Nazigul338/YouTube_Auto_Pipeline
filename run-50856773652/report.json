@@ -1,0 +1,45 @@
+{
+ "aspect": "9:16",
+ "requested": 4,
+ "done": [
+  {
+   "id": "img01",
+   "png": "img01.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "img02",
+   "png": "img02.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "img03",
+   "png": "img03.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "img04",
+   "png": "img04.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  }
+ ],
+ "failed": [],
+ "stopped": null,
+ "est_neurons": 691.2
+}
