@@ -22,10 +22,13 @@ STYLES = {
     "oil": "19th-century romantic oil painting, muted earth tones, dramatic light, visible brush strokes",
     "etching": "old black-and-white etching with cross-hatching, pale paper, high contrast",
 }
-COMPOSITION = {
-    "9:16": "tall vertical composition, one strong central subject, empty sky above, subject in the middle third",
-    "16:9": "wide cinematic composition, subject on the left or right third, open space for captions",
+COMPOSITION = {   # FLUX makes square images that are cropped later: keep ALL important content in the central column
+    "9:16": ("tall vertical composition, the single main subject exactly in the centre of the frame, symmetrical, "
+             "everything important within the middle 50% of the width, plain empty margins left and right"),
+    "16:9": ("wide cinematic composition, the main subject in the centre, everything important within the middle 50% "
+             "of the height, plain empty margins above and below"),
 }
+AVOID = "not a cartoon, not a comic, not 3D, not digital art, realistic proportions, historically plausible"
 SAFETY = ("tiny distant figures only, no close-up faces, no portraits of real people, no text, no letters, "
           "no captions, no logos, no flags with writing, no modern objects")
 
@@ -36,7 +39,7 @@ def build_prompt(subject: str, aspect: str = "9:16", style: str = "engraving") -
     subject = " ".join(str(subject).split()).strip(" .")
     if not subject:
         raise ValueError("empty subject")
-    p = f"{STYLES.get(style, STYLES['engraving'])}: {subject}. {COMPOSITION[aspect]}. {SAFETY}"
+    p = f"{COMPOSITION[aspect]}. {STYLES.get(style, STYLES['engraving'])}: {subject}. {AVOID}. {SAFETY}"
     return p[:2048]
 
 
