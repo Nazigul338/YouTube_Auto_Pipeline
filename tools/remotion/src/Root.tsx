@@ -6,6 +6,7 @@ import {calculateDriftMetadata, PhotoDrift} from './PhotoDrift';
 import {calculateCineMetadata, CineSequence} from './CineSequence';
 import {calculateDiagramMetadata, Diagram} from './Diagram';
 import {GuideSheet} from './Guide';
+import {calculateHeroMetadata, HeroScene} from './HeroScene';
 import {calculateDepthMetadata, calculateDepthShotMetadata, DepthCine, DepthShot} from './DepthCine';
 
 // One registration; every real video passes its own props (look, text, route, transitions, captions) from the
@@ -23,6 +24,17 @@ export const RemotionRoot: React.FC = () => (
         palette: {paper: '#efe3c8', ink: '#2b2118', accent: '#c4552d', accent2: '#d79a3b', soil: '#8a6a46',
                   soil2: '#6f5236', water: '#3f7fa6'},
       }}
+    />
+    <Composition
+      id="HeroScene"
+      component={HeroScene}
+      durationInFrames={150}
+      fps={30}
+      width={1920}
+      height={1080}
+      calculateMetadata={calculateHeroMetadata}
+      defaultProps={{seconds: 5, bg: 'cellar' as const, sprite: 'stand' as const, side: 'left' as const,
+                     caption: 'Cool, dark and damp: a root cellar', props: ['jar', 'barrel', 'cabbage'], seed: 'hero-test'}}
     />
     <Composition
       id="Diagram"
