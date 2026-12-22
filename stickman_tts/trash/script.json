@@ -1,0 +1,287 @@
+{
+ "voices": {
+  "narrator": "Leda"
+ },
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "This is a made-up story about a woman named Mara, and a very strange bet.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "One evening, she drops a banana peel in the bin and wonders: where does it actually go?",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Not in a deep way. Just curious. It disappears every week, and she never thinks about it.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "So she makes a deal with herself. For one year, she will keep every single thing she throws away.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c1_5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "No dumping it. No hiding it. It all stays in her apartment.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Day one is easy. A coffee cup, three wrappers, an egg carton, a tea bag.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "She puts it all in one bag, and ties it, and leaves it in the corner.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "By the end of the first week, there are four bags. By the second, there are nine.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Here is the first surprise. Almost nothing in them is dirty or strange. Most of it is packaging.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Boxes, films, bottles, labels. Things that were useful for about five minutes.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "In the first month, the hallway fills up. Mara starts to walk sideways.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Researchers estimate that a person in a wealthy country makes roughly one to two kilograms of waste every day.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Mara stops believing that number is small. She can see it. She can trip on it.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "In month two, her neighbor knocks. Not angry, just confused. Why is there a bag outside your door?",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "She explains the bet. The neighbor laughs, and then quietly asks how it is going.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Mara says: I think I am about to learn something. She does not know what yet.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c3_7",
+   "ch": 3,
+   "who": "narrator",
+   "text": "By month three, the sofa is gone behind a wall of bags, and she eats dinner standing at the counter.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Around month six, something odd happens. The pile stops growing so fast.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Mara has started to notice every item before she brings it home. Because whatever comes in, stays.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "She picks the apple with no plastic. She refills a bottle instead of buying a new one.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "She stops buying a thing she would use once. It was not a rule. It was just that she could not look away.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The shop clerk asks if she is feeling all right. She says: I am just counting.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c4_6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The pile still grows. But it grows differently, like a tide that has started to turn.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "On the last day of the year, Mara stands in the doorway and looks at it all.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Somewhere around half a ton, give or take. A small mountain, built from small choices.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "She sorts it the way she should have from the start. Paper, glass, metal, food.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "A lot of it, she finds, could have been recycled, or turned into compost, or never bought at all.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "It takes three days and a borrowed van. By the end, her neighbor helps without being asked.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c5_6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "And then the apartment is empty, and bright, and very quiet.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Mara does not change her whole life. She is not a hero in a movie.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "She carries a bottle. She takes a cloth bag. She keeps a small bin for food scraps.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "The bag in the corner is now small, and it takes weeks to fill.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "You do not have to keep every piece of trash for a year to learn what Mara learned.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "You only have to look at it once, and ask: where does this go?",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Tonight, when you throw something away, stop for a second. Just one second.",
+   "style": "warm, curious storyteller, gentle pace",
+   "voice": "Leda"
+  }
+ ]
+}
