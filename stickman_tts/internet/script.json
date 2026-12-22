@@ -1,0 +1,327 @@
+{
+ "voices": {
+  "narrator": "Charon"
+ },
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "You are scrolling on the sofa when the video stops. A little circle spins, and spins.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "You restart the router. Nothing. You switch your phone to mobile data. Nothing there either.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Your neighbor knocks. Their internet is down too. So is the whole street.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The news site will not load. The weather app will not load. You cannot even open the page that explains what is wrong.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Hours later, an old radio announces a major network failure, with no time given for repair.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_6",
+   "ch": 1,
+   "who": "narrator",
+   "text": "This is a what if. What happens if the internet is gone for seven days? It is a made-up scenario, but each step is based on how much modern life depends on it.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Morning. You reach for your phone to check the time, then the weather, then your messages. Old habits.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "You try to pay for coffee. The card machine needs the network, so the cafe takes cash only today.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "At the cash machine, a line is growing. The screen says: service unavailable.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "At work, there is no email, no shared files, and no video calls. Half the team goes home.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Maps do not load, so a delivery driver stops to ask you for directions. With a real, spoken sentence.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Shops can still sell things, but only for cash, and only what is on the shelf.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_7",
+   "ch": 2,
+   "who": "narrator",
+   "text": "By evening, you notice something odd. It is quiet. Nobody is looking down.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "On the second day, people start checking on each other. You meet three neighbors you have never spoken to.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Someone has a paper map. Someone remembers a phone number by heart. It feels like a superpower.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Many transport systems rely on networks, so delays begin to pile up.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Some shelves start to empty, because ordering systems are offline.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "You find a dusty radio and some batteries. Local stations still broadcast, and the news is slow but clear.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Boredom is real. So you finally read the book you started two years ago.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "By day four, cash is king. People hold on to it, and at some stands the prices start to rise.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Schools send children home with printed worksheets. Parents learn what their kids are studying.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "In many places, hospitals switch to paper records and phone lines. Emergency services keep working, but slower.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "You walk to your grandmother's house, because you cannot call her. She opens the door, surprised and happy.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "She teaches you a card game, and cooks with whatever is in the pantry.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "You realize you have talked to more people this week than in the whole last month.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "On day six, a rumor spreads. Someone heard the network will be fixed tomorrow. Someone else heard next month.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Without online news, rumors travel fast. So you learn to wait for the radio, and to ask: who said that?",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "The neighborhood puts up a notice board on a wall. Lost keys, spare vegetables, a free haircut.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "On day seven, engineers restore the main links, one region at a time.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Your phone buzzes. Then it buzzes again. Hundreds of messages arrive at once.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "You look at them, and you do not feel in a hurry to answer.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_7",
+   "ch": 5,
+   "who": "narrator",
+   "text": "You walk to the notice board and add a note: board game night, Friday.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "That was a what if. But outages do happen, and a little preparation goes a long way.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "One. Keep some cash at home, in small bills.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Two. Write important phone numbers and addresses on paper.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three. Download offline maps of your area.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Four. Keep a battery radio and spare batteries.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Five. Agree with your family on a meeting place.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "This is a fictional scenario and general information only. Check your local emergency agency for advice.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Tonight, write three phone numbers on paper. And say hello to a neighbor.",
+   "style": "calm, thoughtful storyteller",
+   "voice": "Charon"
+  }
+ ]
+}
