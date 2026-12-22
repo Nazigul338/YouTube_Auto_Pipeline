@@ -1,0 +1,335 @@
+{
+ "voices": {
+  "narrator": "Charon"
+ },
+ "lines": [
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "You are making dinner on the ninth floor when the lights go out.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c1_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "Not a flicker. Not a blink. Just silence, and a refrigerator that stops humming.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c1_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "You look out the window. The whole city is dark.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c1_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "You tell yourself it will be back in an hour.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c1_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "This is a what if. What happens if the power does not come back for thirty days?",
+   "style": "calm, thoughtful storyteller",
+   "id": "c1_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 1,
+   "who": "narrator",
+   "text": "It is a made-up scenario, but each step is based on how our cities really work.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c1_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "You check your phone. Eighty-two percent battery, and one bar of signal.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "The elevator is dead. You take the stairs, nine floors, in the dark.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "In the street, the traffic lights are out, and every car is honking.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "The shop on the corner takes cash only. The card machine needs power. You have eleven dollars.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "You buy bread and two bottles of water. So does everyone else.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Back home, the tap makes a strange sound, and then goes quiet.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 2,
+   "who": "narrator",
+   "text": "Many tall buildings need electric pumps to push water up to the upper floors. Yours just stopped.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c2_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "On the second day, the food in your fridge starts to warm up.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c3_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "A closed fridge keeps food cold for about four hours. A full freezer, for roughly two days.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c3_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "So you eat the ice cream first. It is the best breakfast of your life.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c3_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "Your phone is at nineteen percent. You switch it off to save it.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c3_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "At night, you sit by the window. Without city lights, you see more stars than you have ever seen here.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c3_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 3,
+   "who": "narrator",
+   "text": "On the third day, you fill every pot you own with the last water in the pipes. Then the tap goes dry.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c3_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "By day seven, garbage is piling up in the hallway, and nobody is collecting it.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c4_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Pharmacies are closed. Gas stations cannot pump fuel without electricity.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c4_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Neighbors start knocking on doors. Not to ask for help, but to trade.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c4_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "You trade your spare batteries for a bag of rice. Someone else trades a flashlight for water.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c4_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "Soon, your floor works as a team. Ana from nine B has a camping stove. Mr. Lee has a paper map.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c4_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 4,
+   "who": "narrator",
+   "text": "That is the quiet truth of a long blackout. Cooperation becomes the most valuable thing you own.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c4_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "After two weeks, you stop flipping the light switch.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "Your floor builds a routine. Water in the morning, small rations at noon, card games at night.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "In many places, hospitals run on generators, and authorities set up water points. Fuel is limited, and help takes time.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "You walk to a water point with your neighbors, carrying every bottle you own.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "On day twenty-eight, you hear a sound you had almost forgotten. A hum.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "Somewhere in the building, a refrigerator has started again.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "The lights come back, one block at a time.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 5,
+   "who": "narrator",
+   "text": "You stand in the dark apartment. Then the lamp turns on. You laugh, and a little bit, you cry.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c5_8",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "That was a what if. But power cuts do happen, and preparing for a few days is simple.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_1",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "One. Store water. A common recommendation is about four liters, one gallon, per person per day.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_2",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Two. Keep some food that needs no cooking, and a manual can opener.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_3",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three. Keep a power bank charged, and a flashlight with spare batteries.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_4",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Four. Keep a little cash, and a paper list of important phone numbers.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_5",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Five. Know your neighbors. They are your first and best emergency plan.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_6",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "This is a fictional scenario and general information only. Check your local emergency agency for advice.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_7",
+   "voice": "Charon"
+  },
+  {
+   "ch": 6,
+   "who": "narrator",
+   "text": "Tonight, charge your phone. And fill one bottle with water.",
+   "style": "calm, thoughtful storyteller",
+   "id": "c6_8",
+   "voice": "Charon"
+  }
+ ]
+}
