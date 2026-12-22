@@ -107,15 +107,113 @@
      "estimate": 172.8,
      "measured": 172.8000030517578,
      "note": ""
+    },
+    {
+     "t": "02:09:45",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:47",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:48",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:50",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:52",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:53",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:54",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:56",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:09:59",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:10:01",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:10:02",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:10:04",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:10:06",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:10:08",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
     }
    ],
-   "images": 15,
-   "local_neurons": 2592.0,
+   "images": 29,
+   "local_neurons": 5011.2,
    "api_neurons": null,
    "api_checked_at": null
   }
  },
  "daily_limit": 10000,
  "safety_reserve": 0.1,
- "updated": "2026-12-22T01:46:29Z"
+ "updated": "2026-12-22T02:10:08Z"
 }
