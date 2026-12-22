@@ -205,15 +205,57 @@
      "estimate": 172.8,
      "measured": 172.8000030517578,
      "note": ""
+    },
+    {
+     "t": "02:37:20",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:37:21",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:37:23",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:37:25",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:37:26",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "02:37:27",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
     }
    ],
-   "images": 29,
-   "local_neurons": 5011.2,
+   "images": 35,
+   "local_neurons": 6048.0,
    "api_neurons": null,
    "api_checked_at": null
   }
  },
  "daily_limit": 10000,
  "safety_reserve": 0.1,
- "updated": "2026-12-22T02:10:08Z"
+ "updated": "2026-12-22T02:37:27Z"
 }
