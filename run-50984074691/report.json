@@ -1,0 +1,36 @@
+{
+ "aspect": "9:16",
+ "requested": 3,
+ "done": [
+  {
+   "id": "plata_port",
+   "png": "plata_port.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "plata_potosi",
+   "png": "plata_potosi.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  },
+  {
+   "id": "plata_cavalry",
+   "png": "plata_cavalry.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "upscale": 2.18
+  }
+ ],
+ "failed": [],
+ "stopped": null,
+ "est_neurons": 518.4
+}
