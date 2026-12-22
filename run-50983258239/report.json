@@ -1,0 +1,10 @@
+{
+ "chars": 693,
+ "voices": {
+  "Erinome": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 50.78
+  }
+ }
+}
