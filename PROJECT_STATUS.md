@@ -115,6 +115,15 @@ s4–s9 чыныгы шартта ✅. Видео 573.33 / аудио 573.32 с�
 
 ## 4. Киргизилген өзгөртүүлөр (негизгилери, жаңыдан эскиге)
 
+- 🗺️ **Тарых-карта Shorts: иллюстрация карточкалары (2026-12-22 UTC, чыныгы Cloudflare менен текшерилген; негизги пайплайнга КАРМАЛБАЙТ):**
+  `pipeline/hm_images.py` (prompt/кесүү/PNG, план), `pipeline/hm_images_run.py` (Cloudflare FLUX.1 schnell, ≤8 сүрөт, квотадан коргоо),
+  `.github/workflows/hm_images_generate.yml` (натыйжа `history-map-images` бутагына), `tests/test_hm_images.py` (5 тест ✅),
+  `remotion_insert/` (Remotion `InsertImage` компоненти + README; сөз айтылганда чыгат, zoom 1.25→1.42, жарыктык 1.18).
+  Napoleon/Cartagena/Hispaniola EN видеолоруна колдонулду (үн md5 жана узактык өзгөргөн жок). Акысыз лимит: ~52 сүрөт/күнүнө (172.8 neuron/сүрөт).
+  `story.json` кайра түзүлсө `inserts` өчөт. Проект файлдары (`/home/user/map-*`) репого кирген эмес.
+  xAI сүрөт тести (`xai_image_test.yml`): `HTTP 400 Incorrect API key` — ачкычты колдонуучу кайра түзүшү керек.
+  Бардык тесттер (`YTA_SKIP_SLOW=1`): 9 failure + 12 error (Gemini ачкыч аты тесттери) — базалык сызык менен салыштырылган эмес.
+
 - 🧍 **Stickman (2026-12-09, өзүнчө, негизги пайплайнга КАРМАЛБАЙТ):** `stickman/` (run.py, requirements.txt, topics.txt, README.md) +
   `.github/workflows/stickman_video.yml` (кол менен иштетилет). Иллюстрациялуу 30 күндүк аман калуу видеосу, @sinrelevoo стилинде,
   ОРИГИНАЛДУУ каарман: Gemini (сценарий+сүрөт) + бекер `edge-tts` үнү + FFmpeg. Gemini акысыз квотасы бүтсө — прогресс кэште, кайра
