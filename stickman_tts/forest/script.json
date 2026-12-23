@@ -1,0 +1,442 @@
+{
+ "title": "Lost in the Forest Overnight",
+ "voices": {
+  "narrator": "Charon",
+  "ari": "Orus",
+  "doc": "Sulafat"
+ },
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Late afternoon. Theo is hiking a trail he has already walked twice.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He stops to take a photo of the sunset, just a few steps off the path.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "When he turns around, every direction looks the same.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "ari",
+   "text": "That way. It must be that way.",
+   "voice": "Orus",
+   "style": "young man, worried then relieved"
+  },
+  {
+   "id": "c1_5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Forty minutes later, the path is still missing.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_6",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The light is fading. His phone shows eleven percent battery and no signal.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_7",
+   "ch": 1,
+   "who": "narrator",
+   "text": "This is the moment that decides most outcomes.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_8",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Not the cold. Not the dark. What he does next.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c1_9",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Theo starts walking faster.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Fear makes us want to move. Moving feels like doing something.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "But when you are lost, wandering usually makes things worse.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "You get tired, you sweat, and you move farther from the place where people will start looking.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "ari",
+   "text": "Just a little further. Then I will see the road.",
+   "voice": "Orus",
+   "style": "young man, worried then relieved"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He trips over a root. The phone slips out of his hand, and the screen goes dark.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Theo sits down on a fallen log. His heart is pounding.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_7",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then he remembers a rule he once read. Four letters: S, T, O, P.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_8",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Stop. Think. Observe. Plan.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c2_9",
+   "ch": 2,
+   "who": "narrator",
+   "text": "For the first time in an hour, he stops.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Stop. He breathes slowly. Panic fades when the body slows down.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Think. Did he tell anyone his route? Yes. His sister knows the trailhead and his return time.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "That changes everything. People already know to look for him.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Observe. A warm jacket, half a bottle of water, a whistle on his backpack zipper, and about thirty minutes of daylight.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Plan. Stay here. Build a shelter. Stay warm. Be easy to find.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Staying put is not giving up. Search teams generally find people who stay in one place much faster than people who keep moving.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_7",
+   "ch": 3,
+   "who": "ari",
+   "text": "So I wait. And I make this a good place to wait.",
+   "voice": "Orus",
+   "style": "young man, worried then relieved"
+  },
+  {
+   "id": "c3_8",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He hangs his bright red rain cover on a branch, where it can be seen from far away.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c3_9",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Visible first. Comfortable second.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Night comes quickly in the woods, and the temperature drops.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "For lost hikers, cold is often a bigger danger than hunger.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Theo gathers dry leaves and pine branches and piles them on the ground.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The ground steals body heat faster than the air does. A thick layer underneath makes a real difference.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He pulls his hood up and keeps his hands in his sleeves.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_6",
+   "ch": 4,
+   "who": "ari",
+   "text": "I did not expect it to be this quiet.",
+   "voice": "Orus",
+   "style": "young man, worried then relieved"
+  },
+  {
+   "id": "c4_7",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Every few minutes, he blows his whistle. Three short blasts.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_8",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Three of anything is a widely recognized signal for help.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c4_9",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Then he rests, and listens, and waits.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Sunrise. Theo is cold and stiff, but safe.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "There is a stream nearby, but he does not drink from it. Untreated water can make you sick, and that is the last thing he needs.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Warmth, safe water, and being found. Food can wait.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "At nine o'clock, he hears a faint voice in the distance.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "doc",
+   "text": "Hello! Can anyone hear us?",
+   "voice": "Sulafat",
+   "style": "calm, reassuring ranger"
+  },
+  {
+   "id": "c5_6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Theo blows the whistle three times, as loud as he can.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_7",
+   "ch": 5,
+   "who": "doc",
+   "text": "We hear you! Stay where you are, we are coming!",
+   "voice": "Sulafat",
+   "style": "calm, reassuring ranger"
+  },
+  {
+   "id": "c5_8",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Ranger Kim reaches him twenty minutes later.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c5_9",
+   "ch": 5,
+   "who": "doc",
+   "text": "You did the right thing. You stayed put, and you made noise.",
+   "voice": "Sulafat",
+   "style": "calm, reassuring ranger"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Here is what Theo's night can teach us.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "One. Before you go, tell someone your route and your return time.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Two. When you realize you are lost, stop. Do not run, and do not wander.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three. Stay warm first. Insulate yourself from the ground, and stay dry.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Four. Make yourself easy to find. Bright colors, a whistle, and three signals.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Five. Stay calm. Your thinking is your best tool.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "This is general information, not a replacement for outdoor safety training.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Next time you hike, pack a whistle. It weighs almost nothing.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  },
+  {
+   "id": "c6_9",
+   "ch": 6,
+   "who": "narrator",
+   "text": "And tell someone where you are going.",
+   "voice": "Charon",
+   "style": "calm, thoughtful documentary narrator"
+  }
+ ]
+}
