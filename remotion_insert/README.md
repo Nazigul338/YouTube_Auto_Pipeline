@@ -20,3 +20,8 @@
 - `story.json` кайра түзүлгөндө (`gen_story_en.py` → `assign_struct.py` → `split_long.py`) `inserts` өчөт — кайра кошуу керек.
 - Сүрөттөр: `pipeline/hm_images.py` + workflow `hm_images_generate.yml` (Cloudflare FLUX.1 schnell, ≤8/күнүнө ~50 акысыз).
 - Сүрөттөмөдө «AI-generated illustrations, illustrative only» деп белгилөө.
+
+## Full-screen archive scenes (2026-12-23, standard for history-map videos)
+- `FullScene.tsx`: `story.scenes[]` = `{src, t0, t1, ratio, motion: kenburns|pan|parallax, layers.near, dir, amp, sway, smoke, dust}`. The picture covers the whole frame (map, chibi, pins hidden); captions/frame UI stay on top. Add `<FullScenes story={story} t={t} />` in `Video.tsx` right after `<InsertImages …/>`.
+- `pipeline/hm_upscale.py`: free 4× ONNX upscale of small collage crops. `pipeline/hm_qa_scenes.py`: QA (count == uploaded pictures, 4–8 s windows, motion present).
+- Collage splitting is still manual (boxes cropped by hand); no auto-splitter yet.
