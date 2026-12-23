@@ -8,7 +8,7 @@ import type { Story } from "./types";
 // Motion: kenburns | pan | parallax (original bg + cut-out that grows/breathes, no holes) + optional smoke / dust overlays.
 export type FullSceneDef = {
   src: string; t0: number; t1: number; ratio: number; motion?: "kenburns" | "pan" | "parallax";
-  layers?: { near?: string }; dir?: 1 | -1; amp?: number; sway?: number; smoke?: boolean; dust?: boolean; pos?: string; fade?: number;
+  layers?: { near?: string }; fit?: "contain"; dir?: 1 | -1; amp?: number; sway?: number; smoke?: boolean; dust?: boolean; pos?: string; fade?: number;
 };
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.inOut(Easing.cubic);
@@ -23,11 +23,12 @@ const Scene: React.FC<{ s: FullSceneDef; t: number }> = ({ s, t }) => {
   const f = s.fade ?? 0.7;
   const op = interpolate(t, [s.t0, s.t0 + f, s.t1 - f, s.t1], [0, 1, 1, 0], clamp);
   const amp = s.amp ?? 1, dir = s.dir ?? 1, pos = s.pos ?? "50% 50%";
-  const bandH = Math.round(Math.min(1500, Math.max(900, (W * 1.25) / s.ratio)));
+  const bandH = s.fit === "contain" ? Math.round((W * 0.97) / s.ratio) : Math.round(Math.min(1500, Math.max(900, (W * 1.25) / s.ratio)));
   const mode = s.motion ?? "kenburns";
   let zoom = interpolate(e, [0, 1], [1.0, 1.16]), tx = 0, nearGrow = 1;
   if (mode === "pan") { zoom = 1.14; tx = interpolate(e, [0, 1], [-4.5 * amp * dir, 4.5 * amp * dir]); }
-  if (mode === "kenburns") tx = interpolate(e, [0, 1], [1.2 * dir, -1.2 * dir]);
+  if (mode === "kenburns") tx = s.fit === "contain" ? 0 : interpolate(e, [0, 1], [1.2 * dir, -1.2 * dir]);
+  if (s.fit === "contain") zoom = interpolate(e, [0, 1], [1.0, 1.05]);
   if (mode === "parallax") { zoom = interpolate(e, [0, 1], [1.04, 1.15]); tx = interpolate(e, [0, 1], [1.6 * amp * dir, -1.6 * amp * dir]);
     nearGrow = 1 + 0.05 * amp * e + (s.sway ?? 0) * 0.008 * (1 + Math.sin(t * 3.0)); }
   const img = (src: string, k: number): React.CSSProperties => ({ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos,
