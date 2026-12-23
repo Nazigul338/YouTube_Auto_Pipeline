@@ -1,0 +1,304 @@
+{
+ "title": "Snowed In: 5 Days in a Mountain Cabin",
+ "voices": {
+  "narrator": "Kore"
+ },
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Mia's log. Day zero. She drives up to a small mountain cabin for a quiet weekend.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The forecast says a little snow. Nothing serious.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "By night, the snow is falling hard, and it does not stop.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "In the morning, the door opens onto a white wall. The car is gone under it.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c1_5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The road is buried. The phone shows one weak bar, then none.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c1_6",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The first rule is to stop and take stock. What do I have, and what do I need?",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Day one. Mia counts her supplies on the kitchen table.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Some food, a few bottles of water, a pile of firewood, and a flashlight.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "She decides to keep one room warm instead of the whole cabin.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "A small space is much easier to heat. She hangs blankets over the doorway.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Snow is also water. But she melts it and boils it first, to be safe.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c2_6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "She writes a note on the wall: Wood. Water. Food. Signal.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Day two. The wind howls. The firewood is going faster than she hoped.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "She burns only what she needs, and she wears every layer she owns.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Cold is dangerous, but panic wastes energy. So she keeps moving a little, then rests.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "A smoky smell warns her. She opens a window just a crack.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Fresh air matters when you burn fuel indoors. She never sleeps next to a smoky fire.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "At night, she eats something warm. It lifts her mood more than she expected.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Day three. She tries the phone again, from the highest window.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "One bar. She sends a short text: Snowed in. Cabin. Safe. Need pickup.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The message does not go through. But the phone keeps trying, quietly, in the background.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "She also stamps a big X in the snow outside, where a plane or a helicopter could see.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "And she lays a bright red blanket on the roof.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Day four. The wind drops. The sky turns a soft pink.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Far away, a low hum. Then it gets louder. A snowplow.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Mia steps out, waves her red blanket, and the driver waves back.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Later, he tells her the text arrived the night before. A friend had also called for help.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "She had left her plans with a friend, and that is what started the search.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Let's look at what Mia did right.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "One. Before a trip, tell someone your plan and when you will be back.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Two. Stay put and take stock of food, water, fuel, and warmth.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three. Heat one small room. Dress in layers. Stay dry.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Four. Ventilate when burning fuel indoors. Never ignore a smoky smell.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Five. Make yourself visible. A bright color on the roof, a big shape in the snow.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "This is a fictional story and general information, not a replacement for winter safety training.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Before a winter trip, check the forecast, carry extra water, and keep your phone charged.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  },
+  {
+   "id": "c6_9",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Because Day Zero is easier when someone knows where you are.",
+   "voice": "Kore",
+   "style": "calm, warm storyteller, quietly tense"
+  }
+ ]
+}
