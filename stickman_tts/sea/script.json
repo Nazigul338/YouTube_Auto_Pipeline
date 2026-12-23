@@ -1,0 +1,369 @@
+{
+ "title": "Lost at Sea: 3 Days on a Drifting Boat",
+ "voices": {
+  "narrator": "Algenib",
+  "ranger": "Sulafat"
+ },
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Noah's log. Day zero. The morning is perfect. Flat water, warm sun.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He takes his small boat a little way from the shore, just to fish.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He does not notice the engine cough. Then it goes quiet.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The oar is gone. He dropped it while reaching for the engine.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c1_5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The shore is still there. But it is getting smaller.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c1_6",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Rule one of being lost at sea is simple. Stay with the boat.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c1_7",
+   "ch": 1,
+   "who": "narrator",
+   "text": "A boat is much easier to spot than one person in the water.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Day one. The sun climbs, and there is no shade anywhere.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Noah is thirsty. The water around him looks endless, and tempting.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "But seawater is a trap. It is far saltier than your body can handle.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Drinking it generally makes dehydration worse, not better.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "So he does the boring thing. He sips his small bottle slowly.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He drapes his jacket over the seat and makes a little patch of shade.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_7",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Shade and a hat save more water than any trick.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c2_8",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He also checks his phone. No signal. He turns it off to save the battery.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Day two. His lips are dry. His head hurts.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Sitting still feels like giving up. But moving burns water he cannot spare.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "At noon, he rests in the shade. At dusk, he works.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "In the evening, clouds roll in. A light rain begins.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Noah spreads a plastic bag and catches a few precious drops.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "It is not much. But it is clean, and it keeps him going.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_7",
+   "ch": 3,
+   "who": "narrator",
+   "text": "The night is cold. He curls up low in the boat, out of the wind.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c3_8",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He talks out loud, just to hear a voice. That helps more than you might think.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Day three. A shape on the horizon. A ship?",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Noah feels his heart jump. This is the moment that matters.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Waving is not enough. A ship can be miles away.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He takes the small mirror from his kit and angles it at the sun.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Flash. Flash. Flash. Three short flashes, again and again.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "A mirror flash can be seen from very far away in clear sunlight.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_7",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He ties his bright orange jacket to the oar stub and holds it high.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c4_8",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The ship slowly turns.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "ranger",
+   "text": "Boat seen. Do you need help?",
+   "voice": "Sulafat",
+   "style": "clear, calm coast guard voice over a radio"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Noah can barely speak. But he lifts his arm, and nods.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Rescued. Dry blankets, water, and a very long sleep.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Later, a rescuer asks him one question. Did anyone know where you went?",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Noah smiles weakly. His sister did. She had called the coast guard at sunset.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Let's look at what Noah did right.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "One. Tell someone where you are going and when you will be back.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Two. Stay with the boat. It is bigger and easier to find.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three. Do not drink seawater. Ration the fresh water you have.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Four. Make shade, and stay calm and still in the heat.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Five. Signal. Mirror, bright cloth, whistle, or a flashlight at night.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "This is a fictional story and general information, not a replacement for sea safety training.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Before your next trip, check the weather, bring spare water, and a whistle.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  },
+  {
+   "id": "c6_9",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Because Day Zero is much easier when someone knows where to look.",
+   "voice": "Algenib",
+   "style": "calm, warm storyteller, slightly tense"
+  }
+ ]
+}
