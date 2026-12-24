@@ -17,3 +17,12 @@ stickman/out/
 # Stickman Remotion
 /stickman/remotion/node_modules/
 /stickman/remotion/public/img/
+
+# History map engine (tools/history_map): per-film files and renders
+/tools/history_map/node_modules/
+/tools/history_map/public/story.json
+/tools/history_map/public/clips3d/
+/tools/history_map/public/clips/
+/tools/history_map/public/img/
+/tools/history_map/projects/*/out/
+/tools/history_map/projects/*/mix.wav

@@ -283,3 +283,7 @@ Remotion өзүнчө MP4 клип рендерлейт, FFmpeg аны кади�
   `YTA_REMOTION_LICENSE` аркылуу гана.
 - Claude Code plugin: `claude plugin marketplace add remotion-dev/claude-code-plugin` → `claude plugin install remotion@remotion`
   (skill'дер: best-practices, create, markup (анимация/эффекттер/өтүүлөр), captions, maps, render, multimedia, elements…).
+
+## Карта-видео жана 3D сахналар
+
+Тарых/география каналынын карта кыймылдаткычы жана тандалган 3D сахналар: [tools/history_map](tools/history_map/README.md). GitHub баскычы (workflow) азырынча жок.

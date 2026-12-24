@@ -1,0 +1,3 @@
+MapSerif.ttf  = PT Serif Bold (ParaType, SIL Open Font License 1.1)
+MapDisplay.ttf = Oswald (Vernon Adams et al., SIL Open Font License 1.1)
+Both cover Latin + full Cyrillic incl. Kyrgyz/Kazakh letters (ң ө ү ә ғ қ ұ һ і).
