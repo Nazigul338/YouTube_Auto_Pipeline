@@ -6,7 +6,6 @@ const SCENE = (() => {
     momPhone.position.copy(S.worldToLocal(wpos(mom.P.handR))).add(V(0, .08, .05));
     act(leo, 'street', .3, .9, .5, Object.assign({ mouth: 'smile', brow: 0 }, o.leo), t); act(marta, 'street', -1.2, .9, .2, Object.assign({ mode: 'chair', mouth: 'smile' }, o.marta), t); act(dana, 'street', -2.5, .7, .5, Object.assign({ mouth: 'smile' }, o.dana), t); };
   const sc = (cam, look, fov = 40) => ({ set: 'street', cam, look, fov });
-  const hat = part(new T.SphereGeometry(.2, 18, 12, 0, PI * 2, 0, PI / 2), '#f4d21f', 's'); dana.head.add(hat); hat.position.y = .14; hat.scale.set(1.5, 1.15, 1.5);
   return CHAPTER(7, 'Daylight', [
     ['ceil', (t, u) => { open(t, { fallen: true }); up(t); }, '5 MORE <em>HOURS</em>'],
     ['pipe', (t, u) => { open(t); up(t); rescuer(t, { handL: V(-.2, .5 + .2 * Math.sin(t * 3), .45), handR: V(.2, .5 - .2 * Math.sin(t * 3), .45) }); }],

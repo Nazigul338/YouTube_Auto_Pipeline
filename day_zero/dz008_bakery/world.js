@@ -1,12 +1,36 @@
 // WORLD: DZ008 "Under the Bakery" (fictional). Cast, bakery basement, rubble, street, poses, chapter builder.
 const FILM = { title: 'Under the Bakery', chapters: [[1, 'Ten Past Four'], [2, 'In the Dark'], [3, 'The Pipe'], [4, 'The Aftershock'], [5, "Marta's Story"], [6, 'The Answer'], [7, 'Daylight']] };
 const PI = Math.PI;
-const marta = Kit.actor('Marta', 'marta', { top: '#8a3f62', bottom: '#46364a', shoe: '#5a3a2a', hair: '#8d8798', apron: '#efe6d2' });
-const leo = Kit.actor('Leo', 'leo', { top: '#3f9a54', bottom: '#2f4a6a', shoe: '#e8e8ee', hair: '#231812', hood: '#35854a' });
-const dana = Kit.actor('Dana', 'dana', { top: '#e8701f', bottom: '#2c3040', shoe: '#1c1c22', hair: '#3a2416' });
-const mom = Kit.actor('Mom', 'narrator', { top: '#5a78c8', bottom: '#3a3550', shoe: '#6a3a3a', hair: '#4a2a18' });
-{ const bun = part(new T.SphereGeometry(.13, 16, 12), '#8d8798', 's'); bun.position.set(0, .2, -.16); marta.head.add(bun); }
-{ const b = part(new T.SphereGeometry(.17, 16, 12), '#4a2a18', 's'); b.position.set(0, -.05, -.22); mom.head.add(b); }
+const marta = Kit.actor('Marta', 'marta', { top: '#8a3f62', bottom: '#46364a', shoe: '#5a3a2a', apron: '#efe6d2' });
+const leo = Kit.actor('Leo', 'leo', { top: '#3f9a54', bottom: '#2f4a6a', shoe: '#e8e8ee', hood: '#35854a' });
+const dana = Kit.actor('Dana', 'dana', { top: '#e8701f', bottom: '#2c3040', shoe: '#1c1c22', });
+const mom = Kit.actor('Mom', 'narrator', { top: '#5a78c8', bottom: '#3a3550', shoe: '#6a3a3a', });
+// ---------- every character gets an own face: skin, eyes, hair, extras
+function faceOf(ch, o) {
+  const tint = m => { m.material = m.material.clone(); m.material.color.set(o.skin); };
+  tint(ch.head.children[0]); tint(ch.P.handL); tint(ch.P.handR);
+  const add = (geo, col, x, y, z, size = 's') => { const m = part(geo, col, size); m.position.set(x, y, z); ch.head.add(m); return m; };
+  ch.F.eyes.forEach(e => { const w = new T.Mesh(new T.SphereGeometry(.055, 16, 12), new T.MeshBasicMaterial({ color: '#ffffff' })); const k = o.eye || 1; w.scale.set(1.8 * k, 1.28 * k, 1.1); w.position.z = -.02; e.add(w); });
+  ch.F.blush.forEach(m => { m.material.opacity = o.blush ?? 0; });
+  const nose = add(new T.SphereGeometry(o.nose || .035, 12, 10), o.skin, 0, -.04, .34, null); nose.material = ch.head.children[0].material;
+  return add;
+}
+{ const add = faceOf(marta, { skin: '#c98d62', blush: .55, nose: .05 });
+  add(new T.SphereGeometry(.17, 18, 14), '#cfccd8', 0, .34, -.1);
+  for (const x of [-.29, .29]) add(new T.SphereGeometry(.11, 14, 10), '#cfccd8', x, .08, -.08);
+  add(new T.SphereGeometry(.355, 28, 14, 0, PI * 2, 0, .9), '#cfccd8', 0, .03, -.02).rotation.x = -.25;
+  for (const x of [-.12, .12]) add(new T.TorusGeometry(.1, .012, 8, 28), '#c9a23a', x, .035, .352, null);
+  add(new T.BoxGeometry(.06, .012, .012), '#c9a23a', 0, .06, .355, null);
+  marta.P.torso.scale.set(1.28, 1, 1.2); }
+{ const add = faceOf(leo, { skin: '#f0c49a', eye: 1.08 });
+  for (let i = 0; i < 46; i++) { const a = i * 2.4, r = Math.sqrt(i / 46) * 1.05, x = .34 * Math.sin(r) * Math.cos(a), z = .34 * Math.sin(r) * Math.sin(a) - .06, y = .34 * Math.cos(r); if (z > .2 && y < .27) continue; add(new T.SphereGeometry(.085, 10, 8), '#5a2f16', x, y, z); }
+  for (const [x, y] of [[-.21, -.05], [-.17, -.08], [-.23, -.1], [.21, -.05], [.17, -.08], [.23, -.1]]) add(new T.SphereGeometry(.009, 6, 5), '#9a5a34', x, y, Math.sqrt(.343 * .343 - x * x - y * y), null); }
+{ const add = faceOf(dana, { skin: '#7a4a2e', eye: .95 });
+  const hat = add(new T.SphereGeometry(.375, 24, 12, 0, PI * 2, 0, 1.15), '#f4d21f', 0, .05, -.01, 'm'); add(new T.CylinderGeometry(.43, .43, .025, 28), '#f4d21f', 0, .19, 0);
+  const tail = add(capsule(.085, .3), '#1d120c', 0, -.08, -.38, 'm'); tail.rotation.x = .5; }
+{ const add = faceOf(mom, { skin: '#e8b48a', blush: .4 });
+  add(new T.SphereGeometry(.36, 28, 18, PI / 2 + 1.0, PI * 2 - 2.0, 0, PI * .72), '#8a3a1c', 0, .03, -.03).material.side = T.DoubleSide;
+  add(new T.SphereGeometry(.362, 28, 10, 0, PI * 2, 0, .7), '#8a3a1c', 0, .03, -.02).rotation.x = -.2; }
 const SCALE = new Map([[marta, .94], [leo, 1.02], [dana, 1.03], [mom, .97]]);
 const SHAKE = { x: 0, y: 0 };
 function act(ch, set, x, z, ry, p, t) { const mode = p.mode || 'stand', k = SCALE.get(ch); putIn(ch, set, x + SHAKE.x, z, ry, mode); ch.g.scale.setScalar(k); ch.g.position.y = GROUND[mode] * k + SHAKE.y;
