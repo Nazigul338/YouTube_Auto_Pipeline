@@ -1,0 +1,43 @@
+# Day Zero Stories: character and world rules
+
+Owner's standing instruction (2026-12-24). Applies to every new survival story of the Day Zero Stories
+3D stickman project. It does not change the main pipeline (`pipeline/`, motivation and tech_history channels).
+
+## Rules
+1. Every new story gets a completely new set of 3D characters designed from that story.
+2. Never reuse a character from an earlier story unless the owner asks. Check the registry below first.
+3. Style: the owner's 3D stickman reference: high-quality stylized 3D, expressive faces, recognizable
+   stickman proportions, smooth geometry, cinematic lighting.
+4. Cast what the story needs: men, women, children, families, rescuers and other relevant people.
+5. Inside one video, identity, face, proportions, clothing and colours stay the same in every scene.
+   Define each character once (one cast block / `world.js`) and reuse that object everywhere.
+6. Use Claude 3D Builds for interactive 3D character assets whenever available.
+7. Characters move as the story needs: walk, run, jump, fall, swim, crawl, fear reactions and others.
+8. New environments and character designs for every story.
+9. Every story is visually original: no repeated templates (shots, layout, inserts, thumbnail).
+
+## Workflow for a new topic
+1. Story and script (fictional, labelled as such; check safety facts against official sources).
+2. Character sheet: name, role, age group, face, proportions, clothing, colours, signature prop.
+   Compare with the registry and change anything that looks like an earlier character.
+3. 3D Builds: one interactive, jointed model of the new cast (model sheet). 3D Builds is a CAD tool
+   for physical objects: it is the design preview, not the animation rig. If it is unavailable or
+   cannot express something, say so and continue with step 4.
+4. Video rig: build the same design in the Three.js engine (`stickman-films` skill, `Kit.actor`, or
+   project code). This is what appears in the video; colours and proportions must match the sheet.
+5. Motions: the engine has walk, run, stand, chair, kneel, floor. Jump, fall, swim, crawl and special
+   fear reactions are added as pose functions for the story that needs them, and checked in preview frames.
+6. New sets, lighting and camera plan.
+7. Existing production steps stay: Gemini TTS via `stickman_tts.yml`, timing, preview, render, QA,
+   thumbnail, description. No automatic publishing.
+8. Add the new cast to the registry.
+
+## Registry of used characters (do not reuse)
+| Story | Characters |
+|---|---|
+| Blackout, 30 days | narrator-viewer "you" (brown hair, teal top), neighbours Ana and Mr. Lee |
+| Trash for a year | Mara |
+| Lost in the Forest | Theo (orange jacket), Ranger Kim |
+| Snowed In | Mia (red hat, teal top) |
+| Lost at Sea | Noah (olive hat) |
+| Flood | Rosa (yellow raincoat, hair bun), dog Biscuit |
