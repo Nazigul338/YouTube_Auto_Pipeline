@@ -11,7 +11,9 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 4. Cast what the story needs: men, women, children, families, rescuers and other relevant people.
 5. Inside one video, identity, face, proportions, clothing and colours stay the same in every scene.
    Define each character once (one cast block / `world.js`) and reuse that object everywhere.
-6. Use Claude 3D Builds for interactive 3D character assets whenever available.
+6. **Only the 3D Stickman skill (`stickman-films`) creates the characters and the animation.**
+   Claude 3D Builds is not used or started (owner's rule, 2026-12-24; replaces the earlier 3D Builds rule).
+   Do not mix in 2D stickman or "What If" styles.
 7. Characters move as the story needs: walk, run, jump, fall, swim, crawl, fear reactions and others.
 8. New environments and character designs for every story.
 9. Every story is visually original: no repeated templates (shots, layout, inserts, thumbnail).
@@ -20,11 +22,9 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 1. Story and script (fictional, labelled as such; check safety facts against official sources).
 2. Character sheet: name, role, age group, face, proportions, clothing, colours, signature prop.
    Compare with the registry and change anything that looks like an earlier character.
-3. 3D Builds: one interactive, jointed model of the new cast (model sheet). 3D Builds is a CAD tool
-   for physical objects: it is the design preview, not the animation rig. If it is unavailable or
-   cannot express something, say so and continue with step 4.
-4. Video rig: build the same design in the Three.js engine (`stickman-films` skill, `Kit.actor`, or
-   project code). This is what appears in the video; colours and proportions must match the sheet.
+3. Cast: create the new original characters with the `stickman-films` skill (`Kit.actor` and its look
+   options, defined once in `world.js`). Story-specific accessories are added on the same actor there.
+4. Check the cast in preview frames against the character sheet before building the scenes.
 5. Motions: the engine has walk, run, stand, chair, kneel, floor. Jump, fall, swim, crawl and special
    fear reactions are added as pose functions for the story that needs them, and checked in preview frames.
 6. New sets, lighting and camera plan.
@@ -43,3 +43,5 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 | Flood | Rosa (yellow raincoat, hair bun), dog Biscuit |
 | Snowstorm, 5 days (test) | Elias (red hat, orange parka, mustard scarf, green backpack) |
 | Snowstorm, 5 days (2D) | Kade (spiky black hair, red headband and scarf, cheek scar, navy fur-collar jacket, olive pack) |
+
+The Elias (standalone rig) and Kade (2D) entries are earlier tests made before rule 6; they are not templates.
