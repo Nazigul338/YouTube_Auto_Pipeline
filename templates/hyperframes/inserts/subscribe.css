@@ -1,0 +1,4 @@
+  #dim { display: none; }
+  .btn { position: absolute; left: 660px; top: 640px; width: 600px; height: 140px; border-radius: 70px; display: grid; place-items: center;
+         font-size: 52px; color: #10131a; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+  .cur { position: absolute; left: 1330px; top: 880px; width: 90px; height: 90px; }

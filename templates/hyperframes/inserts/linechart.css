@@ -1,0 +1,5 @@
+  .panel { top: 140px; width: 1420px; height: 800px; padding: 56px 70px; }
+  svg { position: absolute; left: 110px; top: 250px; width: 1200px; height: 420px; overflow: visible; }
+  .x { position: absolute; top: 700px; width: 200px; margin-left: -100px; text-align: center; font-size: 30px; opacity: 0.65; }
+  .v { position: absolute; width: 240px; margin-left: -120px; text-align: center; font-size: 34px; }
+  .src { position: absolute; left: 70px; bottom: 26px; font-size: 24px; opacity: 0.5; }

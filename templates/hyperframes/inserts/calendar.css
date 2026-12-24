@@ -1,0 +1,5 @@
+  .cal { position: absolute; left: 690px; top: 210px; width: 540px; height: 540px; border-radius: 80px; background: #161922;
+         box-shadow: 0 40px 100px rgba(0,0,0,0.55); text-align: center; overflow: hidden; }
+  .hd { font-size: 46px; padding: 34px 20px 30px; color: #10131a; }
+  .num { font-size: 260px; line-height: 390px; }
+  .cap { position: absolute; left: 260px; right: 260px; top: 800px; text-align: center; font-size: 48px; line-height: 1.25; text-shadow: 0 4px 20px rgba(0,0,0,0.7); }

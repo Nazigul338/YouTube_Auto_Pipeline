@@ -27,6 +27,7 @@ RENDER_TIMEOUT = 300
 ASSETS = {
     "gsap.min.js": "gsap/dist/gsap.min.js",
     "montserrat-cyrillic-800-normal.woff2": "@fontsource/montserrat/files/montserrat-cyrillic-800-normal.woff2",
+    "montserrat-cyrillic-ext-800-normal.woff2": "@fontsource/montserrat/files/montserrat-cyrillic-ext-800-normal.woff2",
     "montserrat-latin-800-normal.woff2": "@fontsource/montserrat/files/montserrat-latin-800-normal.woff2",
 }
 
@@ -91,8 +92,8 @@ def make_project(text: str, dur: float, dest: Path, accent: str = "#f2c14e") -> 
     return dest
 
 
-def validate(path: Path, dur: float) -> tuple[bool, str]:
-    """Тунук фон (alpha), 1920×1080, узактык ≈ dur (±2 кадр)."""
+def validate(path: Path, dur: float, size: tuple[int, int] = (1920, 1080)) -> tuple[bool, str]:
+    """Тунук фон (alpha), күтүлгөн өлчөм, узактык ≈ dur (±2 кадр)."""
     try:
         r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets",
                             "-show_entries", "stream=width,height,pix_fmt,nb_read_packets",
@@ -102,7 +103,7 @@ def validate(path: Path, dur: float) -> tuple[bool, str]:
         return False, f"ffprobe: {type(e).__name__}"
     frames = int(s.get("nb_read_packets") or 0)
     want = round(dur * FPS)
-    if (s.get("width"), s.get("height")) != (1920, 1080):
+    if (s.get("width"), s.get("height")) != size:
         return False, f"өлчөм {s.get('width')}x{s.get('height')}"
     if not (s.get("pix_fmt") or "").startswith(("yuva", "rgba", "gbrap", "argb", "bgra", "ya")):
         return False, f"alpha жок ({s.get('pix_fmt')})"
@@ -119,7 +120,13 @@ def render_card(text: str, dur: float, workdir: Path, accent: str = "#f2c14e",
     эки эсе уяланып жазылат (runner'де 9 карточканын баары ушундан «жок» болуп калган, run #44097307823).
     """
     proj = make_project(text, dur, Path(workdir).resolve(), accent)
-    out = proj / "card.mov"
+    return render_project(proj, dur, "card.mov", timeout)
+
+
+def render_project(proj: Path, dur: float, name: str, timeout: int = RENDER_TIMEOUT,
+                   size: tuple[int, int] = (1920, 1080)) -> tuple[Path | None, str]:
+    """Даяр HyperFrames долбоорун тунук MOV'го рендерлеп, натыйжаны текшерет."""
+    out = proj / name
     env = dict(os.environ, HYPERFRAMES_NO_TELEMETRY="1", DO_NOT_TRACK="1", HYPERFRAMES_SKIP_SKILLS="1")
     try:
         r = subprocess.run([str(cli()), "render", "--format", "mov", "--fps", str(FPS), "--quality", "delivery",
@@ -130,7 +137,7 @@ def render_card(text: str, dur: float, workdir: Path, accent: str = "#f2c14e",
     if r.returncode != 0 or not out.exists():
         tail = " ".join((r.stderr or r.stdout or "").strip().splitlines()[-3:])[:300]
         return None, f"render катасы (код {r.returncode}): {tail}"
-    ok, why = validate(out, dur)
+    ok, why = validate(out, dur, size)
     return (out if ok else None), why
 
 
