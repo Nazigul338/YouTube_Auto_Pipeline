@@ -1,0 +1,328 @@
+{
+ "title": "Flood: A Night on the Roof",
+ "voices": {
+  "narrator": "Aoede"
+ },
+ "lines": [
+  {
+   "id": "c1_1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "It is two in the morning. Rosa is sitting on her own roof, holding a very wet dog.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c1_2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Brown water is moving where her street used to be.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c1_3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Her phone has nine percent battery.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c1_4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "How did a normal Tuesday end up here?",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c2_1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Eight hours earlier, it was only rain.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c2_2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Rosa made soup. Her dog, Biscuit, slept by the door.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c2_3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then her phone buzzed. Flood warning for your area.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c2_4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "She almost swiped it away. It had been a false alarm before.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c2_5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "This time she read it. Move to higher ground if told to, the message said.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c2_6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "She packed a small bag. Medicine, documents, a flashlight, a charger, and dog food.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "By nine, water was crossing the road outside.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Rosa grabbed her keys. Her sister's house was only ten minutes away.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "At the end of the street, the road simply disappeared into water.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "It did not look deep. Water never does.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "She remembered one line. Turn around, don't drown.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "About twelve inches of moving water can float a small car.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c3_7",
+   "ch": 3,
+   "who": "narrator",
+   "text": "She backed up slowly, and drove home.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c4_1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "At eleven, the water came through the front door.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c4_2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Do not walk in moving water. Six inches can knock an adult off their feet.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c4_3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The power box was downstairs, under water. She did not go near it.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c4_4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Upstairs, she looked at the attic hatch. It seemed like the highest place.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c4_5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "But a closed attic can become a trap if the water keeps rising.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c4_6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "So she chose the bedroom window, which opened onto the low roof.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Outside, she called the emergency number and gave her address, clearly and twice.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Then she turned her screen down low to save the battery.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "She tied a bright yellow towel to the antenna.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Every few minutes, she flashed her flashlight three times.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Biscuit shivered. She held him inside her raincoat.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Around four, a light swept across the water.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_7",
+   "ch": 5,
+   "who": "narrator",
+   "text": "A rescue boat. Three flashes back.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c5_8",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Rosa cried a little. Biscuit licked her face.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Now your turn. Three questions from Rosa's night.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "One. The road ahead is covered with water. Do you drive through, or turn around?",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Turn around. You cannot see the depth, or whether the road is still there.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Two. Water is rising inside. Do you hide in a closed attic?",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "No. Go higher where you can still be seen, and call for help.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three. What goes in your bag before the rain starts?",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Medicine, documents, a light, a charger, water, and food for your pets.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "This story is fictional. In a real flood, follow your local emergency officials.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  },
+  {
+   "id": "c6_9",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Pack that bag this week. It takes ten minutes.",
+   "voice": "Aoede",
+   "style": "warm, tense storyteller"
+  }
+ ]
+}
