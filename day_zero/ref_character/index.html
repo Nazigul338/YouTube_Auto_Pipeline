@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f4f1ee}svg{display:block}</style><div id="s"></div>
+<script src="hero.js"></script><script>
+const put = (x, y, k, inner) => `<g transform="translate(${x} ${y}) scale(${k})">${inner}</g>`;
+window.sheet = () => {
+  let b = '<rect width="1536" height="1024" fill="#f4f1ee"/>';
+  b += '<clipPath id="c"><rect x="0" y="20" width="520" height="690"/></clipPath><g clip-path="url(#c)">' + put(285, 1000, 2.3, hero(POSES.stand())) + '</g>';
+  ['determined', 'surprised', 'worried', 'angry', 'happy'].forEach((n, i) => b += put(635 + i * 190, 138, 0.93, heroHead({ name: n }, 0)));
+  b += '<rect x="520" y="245" width="900" height="420" rx="26" fill="#e9e3e2"/>';
+  b += put(650, 630, 0.95, hero(POSES.stand())) + put(870, 630, 0.95, hero(POSES.walk(0.28))) + put(1090, 630, 0.95, hero(POSES.walk(0.8))) + put(1300, 630, 0.95, hero(POSES.stand('surprised')));
+  ['#fcedd3', '#262122', '#a9342b', '#3b4357', '#8b7848', '#9a6b44'].forEach((c, i) => b += `<circle cx="1478" cy="${300 + i * 68}" r="28" fill="${c}" stroke="#17131a" stroke-width="5"/>`);
+  b += put(150, 995, 0.72, hero(POSES.chop(1.05))) + '<path d="M205 965 h90 v35 h-90 Z" fill="#a9743f" stroke="#17131a" stroke-width="5"/>';
+  b += put(490, 995, 0.72, hero(POSES.lantern(0.4))) + put(850, 985, 0.72, hero(POSES.run(0.15))) + put(1230, 995, 0.72, hero(POSES.map(1)));
+  document.getElementById('s').innerHTML = svg(1536, 1024, b);
+};
+window.DUR = 12;
+window.frame = t => { // short motion test: walk, stop, react, run, chop, map
+  const sky = t < 7 ? '#cfdae6' : '#dfd8d0';
+  let b = `<rect width="1280" height="720" fill="${sky}"/>`;
+  const scroll = t < 3 ? t * 120 : t < 5 ? 360 : t < 7 ? 360 + (t - 5) * 420 : 1200;
+  for (let i = 0; i < 16; i++) { const x = ((i * 190 - scroll * 0.4) % 1900 + 1900) % 1900 - 200, h = 190 + (i * 57) % 130; b += `<path d="M${x} 560 L${x + 70} ${560 - h} L${x + 140} 560 Z" fill="#8ea1b2"/>`; }
+  b += '<path d="M0 545 Q320 520 640 548 T1280 540 V720 H0 Z" fill="#f7f9fc" stroke="#17131a" stroke-width="4"/>';
+  for (let i = 0; i < 90; i++) { const x = ((i * 173.3 - t * (60 + i % 5 * 30) - scroll) % 1300 + 1300) % 1300, y = (i * 97.7 + t * (50 + i % 7 * 14)) % 720; b += `<circle cx="${x}" cy="${y}" r="${2 + i % 3}" fill="#fff"/>`; }
+  const o = t < 3 ? POSES.walk(t) : t < 5 ? POSES.stand(t < 4 ? 'surprised' : 'worried') : t < 7 ? POSES.run(t, 'angry') : t < 9.6 ? POSES.chop(t - 7) : POSES.map(t);
+  if (t >= 3 && t < 5) { o.face.blink = false; o.bob = Math.sin(t * 40) * (t > 4 ? 1.5 : 0); }
+  if (t >= 7 && t < 9.6) b += '<path d="M715 590 h130 v55 h-130 Z" fill="#a9743f" stroke="#17131a" stroke-width="5"/>';
+  b += put(620, 640, 1.25, hero(o));
+  if (t >= 3 && t < 4) b += '<text x="740" y="150" font-size="80" font-weight="900" font-family="DejaVu Sans" fill="#a9342b">!!!</text>';
+  document.getElementById('s').innerHTML = svg(1280, 720, b);
+};
+</script>
