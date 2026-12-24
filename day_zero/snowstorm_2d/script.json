@@ -1,0 +1,18 @@
+[
+ {"id":"hook","day":"","text":"Five days. One backpack. And a storm that erased the road behind him."},
+ {"id":"walk","day":"DAY 1","text":"Kade only meant to hike until sunset."},
+ {"id":"white","day":"DAY 1","text":"By four o'clock the sky turned white, and the trail simply disappeared."},
+ {"id":"run","day":"DAY 1","text":"His first mistake was to hurry."},
+ {"id":"fall","day":"DAY 1","text":"One hidden drift, and the snow swallowed his legs."},
+ {"id":"down","day":"DAY 1","text":"His ankle screamed. His gloves were soaked. And panic kept telling him to move."},
+ {"id":"stop","day":"DAY 1","text":"Instead, he did the hardest thing of all. He stopped."},
+ {"id":"build","day":"DAY 2","text":"He leaned branches against a fallen pine, and packed snow over the top."},
+ {"id":"bed","day":"DAY 2","text":"Then he piled more branches underneath him, because frozen ground steals your heat."},
+ {"id":"fire","day":"DAY 3","text":"The fire took forty minutes, and almost every match he had."},
+ {"id":"night","day":"DAY 4","text":"Cold and hungry, he made a rule. Move your fingers. Move your toes. Survive the next hour."},
+ {"id":"flag","day":"DAY 4","text":"Then he tied his red scarf to a branch in the open, where someone might see it."},
+ {"id":"calm","day":"DAY 5","text":"On the fifth morning, the wind finally died."},
+ {"id":"seen","day":"DAY 5","text":"And far down the valley, a search team caught one small flash of red."},
+ {"id":"end","day":"","text":"He didn't beat the storm. He outlasted it."},
+ {"id":"ask","day":"","text":"What would you have done first?"}
+]

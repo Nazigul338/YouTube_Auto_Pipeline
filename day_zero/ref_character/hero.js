@@ -54,7 +54,7 @@
       s += `<g transform="translate(${f[0]} ${f[1]}) rotate(${-b * 0.35})">` + path('M-18 -20 L17 -20 L17 -2 C36 0 42 10 40 21 L-18 21 Z', K.boot) + stroke('M-18 12 L40 12 M-4 -10 L10 -6 M-4 0 L10 3', K.line, 3) + '</g>';
       return s;
     };
-    const sh = (i) => at([hip[0] + (i ? 26 : -30), hip[1]], 180 - lean, 98);
+    const sh = (i) => at([hip[0] + (i ? 26 : -30), hip[1]], 180 - lean, 84);
     const arm = (i) => {
       const s0 = sh(i), [a, b] = o.arms[i], el = at(s0, a, 52), hd = at(el, b, 48);
       let s = limb([s0, el, hd], i ? K.navy : K.navy2, 27);
@@ -81,8 +81,8 @@
     [[-76, -104], [-66, -118], [-50, -124], [-34, -122], [-18, -116], [6, -110], [30, -112], [46, -100], [40, -88], [18, -92], [-4, -90], [-22, -80], [-34, -68], [-52, -72], [-62, -74], [-70, -86]].forEach(p => fur += ` Q${p[0] - 6} ${p[1] - 7} ${p[0]} ${p[1]}`);
     s += path(fur + ' Z', K.fur, 4.5) + stroke('M-62 -96 l8 -7 M-48 -108 l8 -6 M-52 -86 l7 -6 M-34 -100 l6 -5', K.fur2, 3.5);
     // scarf
-    s += path('M-34 -112 C-6 -96 26 -96 48 -114 L50 -92 L22 -46 L16 -66 C-4 -76 -24 -86 -34 -112 Z', K.red) + stroke('M-22 -96 C0 -82 22 -82 42 -96 M14 -68 L30 -88', K.red2, 4.5);
-    s += `<g transform="translate(2 -168) rotate(${-lean * 0.55 + (o.tilt || 0)})">${head(o.face, o.sway || 0)}</g>`;
+    if (!o.noScarf) s += path('M-34 -112 C-6 -96 26 -96 48 -114 L50 -92 L22 -46 L16 -66 C-4 -76 -24 -86 -34 -112 Z', K.red) + stroke('M-22 -96 C0 -82 22 -82 42 -96 M14 -68 L30 -88', K.red2, 4.5);
+    s += `<g transform="translate(2 -175) rotate(${-lean * 0.55 + (o.tilt || 0)})">${head(o.face, o.sway || 0)}</g>`;
     s += '</g></g>';
     s += near.s;
     const [hx, hy] = near.hand;
@@ -103,6 +103,10 @@
     chop: (t) => { const u = (t % 1.3) / 1.3, k = u < 0.6 ? u / 0.6 : u < 0.75 ? 1 - (u - 0.6) / 0.15 : 0, a = 35 + 110 * k; return { face: F(k > 0.5 ? 'determined' : 'angry'), lean: 16 - 14 * k, bob: 10, sway: 5 * Math.sin(t * 8), prop: 'axe',
       legs: [[-28, -8], [34, 0]], arms: [[a - 18, a + 8], [a - 4, a + 20]] }; },
     lantern: (t) => ({ face: F('determined', t % 3 < 0.12), sway: Math.sin(t * 3) * 5, prop: 'lantern', legs: [[-10, -4], [12, 4]], arms: [[-14, -4], [68 + Math.sin(t * 2) * 3, 108]] }),
+    hug: (t, face = 'worried') => ({ face: F(face, t % 2.9 < 0.14), lean: 9, tilt: 5, sway: Math.sin(t * 3) * 4, legs: [[-6, -8], [9, -3]], arms: [[46, 132], [34, 128]] }),
+    sit: (t, face = 'worried') => ({ face: F(face, t % 2.7 < 0.14), bob: 114, lean: -4, tilt: 6, sway: Math.sin(t * 3) * 4, legs: [[100, 12], [112, 26]], arms: [[18, 62], [38, 96]] }),
+    kneel: (t, face = 'determined') => ({ face: F(face, t % 3.1 < 0.13), bob: 62, lean: 12, sway: Math.sin(t * 2) * 3, legs: [[10, -88], [78, 0]], arms: [[30, 84 + Math.sin(t * 9) * 7], [42, 92 - Math.sin(t * 9) * 7]] }),
+    reach: (t, face = 'determined') => { const s = Math.sin(t * 3.4); return { face: F(face, t % 3 < 0.12), lean: 8 + 6 * s, bob: 4 + 4 * s, sway: s * 4, legs: [[-16, -6], [20, 2]], arms: [[62 + 22 * s, 96 + 26 * s], [48 + 26 * s, 80 + 30 * s]] }; },
     map: (t) => ({ face: F('determined', t % 2.6 < 0.14), tilt: 7, sway: Math.sin(t * 3) * 5, prop: 'map', legs: [[-9, -3], [10, 4]], arms: [[28, 92], [22, 104]] }),
   };
   window.svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd35c" stop-opacity=".75"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient></defs>${body}</svg>`;

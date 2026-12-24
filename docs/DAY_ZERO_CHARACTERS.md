@@ -42,3 +42,4 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 | Lost at Sea | Noah (olive hat) |
 | Flood | Rosa (yellow raincoat, hair bun), dog Biscuit |
 | Snowstorm, 5 days (test) | Elias (red hat, orange parka, mustard scarf, green backpack) |
+| Snowstorm, 5 days (2D) | Kade (spiky black hair, red headband and scarf, cheek scar, navy fur-collar jacket, olive pack) |
