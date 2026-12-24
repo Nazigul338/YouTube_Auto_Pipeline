@@ -41,3 +41,4 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 | Snowed In | Mia (red hat, teal top) |
 | Lost at Sea | Noah (olive hat) |
 | Flood | Rosa (yellow raincoat, hair bun), dog Biscuit |
+| Snowstorm, 5 days (test) | Elias (red hat, orange parka, mustard scarf, green backpack) |
