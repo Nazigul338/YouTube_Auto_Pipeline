@@ -1,0 +1,671 @@
+{
+ "title": "Under the Bakery",
+ "voices": {
+  "narrator": {
+   "name": "",
+   "color": "#ffffff"
+  },
+  "marta": {
+   "name": "Marta",
+   "color": "#f0a0c0"
+  },
+  "leo": {
+   "name": "Leo",
+   "color": "#8fe08a"
+  },
+  "dana": {
+   "name": "Rescuer",
+   "color": "#ffb050"
+  }
+ },
+ "lines": [
+  {
+   "id": "c1_n1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Forty hours under a fallen building. One phone. Half a bottle of water. And a pipe."
+  },
+  {
+   "id": "c1_n2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "That pipe is the reason two people are alive in this story."
+  },
+  {
+   "id": "c1_n3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "It started like every morning, at ten past four."
+  },
+  {
+   "id": "c1_n4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Marta had baked bread in the same basement for thirty-one years."
+  },
+  {
+   "id": "c1_marta1",
+   "ch": 1,
+   "who": "marta",
+   "text": "You're late again. The rolls don't deliver themselves."
+  },
+  {
+   "id": "c1_leo1",
+   "ch": 1,
+   "who": "leo",
+   "text": "It's four in the morning. Even the rolls are asleep."
+  },
+  {
+   "id": "c1_n5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Leo was nineteen. He had worked for her for three weeks, and he was already planning to quit."
+  },
+  {
+   "id": "c1_n6",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He didn't like the hours. He didn't like the heat. Most of all, he didn't like being told what to do."
+  },
+  {
+   "id": "c1_marta2",
+   "ch": 1,
+   "who": "marta",
+   "text": "Take the tray. Careful with the step."
+  },
+  {
+   "id": "c1_n7",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The first thing he noticed was the spoons. They were ringing against each other."
+  },
+  {
+   "id": "c1_leo2",
+   "ch": 1,
+   "who": "leo",
+   "text": "Is that a truck?"
+  },
+  {
+   "id": "c1_marta3",
+   "ch": 1,
+   "who": "marta",
+   "text": "That is not a truck."
+  },
+  {
+   "id": "c1_n8",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The floor jumped. Flour poured from the shelves like smoke."
+  },
+  {
+   "id": "c1_leo3",
+   "ch": 1,
+   "who": "leo",
+   "text": "The stairs! Run!"
+  },
+  {
+   "id": "c1_marta4",
+   "ch": 1,
+   "who": "marta",
+   "text": "No! Drop! Under the table! Now!"
+  },
+  {
+   "id": "c1_n9",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He almost ran anyway. Then she caught his sleeve and pulled him down."
+  },
+  {
+   "id": "c1_n10",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Drop. Cover. Hold on. He held the leg of the old oak table with both hands."
+  },
+  {
+   "id": "c1_n11",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Above them, the building folded. The stairs he wanted to climb disappeared under brick."
+  },
+  {
+   "id": "c2_n1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then there was no light, and no sound except two people coughing."
+  },
+  {
+   "id": "c2_leo1",
+   "ch": 2,
+   "who": "leo",
+   "text": "Marta? Marta!"
+  },
+  {
+   "id": "c2_marta1",
+   "ch": 2,
+   "who": "marta",
+   "text": "I'm here. Don't shout. Cover your mouth with your shirt."
+  },
+  {
+   "id": "c2_n2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "The air was thick with dust and flour. Every movement lifted more of it."
+  },
+  {
+   "id": "c2_leo2",
+   "ch": 2,
+   "who": "leo",
+   "text": "Where are your matches? I can't see anything."
+  },
+  {
+   "id": "c2_marta2",
+   "ch": 2,
+   "who": "marta",
+   "text": "No matches. No lighter. If a gas pipe is broken, one flame is enough."
+  },
+  {
+   "id": "c2_n3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He froze with the box already in his hand."
+  },
+  {
+   "id": "c2_n4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Slowly, he put it down."
+  },
+  {
+   "id": "c2_n5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He switched on his phone instead. Thirty-eight percent. No signal."
+  },
+  {
+   "id": "c2_leo3",
+   "ch": 2,
+   "who": "leo",
+   "text": "Nobody knows we're down here."
+  },
+  {
+   "id": "c2_marta3",
+   "ch": 2,
+   "who": "marta",
+   "text": "My sister knows I bake at four. Your mother knows you have a job."
+  },
+  {
+   "id": "c2_leo4",
+   "ch": 2,
+   "who": "leo",
+   "text": "My mother thinks I quit."
+  },
+  {
+   "id": "c2_n6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "For a long moment, neither of them said anything."
+  },
+  {
+   "id": "c2_marta4",
+   "ch": 2,
+   "who": "marta",
+   "text": "Then we send her a message, so she learns that you didn't."
+  },
+  {
+   "id": "c2_n7",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He typed it anyway. Bakery on Alder Street. Basement. Two people. Alive."
+  },
+  {
+   "id": "c2_n8",
+   "ch": 2,
+   "who": "narrator",
+   "text": "A text is small. Sometimes it gets through when a call cannot."
+  },
+  {
+   "id": "c2_n9",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then he turned the screen off, to save what was left."
+  },
+  {
+   "id": "c3_n1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Hours passed without any way to count them."
+  },
+  {
+   "id": "c3_n2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Marta's ankle was swelling. She could move it, but she could not stand on it."
+  },
+  {
+   "id": "c3_leo1",
+   "ch": 3,
+   "who": "leo",
+   "text": "I can dig. There's a gap near the oven."
+  },
+  {
+   "id": "c3_marta1",
+   "ch": 3,
+   "who": "marta",
+   "text": "And if you pull out the wrong brick?"
+  },
+  {
+   "id": "c3_n3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He looked at the pile above the gap. It was holding up something much bigger."
+  },
+  {
+   "id": "c3_n4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "So he did not dig."
+  },
+  {
+   "id": "c3_marta2",
+   "ch": 3,
+   "who": "marta",
+   "text": "Find the water pipe. It goes up through the whole building."
+  },
+  {
+   "id": "c3_n5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He followed the wall with his hand until he felt cold metal."
+  },
+  {
+   "id": "c3_marta3",
+   "ch": 3,
+   "who": "marta",
+   "text": "Three knocks. Then wait. Then three knocks again."
+  },
+  {
+   "id": "c3_leo2",
+   "ch": 3,
+   "who": "leo",
+   "text": "Why not just yell?"
+  },
+  {
+   "id": "c3_marta4",
+   "ch": 3,
+   "who": "marta",
+   "text": "Yelling fills your lungs with dust, and it steals your strength. Metal carries."
+  },
+  {
+   "id": "c3_n6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Knock. Knock. Knock."
+  },
+  {
+   "id": "c3_n7",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Then silence."
+  },
+  {
+   "id": "c3_n8",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Knock. Knock. Knock."
+  },
+  {
+   "id": "c3_n9",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He did it every time he counted to six hundred."
+  },
+  {
+   "id": "c3_n10",
+   "ch": 3,
+   "who": "narrator",
+   "text": "They had one bottle of water and a tray of rolls. Marta divided the rolls, and kept the smallest one for herself."
+  },
+  {
+   "id": "c3_leo3",
+   "ch": 3,
+   "who": "leo",
+   "text": "You took the small one."
+  },
+  {
+   "id": "c3_marta5",
+   "ch": 3,
+   "who": "marta",
+   "text": "I've been eating my own bread for thirty-one years. Trust me, you need it more."
+  },
+  {
+   "id": "c3_n11",
+   "ch": 3,
+   "who": "narrator",
+   "text": "It was the first time he laughed all day."
+  },
+  {
+   "id": "c4_n1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Aftershocks often follow a large earthquake. The first one came in what Leo thought was the night."
+  },
+  {
+   "id": "c4_n2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The table groaned. Grit ran down in thin streams."
+  },
+  {
+   "id": "c4_leo1",
+   "ch": 4,
+   "who": "leo",
+   "text": "It's coming down! We have to get out!"
+  },
+  {
+   "id": "c4_n3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He was already crawling toward the gap."
+  },
+  {
+   "id": "c4_marta1",
+   "ch": 4,
+   "who": "marta",
+   "text": "Leo. Look at me. Where are you going?"
+  },
+  {
+   "id": "c4_leo2",
+   "ch": 4,
+   "who": "leo",
+   "text": "Anywhere! Not here!"
+  },
+  {
+   "id": "c4_marta2",
+   "ch": 4,
+   "who": "marta",
+   "text": "The table held the big one. Come back to what already saved you."
+  },
+  {
+   "id": "c4_n4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "His whole body wanted to move. Moving felt like doing something."
+  },
+  {
+   "id": "c4_n5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "But panic does not look for the safest way. It looks for the fastest one."
+  },
+  {
+   "id": "c4_n6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He stopped. He breathed through his shirt. He crawled back."
+  },
+  {
+   "id": "c4_n7",
+   "ch": 4,
+   "who": "narrator",
+   "text": "When the shaking ended, a beam lay across the gap he had been crawling toward."
+  },
+  {
+   "id": "c4_n8",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He stared at it for a long time."
+  },
+  {
+   "id": "c4_leo3",
+   "ch": 4,
+   "who": "leo",
+   "text": "I would have been under that."
+  },
+  {
+   "id": "c4_marta3",
+   "ch": 4,
+   "who": "marta",
+   "text": "But you're not. Knock on the pipe."
+  },
+  {
+   "id": "c4_n9",
+   "ch": 4,
+   "who": "narrator",
+   "text": "His hands were shaking so hard that the first three knocks sounded like six."
+  },
+  {
+   "id": "c5_n1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "The cold came next. Stone takes heat from a body slowly, and does not give it back."
+  },
+  {
+   "id": "c5_n2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "They pulled the flour sacks around their shoulders and sat close together."
+  },
+  {
+   "id": "c5_leo1",
+   "ch": 5,
+   "who": "leo",
+   "text": "Are you scared?"
+  },
+  {
+   "id": "c5_marta1",
+   "ch": 5,
+   "who": "marta",
+   "text": "Of course I am."
+  },
+  {
+   "id": "c5_leo2",
+   "ch": 5,
+   "who": "leo",
+   "text": "You don't sound scared."
+  },
+  {
+   "id": "c5_marta2",
+   "ch": 5,
+   "who": "marta",
+   "text": "When my husband died, I wanted to stop everything. I didn't want to get up."
+  },
+  {
+   "id": "c5_marta3",
+   "ch": 5,
+   "who": "marta",
+   "text": "But the dough was already in the bowl. So I baked it."
+  },
+  {
+   "id": "c5_marta4",
+   "ch": 5,
+   "who": "marta",
+   "text": "The next day I made more. I didn't feel brave. I just did the next small thing."
+  },
+  {
+   "id": "c5_n3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Leo did not answer. He was thinking about all the things he had quit."
+  },
+  {
+   "id": "c5_n4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "The guitar. The course. The job before this one."
+  },
+  {
+   "id": "c5_n5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "He had always thought that brave people felt no fear."
+  },
+  {
+   "id": "c5_n6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Maybe they felt all of it, and still did the next small thing."
+  },
+  {
+   "id": "c5_marta5",
+   "ch": 5,
+   "who": "marta",
+   "text": "Now. What is the next small thing?"
+  },
+  {
+   "id": "c5_n7",
+   "ch": 5,
+   "who": "narrator",
+   "text": "He reached for the pipe."
+  },
+  {
+   "id": "c5_n8",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Knock. Knock. Knock."
+  },
+  {
+   "id": "c6_n1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "By the second day, the phone showed six percent."
+  },
+  {
+   "id": "c6_n2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Half a bottle of water was left. Marta was talking less."
+  },
+  {
+   "id": "c6_leo1",
+   "ch": 6,
+   "who": "leo",
+   "text": "Marta. Stay awake. Tell me the bread again."
+  },
+  {
+   "id": "c6_marta1",
+   "ch": 6,
+   "who": "marta",
+   "text": "Flour... water... salt..."
+  },
+  {
+   "id": "c6_leo2",
+   "ch": 6,
+   "who": "leo",
+   "text": "And then?"
+  },
+  {
+   "id": "c6_marta2",
+   "ch": 6,
+   "who": "marta",
+   "text": "Then you wait."
+  },
+  {
+   "id": "c6_n3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "He knocked until his knuckles hurt. Then he used a spoon."
+  },
+  {
+   "id": "c6_n4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "He wanted to give up somewhere around the thirtieth round. He did the thirty-first."
+  },
+  {
+   "id": "c6_n5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "And the pipe answered."
+  },
+  {
+   "id": "c6_n6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three slow knocks, from far above."
+  },
+  {
+   "id": "c6_leo3",
+   "ch": 6,
+   "who": "leo",
+   "text": "Marta. Marta, did you hear that?"
+  },
+  {
+   "id": "c6_n7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "He knocked twice. Two knocks came back."
+  },
+  {
+   "id": "c6_dana1",
+   "ch": 6,
+   "who": "dana",
+   "text": "This is rescue. Can you hear me? Don't move anything. Just answer."
+  },
+  {
+   "id": "c6_leo4",
+   "ch": 6,
+   "who": "leo",
+   "text": "Basement! Two people! She's hurt!"
+  },
+  {
+   "id": "c6_n8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Then he stopped, covered his mouth, and tapped the pipe again, so they could follow the sound."
+  },
+  {
+   "id": "c7_n1",
+   "ch": 7,
+   "who": "narrator",
+   "text": "It took five more hours. The rescuers lifted the bricks one at a time."
+  },
+  {
+   "id": "c7_n2",
+   "ch": 7,
+   "who": "narrator",
+   "text": "That is why nobody inside should pull at them."
+  },
+  {
+   "id": "c7_dana1",
+   "ch": 7,
+   "who": "dana",
+   "text": "Who's been knocking all this time?"
+  },
+  {
+   "id": "c7_marta1",
+   "ch": 7,
+   "who": "marta",
+   "text": "My delivery boy."
+  },
+  {
+   "id": "c7_n3",
+   "ch": 7,
+   "who": "narrator",
+   "text": "His mother was waiting behind the tape, holding her phone. The message had arrived."
+  },
+  {
+   "id": "c7_n4",
+   "ch": 7,
+   "who": "narrator",
+   "text": "Forty hours. A table, a shirt over the mouth, and a pipe."
+  },
+  {
+   "id": "c7_n5",
+   "ch": 7,
+   "who": "narrator",
+   "text": "When the ground shakes, drop, cover, and hold on."
+  },
+  {
+   "id": "c7_n6",
+   "ch": 7,
+   "who": "narrator",
+   "text": "If you're trapped, don't light a flame. Cover your mouth. Tap, and wait."
+  },
+  {
+   "id": "c7_n7",
+   "ch": 7,
+   "who": "narrator",
+   "text": "And when you want to give up, ask only one question. What is the next small thing?"
+  }
+ ]
+}

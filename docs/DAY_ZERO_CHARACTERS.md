@@ -43,6 +43,7 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 | Flood | Rosa (yellow raincoat, hair bun), dog Biscuit |
 | Snowstorm, 5 days (test) | Elias (red hat, orange parka, mustard scarf, green backpack) |
 | Stranded in the Desert | Nadia (teal top, purple headscarf), Sami (boy, yellow top, red cap), Ranger Ortiz (khaki) |
+| Under the Bakery | Marta (older baker, plum top, apron, grey bun), Leo (19, green hoodie), rescuer Dana (orange, yellow helmet) |
 | Snowstorm, 5 days (2D) | Kade (spiky black hair, red headband and scarf, cheek scar, navy fur-collar jacket, olive pack) |
 
 The Elias (standalone rig) and Kade (2D) entries are earlier tests made before rule 6; they are not templates.
@@ -62,3 +63,4 @@ The Elias (standalone rig) and Kade (2D) entries are earlier tests made before r
 | DZ005 | Lost at Sea |
 | DZ006 | Flood |
 | DZ007 | Stranded in the Desert |
+| DZ008 | Under the Bakery (earthquake) |
