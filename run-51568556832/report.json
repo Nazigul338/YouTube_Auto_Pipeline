@@ -1,0 +1,10 @@
+{
+ "chars": 1099,
+ "voices": {
+  "Orus": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 67.1
+  }
+ }
+}
