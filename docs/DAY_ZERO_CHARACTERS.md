@@ -46,3 +46,19 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 | Snowstorm, 5 days (2D) | Kade (spiky black hair, red headband and scarf, cheek scar, navy fur-collar jacket, olive pack) |
 
 The Elias (standalone rig) and Kade (2D) entries are earlier tests made before rule 6; they are not templates.
+
+## Видео номерлери (колдонуучунун эрежеси, 2026-12-24)
+
+Ар бир Day Zero видеосу номер алат (`DZ001`, `DZ002`, …). Номер файл атына (`DZ007_Desert.mp4`,
+`DZ007_Desert_oblozhka.jpg`) жана колдонуучуга жиберилген ар бир билдирүүгө жазылат.
+Жаңы видеого кийинки бош номер берилет; номер кайра колдонулбайт. Сыноо роликтерине номер берилбейт.
+
+| № | Видео |
+|---|---|
+| DZ001 | Blackout, 30 days |
+| DZ002 | Trash for a year |
+| DZ003 | Lost in the Forest |
+| DZ004 | Snowed In |
+| DZ005 | Lost at Sea |
+| DZ006 | Flood |
+| DZ007 | Stranded in the Desert |
