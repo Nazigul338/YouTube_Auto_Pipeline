@@ -1,0 +1,191 @@
+{
+ "title": "Stranded in the Desert",
+ "voices": {
+  "narrator": {
+   "name": "",
+   "color": "#ffffff"
+  },
+  "nadia": {
+   "name": "Nadia",
+   "color": "#7fe0d0"
+  },
+  "sami": {
+   "name": "Sami",
+   "color": "#ffd24a"
+  },
+  "ortiz": {
+   "name": "Ranger",
+   "color": "#c8e08a"
+  }
+ },
+ "lines": [
+  {
+   "id": "c1_n1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Two bottles of water. One dead engine. And nobody knows which road they took."
+  },
+  {
+   "id": "c1_n2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Nadia only wanted to show her little brother a shortcut."
+  },
+  {
+   "id": "c1_sami1",
+   "ch": 1,
+   "who": "sami",
+   "text": "Are you sure this is the right way?"
+  },
+  {
+   "id": "c1_n3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "An hour later the pavement was gone, and the back wheels were buried in sand."
+  },
+  {
+   "id": "c1_nadia1",
+   "ch": 1,
+   "who": "nadia",
+   "text": "No, no, no. Come on!"
+  },
+  {
+   "id": "c1_n4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "No signal. No shade. And the sun was still climbing."
+  },
+  {
+   "id": "c2_n1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Nadia's first idea was simple. Walk back to the highway."
+  },
+  {
+   "id": "c2_nadia1",
+   "ch": 2,
+   "who": "nadia",
+   "text": "It's only a few miles. We can make it."
+  },
+  {
+   "id": "c2_n2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then she remembered one rule. A car is easy to spot. A person walking is not."
+  },
+  {
+   "id": "c2_n3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "So they stayed."
+  },
+  {
+   "id": "c2_n4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "They opened the hood, and laid out rocks in a giant X that could be seen from the sky."
+  },
+  {
+   "id": "c2_n5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then they did something that felt wrong. They stopped moving."
+  },
+  {
+   "id": "c2_n6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Through the hottest hours, they sat in the shade and saved their strength."
+  },
+  {
+   "id": "c3_n1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "At night, the desert turned cold."
+  },
+  {
+   "id": "c3_sami1",
+   "ch": 3,
+   "who": "sami",
+   "text": "Nadia, I'm scared."
+  },
+  {
+   "id": "c3_nadia1",
+   "ch": 3,
+   "who": "nadia",
+   "text": "Me too. But we do this together."
+  },
+  {
+   "id": "c3_n2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "By noon the next day, one bottle was empty."
+  },
+  {
+   "id": "c3_n3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Then, far away, Sami saw a shining lake."
+  },
+  {
+   "id": "c3_sami2",
+   "ch": 3,
+   "who": "sami",
+   "text": "Water! Look! We have to go!"
+  },
+  {
+   "id": "c3_n4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "There was no lake. Only hot air bending the light."
+  },
+  {
+   "id": "c3_n5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Nadia held his hand until it faded."
+  },
+  {
+   "id": "c4_n1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "On the third morning, they heard an engine in the sky."
+  },
+  {
+   "id": "c4_n2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Nadia found her little mirror, and caught the sun."
+  },
+  {
+   "id": "c4_n3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Flash. Flash. Flash."
+  },
+  {
+   "id": "c4_n4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The plane turned."
+  },
+  {
+   "id": "c4_ortiz1",
+   "ch": 4,
+   "who": "ortiz",
+   "text": "You stayed with the car. That's why we found you."
+  },
+  {
+   "id": "c4_n5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Tell someone your route. Carry more water than you need."
+  },
+  {
+   "id": "c4_n6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "And if you're stranded, stay where they can find you."
+  }
+ ]
+}

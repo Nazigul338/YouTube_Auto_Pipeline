@@ -230,6 +230,9 @@ Stock 100/мүн чегин өзү сактайт). Pixabay Content License: к�
 
 ## 8. Кийинки аткарыла турган тапшырмалар (ирети менен)
 
+### 2026-12-24 (UTC): Day Zero — Stranded in the Desert (3D Stickman skill)
+`day_zero/desert_3days/` — 4 бөлүм, жаңы каармандар (Nadia, Sami, Ranger Ortiz), Deepgram үндөрү. YouTube'га чыгарылган эмес; колдонуучунун пикири күтүлүп жатат.
+
 ### 2026-12-24 (UTC): Snowstorm 2D — колдонуучунун үлгү сүрөтү боюнча каарман Kade
 `day_zero/snowstorm_2d/` (~78 сек, 1080p, англисче Deepgram үнү + шамал). Каарман коду: `day_zero/ref_character/hero.js`.
 Текшерүү: кадрлар каралды, үн STT менен салыштырылды. YouTube'га чыгарылган эмес; колдонуучунун пикири күтүлүп жатат.
