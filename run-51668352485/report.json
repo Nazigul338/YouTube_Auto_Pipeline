@@ -1,0 +1,10 @@
+{
+ "chars": 554,
+ "voices": {
+  "Sadaltager": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 33.79
+  }
+ }
+}
