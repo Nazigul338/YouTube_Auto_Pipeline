@@ -23,6 +23,8 @@ class TestWorkflowSecrets(unittest.TestCase):
                 if "GEMINI" in sec or "TTS_API" in sec or "FRAME_API" in sec or "SCRIPT_API" in sec or sec == "GOOGLE_API_KEY":
                     if n in TEST_WF and env.startswith("K_"):
                         continue
+                    if (n, env, sec) == ("stickman_video.yml", "TTS_API_KEY", "MOTIVATION_TTS_API_KEY"):
+                        continue   # колдонуучу бекиткен (2026-12-24): stickman/run.py TTS_API_KEY окуйт
                     self.assertEqual(env, sec, f"{n}: {env} ← {sec}")
 
     def test_make_video_wiring(self):
@@ -35,7 +37,7 @@ class TestWorkflowSecrets(unittest.TestCase):
             if n in TEST_WF or n == "make_video.yml":
                 continue
             used = {s for _, s in pairs(n)}
-            if n == "stickman_tts.yml":   # колдонуучу бекиткен (2026-12-20): Stickman үндөрү ТТС ачкычын гана алат
+            if n in ("stickman_tts.yml", "stickman_video.yml"):   # колдонуучу бекиткен (2026-12-20, 2026-12-24): Stickman үндөрү ТТС ачкычын гана алат
                 self.assertEqual(used & {"MOTIVATION_FRAME_API_KEY", "MOTIVATION_SCRIPT_API"}, set(), n)
                 continue
             self.assertFalse(used & {"MOTIVATION_FRAME_API_KEY", "MOTIVATION_TTS_API_KEY", "MOTIVATION_SCRIPT_API"}, n)
