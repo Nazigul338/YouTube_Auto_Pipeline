@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
+await p.setContent(`<body style="margin:0;background:transparent"><svg width=1920 height=1080 style="display:block"><filter id="waves" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 0.75  0 0 0 0 0.88  0 0 0 0 1  0 0.9 0 0 -0.36"/></filter><rect width=1920 height=1080 filter="url(#waves)"/></svg>`);
+await p.screenshot({path:process.argv[2],omitBackground:true});await b.close()})()
