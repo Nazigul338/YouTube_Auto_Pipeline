@@ -1,0 +1,109 @@
+{
+ "title": "Under the Bakery",
+ "voices": {
+  "narrator": "Charon",
+  "marta": "Gacrux",
+  "leo": "Puck",
+  "dana": "Kore"
+ },
+ "lines": [
+  {
+   "id": "c3_marta5",
+   "ch": 3,
+   "who": "marta",
+   "text": "I've been eating my own bread for thirty-one years. Trust me, you need it more.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c4_marta1",
+   "ch": 4,
+   "who": "marta",
+   "text": "Leo. Look at me. Where are you going?",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c4_marta2",
+   "ch": 4,
+   "who": "marta",
+   "text": "The table held the big one. Come back to what already saved you.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c4_marta3",
+   "ch": 4,
+   "who": "marta",
+   "text": "But you're not. Knock on the pipe.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta1",
+   "ch": 5,
+   "who": "marta",
+   "text": "Of course I am.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta2",
+   "ch": 5,
+   "who": "marta",
+   "text": "When my husband died, I wanted to stop everything. I didn't want to get up.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta3",
+   "ch": 5,
+   "who": "marta",
+   "text": "But the dough was already in the bowl. So I baked it.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta4",
+   "ch": 5,
+   "who": "marta",
+   "text": "The next day I made more. I didn't feel brave. I just did the next small thing.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta5",
+   "ch": 5,
+   "who": "marta",
+   "text": "Now. What is the next small thing?",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c6_marta1",
+   "ch": 6,
+   "who": "marta",
+   "text": "Flour... water... salt...",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c6_marta2",
+   "ch": 6,
+   "who": "marta",
+   "text": "Then you wait.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c6_dana1",
+   "ch": 6,
+   "who": "dana",
+   "text": "This is rescue. Can you hear me? Don't move anything. Just answer.",
+   "voice": "Kore"
+  },
+  {
+   "id": "c7_dana1",
+   "ch": 7,
+   "who": "dana",
+   "text": "Who's been knocking all this time?",
+   "voice": "Kore"
+  },
+  {
+   "id": "c7_marta1",
+   "ch": 7,
+   "who": "marta",
+   "text": "My delivery boy.",
+   "voice": "Gacrux"
+  }
+ ]
+}
