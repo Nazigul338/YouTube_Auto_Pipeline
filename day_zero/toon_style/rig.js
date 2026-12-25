@@ -43,7 +43,7 @@ function hand(o,x,y,a,kind='open',s=1){ // a: direction the arm points, degrees;
 function arm(o,s,sx,sy,h){ const [hx,hy,kind,bend=1]=h,L=112;let dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy);const m=Math.min(d,2*L-2),X=sx+dx/d*m,Y=sy+dy/d*m;const k=Math.sqrt(Math.max(0,L*L-m*m/4))*bend*s*clamp((dy-10)/90,-.8,1);const ex=(sx+X)/2-dy/d*k*-1*1,ey=(sy+Y)/2+dx/d*k*-1;const cx=2*ex-(sx+X)/2,cy=2*ey-(sy+Y)/2;
  const a=Math.atan2(Y-cy,X-cx)*180/Math.PI, r=a*Math.PI/180, d1=`M${sx} ${sy} Q${cx} ${cy} ${X} ${Y}`;
  const flip=s<0?-1:1; return hand(o,X+Math.cos(r)*20,Y+Math.sin(r)*20,a,kind).replace(/scale\(1\)/,`scale(1 ${flip})`)+limb(d1,o.top,48,o.topD)+l(`M${X-Math.sin(r)*22} ${Y+Math.cos(r)*22} L${X+Math.sin(r)*22} ${Y-Math.cos(r)*22}`,19)+l(`M${X-Math.sin(r)*20} ${Y+Math.cos(r)*20} L${X+Math.sin(r)*20} ${Y-Math.cos(r)*20}`,9,o.topD)}
-function char(o,p={}){ const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0));
+var char=function(o,p={}){ const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0));
  const shoe=P('M-104 700 L-30 700 L-26 742 Q-20 770 -26 796 L-150 796 Q-166 768 -140 750 Q-112 738 -104 700 Z',o.shoe)+N('M-60 704 L-34 704 L-30 742 Q-24 762 -30 776 L-70 776 Q-52 740 -60 704 Z',o.shoeD)
   +(o.iron?P('M-160 772 H-22 V814 H-160 Z','#6d7686',8)+N('M-156 794 H-26 V810 H-156 Z','#4c5463')+[-140,-91,-42].map(x=>C(x,787,6,'#c9d0da',4)).join('')+l('M-150 779 H-104',4,'#aeb7c4'):l('M-156 778 H-26',6))+l('M-112 734 L-84 742 M-124 750 L-92 757',6)+P('M-106 694 H-28 V712 H-106 Z',o.sock||'#ec6a4c',6);
  const leg=P('M-104 548 L6 548 L-6 660 Q-6 690 -18 700 Q-62 716 -108 698 Q-122 690 -120 650 Q-120 600 -104 548 Z',o.pants)+N('M-40 556 L2 556 L-10 660 Q-10 688 -22 696 Q-42 703 -58 703 Q-30 640 -40 556 Z',o.pantsD)+l('M-114 672 Q-62 690 -12 674',6);

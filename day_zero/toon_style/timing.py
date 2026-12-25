@@ -1,8 +1,8 @@
 # line audio -> timing.js (starts, durations, mouth envelope); estimated timing for missing lines
 import json,os,subprocess,numpy as np
 L=json.load(open('/home/user/YouTube_Auto_Pipeline/stickman_tts/toon_test/script.json'))['lines']
-gap={'n1':.12,'n2':.15,'s1':.75,'n3':.35,'m1':1.0,'n4':.35,'n5':.45,'j1':.3,'n6':.55,'n7':2.6}
-t=.35;T={}
+gap={'n1':.05,'n2':.05,'s1':.45,'n3':.12,'m1':1.5,'n4':.12,'n5':.2,'j1':.3,'n6':.2,'n7':2.1}
+t=.12;T={}
 for l in L:
     f=f"voice/{l['id']}.mp3"
     if os.path.exists(f):
