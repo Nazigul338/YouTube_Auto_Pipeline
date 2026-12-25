@@ -69,7 +69,13 @@ var char=function(o,p={}){ const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0
  const neck=o.fit=='hoodie'?P('M-86 356 Q-112 326 -88 300 Q-60 282 0 284 Q60 282 88 300 Q112 326 86 356 Q74 382 34 378 L0 408 L-34 378 Q-74 382 -86 356 Z',o.top)+N('M40 300 Q92 300 92 330 Q88 372 44 372 Q74 340 40 300 Z',o.topD)+P('M-34 330 L34 330 L0 398 Z',o.skinD,7)+['-28','28'].map((x,i)=>l(`M${x} 386 q-2 34 ${br} ${66-i*8}`,11)+l(`M${x} 386 q-2 34 ${br} ${66-i*8}`,5,'#fff')).join(''):P('M-32 300 H32 V346 Q0 366 -32 346 Z',o.skinD,7)+(o.fit=='sweater'?P('M-50 338 Q0 362 50 338 Q54 366 0 374 Q-54 366 -50 338 Z',o.stripe,6):'');
  const arms=(p.armL?arm(o,-1,-92*w,382,p.armL):'')+(p.armR?arm(o,1,92*w,382,p.armR):'');
  const hd=G(`translate(${(p.hx||0)} ${br*2+(p.hy||0)}) rotate(${p.tilt||0} 0 320)`,p.back?head(o,p):head(o,{...p,t}));
- const breathe=G(`translate(0 580) scale(${1-.004*br} ${1+.009*br}) translate(0 -580)`,torso+fit+neck+(p.under||'')+(p.armsFront?'':arms));
+ if(o.fit=='jacket'||o.fit=='denim'){const lap=P('M-34 340 L-80 356 L-62 392 L-28 446 Z',o.topD,7),pk=o.fit=='denim'?P('M-94 424 H-48 V462 L-71 474 L-94 462 Z',o.top,6)+l('M-94 436 H-48',4)+C(-71,450,6,'#e0b44c',4):l('M-92 500 L-58 548',9)+l('M-92 500 L-58 548',3,o.topD);
+  fit=P('M-36 340 H36 L28 588 H-28 Z',o.shirt,7)+(o.fit=='denim'?l('M-30 470 H30 M-29 500 H29',9,o.shirt2):'')+lap+mir(lap)+pk+mir(pk)+l('M-108 556 Q-70 568 -30 570 M108 556 Q70 568 30 570',6)+(o.fit=='denim'?[470,510,548].map(y=>C(42,y,6,'#e0b44c',4)).join(''):l('M32 446 L28 584',5,'#e0b44c'));}
+ if(o.fit=='knit')fit=[-66,-22,22,66].map(x=>l(`M${x} 392 q14 22 0 44 q-14 22 0 44 q14 22 0 44`,5,o.topD)).join('')+P('M-106 548 Q0 570 106 548 L106 578 Q0 600 -106 578 Z',o.top,7)+[-80,-48,-16,16,48,80].map(x=>l(`M${x} 560 v22`,4,o.topD)).join('');
+ const fr=(x1,y1,x2,y2)=>[0,.25,.5,.75,1].map(k=>l(`M${x1+(x2-x1)*k} ${y1+(y2-y1)*k} l5 22`,11)+l(`M${x1+(x2-x1)*k} ${y1+(y2-y1)*k} l5 22`,5,o.scarf)).join('');
+ const scarf=!o.scarf?'':fr(-4,470,32,474)+P('M-20 380 L34 388 L34 474 L-8 468 Z',o.scarfD,7)+fr(46,510,92,498)+P('M22 372 L76 356 L96 498 L44 512 Z',o.scarf,7)+l('M36 452 L88 440 M40 478 L92 466',9,o.scarfL)
+  +P('M-92 318 Q0 286 92 318 Q116 354 88 384 Q0 424 -88 384 Q-116 354 -92 318 Z',o.scarf)+N('M92 326 Q108 356 84 380 Q40 402 0 404 Q70 376 74 330 Z',o.scarfD)+l('M-86 348 Q0 386 88 342 M-74 378 Q-20 398 30 388',6,o.scarfD)+l('M-70 334 Q-40 346 -10 348',7,o.scarfL);
+ const breathe=G(`translate(0 580) scale(${1-.004*br} ${1+.009*br}) translate(0 -580)`,torso+fit+neck+(p.under||'')+(p.armsFront?'':arms)+scarf);
  return G(p.sq?`translate(0 796) scale(${2-p.sq} ${p.sq}) translate(0 -796)`:'',lg(L[0],L[1])+lg(-L[2]*-1*-1,L[3],1)+breathe+hd+(p.armsFront?arms:'')+(p.over||''))}
 const put=(x,fy,s,inner,rot=0,flip=1)=>G(`translate(${x} ${fy}) scale(${s*flip} ${s}) rotate(${rot} 0 -400) translate(0 -796)`,inner);
 const shadow=(x,y,s,h=0)=>EL(x,y,200*s*(1-h*.35),28*s*(1-h*.35),'#3a2030',0,.42*(1-h*.7));
