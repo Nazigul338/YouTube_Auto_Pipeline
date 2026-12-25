@@ -9,7 +9,7 @@ const puff=(x,y,k,s=1)=>k<=0||k>=1?'':[-1,-.5,.5,1].map(d=>C(x+d*150*s*(.6+k),y-
 const lines=(k,o=.8)=>`<g opacity="${o*k}">`+[...Array(26)].map((_,i)=>{const a=i*PI2/26+.1,r=(i%3)*60;return `<path d="M${960+Math.cos(a)*(760+r)} ${540+Math.sin(a)*(470+r)} L${960+Math.cos(a-.018)*1500} ${540+Math.sin(a-.018)*1500} L${960+Math.cos(a+.018)*1500} ${540+Math.sin(a+.018)*1500} Z" fill="#fff"/>`}).join('')+'</g>';
 const rope=(x1,y1,x2,y2,sag=0)=>{const d=`M${x1} ${y1} Q${(x1+x2)/2+sag} ${(y1+y2)/2+Math.abs(sag)} ${x2} ${y2}`;return l(d,17)+l(d,9,'#d9a55b')+`<path d="${d}" fill="none" stroke="#a87432" stroke-width="7" stroke-dasharray="3 13"/>`};
 const apple=(x,y,s,t)=>G(`translate(${x} ${y}) scale(${s})`,P('M0 -26 Q-14 -40 -34 -34 Q-60 -22 -52 14 Q-42 50 -16 50 Q0 44 16 50 Q42 50 52 14 Q60 -22 34 -34 Q14 -40 0 -26 Z','#c9483a',7)+N('M30 -24 Q50 -14 42 14 Q34 40 18 43 Q36 10 30 -24 Z','#9c2f26')+EL(-18,20,13,9,'#8a5a34',0,.8)+l('M0 -26 Q2 -46 12 -52',7)+P(`M20 -2 Q34 ${-18+Math.sin(t*6)*5} 30 ${-34+Math.sin(t*6)*6} Q40 ${-44+Math.sin(t*6)*6} 46 ${-32+Math.sin(t*6)*6} Q50 -12 34 6 Z`,'#a6d44c',5)+C(38,-34+Math.sin(t*6)*6,3.4,K)+EL(26,3,11,7,'#3a1a14'));
-const D={fist:'fist'}; const down=[[-168,560,'fist'],[168,560,'fist']];
+const D={fist:'fist'}; const down=[[-160,590,'relax'],[160,590,'relax']];
 const F=(i,x,y,s,p={},rot=0,flip=1)=>put(x,y,s,char(folk(i),{armL:down[0],armR:down[1],...p}),rot,flip);
 const SHOTS=[
  // 1 town: a small lie lifts someone

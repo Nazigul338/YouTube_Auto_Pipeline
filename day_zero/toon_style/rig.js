@@ -43,16 +43,20 @@ function head(o,p){ const y=p.yaw||0, h=HAIR[o.hs](o), ear=P('M-108 172 Q-142 15
  +G(`translate(${y*8} 0)`,h.f||'')+(o.hs=='hat'?'':'')+G(`translate(${y*24} 0)`,brow(-52,-ba+3)+brow(52,ba-3))
  +(p.sweat?[[-134,120],[136,96],[150,170]].map(([a,c],i)=>G(`translate(${a} ${c+((p.t||0)*90+i*30)%46}) scale(${1-(((p.t||0)*90+i*30)%46)/90})`,P('M0 -22 Q18 6 0 16 Q-18 6 0 -22 Z','#9fe4ff',5))).join(''):'')}
 function limb(d,c,w,cs){return l(d,w+15)+l(d,w,c)+(cs?`<path d="${d}" fill="none" stroke="${cs}" stroke-width="${w*.34}" transform="translate(${w*.26} ${w*.2})" opacity=".8"/>`:'')}
-function hand(o,x,y,a,kind='open',s=1){ // a: direction the arm points, degrees; fingers go forward
- let q=''; const fin=(ang,len)=>{const r=ang*Math.PI/180;return `M0 0 L${Math.cos(r)*len} ${Math.sin(r)*len}`};
- if(kind=='open'){const d=[fin(-34,46),fin(-6,52),fin(22,46),fin(-86,38)];q=d.map(k=>l(k,29)).join('')+C(0,0,25,o.skin,7)+d.map(k=>l(k,16,o.skin)).join('')+C(0,0,22,o.skin)}
- else if(kind=='point'){q=l(fin(0,60),30)+l(fin(-80,32),28)+C(0,0,28,o.skin,7)+l(fin(0,60),17,o.skin)+l(fin(-80,32),15,o.skin)+C(0,0,24.5,o.skin)+l('M14 14 Q22 6 14 0 M4 24 Q16 22 14 14',4)}
- else q=C(0,0,29,o.skin,7)+l('M16 -14 Q26 -12 24 -2 M22 0 Q28 6 20 12 M14 14 Q18 20 8 24',5);
- return G(`translate(${x} ${y}) rotate(${a}) scale(${s})`,q)}
+function hand(o,x,y,a,kind='relax',flip=1){ // +x: fingers, +y: thumb side
+ const sk=o.skin, fg=(x1,y1,x2,y2,w)=>[l(`M${x1} ${y1} L${x2} ${y2}`,w+14),l(`M${x1} ${y1} L${x2} ${y2}`,w,sk)];
+ let q='';
+ if(kind=='open'){const f=[fg(20,-12,48,-30,17),fg(24,-2,62,-4,18),fg(22,10,54,22,17),fg(6,14,22,42,17)];
+  q=f.map(k=>k[0]).join('')+EL(16,0,28,26,sk,7)+f.map(k=>k[1]).join('')+EL(15,0,24.5,22.5,sk)}
+ else if(kind=='point'){const f=[fg(22,-10,66,-12,18),fg(8,14,28,30,17)];
+  q=f[0][0]+EL(16,2,27,26,sk,7)+f[0][1]+EL(14,2,23,22,sk)+l('M30 2 Q44 6 34 14 M28 14 Q42 20 30 25',6)+f[1][0]+f[1][1]}
+ else if(kind=='fist')q=P('M-8 -23 C18 -33 46 -26 46 -2 C50 22 24 34 -8 23 Z',sk,7)+l('M36 -14 Q48 -11 40 -3 M40 -1 Q52 4 40 11',6)+P('M2 20 C10 34 36 32 36 18 C36 8 22 12 16 6',sk,7);
+ else q=P('M-10 -21 C14 -30 36 -30 48 -23 C60 -20 60 -9 48 -7 C64 -4 64 10 49 11 C60 15 55 28 41 25 C30 30 8 29 -10 21 Z',sk,7)+l('M32 -8 L48 -7 M32 10 L49 11',6)+P('M2 17 C8 40 32 48 39 39 C45 30 28 28 22 16',sk,7);
+ return G(`translate(${x} ${y}) rotate(${a}) scale(1.08 ${1.08*flip})`,q)}
 function arm(o,s,sx,sy,h){ const [hx,hy,kind,bend=1]=h,L=112;let dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy);const m=Math.min(d,2*L-2),X=sx+dx/d*m,Y=sy+dy/d*m;const k=Math.sqrt(Math.max(0,L*L-m*m/4))*bend*s*clamp((dy-10)/90,-.8,1);const ex=(sx+X)/2-dy/d*k*-1*1,ey=(sy+Y)/2+dx/d*k*-1;const cx=2*ex-(sx+X)/2,cy=2*ey-(sy+Y)/2;
  const a=Math.atan2(Y-cy,X-cx)*180/Math.PI, r=a*Math.PI/180, d1=`M${sx} ${sy} Q${cx} ${cy} ${X} ${Y}`;
- const flip=s<0?-1:1; return hand(o,X+Math.cos(r)*20,Y+Math.sin(r)*20,a,kind).replace(/scale\(1\)/,`scale(1 ${flip})`)+limb(d1,o.top,48,o.topD)+l(`M${X-Math.sin(r)*22} ${Y+Math.cos(r)*22} L${X+Math.sin(r)*22} ${Y-Math.cos(r)*22}`,19)+l(`M${X-Math.sin(r)*20} ${Y+Math.cos(r)*20} L${X+Math.sin(r)*20} ${Y-Math.cos(r)*20}`,9,o.topD)}
-var char=function(o,p={}){ const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0));
+ const flip=s<0?-1:1; return limb(d1,o.top,48,o.topD)+l(`M${X-Math.sin(r)*22} ${Y+Math.cos(r)*22} L${X+Math.sin(r)*22} ${Y-Math.cos(r)*22}`,19)+l(`M${X-Math.sin(r)*20} ${Y+Math.cos(r)*20} L${X+Math.sin(r)*20} ${Y-Math.cos(r)*20}`,9,o.topD)+hand(o,X+Math.cos(r)*17,Y+Math.sin(r)*17,a,kind,flip)}
+var char=function(o,p={}){if(o.rest)p={...p,armL:p.armL||o.rest[0],armR:p.armR||o.rest[1]}; const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0));
  const shoe=P('M-104 700 L-30 700 L-26 742 Q-20 770 -26 796 L-150 796 Q-166 768 -140 750 Q-112 738 -104 700 Z',o.shoe)+N('M-60 704 L-34 704 L-30 742 Q-24 762 -30 776 L-70 776 Q-52 740 -60 704 Z',o.shoeD)
   +(o.iron?P('M-160 772 H-22 V814 H-160 Z','#6d7686',8)+N('M-156 794 H-26 V810 H-156 Z','#4c5463')+[-140,-91,-42].map(x=>C(x,787,6,'#c9d0da',4)).join('')+l('M-150 779 H-104',4,'#aeb7c4'):l('M-156 778 H-26',6))+l('M-112 734 L-84 742 M-124 750 L-92 757',6)+P('M-106 694 H-28 V712 H-106 Z',o.sock||'#ec6a4c',6);
  const leg=P('M-104 548 L6 548 L-6 660 Q-6 690 -18 700 Q-62 716 -108 698 Q-122 690 -120 650 Q-120 600 -104 548 Z',o.pants)+N('M-40 556 L2 556 L-10 660 Q-10 688 -22 696 Q-42 703 -58 703 Q-30 640 -40 556 Z',o.pantsD)+l('M-114 672 Q-62 690 -12 674',6);
@@ -65,7 +69,7 @@ var char=function(o,p={}){ const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0
  if(o.fit=='apron')fit=P(`M${-60*w} 420 H${60*w} L${84*w} 604 Q0 626 ${-84*w} 604 Z`,'#fff4dc',7)+l(`M${-60*w} 420 L${-52*w} 344 M${60*w} 420 L${52*w} 344`,9)+P(`M${-34*w} 500 H${34*w} V552 Q0 566 ${-34*w} 552 Z`,'#fff4dc',6);
  if(o.fit=='suit')fit=P(`M-40 340 L0 470 L40 340 Z`,'#fff',7)+P('M0 372 L-38 350 V398 Z M0 372 L38 350 V398 Z','#e0324a',7)+C(0,372,10,'#e0324a',6)+l(`M0 470 V584`,6)+C(0,500,8,'#e0a92e',4)+C(0,540,8,'#e0a92e',4)+l(`M${-88*w} 360 Q0 520 ${88*w} 360`,18)+l(`M${-88*w} 360 Q0 520 ${88*w} 360`,9,'#ffd34d')+C(0,442,24,'#ffd34d',7);
  if(o.fit=='sweater')fit=l(`M${-110*w} 470 Q0 490 ${110*w} 470`,14,o.stripe)+l(`M${-108*w} 510 Q0 530 ${108*w} 510`,14,o.stripe)+l(`M${-104*w} 556 Q0 576 ${104*w} 556`,6);
- if(p.medal)fit+=P('M-50 388 L-6 470 L14 470 L50 388 L28 380 L4 432 L-26 380 Z','#e0324a',6)+C(4,498,42,'#ffcf33',8)+C(4,498,28,'#ffe27a',5)+P('M4 478 L10 492 L25 493 L13 503 L17 518 L4 509 L-9 518 L-5 503 L-17 493 L-2 492 Z','#e79a1c',4);
+ let med='';if(p.medal)med=P('M-50 388 L-6 470 L14 470 L50 388 L28 380 L4 432 L-26 380 Z','#e0324a',6)+C(4,498,42,'#ffcf33',8)+C(4,498,28,'#ffe27a',5)+P('M4 478 L10 492 L25 493 L13 503 L17 518 L4 509 L-9 518 L-5 503 L-17 493 L-2 492 Z','#e79a1c',4);
  const neck=o.fit=='hoodie'?P('M-86 356 Q-112 326 -88 300 Q-60 282 0 284 Q60 282 88 300 Q112 326 86 356 Q74 382 34 378 L0 408 L-34 378 Q-74 382 -86 356 Z',o.top)+N('M40 300 Q92 300 92 330 Q88 372 44 372 Q74 340 40 300 Z',o.topD)+P('M-34 330 L34 330 L0 398 Z',o.skinD,7)+['-28','28'].map((x,i)=>l(`M${x} 386 q-2 34 ${br} ${66-i*8}`,11)+l(`M${x} 386 q-2 34 ${br} ${66-i*8}`,5,'#fff')).join(''):P('M-32 300 H32 V346 Q0 366 -32 346 Z',o.skinD,7)+(o.fit=='sweater'?P('M-50 338 Q0 362 50 338 Q54 366 0 374 Q-54 366 -50 338 Z',o.stripe,6):'');
  const arms=(p.armL?arm(o,-1,-92*w,382,p.armL):'')+(p.armR?arm(o,1,92*w,382,p.armR):'');
  const hd=G(`translate(${(p.hx||0)} ${br*2+(p.hy||0)}) rotate(${p.tilt||0} 0 320)`,p.back?head(o,p):head(o,{...p,t}));
@@ -75,12 +79,14 @@ var char=function(o,p={}){ const w=o.bw||1, t=p.t||0, br=Math.sin(t*2.6+(o.ph||0
  const fr=(x1,y1,x2,y2)=>[0,.25,.5,.75,1].map(k=>l(`M${x1+(x2-x1)*k} ${y1+(y2-y1)*k} l5 22`,11)+l(`M${x1+(x2-x1)*k} ${y1+(y2-y1)*k} l5 22`,5,o.scarf)).join('');
  const scarf=!o.scarf?'':fr(-4,470,32,474)+P('M-20 380 L34 388 L34 474 L-8 468 Z',o.scarfD,7)+fr(46,510,92,498)+P('M22 372 L76 356 L96 498 L44 512 Z',o.scarf,7)+l('M36 452 L88 440 M40 478 L92 466',9,o.scarfL)
   +P('M-92 318 Q0 286 92 318 Q116 354 88 384 Q0 424 -88 384 Q-116 354 -92 318 Z',o.scarf)+N('M92 326 Q108 356 84 380 Q40 402 0 404 Q70 376 74 330 Z',o.scarfD)+l('M-86 348 Q0 386 88 342 M-74 378 Q-20 398 30 388',6,o.scarfD)+l('M-70 334 Q-40 346 -10 348',7,o.scarfL);
- const breathe=G(`translate(0 580) scale(${1-.004*br} ${1+.009*br}) translate(0 -580)`,torso+fit+neck+(p.under||'')+(p.armsFront?'':arms)+scarf);
+ const breathe=G(`translate(0 580) scale(${1-.004*br} ${1+.009*br}) translate(0 -580)`,torso+fit+neck+(p.under||'')+(p.armsFront?'':arms)+scarf+med);
  return G(p.sq?`translate(0 796) scale(${2-p.sq} ${p.sq}) translate(0 -796)`:'',lg(L[0],L[1])+lg(-L[2]*-1*-1,L[3],1)+breathe+hd+(p.armsFront?arms:'')+(p.over||''))}
 const put=(x,fy,s,inner,rot=0,flip=1)=>G(`translate(${x} ${fy}) scale(${s*flip} ${s}) rotate(${rot} 0 -400) translate(0 -796)`,inner);
 const shadow=(x,y,s,h=0)=>EL(x,y,200*s*(1-h*.35),28*s*(1-h*.35),'#3a2030',0,.42*(1-h*.7));
 // ---------------- cast
-const MILO={hs:'milo',hair:'#d4622a',hairD:'#a94719',hairL:'#ef8a4d',skin:'#f2b27c',skinD:'#d98f5b',top:'#7d2f4a',topD:'#5f2138',pants:'#4f6486',pantsD:'#3c4e6c',shoe:'#fff6e6',shoeD:'#e3d3bd',fit:'hoodie',pocket:1,freck:1,iron:1};
+const MILO={hs:'sleek',hair:'#d4622a',hairD:'#a94719',hairL:'#ef8a4d',browc:'#5a2a12',soft:1,ev:'color',iris:'#3f9a63',skin:'#f2b27c',skinD:'#d98f5b',freck:1,
+ fit:'denim',top:'#4f7fb5',topD:'#3a628f',shirt:'#f7f7f2',shirt2:'#e0524a',pants:'#c2a06c',pantsD:'#a08151',shoe:'#e0524a',shoeD:'#b83b35',sock:'#fff',iron:1,
+ scarf:'#2f9e4a',scarfD:'#1f7536',scarfL:'#7fd07f',rest:[[-158,590,'relax'],[158,590,'relax']]};
 const JUNO={hs:'puffs',hair:'#2a1d2e',hairD:'#1b121e',hairL:'#57405f',skin:'#9a5f3e',skinD:'#7c472c',top:'#ffc93c',topD:'#e0a01f',stripe:'#2fa39a',pants:'#2fa39a',pantsD:'#217d77',shoe:'#ff6b57',shoeD:'#d64c3b',sock:'#fff',fit:'sweater',lash:1,bw:.92,bw2:.8,ph:2};
 const SELLER={hs:'bald',hair:'#6b6470',skin:'#f3b195',skinD:'#d98c70',top:'#4fa06a',topD:'#397d50',pants:'#6b5040',pantsD:'#523b2e',shoe:'#3a3440',shoeD:'#28232d',fit:'apron',bw:1.18,stache:'#6b6470',browc:'#4c4652',ph:1};
 const MAYOR={hs:'hat',hair:'#d8d4e2',skin:'#e7a88a',skinD:'#c98568',top:'#5b3b8c',topD:'#432a6b',pants:'#37304a',pantsD:'#282236',shoe:'#2b2633',shoeD:'#1c1822',fit:'suit',bw:1.4,mono:1,stache:'#d8d4e2',browc:'#a9a3b8',ph:3};
