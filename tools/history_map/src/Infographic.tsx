@@ -129,7 +129,9 @@ const KINDS: Record<string, React.FC<P>> = {
   damage: ({ u, cx }) => (<g><path d={`M${cx - 620} 700 A620 500 0 0 1 ${cx + 620} 700 Z`} fill="#cfd5da" />{[-460, -230, 0, 230, 460].map((x) => <path key={x} d={`M${cx + x} 700 Q${cx + x * 0.7} 330 ${cx} 200`} stroke="#8b949c" strokeWidth={6} fill="none" />)}
     <g transform={`translate(${cx + 190} 320) scale(${pop(u, 0.9)})`}><path d="M-52 -20 L-10 -46 L8 -20 L50 -30 L30 12 L48 40 L0 30 L-40 46 L-30 8 Z" fill="#141820" /><circle r={86 + 12 * Math.sin(u * 7)} fill="none" stroke={R} strokeWidth={10} /></g>
     <Tx x={cx} y={130} s={66} c={R}>FEBRERO DE 2025 · IMPACTO DE UN DRON</Tx><Tx x={cx} y={790} s={52} o={k(u, 3, 3.6)}>Incendio y daños · la reparación llevará años</Tx></g>),
-  chain: ({ u, d, cx }) => (<g><Tx x={cx} y={140} s={86} c={R}>NO FUE UN SOLO ERROR</Tx>{["Un diseño con un defecto", "Un secreto sobre ese defecto", "Una prueba aplazada", "Un equipo sin preparar", "Reglas que se saltaron", "Un silencio de un día y medio"].map((t, i) => { const at = 0.8 + i * Math.max(0.9, (d - 4) / 6); return (
+  chain: ({ u, d, cx }) => (<g><Tx x={cx} y={140} s={86} c={R}>NO FUE UN SOLO ERROR</Tx>
+    <line x1={cx - 500} x2={cx - 500} y1={240} y2={800} stroke={Y} strokeWidth={14} strokeLinecap="round" strokeDasharray="4 38" strokeDashoffset={-u * 90} />
+    <circle cx={cx - 500} cy={240 + ((u * 230) % 560)} r={22 + 6 * Math.sin(u * 8)} fill={R} />{["Un diseño con un defecto", "Un secreto sobre ese defecto", "Una prueba aplazada", "Un equipo sin preparar", "Reglas que se saltaron", "Un silencio de un día y medio"].map((t, i) => { const at = 0.8 + i * Math.max(0.9, (d - 4) / 6); return (
     <g key={t} opacity={k(u, at, at + 0.35)} transform={`translate(${cx - 430 + (1 - k(u, at, at + 0.35)) * -90} ${240 + i * 98})`}><rect width={70} height={70} rx={12} fill="none" stroke={Y} strokeWidth={7} /><path d="M14 36 L30 54 L60 14" stroke={i === 5 ? R : G} strokeWidth={11} fill="none" /><Tx x={110} y={52} s={58} a="start">{t}</Tx></g>); })}</g>),
 };
 
