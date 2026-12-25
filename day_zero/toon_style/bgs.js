@@ -1,0 +1,2 @@
+const { launch } = require('/root/.claude/skills/stickman-films/scripts/_browser');
+(async()=>{const b=await launch({});await Promise.all((process.argv[2]||'A,B,C,D,F,G,P,Pc').split(',').map(async s=>{const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log(s,'ERR',e.message));await p.goto('file://'+__dirname+'/bg2.html?s='+s);await p.waitForFunction('window.done',{timeout:90000}).catch(e=>console.log(s,'timeout'));await p.screenshot({path:'bg_'+s+'.png'});await p.close()}));await b.close()})();
