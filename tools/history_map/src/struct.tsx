@@ -61,6 +61,27 @@ export const StructOverlay: React.FC<{ story: any; t: number }> = ({ story, t })
       </div>);
     }
   }
+  // REACTOR LOG (video 22): time of that night + thermal power as a line that draws itself. story.power = [{t, time, mw, end}]
+  if (S.progress === "potencia") {
+    const pw: { t: number; time: string; mw: number; end?: number; over?: boolean }[] = (story as any).power ?? [];
+    const k = pw.filter((x) => t >= x.t).length - 1;
+    if (k >= 0 && t < (pw[pw.length - 1].end ?? dur)) {
+      const now = pw[k], end = pw[pw.length - 1].end ?? dur, red = now.over || now.mw < 100;
+      const X = (i: number) => 14 + (i * 372) / (pw.length - 1), Y = (mw: number) => 150 - (Math.min(mw, 3400) / 3400) * 120;
+      let d = `M${X(0)} ${Y(pw[0].mw)}`;
+      for (let i = 1; i <= k; i++) {
+        const q = i < k ? 1 : interpolate(t, [pw[i].t, pw[i].t + 0.9], [0, 1], clamp), y = pw[i].over ? 2 : Y(pw[i].mw);
+        d += ` L${X(i - 1) + (X(i) - X(i - 1)) * q} ${Y(pw[i - 1].mw) + (y - Y(pw[i - 1].mw)) * q}`;
+      }
+      els.push(<div key="p" style={{ position: "absolute", right: 34, top: 28, width: 470, opacity: interpolate(t, [pw[0].t, pw[0].t + 0.5, end - 0.6, end], [0, 1, 1, 0], clamp), background: "rgba(14,16,20,.86)", border: `3px solid ${red ? "#FF5A45" : acc}`, borderRadius: 8, padding: "10px 0 6px", fontFamily: "MapSerif, serif", color: "#FFF6E2" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", padding: "0 16px", alignItems: "baseline" }}><span style={{ fontSize: 40, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{now.time}</span><span style={{ fontSize: 36, fontWeight: 800, color: red ? "#FF5A45" : acc }}>{now.over ? "▲▲▲" : `≈ ${now.mw} MW`}</span></div>
+        <svg width={464} height={188} viewBox="0 0 400 162"><line x1={14} x2={386} y1={150} y2={150} stroke="#FFF6E2" strokeOpacity={0.45} strokeWidth={2} />
+          <rect x={14} y={Y(700)} width={372} height={150 - Y(700)} fill="#FF5A45" opacity={0.16} /><text x={20} y={145} fontSize={17} fill="#FF9A88" fontFamily="MapSerif, serif">ZONA INESTABLE</text>
+          <path d={d} fill="none" stroke={red ? "#FF5A45" : acc} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" /></svg>
+        <div style={{ fontSize: 22, opacity: 0.75, textAlign: "center", letterSpacing: 2 }}>POTENCIA TÉRMICA · cifras aproximadas</div>
+      </div>);
+    }
+  }
   if (S.progress === "bar") {
     els.push(<div key="p" style={{ position: "absolute", left: 0, top: 0, width: W * Math.min(1, t / dur), height: 10, background: acc, boxShadow: `0 0 14px ${acc}` }} />);
   }
