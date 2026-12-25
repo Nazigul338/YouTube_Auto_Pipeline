@@ -41,6 +41,26 @@ export const StructOverlay: React.FC<{ story: any; t: number }> = ({ story, t })
         background: now ? acc : on ? "#2F7F5B" : "rgba(10,35,45,.55)", color: now ? "#1b1410" : "#fff", border: "4px solid #0B2A33", transform: `scale(${now ? 1.12 + 0.05 * Math.sin(t * 4) : 1})` }}>{on && !now ? "✓" : i + 1}</div>; })}
     </div>);
   }
+  // SHIP'S LOG (video 21): day counter + how many ships are left. story.log = [{t, day, ships}], day runs evenly between the points
+  if (S.progress === "bitacora") {
+    const lg: { t: number; day: number; ships: number }[] = (story as any).log ?? [];
+    const k = lg.filter((x) => t >= x.t).length - 1;
+    if (k >= 0) {
+      const a0 = lg[k], b0 = lg[k + 1];
+      const day = Math.round(b0 ? a0.day + (b0.day - a0.day) * Math.min(1, (t - a0.t) / Math.max(0.01, b0.t - a0.t)) : a0.day);
+      const total = lg[0].ships;
+      const lost = lg.filter((x, i) => i > 0 && x.ships < lg[i - 1].ships);
+      els.push(<div key="p" style={{ position: "absolute", right: 36, top: 30, opacity: interpolate(t, [lg[0].t, lg[0].t + 0.6, dur - 1.6, dur - 0.9], [0, 1, 1, 0], clamp), background: "rgba(12,26,42,.80)", border: `2px solid ${acc}`, borderRadius: 10, padding: "10px 18px 10px", fontFamily: "MapSerif, serif", color: "#FFF6E2", width: 262 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><span style={{ fontSize: 24, letterSpacing: 3, color: acc, fontWeight: 700 }}>DÍA</span><span style={{ fontSize: 46, fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{day}</span></div>
+        <div style={{ display: "flex", gap: 7, marginTop: 8 }}>{Array.from({ length: total }, (_, i) => {
+          const li = total - 1 - i, when = lost[li]?.t ?? 1e9, q = interpolate(t, [when, when + 0.7], [0, 1], clamp), pop = when < t && t < when + 1.2 ? 1 + 0.35 * Math.sin(Math.PI * Math.min(1, (t - when) / 1.2)) : 1;
+          return <svg key={i} width={40} height={38} viewBox="0 0 40 38" style={{ transform: `scale(${pop})` }}>
+            <g opacity={1 - 0.68 * q}><path d="M3 25 H37 L32 34 H9 Z" fill="#8A5A34" stroke="#FFF6E2" strokeWidth={1.5} /><path d="M20 3 V25" stroke="#FFF6E2" strokeWidth={2} /><path d="M12 6 Q24 13 12 21 L29 21 Q36 13 29 6 Z" fill="#FFF1CF" /></g>
+            {q > 0 && <path d="M6 5 L34 33 M34 5 L6 33" stroke="#E2543B" strokeWidth={4} strokeLinecap="round" opacity={q} />}
+          </svg>; })}</div>
+      </div>);
+    }
+  }
   if (S.progress === "bar") {
     els.push(<div key="p" style={{ position: "absolute", left: 0, top: 0, width: W * Math.min(1, t / dur), height: 10, background: acc, boxShadow: `0 0 14px ${acc}` }} />);
   }
@@ -66,6 +86,26 @@ export const StructOverlay: React.FC<{ story: any; t: number }> = ({ story, t })
   }
   if (S.frame === "vignette") {
     els.push(<AbsoluteFill key="f" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)" }} />);
+  }
+
+  // TWO CLOCKS (video 21): the ship sails west around the world and its clock falls behind the clock at home, 15° = 1 h
+  const ck = (story as any).clocks as { t0: number; a: number; b: number; t1: number } | undefined;
+  if (ck && t > ck.t0 && t < ck.t1) {
+    const op = interpolate(t, [ck.t0, ck.t0 + 0.5, ck.t1 - 0.5, ck.t1], [0, 1, 1, 0], clamp), k = interpolate(t, [ck.a, ck.b], [0, 1], clamp);
+    const R = 118, gap = Math.round(24 * k);
+    const Clock = (x: number, h: number, name: string, sub: string, col: string) => (
+      <g key={name} transform={`translate(${x},${H * 0.44})`}>
+        <circle r={R + 12} fill="rgba(12,26,42,.86)" stroke={col} strokeWidth={6} /><circle r={R - 4} fill="#FFF6E2" />
+        {Array.from({ length: 12 }, (_, i) => <line key={i} x1={0} x2={0} y1={-R + 14} y2={-R + (i % 3 ? 26 : 34)} stroke="#2A2018" strokeWidth={i % 3 ? 4 : 7} transform={`rotate(${i * 30})`} />)}
+        <line x1={0} y1={12} x2={0} y2={-R * 0.52} stroke="#2A2018" strokeWidth={11} strokeLinecap="round" transform={`rotate(${h * 30})`} />
+        <line x1={0} y1={16} x2={0} y2={-R * 0.76} stroke="#2A2018" strokeWidth={6} strokeLinecap="round" transform={`rotate(${(h % 1) * 360})`} /><circle r={9} fill={col} />
+        <text y={-R - 34} textAnchor="middle" fontFamily="MapSerif, serif" fontWeight={800} fontSize={42} fill="#FFF6E2" stroke="#14202A" strokeWidth={9} paintOrder="stroke">{name}</text>
+        <text y={R + 62} textAnchor="middle" fontFamily="MapSerif, serif" fontWeight={800} fontSize={40} fill={col} stroke="#14202A" strokeWidth={9} paintOrder="stroke">{sub}</text>
+      </g>);
+    els.push(<svg key="ck" width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: op }}>
+      {Clock(W * 0.17, 12, "A BORDO", `${Math.round(360 * k)}° al oeste`, acc)}
+      {Clock(W * 0.83, 12 + 24 * k, "EN CASA", gap ? `+${gap} h${gap === 24 ? " = 1 día" : ""}` : "la misma hora", "#FF8A6B")}
+    </svg>);
   }
 
   // OUTRO

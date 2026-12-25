@@ -28,7 +28,7 @@ export function makeNaoKit(stage){
     const sk=cyl([0,0,.70],[0,0,1.0],.27,.20,k,12);g.add(sk);const h=new T.Mesh(new T.SphereGeometry(.125,14,12),skin);h.position.z=1.60;h.scale.set(1,.88,1.15);h.castShadow=true;g.add(h);const cap=new T.Mesh(new T.SphereGeometry(.142,14,8,0,6.3,0,1.5),cloth(['#7a241c','#2f3a3f','#8b7a55'][i%3]));cap.rotation.x=Math.PI/2;cap.position.z=1.635;g.add(cap);
     g.arms=[1,-1].map(s=>{const a=new T.Group();a.position.set(0,.25*s,1.40);a.add(cyl([0,0,0],[.05,.05*s,-.30],.066,.055,k,8),cyl([.05,.05*s,-.30],[.26,.02*s,-.44],.05,.042,skin,8));g.add(a);return a});return g};
 
-  return function build({worn=false,seed=1,crew=7}={}){
+  return function build({worn=false,seed=1,crew=7,furled=false}={}){
     const R=rng(seed*977+5),ship=new T.Group(),anim=[];const add=(...o)=>ship.add(...o);
     for(const s of[1,-1]){
       add(grid(96,36,(u,v)=>{const p=pt(u,v);return[p[0],p[1]*s,p[2]]},M.hull));
@@ -65,12 +65,13 @@ export function makeNaoKit(stage){
     // square sail: hangs from a yard, bellies forward, corners pulled aft
     const brace=.30;const sq=(ms,zTop,zBot,w0,w1,belly,mat,ph)=>{const c=ms.at(zTop),cb=ms.at(zBot);const yard=(z,w,p)=>add(cyl([p[0]+.45+Math.sin(brace)*w/2,-Math.cos(brace)*w/2,z],[p[0]+.45-Math.sin(brace)*w/2,Math.cos(brace)*w/2,z],.13,.13,M.spar,8));
       const f=(u,v,t)=>{const a=(u-.5),w=mix(w1,w0,v),y=a*w,z=mix(zBot,zTop,v)+(1-v)*Math.pow(Math.abs(a)*2,2)*-.55+(1-v)*.55;const b=belly*Math.pow(Math.sin(Math.PI*clamp(.5+a*.98)),.62)*Math.sin(Math.PI*Math.pow(1-v,.74)*.86+.04)*(1+.07*Math.sin(t*2.1+ph+u*3))+.10*Math.sin(t*5.2+u*7+v*5+ph)*(1-v)*.8;const px=mix(cb[0],c[0],v)+.55+b;return[px-Math.sin(brace)*y,Math.cos(brace)*y,z]};
-      yard(zTop+.05,w0+1.0,c);const m=grid(34,26,(u,v)=>f(u,v,0),mat);add(m);anim.push(t=>{const P=m.geometry.attributes.position,a=P.array;let k=0;for(let j=0;j<=26;j++)for(let i=0;i<=34;i++){const q=f(i/34,j/26,t);a[k++]=q[0];a[k++]=q[1];a[k++]=q[2]}P.needsUpdate=true;m.geometry.computeVertexNormals()});
+      yard(zTop+.05,w0+1.0,c);
+      if(furled){const e=k=>[c[0]+.45-Math.sin(brace)*k*w0/2,Math.cos(brace)*k*w0/2,zTop-.28];add(tube(Array.from({length:23},(_,i)=>{const k=i/11-1,q=e(k*.94);return[q[0],q[1],q[2]-.10*Math.abs(Math.sin(i*1.9))]}),.27,mat,70));for(let i=-5;i<=5;i++){const q=e(i/5.6);add(cyl([q[0],q[1]-.05,q[2]-.02],[q[0],q[1]+.05,q[2]-.02],.36,.36,M.rope,10))}const a=e(-1),b=e(1);return{port:b,star:a}}const m=grid(34,26,(u,v)=>f(u,v,0),mat);add(m);anim.push(t=>{const P=m.geometry.attributes.position,a=P.array;let k=0;for(let j=0;j<=26;j++)for(let i=0;i<=34;i++){const q=f(i/34,j/26,t);a[k++]=q[0];a[k++]=q[1];a[k++]=q[2]}P.needsUpdate=true;m.geometry.computeVertexNormals()});
       return{port:f(1,0,0),star:f(0,0,0)}};
     const sm=worn?S.worn:S.new;const c1=sq(main,16.0,6.0,13.6,14.6,2.7,sm,0);if(!worn)sq(main,22.4,17.6,6.4,10.4,1.25,sm,1.4);
     const c2=sq(fore,worn?12.4:13.2,6.1,8.4,9.2,1.65,sm,2.2);if(!worn)sq(fore,17.9,14.0,4.4,7.0,.85,sm,3.1);
     // lateen mizzen
-    {const a=[miz.x+4.2,0,7.6],b=[miz.x-4.6,0,17.4],cl=[miz.x-6.0,0,8.2];add(cyl(a,b,.13,.08,M.spar,8));const f=(u,v,t)=>{const p=[mix(a[0],b[0],u),0,mix(a[2],b[2],u)],z=[mix(p[0],mix(a[0],cl[0],u),v),0,mix(p[2],mix(a[2],cl[2],u),v)];const be=1.15*Math.sin(Math.PI*clamp(u*.92+.04))*Math.sin(Math.PI*clamp(v*.8+.04))*(1+.08*Math.sin(t*2.3+u*4));return[z[0]+be*.3,.12+be,z[2]]};const m=grid(24,18,(u,v)=>f(u,v,0),sm);add(m);anim.push(t=>{const P=m.geometry.attributes.position,q=P.array;let k=0;for(let j=0;j<=18;j++)for(let i=0;i<=24;i++){const e=f(i/24,j/18,t);q[k++]=e[0];q[k++]=e[1];q[k++]=e[2]}P.needsUpdate=true;m.geometry.computeVertexNormals()})}
+    {const a=[miz.x+4.2,0,7.6],b=[miz.x-4.6,0,17.4],cl=furled?[miz.x-4.75,0,16.9]:[miz.x-6.0,0,8.2],af=furled?[miz.x+4.1,0,7.2]:a;add(cyl(a,b,.13,.08,M.spar,8));const f=(u,v,t)=>{const p=[mix(a[0],b[0],u),0,mix(a[2],b[2],u)],z=[mix(p[0],mix(af[0],cl[0],u),v),0,mix(p[2],mix(af[2],cl[2],u),v)];const be=(furled?0:1.15)*Math.sin(Math.PI*clamp(u*.92+.04))*Math.sin(Math.PI*clamp(v*.8+.04))*(1+.08*Math.sin(t*2.3+u*4));return[z[0]+be*.3,.12+be,z[2]]};const m=grid(24,18,(u,v)=>f(u,v,0),sm);add(m);anim.push(t=>{const P=m.geometry.attributes.position,q=P.array;let k=0;for(let j=0;j<=18;j++)for(let i=0;i<=24;i++){const e=f(i/24,j/18,t);q[k++]=e[0];q[k++]=e[1];q[k++]=e[2]}P.needsUpdate=true;m.geometry.computeVertexNormals()})}
     // standing rigging: shrouds + ratlines + stays (one merged mesh of thin rods)
     const rods=[],rod=(a,b,r=.035)=>rods.push([a,b,r]);
     const shroud=(ms,z,u0,u1,n)=>{for(const s of[1,-1]){const ft=[];for(let i=0;i<n;i++){const u=mix(u0,u1,i/(n-1)),p=pt(u,1);const f=[p[0],(p[1]+.28)*s,p[2]+.05];ft.push(f);rod(f,[ms.at(z)[0],.18*s,z],.036)}const tp=[ms.at(z)[0],.18*s,z];for(let k=1;k<(z-3)/.62;k++){const v=k*.62/(z-ft[0][2]);if(v>.93)break;const a=ft[0].map((q,i)=>mix(q,tp[i],v)),b=ft[n-1].map((q,i)=>mix(q,tp[i],v));rod(a,b,.018)}}};
