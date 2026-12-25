@@ -1,0 +1,40 @@
+<body style="margin:0;background:url(bg.png) 0 0/1920px 1080px;width:1920px;height:1080px;overflow:hidden">
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" id="v"></svg>
+<script>
+const K='#140f14',SK='#f2b27c',SD='#d98f5b',HD='#7d2f4a',HS='#5f2138',PT='#4f6486',PS='#3c4e6c',SH='#fff6e6',HR='#d4622a',HD2='#a94719';
+const P=(d,f,w=8,s=K)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`, N=(d,f)=>`<path d="${d}" fill="${f}"/>`, l=(d,w=7,s=K)=>P(d,'none',w,s);
+const mir=s=>`<g transform="scale(-1,1)">${s}</g>`;
+const shoe=P('M-104 700 L-30 700 L-26 742 Q-20 770 -26 796 L-150 796 Q-166 768 -140 750 Q-112 738 -104 700 Z',SH)+N('M-60 704 L-34 704 L-30 742 Q-24 762 -30 776 L-70 776 Q-52 740 -60 704 Z','#e3d3bd')+l('M-156 778 H-26',6)+l('M-112 734 L-84 742 M-124 750 L-92 757',6)+P('M-106 694 H-28 V712 H-106 Z','#ec6a4c',6);
+const leg=P('M-104 548 L6 548 L-6 660 Q-6 690 -18 700 Q-62 716 -108 698 Q-122 690 -120 650 Q-120 600 -104 548 Z',PT)+N('M-40 556 L2 556 L-10 660 Q-10 688 -22 696 Q-42 703 -58 703 Q-30 640 -40 556 Z',PS)+l('M-114 672 Q-62 690 -12 674',6)+l('M-96 590 Q-88 604 -72 606',5);
+const arm=l('M-98 432 Q-108 470 -92 498',6)+P('M-96 506 Q-80 486 -58 492 L-40 528 Q-52 552 -78 548 Q-96 538 -96 506 Z',HS,7)+l('M-84 510 L-68 540 M-70 504 L-55 533',5);
+const body=P('M-70 340 Q-128 352 -146 420 Q-172 470 -158 510 Q-146 544 -104 548 L-100 576 Q0 596 100 576 L104 548 Q146 544 158 510 Q172 470 146 420 Q128 352 70 340 Z',HD)
+ +N('M88 352 Q126 362 141 420 Q167 470 153 508 Q142 538 100 543 L96 572 Q40 582 20 583 Q92 540 104 460 Q108 400 88 352 Z',HS)
+ +P('M-56 470 H56 L92 550 Q0 566 -92 550 Z',HD,7)+l('M-98 556 Q0 574 98 556',6)+arm+mir(arm);
+const hood=P('M-86 356 Q-112 326 -88 300 Q-60 282 0 284 Q60 282 88 300 Q112 326 86 356 Q74 382 34 378 L0 408 L-34 378 Q-74 382 -86 356 Z',HD)+N('M40 300 Q92 300 92 330 Q88 372 44 372 Q74 340 40 300 Z',HS)+P('M-34 330 L34 330 L0 398 Z',SD,7);
+const str=(k)=>l(`M-28 386 q${-3+k} 34 ${-2+k*2} 66`,11)+l(`M28 386 q${3+k} 30 ${3+k*2} 58`,11)+l(`M-28 386 q${-3+k} 34 ${-2+k*2} 66`,5,'#fff')+l(`M28 386 q${3+k} 30 ${3+k*2} 58`,5,'#fff');
+const face='M-114 176 Q-118 60 0 56 Q118 60 114 176 Q114 246 70 292 Q36 324 0 324 Q-36 324 -70 292 Q-114 246 -114 176 Z';
+const ear=P('M-108 172 Q-142 158 -140 194 Q-134 226 -104 220 Z',SK,7)+l('M-126 186 Q-116 188 -116 204',5);
+const hair=P('M-110 212 Q-128 182 -124 146 Q-146 146 -164 126 Q-140 122 -132 104 Q-156 92 -164 66 Q-138 72 -122 58 Q-126 22 -98 -8 Q-90 14 -74 16 Q-44 -34 18 -40 Q4 -24 14 -14 Q70 -36 120 -4 Q100 2 104 14 Q146 28 158 74 Q140 66 132 74 Q152 108 142 150 Q134 142 128 146 Q126 184 110 212 Q104 176 92 152 Q88 128 96 104 Q66 142 16 142 Q34 124 34 104 Q-2 148 -62 146 Q-48 134 -46 118 Q-84 140 -98 160 Q-104 184 -110 212 Z',HR)
+ +N('M128 142 Q124 178 111 200 Q106 172 96 150 Q92 128 102 98 Q124 80 118 46 Q140 58 147 72 Q132 66 126 76 Q144 110 137 144 Z',HD2)
+ +l('M-92 62 Q-86 34 -62 22 M-14 24 Q14 -2 52 2 M70 40 Q92 42 104 60',6,HD2)+l('M-60 70 Q-30 40 6 36',6,'#ef8a4d');
+function eye(x,lid,px,py,c){ if(lid>=1) return l(`M${x-44} 196 Q${x} 214 ${x+44} 196`,8);
+ const y=152+lid*84; return `<clipPath id="${c}"><ellipse cx="${x}" cy="194" rx="47" ry="43"/></clipPath><ellipse cx="${x}" cy="194" rx="47" ry="43" fill="#fff"/><g clip-path="url(#${c})"><circle cx="${x+px}" cy="${200+py}" r="17" fill="${K}"/><circle cx="${x+px+6}" cy="${194+py}" r="5" fill="#fff"/><rect x="${x-60}" y="130" width="120" height="${y-130}" fill="${SK}"/><path d="M${x-60} ${y} H${x+60}" stroke="${K}" stroke-width="9"/></g><ellipse cx="${x}" cy="194" rx="47" ry="43" fill="none" stroke="${K}" stroke-width="7"/>`}
+const mouths={line:l('M-20 268 Q0 260 22 266',7),smirk:l('M-26 266 Q4 280 34 256',7)+l('M30 250 Q38 254 38 262',5),
+ a:P('M-26 258 Q0 250 26 258 Q24 292 0 292 Q-24 292 -26 258 Z','#6b1f2b',7)+N('M-14 284 Q0 272 14 284 Q0 292 -14 284 Z','#ff7f86'),o:P('M-13 262 Q0 252 13 262 Q15 282 0 283 Q-15 282 -13 262 Z','#6b1f2b',7),e:P('M-28 260 Q0 266 28 260 Q18 280 0 280 Q-18 280 -28 260 Z','#6b1f2b',7)};
+const E=(a,b,t)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
+window.frame=(t)=>{
+ const br=Math.sin(t*2.6), look=E(1.3,1.5,t)-E(2.5,2.7,t), up=E(3.2,3.4,t)-E(5.6,5.9,t), smirk=t>5.9;
+ let lid=.42-.24*up; for(const b of [1.05,3.0,4.7,6.6]){const q=Math.abs(t-b);if(q<.1)lid=q<.05?1:Math.max(lid,.8)}
+ const seq='aeoaeolineaoeaolineeao'.match(/line|a|e|o/g); const talk=t>3.4&&t<5.6; const m=talk?mouths[seq[Math.floor((t-3.4)*9)%seq.length]]:smirk?mouths.smirk:mouths.line;
+ const tilt=-3*look+2.5*Math.sin(t*3.1)*up*.7+(smirk?3*E(5.9,6.2,t):0), hy=br*2.2-4*up*Math.abs(Math.sin(t*7))*.8;
+ const bw=-12*up; const brow=(x,a,d)=>`<g transform="translate(${x} ${140+bw+d}) rotate(${a})">${P('M-44 -9 Q0 -20 44 -8 L42 10 Q0 0 -42 9 Z',K,4)}</g>`;
+ document.getElementById('v').innerHTML=`<defs><radialGradient id="sh"><stop offset="0" stop-color="#3a2030" stop-opacity=".55"/><stop offset="1" stop-color="#3a2030" stop-opacity="0"/></radialGradient></defs>
+ <g transform="translate(1010 196) scale(1.03)"><ellipse cx="14" cy="792" rx="230" ry="34" fill="url(#sh)"/>${shoe}${mir(shoe)}${leg}${mir(leg)}
+ <g transform="translate(0 580) scale(${1-.004*br} ${1+.009*br}) translate(0 -580)">${body}
+ <g transform="translate(0 ${hy*.4})">${hood}${str(look*3+br)}</g></g>
+ <g transform="translate(${look*-4} ${hy-2}) rotate(${tilt} 0 320)">${ear}${mir(ear)}${P(face,SK,9)}${N('M-108 214 Q-60 296 6 292 Q78 284 108 206 Q106 246 67 288 Q34 319 0 319 Q-34 319 -67 288 Q-100 254 -108 214 Z',SD)}
+ ${eye(-51,lid,8-30*look,2,'c1')}${eye(51,lid,-2-30*look,2,'c2')}${l('M-2 226 Q10 236 -4 244',6)}${m}
+ ${[[-84,250],[-70,258],[70,258],[84,250]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#b86a3a"/>`).join('')}
+ ${hair}${brow(-52,4+5*up,0)}${brow(52,-4-5*up,smirk?-9:0)}</g></g>`};
+frame(0);
+</script>

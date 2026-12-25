@@ -1,0 +1,2 @@
+const { chromium } = require('playwright'); const { launch } = require('/root/.claude/skills/stickman-films/scripts/_browser');
+(async()=>{const b=await launch({});const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));await p.goto('file://'+__dirname+'/bg.html');await p.waitForFunction('window.done',{timeout:90000});await p.screenshot({path:'bg.png'});await b.close()})();
