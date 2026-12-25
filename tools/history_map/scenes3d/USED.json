@@ -5,5 +5,10 @@
  "magellan/strait": "Video 21",
  "magellan/calm": "Video 21",
  "magellan/storm": "Video 21",
- "magellan/return": "Video 21"
+ "magellan/return": "Video 21",
+ "chernobyl/pripyat": "Video 22",
+ "chernobyl/core": "Video 22",
+ "chernobyl/rods": "Video 22",
+ "chernobyl/arch": "Video 22",
+ "chernobyl/wheel": "Video 22"
 }
