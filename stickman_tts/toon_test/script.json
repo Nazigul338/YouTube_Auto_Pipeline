@@ -1,0 +1,64 @@
+{
+ "lines": [
+  {
+   "id": "n1",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "In my town, every lie makes you float."
+  },
+  {
+   "id": "n2",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "One small lie, and your shoes leave the ground."
+  },
+  {
+   "id": "s1",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "These apples are fresh! Very fresh!"
+  },
+  {
+   "id": "n3",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Big liars need a rope."
+  },
+  {
+   "id": "m1",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "I have never told a lie in my life!"
+  },
+  {
+   "id": "n4",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I'm Milo. Seventeen years old, and I have never floated. Not once."
+  },
+  {
+   "id": "n5",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "So they gave me a medal. The most honest boy in town."
+  },
+  {
+   "id": "j1",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "Milo? Why are your shoes so heavy?"
+  },
+  {
+   "id": "n6",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Nobody had ever asked me that."
+  },
+  {
+   "id": "n7",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "They're... just shoes."
+  }
+ ]
+}
