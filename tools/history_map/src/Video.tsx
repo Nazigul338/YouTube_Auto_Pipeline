@@ -218,7 +218,7 @@ const Captions: React.FC<{ story: Story; t: number }> = ({ story, t }) => {
   const pop = interpolate(t - ch.start, [0, 0.08, 0.16], [0.86, 1.06, 1], clamp);
   const curW = [...ch.ws].reverse().find((q) => t >= q.start);
   const fam = THEME.capFont === "serif" ? SERIF : THEME.capFont === "mono" ? "'Courier New', monospace" : DISPLAY;
-  const clean = (x: string) => x.replace(/[.,!?;:"«»]/g, "");
+  const clean = (x: string) => x.replace(/(?<!\d)[.,:]|[.,:](?!\d)|[!?;"«»]/g, "")   // keep 01:23:40 and 4.000;
   if (THEME.cap === "bar") {
     return (
       <div style={{ position: "absolute", left: 160, right: 160, top: H * 0.82, display: "flex", justifyContent: "center", transform: `translateY(${(1 - Math.min(1, (t - ch.start) / 0.12)) * 24}px)` }}>

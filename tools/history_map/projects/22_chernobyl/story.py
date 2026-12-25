@@ -150,9 +150,12 @@ for c in SC:
         m=round((c['t0']+c['t1'])/2,2);L+=[dict(c,t1=m),{k:v for k,v in dict(c,t0=m,motion='pan' if c['motion']=='kenburns' else 'kenburns',dir=-c['dir'],fade=.15).items() if k!='card'}]
     else:L.append(c)
 SC=L
+# the power panel sits top right: during that night the title card goes to the left (card side = side of the picture)
+for c in SC:
+    if c.get('card') and T[31]-1<c['t0']<T[71]:c['card']=dict(c['card'],side='right')
 # night of 25–26 April: thermal power, approximate values from the accident chronology
 P=[(S(31),'25/04 01:00',3200),(T[32]+.3,'25/04 13:00',1600),(T[35],'25/04 23:10',1600),(S(39),'26/04 00:28',30),(T[44],'26/04 01:00',200),(S(50),'01:23:04',200),(T[63],'01:23:40',200)]
-power=[dict(t=round(a,2),time=b,mw=c) for a,b,c in P];power[-1].update(over=True,end=round(T[71],2))
+power=[dict(t=round(a,2),time=b,mw=c) for a,b,c in P];power[-1].update(over=True,end=round(T[71],2),clockAt=round(T[56],2))
 TH=dict(cap='pop',capColor='#FFFFFF',capAccent=GOLD,capStroke='#0E1014',struct=dict(intro='none',progress='potencia',frame='vignette',outro='bars'))
 json.dump(dict(title='Chernóbil: pulsaron el botón y fue peor',fps=30,durationSec=D,satellite='paint',basemap='basemap/none.geojson',cast={},beats=B,words=words,sfx=[],scenes=SC,scenes3d=S3,power=power,theme=TH),open(here/'story.json','w'),ensure_ascii=False,indent=1)
 print(len(B),'beats',D);print('3D',[(s['shot'],s['t0'],round(s['t1']-s['t0'],1)) for s in S3]);print('pics',len(SC),'long',[(s['src'][7:9],round(s['t1']-s['t0'],1)) for s in SC if s['t1']-s['t0']>8 or s['t1']-s['t0']<1.5])

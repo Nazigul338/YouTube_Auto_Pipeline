@@ -10068,7 +10068,7 @@
    "motion": "pan",
    "dir": 1,
    "card": {
-    "side": "left",
+    "side": "right",
     "title": "25 de abril",
     "sub": "La potencia empieza a bajar",
     "color": "#FFD21E"
@@ -10119,7 +10119,7 @@
    "motion": "kenburns",
    "dir": 1,
    "card": {
-    "side": "left",
+    "side": "right",
     "title": "Barras de control",
     "sub": "Los «frenos» del reactor",
     "color": "#FFD21E"
@@ -10185,7 +10185,7 @@
    "motion": "kenburns",
    "dir": 1,
    "card": {
-    "side": "left",
+    "side": "right",
     "title": "01:23:40",
     "sub": "Parada de emergencia",
     "color": "#FF5A45"
@@ -10657,7 +10657,8 @@
    "time": "01:23:40",
    "mw": 200,
    "over": true,
-   "end": 217.26
+   "end": 217.26,
+   "clockAt": 175.69
   }
  ],
  "theme": {
