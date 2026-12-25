@@ -46,7 +46,7 @@ function B(){const {p,path}=map([22,55],1000,[640,430]);const [x,y]=p([30.1,51.3
  <text x="640" y="140" font-size="118" fill="#fff" stroke="#000" stroke-width="16" paint-order="stroke" text-anchor="middle" textLength="1200" lengthAdjust="spacingAndGlyphs">LLEGÓ HASTA SUECIA</text>`)}
 
 // C: countryball cartoon, orange headline, burst
-function D(){const flagSU=(id)=>`<rect x="-135" y="-135" width="270" height="270" fill="#CC0000"/><image href="${su}" x="-150" y="6" width="440" height="270" preserveAspectRatio="xMinYMin slice"/>`;
+function D(){const flagSU=(id)=>`<rect x="-135" y="-135" width="270" height="270" fill="#CC0000"/><image href="${su}" x="-138" y="-28" width="440" height="270" preserveAspectRatio="xMinYMin slice"/>`;
  const flagSE=()=>`<rect x="-135" y="-135" width="270" height="270" fill="#1565B0"/><rect x="-135" y="-10" width="270" height="52" fill="#FFD21F"/><rect x="-62" y="-135" width="52" height="270" fill="#FFD21F"/>`;
  const eyes=(k)=>`<g fill="#fff" stroke="#111" stroke-width="7" stroke-linejoin="round">${k==='angry'?'<path d="M-72 -40 L-12 -12 Q-30 26 -58 6 Z"/><path d="M72 -40 L12 -12 Q30 26 58 6 Z"/>':'<ellipse cx="-40" cy="-12" rx="27" ry="36"/><ellipse cx="40" cy="-12" rx="27" ry="36"/><path fill="none" d="M-72 -66 L-22 -82 M72 -66 L22 -82"/>'}</g>`;
  const ball=(x,y,r,flag,id,eye,extra='')=>`<g transform="translate(${x} ${y}) scale(${r/130})"><ellipse cy="138" rx="120" ry="22" fill="#000" opacity=".4"/><clipPath id="${id}"><circle r="130"/></clipPath><g clip-path="url(#${id})">${flag}<path d="M-130 20 Q0 190 130 20 L135 140 L-135 140 Z" fill="#000" opacity=".22"/></g><circle r="130" fill="none" stroke="#111" stroke-width="9"/>${eyes(eye)}${extra}</g>`;
