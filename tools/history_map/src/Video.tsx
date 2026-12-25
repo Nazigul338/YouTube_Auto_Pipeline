@@ -1,4 +1,5 @@
 import { PopTitle } from "./PopTitle";
+import { Infographics } from "./Infographic";
 import React from "react";
 import { AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Chibi } from "./Chibi";
@@ -426,6 +427,7 @@ export const MapVideo: React.FC<{ story: Story }> = ({ story }) => {
       })}
 
       <FullScenes story={story} t={t} />
+      <Infographics story={story} t={t} />
       <ClipScenes story={story} t={t} />
       <Scenes3D story={story} t={t} />
       <StructOverlay story={story} t={t} />

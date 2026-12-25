@@ -47,7 +47,7 @@ beat(S(81),NPP,20,drift=.05,bigText=[big('134 enfermos por radiación',.3,size=8
 beat(S(88),[30.056,51.406],30,move=.01,drift=.12,overlays=[cloud(30.07,51.40,.12,.1,'#B7E04A',.3),cloud(30.05,51.406,.2,.9,'#B7E04A',.22)],bigText=[big('NO SE VE. NO HUELE.',.3,size=110,color=GRN)])
 beat(S(89),[30.3,50.9],17,move=1.2,routes=[line([[30.056,51.406],[29.85,51.2],[29.9,50.85],[30.1,50.6],KYIV],GOLD,.5,3.6,'march')],pins=[pin([30.056,51.406],'Prípiat',.1,'top'),pin(KYIV,'Kiev',.8,'right')],bigText=[big('27 DE ABRIL: EVACUACIÓN',.3,size=92,x=.42)])
 beat(S(94),[24,55],4.4,move=1.0,pins=[pin(NPP,'Chernóbil',.1,'right','exclaim')],bigText=[big('EL MUNDO NO SABE NADA',.2,size=96)])
-beat(S(95),[23,56],4.6,move=1.6,routes=[line([NPP,[27,54],[24,57],[20,59],FOR],GRN,.6,4.2)],overlays=[cloud(NPP[0],NPP[1],2.5)],pins=[pin(NPP,'Chernóbil',0,'right','exclaim'),pin(FOR,'Forsmark, Suecia',ws('suecia',95,-S(95)),'left','exclaim',1.4)],bigText=[big('+1.000 KM',ws('mil',95,-S(95)),y=.80,size=130,color=GOLD)])
+beat(S(95),[23,56],4.6,move=1.6,routes=[line([NPP,[27,54],[24,57],[20,59],FOR],GRN,.6,4.2)],overlays=[cloud(NPP[0],NPP[1],2.5)],pins=[pin(NPP,'Chernóbil',0,'right','exclaim'),pin(FOR,'Forsmark, Suecia',ws('suecia',95,-S(95)),'left','exclaim',1.4)],bigText=[big('+1.000 KM',ws('mil',95,-S(95)),y=.20,size=130,color=GOLD)])
 beat(S(98),[30,54],3.4,move=1.2,pins=[pin([37.6,55.75],'Moscú admite el accidente',.3,'top','scroll',1.4),pin(NPP,'Chernóbil',0,'right','exclaim')])
 beat(S(99),[15,54],3.0,move=1.3,drift=.03,overlays=[cloud(30,52,5,.2),cloud(22,58,6,1.0,op=.28),cloud(17,62,6,1.8,op=.26),cloud(20,52,5,2.5,op=.28),cloud(11,50.5,5,3.3,op=.24),cloud(12,44,4.5,4.0,op=.22)],pins=[pin([16,62],'Escandinavia',ws('escandinavia',100,-S(99)),'top','question'),pin([19.5,52],'Polonia',ws('polonia',100,-S(99)),'top','question'),pin([10,51],'Alemania',ws('alemania',100,-S(99)),'left','question'),pin([12.5,43],'Italia',ws('italia',100,-S(99)),'left','question')])
 beat(S(102),NPP,24,move=1.0,overlays=[cloud(NPP[0],NPP[1],.3,.1,'#FF7A22',.45)],bigText=[big('≈ 10 DÍAS ARDIENDO',.3,size=116,color=RED),big('arena · plomo · boro',T[103]-S(102)+1.2,y=.245,size=70)])
@@ -67,89 +67,36 @@ beat(S(65),NPP,32,drift=.1,overlays=[cloud(NPP[0],NPP[1],.2,0,'#FF7A22',.55)],bi
 beat(D-2.5,[30.056,51.406],30,move=.01,drift=.1,pins=[pin([30.056,51.406],'Prípiat',.1,'right','city',1.6)])
 B.sort(key=lambda b:b['start'])
 for i,b in enumerate(B):b['end']=B[i+1]['start'] if i+1<len(B) else D
-# —— full-screen pictures (user's collage)
-def sc(n,t0,t1,motion='kenburns',dir=1,card=None):
+# —— the sequence: every picture of the collage appears once only; diagrams, 3D shots and the map fill the rest
+def sc(n,t0,t1,motion,dir,card):
     f=root/f'public/img/ch_{n:02d}.png';w,h=Image.open(f).size
-    return dict(src=f'img/ch_{n:02d}.png',t0=round(t0,2),t1=round(t1,2),ratio=round(w/h,3),fade=.3,motion=motion,dir=dir,**({'card':card} if card else {}))
+    return dict(src=f'img/ch_{n:02d}.png',t0=round(t0,2),t1=round(t1,2),ratio=round(w/h,3),fade=.25,motion=motion,dir=dir,**({'card':card} if card else {}))
 card=lambda s,t,u,c=GOLD:dict(side=s,title=t,sub=u,color=c)
-SC=[sc(7,0,2.6),sc(9,2.6,T[1]-.1,'pan'),sc(8,T[1]-.1,T[2]-.1,'kenburns',-1),sc(10,T[2]-.1,T[3]-.1),sc(16,T[3]-.1,T[4]-.1,'pan',-1),
- sc(1,S(9),T[11]-.1,card=card('left','Central de Chernóbil','4 reactores en marcha · 2 en construcción')),
- sc(4,S(20),ws('sube',22,-.0)+1.0,card=card('right','RBMK','A baja potencia: inestable',RED)),
- sc(5,S(23)+1.6,T[25]-.1,'pan'),
- sc(2,S(26),T[28]-.1,'pan',-1),
- sc(6,S(29),T[31]-.1),
- sc(3,S(31),T[33]-.1,'pan',card=card('left','25 de abril','La potencia empieza a bajar')),
- sc(7,S(34),T[35]+1.2,'pan',-1),
- sc(2,T[37]-.1,T[38]-.1),
- sc(6,S(39),T[40]-.1,'pan',-1),
- sc(9,S(43),T[45]-.1,card=card('left','Barras de control','Los «frenos» del reactor')),
- sc(3,S(47),T[49]-.1),
- sc(16,S(49),T[50]-.1),
- sc(8,S(50),T[52]-.1,card=card('right','01:23:04','Empieza la prueba')),
- sc(7,S(56),T[58]-.1,card=card('left','01:23:40','Parada de emergencia',RED)),
- sc(9,S(58),T[60]-.1,'kenburns',-1),
- sc(10,S(67),T[69]-.1),
- sc(11,S(69),T[71]-.1,'pan'),
- sc(3,S(73),T[74]-.1,'pan',-1),
- sc(12,S(75),T[79]-.1,'pan',card=card('left','Los primeros bomberos','Sin trajes contra la radiación')),
- sc(12,S(79),T[80]-.1,'kenburns',-1),
- sc(21,S(80),T[81]-.1),
- sc(16,S(83),T[86]-.1,card=card('left','Sábado en Prípiat','Nadie explica nada')),
- sc(20,S(86),T[88]-.1),
- sc(15,S(90),T[92]-.1,'pan'),
- sc(20,S(92),T[94]-.1,'pan',-1),
- sc(13,S(104),T[106]-.1,'pan',card=card('right','Liquidadores','Cientos de miles de personas')),
- sc(17,S(106),T[109]-.1,card=card('left','El sarcófago','Levantado en 7 meses')),
- sc(21,S(111),T[113]-.1,'pan',-1),
- sc(20,S(115),T[116]-.1),
- sc(11,S(121),T[122]-.1),
- sc(18,S(124),T[125]-.1,'pan',card=card('right','Nuevo Sarcófago Seguro','Colocado en 2016')),
- sc(18,S(125),T[127]-.1,'kenburns',-1,card('left','Febrero de 2025','Un dron daña la cubierta',RED)),
- sc(19,S(128),T[131]-.1,'pan'),
- sc(16,T[133]-.1,D-10.2,'pan',-1)]
-def d3(id,shot,a,b,at,why,title=None,sub=None):return dict(id='c22_'+id,scene='chernobyl',shot=shot,t0=round(a,2),t1=round(b,2),at=at,why=why,**({'tag':dict(title=title,sub=sub)} if title else {}))
-S3=[d3('pripyat','pripyat',T[13]-.1,min(T[16]-.1,T[13]+7.8),[30.056,51.406],'the living city before the night: what was lost','Prípiat','Una ciudad joven'),
- d3('core','core',T[17]-.1,T[17]+7.8,NPP,'the inside of an RBMK: graphite, channels and rods cannot be shown on a map','Reactor RBMK','Representación simplificada'),
- d3('rods','rods',T[60]-.1,T[60]+7.8,NPP,'the emergency button moment: graphite tips entering the core','AZ-5','Las puntas eran de grafito'),
- d3('arch','arch',T[122]-.1,T[122]+7.8,NPP,'the giant arch sliding over the old cover: scale and movement','El arco de acero','Deslizado sobre raíles · 2016'),
- d3('wheel','wheel',D-10.2,D-2.4,[30.056,51.406],'the quiet ending: the ferris wheel that never opened')]
-# the basemap has no rivers: draw the ones around the plant, or close views are an empty green field
-def path(pts,close=False):return 'M'+'L'.join(f'{x*K:.3f} {Y(y):.3f}' for x,y in pts)+('Z' if close else '')
-def river(pts,w):return dict(d=path(pts),t=0,color='#63BCE4',width=w,solid=True)
-RIV=[river([[23.9,51.9],[25,52],[26.1,52.12],[27.2,52.08],[28.3,52.06],[29.2,51.86],[29.7,51.62],[30.06,51.42],[30.25,51.27],[30.45,51.12]],7),
- river([[30.3,54.5],[30.4,53.9],[30.02,53.1],[30.3,52.5],[30.62,51.9],[30.5,51.45],[30.47,51.08]],9),
- river([[30.53,50.62],[30.56,50.4],[31.1,49.92],[31.8,49.5],[32.5,49.2],[33.45,49.05],[34.6,48.52],[35.12,47.85],[34.4,47.5],[33.35,46.78],[32.4,46.6]],9),
- river([[33.3,52.35],[32.3,51.9],[31.3,51.5],[30.95,50.98],[30.55,50.62]],5),
- dict(d=path([[30.35,51.14],[30.5,51.16],[30.62,50.98],[30.6,50.7],[30.47,50.58],[30.42,50.8],[30.28,50.98]],True),t=0,fill='#63BCE4',fillOpacity=1,noStroke=True)]
-for b_ in B:
-    if b_['camera']['zoom']>17:b_['camera']['zoom']=17
-    z=b_['camera']['zoom'];c=b_['camera']['center']
-    if z>=8 and math.dist(c,NPP)<6:
-        b_['overlays']=RIV+b_.get('overlays',[])
-        if not b_.get('pins'):b_['pins']=[pin(NPP,'Chernóbil',0,'left','exclaim',1.3),pin(KYIV,'Kiev',0,'right','city',1.1)]
-    if T[31]-.3<=b_['start']<T[71]:
-        for x in b_.get('bigText',[]):x.update(x=min(x['x'],.37),size=min(x['size'],92))
-# close views of an empty field say little: after the big text has been read, a picture of the same moment takes over
-def fill(n,a,b,motion='kenburns',dir=1,hold=2.6):
-    t0,t1=T[a]-.1+hold,T[b]-.1
-    for x,y in sorted([(c['t0'],c['t1']) for c in SC]+[(c['t0'],c['t1']) for c in S3]):
-        if x<=t0<y:t0=y
-        elif t0<x<t1:t1=x
-    if t1-t0>=1.8:SC.append(sc(n,t0,t1,motion,dir))
-for a_ in [(16,11,13,'pan',1,3.5),(1,15,17,'kenburns',1,1.2),(4,19,20,'pan',-1,2.6),(1,25,26,'kenburns',-1,2.0),(5,28,29,'kenburns',1,3.6),
-           (6,40,43,'kenburns',-1,4.5),(9,45,47,'kenburns',-1,4.0),(3,52,55,'pan',1,6.0),(8,55,56,'kenburns',1,0),(10,64,67,'kenburns',-1,3.0),(11,71,73,'kenburns',-1,.6),
-           (3,74,75,'pan',-1,.8),(21,81,83,'kenburns',1,4.0),(16,88,89,'kenburns',-1,3.0),(12,102,104,'pan',-1,3.0),(5,116,119,'pan',1,6.0),(1,119,121,'kenburns',1,3.0),(17,123,124,'pan',-1,.5),(19,127,128,'kenburns',1,1.5),(20,113,115,'kenburns',1,8.0)]:
-    n_,x,y,m,d,h=a_;fill(n_,x,y,m,d,h)
-for b_ in B:
-    if b_['camera']['zoom']>17:b_['camera']['zoom']=17
-SC.sort(key=lambda c:c['t0'])
-# a picture held for more than 8.5 s changes framing half-way (second motion, closer)
-L=[]
-for c in SC:
-    if c['t1']-c['t0']>8.5:
-        m=round((c['t0']+c['t1'])/2,2);L+=[dict(c,t1=m),{k:v for k,v in dict(c,t0=m,motion='pan' if c['motion']=='kenburns' else 'kenburns',dir=-c['dir'],fade=.15).items() if k!='card'}]
-    else:L.append(c)
-SC=L
+d3T={'pripyat':([30.056,51.406],'the living city before the night','Prípiat','Una ciudad joven'),'core':(NPP,'the inside of an RBMK cannot be shown on a map','Reactor RBMK','Representación simplificada'),
+ 'turbine':(NPP,'the spinning turbine is the whole point of the test','La turbina','Representación ilustrativa'),'rods':(NPP,'graphite tips entering the core','AZ-5','Las puntas eran de grafito'),
+ 'blast':(NPP,'the lid lifting: scale of the explosion','La explosión','Recreación'),'buses':([30.056,51.406],'the column of buses leaving the city','27 de abril','Recreación'),
+ 'sarcophagus':(NPP,'the cover being assembled over the ruin','El sarcófago','1986 · Recreación'),'arch':(NPP,'the arch sliding: scale and movement','El arco de acero','Deslizado sobre raíles · 2016'),
+ 'forest':([30.056,51.406],'nature back in the empty city','Zona de exclusión','Recreación'),'wheel':([30.056,51.406],'the wheel that never opened',None,None)}
+# (first sentence, what to show, arg). Each entry lasts until the next one. P picture · G diagram · D 3D · M map
+SEQ=[(0,'G','button'),(1,'P',(7,)),(2,'P',(10,)),(3,'G','distance'),(4,'G','domino'),(6,'M',0),(9,'P',(1,'kenburns',1,card('left','Central de Chernóbil','4 reactores en marcha · 2 en construcción'))),
+ (11,'M',0),(12,'G','population'),(13,'D','pripyat'),(16,'D','core'),(18,'P',(4,'kenburns',1,card('right','RBMK','Barras de control: los «frenos»'))),(20,'G','bubbles'),(23,'P',(5,'pan')),(25,'P',(2,'pan',-1)),(27,'D','turbine'),(29,'G','generators'),
+ (31,'P',(3,'pan',1,card('right','25 de abril','La potencia empieza a bajar'))),(33,'M',0),(35,'G','shift'),(38,'P',(6,)),(40,'G','xenon'),(43,'P',(9,'kenburns',1,card('right','Barras fuera','Los operadores quitan los frenos'))),(45,'G','rodcount'),(47,'G','panel'),(49,'M',0),(50,'P',(8,)),(52,'G','pumps'),(56,'G','az5'),(60,'D','rods'),(63,'G','spike'),
+ (67,'D','blast'),(71,'G','candles'),(73,'G','stamp'),(75,'P',(12,'pan',1,card('left','Los primeros bomberos','Sin trajes contra la radiación'))),(78,'G','dosimeter'),(81,'G','ars'),(83,'P',(16,'pan',-1,card('left','Sábado en Prípiat','Nadie explica nada'))),(87,'G','invisible'),(89,'G','calendar'),(90,'P',(15,'pan')),(92,'D','buses'),
+ (94,'M',0),(101,'G','milk'),(102,'G','days'),(104,'P',(13,'pan',1,card('right','Liquidadores','Cientos de miles de personas'))),(106,'D','sarcophagus'),(107,'P',(17,)),(109,'G','victims'),(111,'P',(21,'pan',-1)),(113,'G','estimates'),(115,'P',(20,)),(116,'G','verdict'),(119,'G','reactors'),
+ (121,'P',(11,)),(122,'D','arch'),(124,'P',(18,'pan')),(125,'G','damage'),(127,'D','forest'),(130,'P',(19,'kenburns',-1)),(131,'G','chain'),(133,'D','wheel')]
+SC=[];S3=[];GR=[];early=None
+for i,(n,kind,arg) in enumerate(SEQ):
+    a=0 if n==0 else T[n]-.12;b=T[SEQ[i+1][0]]-.12 if i+1<len(SEQ) else D-2.4
+    if early is not None and kind!='M':a=early   # no empty map between a 3D shot and what follows
+    early=None
+    if kind=='P':
+        num,*o=arg;o=list(o)+['kenburns',1,None][len(o):];SC.append(sc(num,a,b+.2,*o))
+    elif kind=='G':GR.append(dict(t0=round(a,2),t1=round(b+.15,2),kind=arg,night=bool(T[31]-.3<=a<T[71]-.5)))
+    elif kind=='D':
+        at,why,ti,su=d3T[arg];b3=min(b,a+(6.2 if arg=='pripyat' else 7.9))
+        if arg=='wheel':a=b-7.8;b3=b
+        elif arg!='pripyat' and 0<b-b3<6:early=b3
+        S3.append(dict(id='c22_'+arg,scene='chernobyl',shot=arg,t0=round(a,2),t1=round(b3,2),at=at,why=why,**({'tag':dict(title=ti,sub=su)} if ti else {})))
 # the power panel sits top right: during that night the title card goes to the left (card side = side of the picture)
 for c in SC:
     if c.get('card') and T[31]-1<c['t0']<T[71]:c['card']=dict(c['card'],side='right')
@@ -157,6 +104,6 @@ for c in SC:
 P=[(S(31),'25/04 01:00',3200),(T[32]+.3,'25/04 13:00',1600),(T[35],'25/04 23:10',1600),(S(39),'26/04 00:28',30),(T[44],'26/04 01:00',200),(S(50),'01:23:04',200),(T[63],'01:23:40',200)]
 power=[dict(t=round(a,2),time=b,mw=c) for a,b,c in P];power[-1].update(over=True,end=round(T[71],2),clockAt=round(T[56],2))
 TH=dict(cap='pop',capColor='#FFFFFF',capAccent=GOLD,capStroke='#0E1014',struct=dict(intro='none',progress='potencia',frame='vignette',outro='bars'))
-json.dump(dict(title='Chernóbil: pulsaron el botón y fue peor',fps=30,durationSec=D,satellite='paint',basemap='basemap/none.geojson',cast={},beats=B,words=words,sfx=[],scenes=SC,scenes3d=S3,power=power,theme=TH),open(here/'story.json','w'),ensure_ascii=False,indent=1)
-print(len(B),'beats',D);print('3D',[(s['shot'],s['t0'],round(s['t1']-s['t0'],1)) for s in S3]);print('pics',len(SC),'long',[(s['src'][7:9],round(s['t1']-s['t0'],1)) for s in SC if s['t1']-s['t0']>8 or s['t1']-s['t0']<1.5])
+json.dump(dict(title='Chernóbil: pulsaron el botón y fue peor',fps=30,durationSec=D,satellite='paint',basemap='basemap/none.geojson',cast={},beats=B,words=words,sfx=[],scenes=SC,scenes3d=S3,graphics=GR,power=power,theme=TH),open(here/'story.json','w'),ensure_ascii=False,indent=1)
+print(len(B),'beats',D);print('3D',[(s['shot'],s['t0'],round(s['t1']-s['t0'],1)) for s in S3]);print('graphics',len(GR),'pics',len(SC),'unique',len({c['src'] for c in SC}),'long',[(s['src'][7:9],round(s['t1']-s['t0'],1)) for s in SC if s['t1']-s['t0']>8 or s['t1']-s['t0']<1.5])
 print('longest beats',sorted([(round(b['end']-b['start'],1),b['start']) for b in B])[-6:])
