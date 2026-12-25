@@ -55,6 +55,12 @@ The Elias (standalone rig) and Kade (2D) entries are earlier tests made before r
 Үлгү: `day_zero/dz008_bakery/world.js` → `faceOf()`. Рендерден мурун бардык каармандар бир катарда
 турган кадр менен текшерилет.
 
+## Үн — Gemini TTS гана (колдонуучунун эрежеси, 2026-12-25)
+
+Day Zero видеолорунун үнү **Gemini TTS** менен жасалат (`stickman_tts/<name>/` + `.github/workflows/stickman_tts.yml`).
+ElevenLabs колдонулбайт; Deepgram жана башка TTS да колдонулбайт (Deepgram — сүйлөмдөрдү убакыт боюнча бөлүүгө жана
+текшерүүгө гана). Gemini квотасы жетпесе, колдонуучуга айтылат жана күтүлөт — үн алмаштырылбайт.
+
 ## Видео номерлери (колдонуучунун эрежеси, 2026-12-24)
 
 Ар бир Day Zero видеосу номер алат (`DZ001`, `DZ002`, …). Номер файл атына (`DZ007_Desert.mp4`,

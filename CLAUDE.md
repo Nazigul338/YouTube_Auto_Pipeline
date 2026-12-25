@@ -200,6 +200,7 @@ Actions → «🖼 Обложка» → `thumbs: auto`.
 - Ар бир окуяга ылайык жаңы, оригиналдуу 3D каармандар автоматтык түзүлөт; видео бою көрүнүшү туруктуу.
 - 2D Stickman жана «What If» стилдери аралаштырылбайт.
 
+- **Үн — Gemini TTS гана** (`stickman_tts.yml`); ElevenLabs/Deepgram менен үн жасалбайт.
 - **Ар видеого номер коюлат** (`DZ001`…): файл атында жана колдонуучуга жазганда; тизме — `docs/DAY_ZERO_CHARACTERS.md`.
 
 Колдонуучу жаңы survival темасын берсе, суратпай эле **[docs/DAY_ZERO_CHARACTERS.md](docs/DAY_ZERO_CHARACTERS.md)**

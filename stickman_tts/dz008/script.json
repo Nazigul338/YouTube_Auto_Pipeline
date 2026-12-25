@@ -1,0 +1,767 @@
+{
+ "title": "Under the Bakery",
+ "voices": {
+  "narrator": "Charon",
+  "marta": "Gacrux",
+  "leo": "Puck",
+  "dana": "Kore"
+ },
+ "lines": [
+  {
+   "id": "c1_n1",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Forty hours under a fallen building. One phone. Half a bottle of water. And a pipe.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_n2",
+   "ch": 1,
+   "who": "narrator",
+   "text": "That pipe is the reason two people are alive in this story.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_n3",
+   "ch": 1,
+   "who": "narrator",
+   "text": "It started like every morning, at ten past four.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_n4",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Marta had baked bread in the same basement for thirty-one years.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_marta1",
+   "ch": 1,
+   "who": "marta",
+   "text": "You're late again. The rolls don't deliver themselves.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c1_leo1",
+   "ch": 1,
+   "who": "leo",
+   "text": "It's four in the morning. Even the rolls are asleep.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c1_n5",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Leo was nineteen. He had worked for her for three weeks, and he was already planning to quit.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_n6",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He didn't like the hours. He didn't like the heat. Most of all, he didn't like being told what to do.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_marta2",
+   "ch": 1,
+   "who": "marta",
+   "text": "Take the tray. Careful with the step.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c1_n7",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The first thing he noticed was the spoons. They were ringing against each other.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_leo2",
+   "ch": 1,
+   "who": "leo",
+   "text": "Is that a truck?",
+   "voice": "Puck"
+  },
+  {
+   "id": "c1_marta3",
+   "ch": 1,
+   "who": "marta",
+   "text": "That is not a truck.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c1_n8",
+   "ch": 1,
+   "who": "narrator",
+   "text": "The floor jumped. Flour poured from the shelves like smoke.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_leo3",
+   "ch": 1,
+   "who": "leo",
+   "text": "The stairs! Run!",
+   "voice": "Puck"
+  },
+  {
+   "id": "c1_marta4",
+   "ch": 1,
+   "who": "marta",
+   "text": "No! Drop! Under the table! Now!",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c1_n9",
+   "ch": 1,
+   "who": "narrator",
+   "text": "He almost ran anyway. Then she caught his sleeve and pulled him down.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_n10",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Drop. Cover. Hold on. He held the leg of the old oak table with both hands.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c1_n11",
+   "ch": 1,
+   "who": "narrator",
+   "text": "Above them, the building folded. The stairs he wanted to climb disappeared under brick.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_n1",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then there was no light, and no sound except two people coughing.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_leo1",
+   "ch": 2,
+   "who": "leo",
+   "text": "Marta? Marta!",
+   "voice": "Puck"
+  },
+  {
+   "id": "c2_marta1",
+   "ch": 2,
+   "who": "marta",
+   "text": "I'm here. Don't shout. Cover your mouth with your shirt.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c2_n2",
+   "ch": 2,
+   "who": "narrator",
+   "text": "The air was thick with dust and flour. Every movement lifted more of it.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_leo2",
+   "ch": 2,
+   "who": "leo",
+   "text": "Where are your matches? I can't see anything.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c2_marta2",
+   "ch": 2,
+   "who": "marta",
+   "text": "No matches. No lighter. If a gas pipe is broken, one flame is enough.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c2_n3",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He froze with the box already in his hand.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_n4",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Slowly, he put it down.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_n5",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He switched on his phone instead. Thirty-eight percent. No signal.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_leo3",
+   "ch": 2,
+   "who": "leo",
+   "text": "Nobody knows we're down here.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c2_marta3",
+   "ch": 2,
+   "who": "marta",
+   "text": "My sister knows I bake at four. Your mother knows you have a job.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c2_leo4",
+   "ch": 2,
+   "who": "leo",
+   "text": "My mother thinks I quit.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c2_n6",
+   "ch": 2,
+   "who": "narrator",
+   "text": "For a long moment, neither of them said anything.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_marta4",
+   "ch": 2,
+   "who": "marta",
+   "text": "Then we send her a message, so she learns that you didn't.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c2_n7",
+   "ch": 2,
+   "who": "narrator",
+   "text": "He typed it anyway. Bakery on Alder Street. Basement. Two people. Alive.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_n8",
+   "ch": 2,
+   "who": "narrator",
+   "text": "A text is small. Sometimes it gets through when a call cannot.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c2_n9",
+   "ch": 2,
+   "who": "narrator",
+   "text": "Then he turned the screen off, to save what was left.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n1",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Hours passed without any way to count them.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n2",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Marta's ankle was swelling. She could move it, but she could not stand on it.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_leo1",
+   "ch": 3,
+   "who": "leo",
+   "text": "I can dig. There's a gap near the oven.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c3_marta1",
+   "ch": 3,
+   "who": "marta",
+   "text": "And if you pull out the wrong brick?",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c3_n3",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He looked at the pile above the gap. It was holding up something much bigger.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n4",
+   "ch": 3,
+   "who": "narrator",
+   "text": "So he did not dig.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_marta2",
+   "ch": 3,
+   "who": "marta",
+   "text": "Find the water pipe. It goes up through the whole building.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c3_n5",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He followed the wall with his hand until he felt cold metal.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_marta3",
+   "ch": 3,
+   "who": "marta",
+   "text": "Three knocks. Then wait. Then three knocks again.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c3_leo2",
+   "ch": 3,
+   "who": "leo",
+   "text": "Why not just yell?",
+   "voice": "Puck"
+  },
+  {
+   "id": "c3_marta4",
+   "ch": 3,
+   "who": "marta",
+   "text": "Yelling fills your lungs with dust, and it steals your strength. Metal carries.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c3_n6",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Knock. Knock. Knock.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n7",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Then silence.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n8",
+   "ch": 3,
+   "who": "narrator",
+   "text": "Knock. Knock. Knock.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n9",
+   "ch": 3,
+   "who": "narrator",
+   "text": "He did it every time he counted to six hundred.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_n10",
+   "ch": 3,
+   "who": "narrator",
+   "text": "They had one bottle of water and a tray of rolls. Marta divided the rolls, and kept the smallest one for herself.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c3_leo3",
+   "ch": 3,
+   "who": "leo",
+   "text": "You took the small one.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c3_marta5",
+   "ch": 3,
+   "who": "marta",
+   "text": "I've been eating my own bread for thirty-one years. Trust me, you need it more.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c3_n11",
+   "ch": 3,
+   "who": "narrator",
+   "text": "It was the first time he laughed all day.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_n1",
+   "ch": 4,
+   "who": "narrator",
+   "text": "Aftershocks often follow a large earthquake. The first one came in what Leo thought was the night.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_n2",
+   "ch": 4,
+   "who": "narrator",
+   "text": "The table groaned. Grit ran down in thin streams.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_leo1",
+   "ch": 4,
+   "who": "leo",
+   "text": "It's coming down! We have to get out!",
+   "voice": "Puck"
+  },
+  {
+   "id": "c4_n3",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He was already crawling toward the gap.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_marta1",
+   "ch": 4,
+   "who": "marta",
+   "text": "Leo. Look at me. Where are you going?",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c4_leo2",
+   "ch": 4,
+   "who": "leo",
+   "text": "Anywhere! Not here!",
+   "voice": "Puck"
+  },
+  {
+   "id": "c4_marta2",
+   "ch": 4,
+   "who": "marta",
+   "text": "The table held the big one. Come back to what already saved you.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c4_n4",
+   "ch": 4,
+   "who": "narrator",
+   "text": "His whole body wanted to move. Moving felt like doing something.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_n5",
+   "ch": 4,
+   "who": "narrator",
+   "text": "But panic does not look for the safest way. It looks for the fastest one.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_n6",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He stopped. He breathed through his shirt. He crawled back.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_n7",
+   "ch": 4,
+   "who": "narrator",
+   "text": "When the shaking ended, a beam lay across the gap he had been crawling toward.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_n8",
+   "ch": 4,
+   "who": "narrator",
+   "text": "He stared at it for a long time.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c4_leo3",
+   "ch": 4,
+   "who": "leo",
+   "text": "I would have been under that.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c4_marta3",
+   "ch": 4,
+   "who": "marta",
+   "text": "But you're not. Knock on the pipe.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c4_n9",
+   "ch": 4,
+   "who": "narrator",
+   "text": "His hands were shaking so hard that the first three knocks sounded like six.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_n1",
+   "ch": 5,
+   "who": "narrator",
+   "text": "The cold came next. Stone takes heat from a body slowly, and does not give it back.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_n2",
+   "ch": 5,
+   "who": "narrator",
+   "text": "They pulled the flour sacks around their shoulders and sat close together.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_leo1",
+   "ch": 5,
+   "who": "leo",
+   "text": "Are you scared?",
+   "voice": "Puck"
+  },
+  {
+   "id": "c5_marta1",
+   "ch": 5,
+   "who": "marta",
+   "text": "Of course I am.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_leo2",
+   "ch": 5,
+   "who": "leo",
+   "text": "You don't sound scared.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c5_marta2",
+   "ch": 5,
+   "who": "marta",
+   "text": "When my husband died, I wanted to stop everything. I didn't want to get up.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta3",
+   "ch": 5,
+   "who": "marta",
+   "text": "But the dough was already in the bowl. So I baked it.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_marta4",
+   "ch": 5,
+   "who": "marta",
+   "text": "The next day I made more. I didn't feel brave. I just did the next small thing.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_n3",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Leo did not answer. He was thinking about all the things he had quit.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_n4",
+   "ch": 5,
+   "who": "narrator",
+   "text": "The guitar. The course. The job before this one.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_n5",
+   "ch": 5,
+   "who": "narrator",
+   "text": "He had always thought that brave people felt no fear.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_n6",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Maybe they felt all of it, and still did the next small thing.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_marta5",
+   "ch": 5,
+   "who": "marta",
+   "text": "Now. What is the next small thing?",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c5_n7",
+   "ch": 5,
+   "who": "narrator",
+   "text": "He reached for the pipe.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c5_n8",
+   "ch": 5,
+   "who": "narrator",
+   "text": "Knock. Knock. Knock.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_n1",
+   "ch": 6,
+   "who": "narrator",
+   "text": "By the second day, the phone showed six percent.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_n2",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Half a bottle of water was left. Marta was talking less.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_leo1",
+   "ch": 6,
+   "who": "leo",
+   "text": "Marta. Stay awake. Tell me the bread again.",
+   "voice": "Puck"
+  },
+  {
+   "id": "c6_marta1",
+   "ch": 6,
+   "who": "marta",
+   "text": "Flour... water... salt...",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c6_leo2",
+   "ch": 6,
+   "who": "leo",
+   "text": "And then?",
+   "voice": "Puck"
+  },
+  {
+   "id": "c6_marta2",
+   "ch": 6,
+   "who": "marta",
+   "text": "Then you wait.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c6_n3",
+   "ch": 6,
+   "who": "narrator",
+   "text": "He knocked until his knuckles hurt. Then he used a spoon.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_n4",
+   "ch": 6,
+   "who": "narrator",
+   "text": "He wanted to give up somewhere around the thirtieth round. He did the thirty-first.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_n5",
+   "ch": 6,
+   "who": "narrator",
+   "text": "And the pipe answered.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_n6",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Three slow knocks, from far above.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_leo3",
+   "ch": 6,
+   "who": "leo",
+   "text": "Marta. Marta, did you hear that?",
+   "voice": "Puck"
+  },
+  {
+   "id": "c6_n7",
+   "ch": 6,
+   "who": "narrator",
+   "text": "He knocked twice. Two knocks came back.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c6_dana1",
+   "ch": 6,
+   "who": "dana",
+   "text": "This is rescue. Can you hear me? Don't move anything. Just answer.",
+   "voice": "Kore"
+  },
+  {
+   "id": "c6_leo4",
+   "ch": 6,
+   "who": "leo",
+   "text": "Basement! Two people! She's hurt!",
+   "voice": "Puck"
+  },
+  {
+   "id": "c6_n8",
+   "ch": 6,
+   "who": "narrator",
+   "text": "Then he stopped, covered his mouth, and tapped the pipe again, so they could follow the sound.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_n1",
+   "ch": 7,
+   "who": "narrator",
+   "text": "It took five more hours. The rescuers lifted the bricks one at a time.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_n2",
+   "ch": 7,
+   "who": "narrator",
+   "text": "That is why nobody inside should pull at them.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_dana1",
+   "ch": 7,
+   "who": "dana",
+   "text": "Who's been knocking all this time?",
+   "voice": "Kore"
+  },
+  {
+   "id": "c7_marta1",
+   "ch": 7,
+   "who": "marta",
+   "text": "My delivery boy.",
+   "voice": "Gacrux"
+  },
+  {
+   "id": "c7_n3",
+   "ch": 7,
+   "who": "narrator",
+   "text": "His mother was waiting behind the tape, holding her phone. The message had arrived.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_n4",
+   "ch": 7,
+   "who": "narrator",
+   "text": "Forty hours. A table, a shirt over the mouth, and a pipe.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_n5",
+   "ch": 7,
+   "who": "narrator",
+   "text": "When the ground shakes, drop, cover, and hold on.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_n6",
+   "ch": 7,
+   "who": "narrator",
+   "text": "If you're trapped, don't light a flame. Cover your mouth. Tap, and wait.",
+   "voice": "Charon"
+  },
+  {
+   "id": "c7_n7",
+   "ch": 7,
+   "who": "narrator",
+   "text": "And when you want to give up, ask only one question. What is the next small thing?",
+   "voice": "Charon"
+  }
+ ]
+}
