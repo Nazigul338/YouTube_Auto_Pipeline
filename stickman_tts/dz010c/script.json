@@ -1,0 +1,68 @@
+{
+ "models": [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-3.8-flash-tts"
+ ],
+ "lines": [
+  {
+   "id": "p2_11",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "A young man who has never floated! Milo, you are the pride of this town!"
+  },
+  {
+   "id": "p5_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Tomorrow is Founder's Day. A big storm is coming, and people are nervous about our catching nets."
+  },
+  {
+   "id": "p5_03",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "So you will stand beside me and say four little words. \"The nets are safe.\""
+  },
+  {
+   "id": "p5_04",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Everyone will believe it. After all, if Milo says it and stays on the ground, it must be true."
+  },
+  {
+   "id": "p5_06",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "They are extremely safe."
+  },
+  {
+   "id": "p5_09",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Your mother's roof leaks, doesn't it? Four little words, Milo, and it gets fixed."
+  },
+  {
+   "id": "p7_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "My friends, do not fear the storm! And to prove it, here is the most honest boy alive!"
+  },
+  {
+   "id": "p7_04",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Go on, Milo. Four little words."
+  },
+  {
+   "id": "p7_06",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "The boy is confused! I have never lied to you in my life!"
+  },
+  {
+   "id": "p8_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "I sold the nets! I sold them! And I don't even like peppermint!"
+  }
+ ]
+}
