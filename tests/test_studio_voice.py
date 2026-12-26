@@ -47,6 +47,28 @@ class Emotions(unittest.TestCase):
         self.assertLess(max(a, b), 32000)
 
 
+class Numbers(unittest.TestCase):
+    def fold(self, t):
+        from pipeline.asr import norm_word
+        from pipeline.studio_voice import fold_numbers
+        return " ".join(w for w, _ in fold_numbers([norm_word(x) for x in t.split()]))
+
+    def test_words_and_digits_match(self):
+        for a, b in [("One hundred and ninety-nine steps", "199 steps"), ("One hundred ninety nine steps", "199 steps"),
+                     ("Day three thousand, six hundred and forty-nine.", "Day 3,649."), ("day two thousand the doctor", "day 2000 the doctor"),
+                     ("forty-three people", "43 people")]:
+            self.assertEqual(self.fold(a), self.fold(b))
+
+    def test_separate_numbers_stay_separate(self):
+        self.assertEqual(self.fold("One. Two. Three."), "1 2 3")
+        self.assertEqual(self.fold("One hundred and eleven. One hundred and twelve."), "111 112")
+        self.assertEqual(self.fold("One hundred and... Skip"), "100 and skip")
+
+    def test_index_points_to_the_original_word(self):
+        from pipeline.studio_voice import fold_numbers
+        self.assertEqual(fold_numbers(["say", "one", "hundred", "and", "two", "steps"]), [("say", 0), ("102", 1), ("steps", 5)])
+
+
 class SpokenDirection(unittest.TestCase):
     TEXT = "Then Juno saw them. Ten thousand trees."
     HEAD = "voice direction hushed awe then soft and emotional".split()

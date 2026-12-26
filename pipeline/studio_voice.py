@@ -98,6 +98,69 @@ def level(pcm: bytes, target: float = 0.09, limit: float = 0.89) -> bytes:
     return array.array("h", (int(v * k) for v in a)).tobytes()
 
 
+_ONES = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen".split())}
+_TENS = {w: i * 10 for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+
+
+def _number_parts(w: str) -> list[int] | None:
+    """«ninetynine» → [90, 9]; «hundred» → [100]; сан эмес болсо None."""
+    w = w.replace("-", "")  # norm_word «ninety-nine» сызыкчасын калтырат
+    if w in _ONES:
+        return [_ONES[w]]
+    if w in _TENS:
+        return [_TENS[w]]
+    if w in ("hundred", "thousand"):
+        return [100 if w == "hundred" else 1000]
+    for t, v in _TENS.items():
+        if w.startswith(t) and 0 < _ONES.get(w[len(t):], 0) < 10:
+            return [v, _ONES[w[len(t):]]]
+    return None
+
+
+def fold_numbers(words: list[str]) -> list[tuple[str, int]]:
+    """Англисче сан сөздөрүн цифрага жыйнайт: [(сөз, анын баштапкы индекси)].
+
+    Whisper «one hundred and ninety-nine» дегенди «199» деп жазат: жыйнабаса жакшы үн «дал келбейт» деп
+    четке кагылат (run 51940134939, WI-09).
+    """
+    out, i = [], 0
+    while i < len(words):
+        if _number_parts(words[i]) is None:
+            out.append((words[i], i))
+            i += 1
+            continue
+        total, cur, room, j = 0, 0, 1000, i  # room: кийинки бөлүк ушундан кичине болушу керек
+        while j < len(words):
+            k = j + 1 if (words[j] == "and" and j > i and room >= 100 and j + 1 < len(words)
+                          and words[j - 1] in ("hundred", "thousand")) else j
+            nums = _number_parts(words[k])
+            if nums is None:
+                break
+            if nums == [100]:
+                if not 0 < cur < 10:
+                    break
+                cur, room = cur * 100, 100
+            elif nums == [1000]:
+                if not cur or total:
+                    break
+                total, cur, room = cur * 1000, 0, 1000
+            elif nums[0] < room and (room >= 100 or nums[0] < 10):
+                cur += sum(nums)
+                room = 10 if len(nums) == 1 and nums[0] >= 20 else 1
+            else:
+                break
+            j = k + 1
+        if j == i:  # жалгыз «hundred»
+            out.append((words[i], i))
+            j = i + 1
+        else:
+            out.append((str(total + cur), i))
+        i = j
+    return out
+
+
 def text_start(expect: list[str], heard: list[str]) -> tuple[int, float]:
     """Угулган сөздөрдүн кайсынысынан чыныгы текст башталат жана канчасы дал келди (0–1).
 
@@ -133,12 +196,14 @@ def speak(tts, listen, text: str, style: str) -> tuple[bytes, int, dict]:
     """
     from .asr import norm_word
 
-    expect = [n for n in map(norm_word, text.split()) if n]
+    expect = [w for w, _ in fold_numbers([n for n in map(norm_word, text.split()) if n])]
     why = ""
     for attempt, variant in enumerate((0, 0, 2), 1):
         pcm, rate = tts(text, style, variant)
         words = listen(pcm, rate)
-        k, cover = text_start(expect, [w for w, _, _ in words])
+        heard = fold_numbers([w for w, _, _ in words])
+        k, cover = text_start(expect, [w for w, _ in heard])
+        k = heard[k][1] if heard else 0
         if cover >= 0.82:
             if k:
                 pcm = cut_head(pcm, rate, words[k - 1][2], words[k][1])
@@ -192,12 +257,20 @@ def main() -> int:
     print(f"текст: {len(text.split())} сөз → {len(segs)} TTS суроо ({lang}, {voice}, эмоция: {'ооба' if tagged else 'жок'})")
     pcm_all, rate, marks, pos = [], 24000, [], 0.0
     listen = _whisper(lang) if tagged else None
+    # Эмоция менен: бир гана модель — квота ортодо бүтсө запас модель үндүн тембрин алмаштырып койбосун.
+    one = g.tts_models[:1] if tagged else None
+    failed = ""
     for i, (style, p) in enumerate(segs, 1):
-        if tagged:
-            pcm, rate, check = speak(lambda t, st, v: g.tts(t, voice=voice, style=st, variant=v, lang=lang), listen, p, style)
-            pcm = level(pcm)
-        else:
-            (pcm, rate), check = g.tts(p, voice=voice, style=style, variant=2, lang=lang), {}
+        try:
+            if tagged:
+                pcm, rate, check = speak(lambda t, st, v: g.tts(t, voice=voice, style=st, variant=v, models=one, lang=lang), listen, p, style)
+                pcm = level(pcm)
+            else:
+                (pcm, rate), check = g.tts(p, voice=voice, style=style, variant=2, lang=lang), {}
+        except Exception as e:  # даяр бөлүктөр жоголбойт: сакталат, калганы кийин улантылат
+            failed = f"{i}/{len(segs)}: {type(e).__name__}: {str(e)[:200]}"
+            print(f"::error::{failed}")
+            break
         if pcm_all:
             pcm_all.append(b"\x00\x00" * int(rate * 0.35))
             pos += 0.35
@@ -206,6 +279,8 @@ def main() -> int:
         marks.append({"start": round(pos, 2), "seconds": round(sec, 2), "style": style, "text": p, **check})
         pos += sec
         print(f"  {i}/{len(segs)} ✓ {sec:.1f} сек")
+    if not pcm_all:
+        return 1
     pcm = b"".join(pcm_all)
     wav = out / "voice.wav"
     with wave.open(str(wav), "wb") as w:
@@ -216,10 +291,11 @@ def main() -> int:
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out / "voice.mp3")], check=True)
     rep = {"words": len(text.split()), "parts": len(segs), "segments": marks, "seconds": round(len(pcm) / 2 / rate, 2), "rate": rate,
            "voice": voice, "lang": lang, "key_fp": hashlib.sha256(key.encode()).hexdigest()[:8],
-           "models_used": sorted({u.get("model") for u in g.usage if u.get("model")}), "requests": g.requests}
+           "models_used": sorted({u.get("model") for u in g.usage if u.get("model")}), "requests": g.requests,
+           "complete": not failed, "failed": failed}
     (out / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps(rep, ensure_ascii=False))
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

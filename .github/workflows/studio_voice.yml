@@ -48,7 +48,9 @@ jobs:
           VOICE_LANG: ${{ inputs.lang || 'English' }}
           VOICE_NAME: ${{ inputs.voice || 'Algenib' }}
         run: python -m pipeline.studio_voice
+      # Квота ортодо бүтсө да даяр бөлүктөр сакталат (report.json → complete: false)
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: studio-voice
           path: out/
