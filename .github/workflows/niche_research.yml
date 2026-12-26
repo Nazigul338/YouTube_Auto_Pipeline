@@ -1,0 +1,61 @@
+name: 🔎 Ниша изилдөө
+
+on:
+  workflow_dispatch:
+    inputs:
+      niche:
+        description: "Ниша (бир нечеси `;` менен: en: ancient history ; es: historia antigua)"
+        required: true
+      language:
+        description: "Тил (en, es, ru …) — нишада жазылбаса"
+        default: "en"
+      region:
+        description: "Өлкө (US, ES, RU …) — бош болсо чектелбейт"
+        default: ""
+      format:
+        description: "Видео форматы"
+        type: choice
+        options: [long, any, short]
+        default: long
+  # Сынак: run_request.txt өзгөргөндө (сапта бир ниша)
+  push:
+    branches: [claude/youthful-gates-kwgjwk]
+    paths: [niche_research/run_request.txt]
+
+permissions:
+  contents: read
+
+concurrency: {group: niche-research, cancel-in-progress: false}
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "requests>=2.31"
+      - name: Кэш (24 сааттан эскиси колдонулбайт)
+        uses: actions/cache@v4
+        with:
+          path: .niche_cache
+          key: niche-${{ github.run_id }}
+          restore-keys: niche-
+      - name: Изилдөө
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          NICHE_QUERY: ${{ inputs.niche }}
+          NICHE_LANGUAGE: ${{ inputs.language }}
+          NICHE_REGION: ${{ inputs.region }}
+          NICHE_FORMAT: ${{ inputs.format || 'long' }}
+        run: |
+          if [ -z "$NICHE_QUERY" ]; then export NICHE_QUERY="$(cat niche_research/run_request.txt)"; fi
+          python -m niche_research
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: niche-report-${{ github.run_number }}
+          path: niche_reports/
+          retention-days: 30

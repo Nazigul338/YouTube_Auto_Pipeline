@@ -27,3 +27,7 @@ stickman/out/
 /tools/history_map/projects/*/out/
 /tools/history_map/projects/*/mix.wav
 /tools/history_map/projects/*/voice.wav
+
+# Niche research outputs and API cache
+/niche_reports/
+/.niche_cache/
