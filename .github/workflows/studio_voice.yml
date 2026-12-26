@@ -40,8 +40,10 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: FFmpeg
+        timeout-minutes: 6
         run: |
-          sudo apt-get update -qq
+          command -v ffmpeg && exit 0
+          sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::Retries=3 update -qq
           sudo apt-get install -y -qq ffmpeg
       - run: pip install -q -r requirements.txt
       - name: Gemini TTS
@@ -57,6 +59,7 @@ jobs:
           VOICE_LANG: ${{ inputs.lang || 'English' }}
           VOICE_NAME: ${{ inputs.voice || 'Algenib' }}
           VOICE_MODEL: ${{ inputs.model }}
+          PYTHONUNBUFFERED: "1"
         run: python -m pipeline.studio_voice
       # Квота ортодо бүтсө да даяр бөлүктөр сакталат (report.json → complete: false)
       - uses: actions/upload-artifact@v4
