@@ -2,8 +2,8 @@
 const T=THREE,PI=Math.PI; const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(1920,1080); document.body.appendChild(R.domElement);
 R.outputEncoding=T.sRGBEncoding; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
 const sc=new T.Scene(), cam=new T.PerspectiveCamera(36,16/9,.1,200); cam.position.set(0,1.55,7.2); cam.lookAt(0,1.5,0);
-const Q=new URLSearchParams(location.search).get('s')||'A';let seed=5; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const C=c=>new T.Color(c).convertSRGBToLinear();
+const Q=new URLSearchParams(location.search).get('s')||'A';const WX=new URLSearchParams(location.search).get('w')||'day';let seed=5; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const C=c=>new T.Color(c).convertSRGBToLinear();const WV={day:[['#48a9ee','#a5dcfb','#e2f5ff'],'#cfeaff','#dff0ff','#e0b88a',.78,'#fff0d2',1,'#ffffff',.45],storm:[['#2c3357','#57628a','#8d97b5'],'#6f7a9c','#a9b6de','#5d5878',.62,'#cdd6ff',.34,'#4d5677',.12],dusk:[['#5a5fae','#f29a7a','#ffd9a0'],'#f3b59a','#ffd9c0','#c98a78',.66,'#ffb977',.95,'#ffd2c0',.35],night:[['#141a3f','#27336b','#46558f'],'#2b3767','#8ea2e6','#3a3a66',.5,'#9fb4ff',.35,'#39457a',.1]}[WX];
 function tex(w,h,f,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t}
 const wood=tex(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<90;i++){x.strokeStyle=`rgba(70,30,10,${.04+rnd()*.13})`;x.lineWidth=1+rnd()*4;const y=rnd()*h;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(80,y+rnd()*14-7,170,y+rnd()*14-7,w,y);x.stroke()}});
 const plaster=tex(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<260;i++){x.fillStyle=`rgba(${rnd()>.5?'255,255,255':'60,50,80'},${rnd()*.025})`;x.beginPath();x.ellipse(rnd()*w,rnd()*h,10+rnd()*40,6+rnd()*18,rnd()*3,0,7);x.fill()}});
@@ -13,9 +13,9 @@ function rb(w,h,d,r=.05){r=Math.min(r,w/2.01,h/2.01,d/2.01);const s=new T.Shape(
 const box=(w,h,d,c,x,y,z,r=.05,p)=>add(rb(w,h,d,r),c,x,y,z,p);
 const sph=(r,c,x,y,z,p)=>add(new T.SphereGeometry(r,40,28),c,x,y,z,p), cyl=(a,b,h,c,x,y,z,p)=>add(new T.CylinderGeometry(a,b,h,40),c,x,y,z,p);
 // sky
-sc.background=tex(4,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#48a9ee');g.addColorStop(.42,'#a5dcfb');g.addColorStop(.6,'#e2f5ff');x.fillStyle=g;x.fillRect(0,0,w,h)}); sc.background.wrapS=T.ClampToEdgeWrapping;
-sc.fog=new T.Fog(C('#cfeaff'),22,95);
-sc.add(new T.HemisphereLight(C('#dff0ff'),C('#e0b88a'),.78)); const sun=new T.DirectionalLight(C('#fff0d2'),1.0); sun.position.set(5,9,8); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); Object.assign(sun.shadow.camera,{left:-12,right:14,top:12,bottom:-8,far:50}); sun.shadow.bias=-.0006; sun.shadow.normalBias=.03; sun.shadow.radius=6; sc.add(sun);
+sc.background=tex(4,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,WV[0][0]);g.addColorStop(.42,WV[0][1]);g.addColorStop(.6,WV[0][2]);x.fillStyle=g;x.fillRect(0,0,w,h)}); sc.background.wrapS=T.ClampToEdgeWrapping;
+sc.fog=new T.Fog(C(WV[1]),22,WX=='storm'?70:95);
+sc.add(new T.HemisphereLight(C(WV[2]),C(WV[3]),WV[4])); const sun=new T.DirectionalLight(C(WV[5]),WV[6]); sun.position.set(5,9,8); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); Object.assign(sun.shadow.camera,{left:-12,right:14,top:12,bottom:-8,far:50}); sun.shadow.bias=-.0006; sun.shadow.normalBias=.03; sun.shadow.radius=6; sc.add(sun);
 // paving stones
 const pave=tex(1024,1024,(x,w,h)=>{x.fillStyle='#b98f62';x.fillRect(0,0,w,h);const n=7,st=w/n;for(let j=-1;j<=n;j++)for(let i=-1;i<=n;i++){const cx=(i+.5+(j&1?.5:0))*st,cy=(j+.5)*st,k=6,pt=[];const a0=((i*7+j*13)%5)*.2;for(let q=0;q<k;q++){const a=a0*.2+q/k*2*PI+PI/6;const rr=st*(.545+.05*Math.sin(q*2.1+i*3+j));pt.push([cx+Math.cos(a)*rr*.98,cy+Math.sin(a)*rr*.98])}const L=['#e6c290','#dfb882','#ebcb9d','#d9b07a'][Math.abs(i*3+j*5)%4];x.fillStyle=L;x.strokeStyle='#b98f62';x.lineWidth=11;x.lineJoin='round';x.beginPath();pt.forEach((p,q)=>q?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fill();x.stroke();x.strokeStyle='rgba(255,240,210,.5)';x.lineWidth=3;x.beginPath();x.moveTo(pt[3][0]*.92+cx*.08,pt[3][1]*.92+cy*.08);x.lineTo(pt[4][0]*.92+cx*.08,pt[4][1]*.92+cy*.08);x.stroke()}},7,3);
 const gr=add(new T.PlaneGeometry(40,14),M('#ffffff',{map:pave,r:.9}),0,0,4.2); gr.rotation.x=-PI/2;
@@ -28,7 +28,7 @@ box(80,.18,.35,'#f0dcbc',0,.02,-8,.05); const gs=add(new T.PlaneGeometry(120,70)
 for(const [x,z,r,c,sy] of [[-2,-60,22,'#8bcf67',.42],[24,-66,30,'#79c267',.4],[9,-44,12,'#9ad85f',.38]]){const o=sph(r,M(c,{map:plaster,r:1}),x,0,z);o.scale.y=sy}
 const L=new T.Group();L.position.set(8.6,4.3,-43);sc.add(L); for(let i=0;i<5;i++)cyl(1.32-i*.13,1.45-i*.13,1.9,i%2?'#fdf6ea':'#ee5a4a',0,.95+i*1.9,0,L); cyl(1.25,1.25,.25,'#51628f',0,9.65,0,L);cyl(.68,.68,1.3,M('#ffe58a',{e:'#ffcf50',ei:.5}),0,10.4,0,L);for(let i=0;i<8;i++)cyl(.05,.05,1.3,'#51628f',Math.cos(i*PI/4)*.72,10.4,Math.sin(i*PI/4)*.72,L);const cone=add(new T.ConeGeometry(1.15,1.2,40),'#ee5a4a',0,11.65,0,L);sph(.17,'#ffd34d',0,12.35,0,L);
 const B=new T.Group();B.position.set(13.2,13.2,-38);sc.add(B);const bal=['#ffc93c','#ff7a59','#ffffff','#4fb7c5'];for(let i=0;i<12;i++){const g=new T.SphereGeometry(2,12,32,i*PI/6,PI/6);const o=add(g,bal[i%4],0,0,0,B);o.scale.y=1.12}cyl(1.1,.5,.9,'#ff7a59',0,-2.1,0,B);box(.8,.6,.8,M('#a8683a',{map:wood}),0,-3.35,0,.1,B);for(const a of[-.35,.35])cyl(.025,.025,.7,'#6e4526',a,-2.8,.3,B);
-for(const [x,y,z,s] of [[1.5,15.5,-55,1.6],[20,11.5,-60,1.5],[7,19,-58,1.1]])for(const [a,b,r] of [[-2,0,1.3],[-.6,.7,1.8],[1.2,.4,1.6],[2.6,-.1,1.1]]){const o=sph(r*s,M('#ffffff',{e:'#ffffff',ei:.45,r:1}),x+a*s,y+b*s,z);o.scale.z=.5;o.castShadow=false}
+for(const [x,y,z,s] of [[1.5,15.5,-55,1.6],[20,11.5,-60,1.5],[7,19,-58,1.1]])for(const [a,b,r] of [[-2,0,1.3],[-.6,.7,1.8],[1.2,.4,1.6],[2.6,-.1,1.1]]){const o=sph(r*s,M(WV[7],{e:WV[7],ei:WV[8],r:1}),x+a*s,y+b*s,z);o.scale.z=.5;o.castShadow=false}
 if(Q[0]=='P'){function house(x,z,w,h,c,rc,win=2,fl=2){const g=new T.Group();g.position.set(x,0,z);sc.add(g);box(w,h,2.2,M(c,{map:plaster}),0,h/2,0,.08,g);box(w+.2,.14,2.4,'#fff4e2',0,h,0,.05,g);
  const s=new T.Shape();s.moveTo(-w/2-.22,0);s.lineTo(w/2+.22,0);s.lineTo(w/2-.35,1.25);s.lineTo(-w/2+.35,1.25);const rf=add(new T.ExtrudeGeometry(s,{depth:2.1,bevelSize:.05,bevelThickness:.05,bevelSegments:4}),M(rc,{map:wood}),0,h+.07,-1.05,g);
  box(.36,.8,.36,'#d98a6c',w*.28,h+1.4,-.2,.05,g);
@@ -90,7 +90,7 @@ const bd=new T.Group();bd.position.set(2.05,0,-.15);bd.rotation.y=-.22;sc.add(bd
 const fr=M('#9b5a34',{map:wood});for(const [z,ry] of [[.16,-.16],[-.2,.18]]){const g=new T.Group();g.position.set(0,.68,z);g.rotation.x=ry;bd.add(g);box(.95,1.32,.09,fr,0,0,0,.04,g);const f=add(new T.PlaneGeometry(.74,1.1),M('#fff',{map:chalk,r:.95}),0,.02,.052,g)}
 }
 
-const cams={A:[[0,1.55,7.2],[0,1.5,0],36],B:[[-2.2,1.5,4.6],[-2.35,1.62,-.5],40],C:[[2.0,.7,6.5],[4.4,5.6,-6],46],D:[[.9,.42,3.6],[.9,.28,0],30],F:[[4.2,1.5,6.6],[4.7,1.5,-3],38],G:[[1.2,1.6,7.6],[2.2,1.55,-2],44],P:[[0,1.7,9],[0,2.15,0],40],Pc:[[0,1.9,5],[0,2.4,-3],36],R:[[0,1.9,-1.2],[0,1.7,9],44]};
+const cams={A:[[0,1.55,7.2],[0,1.5,0],36],B:[[-2.2,1.5,4.6],[-2.35,1.62,-.5],40],C:[[2.0,.7,6.5],[4.4,5.6,-6],46],D:[[.9,.42,3.6],[.9,.28,0],30],F:[[4.2,1.5,6.6],[4.7,1.5,-3],38],G:[[1.2,1.6,7.6],[2.2,1.55,-2],44],P:[[0,1.7,9],[0,2.15,0],40],Pc:[[0,1.9,5],[0,2.4,-3],36],R:[[0,1.9,-1.2],[0,1.7,9],44],PT:[[0,17,7.5],[0,0,-1.2],50],PU:[[3.6,8.6,6],[-1.2,6.0,-6],44],U:[[6.2,5.2,-2.4],[6.2,4.55,-10.5],50],PS:[[-3.6,1.7,3.4],[1.2,1.75,-3],44]};
 {const c=cams[Q];cam.position.set(...c[0]);cam.fov=c[2];cam.updateProjectionMatrix();cam.lookAt(...c[1]);}
 R.render(sc,cam); window.done=1;
 </script>

@@ -1,0 +1,12 @@
+const MUM={hs:'wavy',hair:'#8f3f22',hairD:'#6d2e18',hairL:'#c06a3c',browc:'#4a2010',soft:1,ev:'color',iris:'#3f9a63',lash:1,skin:'#f2b27c',skinD:'#d98f5b',fit:'jacket',top:'#9b7cc4',topD:'#765aa0',shirt:'#fff4dc',pants:'#5a4a6e',pantsD:'#463958',skirt:'#4c6f8f',shoe:'#7a4a32',shoeD:'#5c3624',sock:'#f2b27c',bw:.95,bw2:.85,ph:1};
+const GRAN={hs:'cap',capc:'#2f4a6b',capd:'#213650',hair:'#e8e6ee',skin:'#e9a77c',skinD:'#cb8660',fit:'knit',top:'#2f5577',topD:'#1f3d59',pants:'#5b5048',pantsD:'#443b35',shoe:'#4a3b32',shoeD:'#352a23',sock:'#5b5048',bw:1.22,beard:'#e8e6ee',stache:'#d9d6e2',browc:'#b9b5c6',scarf:'#2f9e4a',scarfD:'#1f7536',scarfL:'#7fd07f',ph:2};
+const JU={...JUNO,soft:1,browc:'#1d121e',ev:'color',iris:'#8a5322'};
+const KID={...MILO,fit:'knit',top:'#8ec6e8',topD:'#6ba7cc',pants:'#46587a',pantsD:'#33435f',shoe:'#fff6e6',shoeD:'#e3d3bd',iron:0,scarf:0,rest:0};
+const MUMC={...MUM,top:'#d0466a',topD:'#a63352',skirt:'#3d4f78',shirt:'#fff4dc'};
+const MAYX={...MAYOR,nochain:1};
+const KIDS={...KID,scarf:'#2f9e4a',scarfD:'#1f7536',scarfL:'#7fd07f'};
+const MSOCK={...MILO,iron:0,shoe:'#ffffff',shoeD:'#dfe3ea'},MI={...MILO,iron:0};
+const DENT={hs:'short',hair:'#3a2a24',hairL:'#6a4d40',skin:'#c98a5c',skinD:'#a86d43',fit:'suit0',top:'#f4f8fb',topD:'#cfdae4',pants:'#6fb3a3',pantsD:'#558f82',shoe:'#fff6e6',shoeD:'#e3d3bd',glasses:'#3f8fb0',stache:'#3a2a24',ph:1.4};
+const BARB={hs:'bun',hair:'#e2b04a',hairL:'#f6d483',skin:'#f7cba6',skinD:'#e0a67d',fit:'apron',top:'#e0524a',topD:'#b83b35',pants:'#33435f',pantsD:'#263349',shoe:'#3a3440',shoeD:'#28232d',stache:'#e2b04a',ph:.7};
+const GMA={hs:'bun',hair:'#dcd8e4',hairL:'#ffffff',skin:'#f2b98e',skinD:'#d99468',fit:'sweater',top:'#e58fa8',topD:'#c26f89',stripe:'#fff4dc',pants:'#6b4c7a',pantsD:'#523a5e',skirt:'#6b4c7a',shoe:'#6b5040',shoeD:'#523b2e',glasses:'#e0a92e',bw:1.05,lash:1,ph:2.2};
+const NEPH={hs:'bob',hair:'#3a2a24',hairL:'#6a4d40',skin:'#8f5636',skinD:'#734126',fit:'sweater',top:'#ff5fa2',topD:'#d63f80',stripe:'#b6ff3c',pants:'#46587a',pantsD:'#33435f',shoe:'#fff6e6',shoeD:'#e3d3bd',ph:.3};
