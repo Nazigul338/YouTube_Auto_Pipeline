@@ -43,6 +43,59 @@ def split_text(text: str, max_chars: int = MAX_CHARS) -> list[str]:
     return [p for p in parts if p]
 
 
+NEUTRAL = "calm, steady documentary narrator"
+BASE = "professional male storyteller, natural and human, never flat, never like reading aloud, no overacting; "
+EMOTIONS = {
+    "curious": "curious and intriguing, leaning in with a secret; a small lift on the surprising words",
+    "mystery": "hushed, deep and suspenseful; slow, with meaningful pauses",
+    "whispering": "almost a whisper, close to the microphone, but every word stays clear",
+    "worried": "worried and tense; the voice tightens and slows as the bad news sinks in",
+    "fear": "tense and nervous, short breaths, quicker and quieter",
+    "serious": "low, serious and heavy; slow, with a long pause before the hardest sentence",
+    "urgent": "urgent and powerful; faster, pushing forward, strong stress on the key words",
+    "shocked": "genuinely shocked, wide pitch jumps, a held breath before the reveal",
+    "excited": "bright, energetic and joyful; fast, with rising pitch",
+    "triumphant": "swelling from quiet awe into joyful triumph, louder and higher with every sentence",
+    "sad": "soft, tender and sad; slow, falling pitch",
+    "emotional": "tender and moved, warm, close to tears of relief",
+    "warm": "warm and proud, with a smile in the voice",
+    "playful": "dry, playful humour with perfect comic timing; pause before the punch line",
+    "calm": "calm, warm and unhurried",
+}
+
+
+def parse_segments(raw: str) -> list[tuple[str, str]]:
+    """«[Curious] текст» → [(стиль, текст)]. Белги ЭЧ КАЧАН окула турган текстке кирбейт.
+
+    Белгиси жок текст мурункудай бир нейтралдуу бөлүк болот. Бир нече белги: [Serious, whispering].
+    """
+    out: list[tuple[str, str]] = []
+    pieces = re.split(r"\[([^\[\]]{1,300})\]", raw)
+    if pieces[0].strip():
+        out.append((NEUTRAL, re.sub(r"\s+", " ", pieces[0]).strip()))
+    for tag, text in zip(pieces[1::2], pieces[2::2]):
+        text = re.sub(r"\s+", " ", text).strip()
+        if not text:
+            continue
+        names = [t.strip().lower() for t in tag.split(",") if t.strip()]
+        out.append((BASE + "; ".join(EMOTIONS.get(n, n) for n in names), text))
+    return out
+
+
+def level(pcm: bytes, target: float = 0.09, limit: float = 0.89) -> bytes:
+    """Бөлүктөрдү бирдей үн деңгээлине жакындатат: өзүнчө суроолордо деңгээл секирип кетпесин."""
+    import array
+
+    a = array.array("h", pcm)
+    peak = max((abs(v) for v in a), default=0)
+    if peak < 100:
+        return pcm
+    loud = [v for v in a[::7] if abs(v) > peak * 0.05]  # паузалар эсепке кирбейт
+    rms = (sum(v * v for v in loud) / len(loud)) ** 0.5 / 32768
+    k = min(target / rms, limit / (peak / 32768))
+    return array.array("h", (int(v * k) for v in a)).tobytes()
+
+
 def main() -> int:
     key = os.environ.get("MOTIVATION_TTS_API_KEY", "").strip()
     if not key:
@@ -63,15 +116,24 @@ def main() -> int:
     from .gemini import Gemini
 
     g = Gemini(key, text_models=[], tts_models=list(Config.__dataclass_fields__["tts_models"].default), log=print)
-    parts = split_text(text)
-    print(f"текст: {len(text.split())} сөз → {len(parts)} TTS суроо ({lang}, {voice})")
-    pcm_all, rate, gap = [], 24000, None
-    for i, p in enumerate(parts, 1):
-        pcm, rate = g.tts(p, voice=voice, style="calm, steady documentary narrator", variant=2, lang=lang)
-        gap = gap or b"\x00\x00" * int(rate * 0.35)
+    segs = [(style, p) for style, seg in parse_segments(text) for p in split_text(seg)]
+    tagged = any(style != NEUTRAL for style, _ in segs)
+    text = " ".join(p for _, p in segs)
+    print(f"текст: {len(text.split())} сөз → {len(segs)} TTS суроо ({lang}, {voice}, эмоция: {'ооба' if tagged else 'жок'})")
+    pcm_all, rate, marks, pos = [], 24000, [], 0.0
+    for i, (style, p) in enumerate(segs, 1):
+        pcm, rate = g.tts(p, voice=voice, style=style, variant=0 if tagged else 2, lang=lang)
+        if tagged:
+            pcm = level(pcm)
+        if pcm_all:
+            pcm_all.append(b"\x00\x00" * int(rate * 0.35))
+            pos += 0.35
         pcm_all.append(pcm)
-        print(f"  {i}/{len(parts)} ✓ {len(pcm) / 2 / rate:.1f} сек")
-    pcm = gap.join(pcm_all)
+        sec = len(pcm) / 2 / rate
+        marks.append({"start": round(pos, 2), "seconds": round(sec, 2), "style": style, "text": p})
+        pos += sec
+        print(f"  {i}/{len(segs)} ✓ {sec:.1f} сек")
+    pcm = b"".join(pcm_all)
     wav = out / "voice.wav"
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1)
@@ -79,7 +141,7 @@ def main() -> int:
         w.setframerate(rate)
         w.writeframes(pcm)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out / "voice.mp3")], check=True)
-    rep = {"words": len(text.split()), "parts": len(parts), "seconds": round(len(pcm) / 2 / rate, 2), "rate": rate,
+    rep = {"words": len(text.split()), "parts": len(segs), "segments": marks, "seconds": round(len(pcm) / 2 / rate, 2), "rate": rate,
            "voice": voice, "lang": lang, "key_fp": hashlib.sha256(key.encode()).hexdigest()[:8],
            "models_used": sorted({u.get("model") for u in g.usage if u.get("model")}), "requests": g.requests}
     (out / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))

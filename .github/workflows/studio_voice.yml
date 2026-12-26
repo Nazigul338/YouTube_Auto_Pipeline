@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       text:
-        description: "Окула турган текст (сөздөр кыскартылбайт; бош болсо studio_voice_input/script.txt)"
+        description: "Окула турган текст ([Curious], [Serious], [Urgent]… эмоция белгилери окулбайт, үндү башкарат; сөздөр кыскартылбайт; бош болсо studio_voice_input/script.txt)"
         required: false
         type: string
       lang:

@@ -1270,6 +1270,12 @@ SHA-256 дал келди ✅. Мурунку Testing токенинин 2026-11
   бүттү, 3.1-flash-lite көп 503. Оңдоо: `DriveClient._read` (окуу суроолору 5 жолу, 5/10/20/40 сек; баары ишке ашпаса
   TransientError → этап кайра аракет / resume_pending улантат). Тест `tests/test_drive_upload.py::TestReadRetry` (3).
   ▶️ КИЙИНКИ: квота жаңылангандан кийин (2026-11-29 ~08:20 UTC) Video_006 s5'тен (TEST, qa_profile current).
+### Жаңыртуу 2026-12-26 ~09:00 UTC — «🎙 studio_voice»: эмоциялуу диктор
+- Себеби: `studio_voice.py` ар дайым «calm, steady documentary narrator» стилин берчү, анысы да TTS'ке жетчү эмес (`variant=2` — таза текст гана).
+- Эми текстте `[Curious]`, `[Whispering, кошумча нускама]` белгилери болот (300 белгиге чейин): ар бөлүк өз стили менен өзүнчө суроо, белгилер окулбайт,
+  бөлүктөрдүн деңгээли теңдештирилет, `report.json` → `segments`. Белгиси жок текст мурункудай иштейт.
+- Тесттер: `tests/test_studio_voice.py` 6/6. Белгилүү эски каталар ошол бойдон: `test_workflow_secrets` (4).
+
 ## 9. Акыркы GitHub commit ID
 
 - Акыркы **код** commit: `9853bc7` (make_preview: 20 кадрдык барак); MASTER сынак ✅ run #44265101683. Мурдагылар: `69ab6f5` (Drive жүктөө retry); андан мурун `e1f6ece` (түс белгилери), `eab5424` (stitch), `a260ffc` (Smart Memory), `2890f51` (агым узактыгы). Андан кийинкилер — документтер.
