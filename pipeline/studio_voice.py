@@ -231,10 +231,40 @@ def _whisper(lang: str):
     return listen
 
 
+# Квота бүткөндө кезеги менен өтүлүүчү ачкычтар (колдонуучунун чечими 2026-12-26). Poultry ачкычтары КИРБЕЙТ.
+BACKUP_KEYS = ("HISTORY_MAP_GEMINI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "STICKMAN_GEMINI_API_KEY",
+               "SH_TTS_API_KEY")
+
+
+def voice_keys(env) -> list[tuple[str, str]]:
+    """[(аты, мааниси)]: негизгиси биринчи; бош жана кайталанган ачкычтар ташталат."""
+    out, seen = [], set()
+    for name in ("MOTIVATION_TTS_API_KEY", *BACKUP_KEYS):
+        v = env.get(name, "").strip()
+        if v and v not in seen:
+            seen.add(v)
+            out.append((name, v))
+    return out
+
+
+def with_next_key(clients: list, fn):
+    """fn(client) биринчи тирүү ачкыч менен; күндүк квотасы бүткөн ачкыч тизмеден чыгарылат."""
+    from .gemini import QuotaExhausted
+
+    while True:
+        try:
+            return fn(clients[0][1])
+        except QuotaExhausted:
+            if len(clients) == 1:
+                raise
+            print(f"    🔑 {clients[0][0]}: квота бүттү → {clients[1][0]}")
+            clients.pop(0)
+
+
 def main() -> int:
-    key = os.environ.get("MOTIVATION_TTS_API_KEY", "").strip()
-    if not key:
-        print("::error::MOTIVATION_TTS_API_KEY secret жок")
+    keys = voice_keys(os.environ)
+    if not keys:
+        print("::error::TTS ачкычы жок")
         return 1
     text = os.environ.get("VOICE_TEXT", "").strip()
     if not text and os.environ.get("VOICE_TEXT_FILE"):
@@ -253,7 +283,12 @@ def main() -> int:
     # VOICE_MODEL: негизги моделдин күндүк квотасы бүткөндө БҮТ үндү башка бир модель менен жасоо үчүн.
     models = [os.environ.get("VOICE_MODEL", "").strip()]
     models = models if models[0] else list(Config.__dataclass_fields__["tts_models"].default)
-    g = Gemini(key, text_models=[], tts_models=models, log=print)
+    clients = [(n, Gemini(v, text_models=[], tts_models=models, log=print)) for n, v in keys]
+    everyone = [c for _, c in clients]
+    g = everyone[0]
+
+    def tts(text, **kw):
+        return with_next_key(clients, lambda c: c.tts(text, **kw))
     segs = [(style, p) for style, seg in parse_segments(text) for p in split_text(seg)]
     tagged = any(style != NEUTRAL for style, _ in segs)
     text = " ".join(p for _, p in segs)
@@ -266,10 +301,10 @@ def main() -> int:
     for i, (style, p) in enumerate(segs, 1):
         try:
             if tagged:
-                pcm, rate, check = speak(lambda t, st, v: g.tts(t, voice=voice, style=st, variant=v, models=one, lang=lang), listen, p, style)
+                pcm, rate, check = speak(lambda t, st, v: tts(t, voice=voice, style=st, variant=v, models=one, lang=lang), listen, p, style)
                 pcm = level(pcm)
             else:
-                (pcm, rate), check = g.tts(p, voice=voice, style=style, variant=2, lang=lang), {}
+                (pcm, rate), check = tts(p, voice=voice, style=style, variant=2, lang=lang), {}
         except Exception as e:  # даяр бөлүктөр жоголбойт: сакталат, калганы кийин улантылат
             failed = f"{i}/{len(segs)}: {type(e).__name__}: {str(e)[:200]}"
             print(f"::error::{failed}")
@@ -278,6 +313,7 @@ def main() -> int:
             pcm_all.append(b"\x00\x00" * int(rate * 0.35))
             pos += 0.35
         pcm_all.append(pcm)
+        check["key"] = clients[0][0]
         sec = len(pcm) / 2 / rate
         marks.append({"start": round(pos, 2), "seconds": round(sec, 2), "style": style, "text": p, **check})
         pos += sec
@@ -293,8 +329,9 @@ def main() -> int:
         w.writeframes(pcm)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out / "voice.mp3")], check=True)
     rep = {"words": len(text.split()), "parts": len(segs), "segments": marks, "seconds": round(len(pcm) / 2 / rate, 2), "rate": rate,
-           "voice": voice, "lang": lang, "key_fp": hashlib.sha256(key.encode()).hexdigest()[:8],
-           "models_used": sorted({u.get("model") for u in g.usage if u.get("model")}), "requests": g.requests,
+           "voice": voice, "lang": lang, "key_fp": {n: hashlib.sha256(v.encode()).hexdigest()[:8] for n, v in keys},
+           "models_used": sorted({u.get("model") for c in everyone for u in c.usage if u.get("model")}),
+           "requests": sum(c.requests for c in everyone),
            "complete": not failed, "failed": failed}
     (out / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps(rep, ensure_ascii=False))

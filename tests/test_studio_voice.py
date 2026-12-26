@@ -1,6 +1,7 @@
 import re
 import unittest
 
+from pipeline import studio_voice
 from pipeline.studio_voice import BASE, NEUTRAL, cut_head, level, parse_segments, speak, split_text, text_start
 
 
@@ -114,6 +115,26 @@ class SpokenDirection(unittest.TestCase):
         import array
         a = array.array("h", cut_head(self.pcm(4), 1000, 0.8, 1.0))
         self.assertLess(sum(map(abs, a[:20])), 1)
+
+
+class TestKeys(unittest.TestCase):
+    def test_empty_and_duplicate_keys_skipped_poultry_ignored(self):
+        env = {"MOTIVATION_TTS_API_KEY": "a", "GEMINI_API_KEY": "b", "GOOGLE_API_KEY": "b",
+               "POULTRY_TTS_API_KEY": "c", "SH_TTS_API_KEY": " "}
+        self.assertEqual([n for n, _ in studio_voice.voice_keys(env)], ["MOTIVATION_TTS_API_KEY", "GEMINI_API_KEY"])
+
+    def test_quota_moves_to_next_key_and_stays_there(self):
+        from pipeline.gemini import QuotaExhausted
+
+        def fn(c):
+            if c == "dead":
+                raise QuotaExhausted("x")
+            return c
+        clients = [("A", "dead"), ("B", "live")]
+        self.assertEqual(studio_voice.with_next_key(clients, fn), "live")
+        self.assertEqual(clients, [("B", "live")])
+        with self.assertRaises(QuotaExhausted):
+            studio_voice.with_next_key([("A", "dead")], fn)
 
 
 if __name__ == "__main__":

@@ -47,6 +47,11 @@ jobs:
       - name: Gemini TTS
         env:
           MOTIVATION_TTS_API_KEY: ${{ secrets.MOTIVATION_TTS_API_KEY }}
+          HISTORY_MAP_GEMINI_API_KEY: ${{ secrets.HISTORY_MAP_GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          STICKMAN_GEMINI_API_KEY: ${{ secrets.STICKMAN_GEMINI_API_KEY }}
+          SH_TTS_API_KEY: ${{ secrets.SH_TTS_API_KEY }}
           VOICE_TEXT: ${{ inputs.text }}
           VOICE_TEXT_FILE: studio_voice_input/script.txt
           VOICE_LANG: ${{ inputs.lang || 'English' }}
