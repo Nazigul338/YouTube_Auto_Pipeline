@@ -81,4 +81,4 @@ ElevenLabs колдонулбайт; Deepgram жана башка TTS да ко�
 | DZ007 | Stranded in the Desert |
 | DZ008 | Under the Bakery (earthquake) |
 | DZ009 | The River Road (сценарий гана, видео жасала элек) |
-| DZ010 | Every Lie Makes You Float (toon стили) |
+| DZ010 | Every Lie Makes You Float (toon стили), даяр 2026-12-26 |
