@@ -104,7 +104,7 @@ def markdown(results, usage):
                        for p in r["emerging"]]),
                 "### Ачкыч сөз мүмкүнчүлүктөрү (ар бири өзүнчө издөө менен өлчөндү)",
                 f"Атаандаштыгы **аз** деп табылганы: {sum(k['level'] == 'аз' for k in r['keywords'])} / "
-                f"{len(r['keywords'])}. «аз» = 100k+ канал <20% жана 50 натыйжанын <15 аталышында гана айкаш бар.", "",
+                f"{len(r['keywords'])}. «аз» = 100k+ канал <20% жана натыйжалардын <30% аталышында гана айкаш бар. Медиана көрүү/күн төмөн болсо, суроо-талап да аз.", "",
                 table(["Ачкыч сөз", "Атаандаштык", "100k+ каналдар", "Аталышта дал келүү", "Медиана көрүү/күн"],
                       [[cell(k["phrase"]), k["level"], f"{k['big_share']:.0%}",
                         f"{k['title_matches']}/{k['results']}", num(k["median_vpd"])] for k in r["keywords"]]),
@@ -118,8 +118,6 @@ def markdown(results, usage):
                 "### Узундук боюнча (релеванттуу тандоо)",
                 table(["Формат", "Видео", "Медиана көрүү/күн"],
                       [[f["format"], f["videos"], num(f["median_vpd"])] for f in r["formats"]])]
-        if r["language_match"] is not None:
-            out.append(f"Тили белгиленген видеолордун {r['language_match']:.0%} сы «{r['language']}» тилинде.")
     out += ["", "## Жыйынтык сунуш (баалоо)",
             f"- **Ниша:** «{cell(best['query'])}» — {best['overall']}/10. {verdict}.",
             f"- **Формат:** {fmt['format'] + ' (медиана ' + num(fmt['median_vpd']) + ' көрүү/күн)' if fmt else 'маалымат жетишсиз'}.",

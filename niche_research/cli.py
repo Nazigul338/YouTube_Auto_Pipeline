@@ -28,7 +28,7 @@ def main(argv=None, youtube=None):
     p.add_argument("--language", default=env("NICHE_LANGUAGE", ""), help="en, es, ru …")
     p.add_argument("--region", default=env("NICHE_REGION", ""), help="US, ES, RU …")
     p.add_argument("--format", default=env("NICHE_FORMAT", "any"), choices=["any", "long", "short"])
-    p.add_argument("--verify", type=int, default=12, help="текшерилчү ачкыч сөз саны (ар бири 1 издөө)")
+    p.add_argument("--verify", type=int, default=15, help="текшерилчү ачкыч сөз саны (ар бири 1 издөө)")
     p.add_argument("--out", default="niche_reports")
     p.add_argument("--cache", default=".niche_cache")
     args = p.parse_args(argv)
@@ -44,12 +44,12 @@ def main(argv=None, youtube=None):
 
     results, failed = [], []
     try:
-        yt = youtube or YouTube(env("YOUTUBE_API_KEY"), cache_dir=args.cache, max_searches=60)
+        yt = youtube or YouTube(env("YOUTUBE_API_KEY"), cache_dir=args.cache, max_searches=90)
         for language, query in queries:
             print(f"🔎 {language or '—'}: {query}", flush=True)
             try:
                 results.append(analyze.research(yt, query, language, region, args.format,
-                                                verify=max(0, min(args.verify, 15))))
+                                                verify=max(0, min(args.verify, 20))))
             except QuotaError as e:
                 failed.append(f"{query}: {e}")
                 break

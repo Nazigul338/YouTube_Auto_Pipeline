@@ -1,6 +1,7 @@
 """Чогултуу жана анализ. Өлчөнгөн маалымат менен баалоолор ачык ажыратылат."""
 import math
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from statistics import median
@@ -70,7 +71,29 @@ def parse_channel(item):
 
 
 def tokens(text):
-    return re.findall(r"[^\W_]+(?:['’][^\W_]+)?", text.lower())
+    """Сөздөр. Диакритика белгилери (мис. хинди матралары) сөздү үзбөйт."""
+    clean = "".join(c if c in "'’" or unicodedata.category(c)[0] in "LMN" else " " for c in text.lower())
+    return [w for w in (p.strip("'’") for p in clean.split()) if w]
+
+
+SCRIPTS = {**dict.fromkeys("en es pt de fr it nl pl tr id vi sv ro".split(), "LATIN"),
+           **dict.fromkeys("ru uk ky kk bg sr be".split(), "CYRILLIC"),
+           "hi": "DEVANAGARI", "ar": "ARABIC", "ur": "ARABIC", "fa": "ARABIC"}
+
+
+def language_ok(video, language):
+    """Жүктөөчүнүн тил белгиси жана аталыштын алфавити суралган тилге каршы келбеши керек."""
+    if not language:
+        return True
+    audio = (video["audio_language"] or "").lower()
+    if audio and audio != "zxx" and not audio.startswith(language):
+        return False
+    script = SCRIPTS.get(language)
+    letters = [c for c in video["title"] if unicodedata.category(c)[0] == "L"]
+    if not script or not letters:
+        return True
+    hits = sum(unicodedata.name(c, "").startswith((script, "MATHEMATICAL")) for c in letters)
+    return hits / len(letters) >= .6
 
 
 def phrases(video, sizes=(2, 3)):
@@ -120,9 +143,9 @@ def scores(pool90, pool30, old, channels):
     """Беш балл (1..10). Ар биринде формула жана киргизилген сандар кайтарылат."""
     out = {}
     d = med([v["views_per_day"] for v in pool90])
-    out["demand"] = (log_score(d, 10_000),
+    out["demand"] = (log_score(d, 100_000),
                      f"Релеванттуу издөөдөгү {len(pool90)} видеонун медиана көрүүсү/күн = {d:,.0f}. "
-                     "Лог шкала: 1 → 1 балл, 10 000+ → 10.")
+                     "Лог шкала: 1 → 1 балл, 100 000+ → 10.")
     total = len(pool90) or 1
     big = sum(is_big(v, channels) for v in pool90) / total
     top5 = sum(n for _, n in Counter(v["channel_id"] for v in pool90).most_common(5)) / total
@@ -130,9 +153,9 @@ def scores(pool90, pool30, old, channels):
                           f"Жогору балл = атаандаштык АЗ. 100k+ каналдардын үлүшү {big:.0%} (салмагы 0.7), "
                           f"эң көп чыккан 5 каналдын үлүшү {top5:.0%} (0.3). Балл = 1 + 9 × (1 − аралашма).")
     r = med([v["views_per_day"] for v in pool30])
-    out["recent"] = (log_score(r, 10_000),
+    out["recent"] = (log_score(r, 100_000),
                      f"Акыркы 30 күндөгү {len(pool30)} релеванттуу видеонун медиана көрүүсү/күн = {r:,.0f}. "
-                     "Лог шкала: 10 000+ → 10.")
+                     "Лог шкала: 100 000+ → 10.")
     mid = med([v["views_per_day"] for v in pool90])
     breakout = [v for v in pool90 if is_small(v, channels) and v["views_per_day"] >= mid]
     share = len(breakout) / total
@@ -141,16 +164,16 @@ def scores(pool90, pool30, old, channels):
                           f"{len(breakout)}/{len(pool90)} = {share:.0%}. 30%+ → 10.")
     o = med([v["views_per_day"] for v in old])
     diversity = len({v["channel_id"] for v in pool90}) / total
-    long_score = .6 * log_score(o, 1_000) + .4 * (1 + 9 * clamp(diversity))
+    long_score = .6 * log_score(o, 10_000) + .4 * (1 + 9 * clamp(diversity))
     out["longterm"] = (round(long_score, 1),
                        f"(БААЛОО) 0.6 × эски видеолор (1 жылдан улуу, {len(old)} даана; орточо өмүрлүк "
-                       f"көрүү/күн медианасы {o:,.0f}; 1 000+ → 10) + 0.4 × канал ар түрдүүлүгү {diversity:.0%}.")
+                       f"көрүү/күн медианасы {o:,.0f}; 10 000+ → 10) + 0.4 × канал ар түрдүүлүгү {diversity:.0%}.")
     overall = round(sum(out[k][0] * w for k, w in WEIGHTS.items()), 1)
     return out, overall
 
 
 def phrase_stats(videos, query):
-    """Кеминде 2 каналдын 3 видеосунда кайталанган айкаштар."""
+    """Кеминде 3 каналдын видеосунда кайталанган айкаштар."""
     query_words = set(tokens(query))
     by_phrase = defaultdict(list)
     for v in videos:
@@ -160,7 +183,7 @@ def phrase_stats(videos, query):
     rows = []
     for p, vs in by_phrase.items():
         channels = {v["channel_id"] for v in vs}
-        if len(vs) < 3 or len(channels) < 2 or set(p.split()) <= query_words:
+        if len(vs) < 3 or len(channels) < 3 or set(p.split()) <= query_words:
             continue
         m = med([v["views_per_day"] for v in vs])
         recent = [v for v in vs if v["age_days"] <= 30]
@@ -225,10 +248,28 @@ def topic_ideas(videos, channels, stats, limit=20):
     return [{k: x for k, x in p.items() if k != "_words"} for p in picked]
 
 
-def keyword_check(yt, phrase, params, now):
+def candidate_keywords(videos, channels, stats, query, limit):
+    """Текшерилчү айкаштар: кичине каналдардын күчтүү аталыштарынан тар (3–4 сөз) айкаштар + кайталангандар."""
+    query_words = set(tokens(query))
+    rows = []
+    small = [v for v in videos if subs_of(v, channels) is not None and subs_of(v, channels) < BIG_SUBS]
+    for v in sorted(small, key=lambda v: (-v["views_per_day"], v["id"])):
+        grams = phrases({"title": v["title"], "tags": []}, sizes=(3, 4)) | {
+            p for p in phrases(v, sizes=(3,))}
+        grams = [g for g in grams if not set(g.split()) <= query_words]
+        if grams:
+            best = max(grams, key=lambda g: (len(set(g.split()) - STOPWORDS - query_words), -len(g), g))
+            rows.append({"phrase": best})
+        if len(rows) >= limit * 2:
+            break
+    tail = dedupe_phrases(rows, limit - limit // 3)
+    return [r["phrase"] for r in dedupe_phrases(tail + stats, limit)]
+
+
+def keyword_check(yt, phrase, params, now, language=None):
     """Айкашты өзүнчө издеп, атаандаштыгын ӨЛЧӨЙТ (1 search + videos + channels)."""
     ids = yt.search_ids(phrase, order="relevance", **params)
-    videos = [v for v in (parse_video(i, now) for i in yt.videos(ids)) if v]
+    videos = [v for v in (parse_video(i, now) for i in yt.videos(ids)) if v and language_ok(v, language)]
     if not videos:
         return None
     channels = {c["id"]: c for c in map(parse_channel, yt.channels([v["channel_id"] for v in videos]))}
@@ -236,13 +277,17 @@ def keyword_check(yt, phrase, params, now):
     match = sum(words <= set(tokens(v["title"])) for v in videos)
     big = sum(is_big(v, channels) for v in videos) / len(videos)
     vpd = med([v["views_per_day"] for v in videos])
-    level = "аз" if big < .2 and match < 15 else "орточо" if big < .4 and match < 30 else "жогору"
+    if len(videos) < 10:
+        level = "маалымат аз"
+    else:
+        share = match / len(videos)
+        level = "аз" if big < .2 and share < .3 else "орточо" if big < .4 and share < .6 else "жогору"
     return {"phrase": phrase, "results": len(videos), "title_matches": match, "big_share": big,
             "median_vpd": vpd, "level": level,
-            "rank": math.log10(vpd + 1) * (1 - big) * (1 - match / 60)}
+            "rank": math.log10(vpd + 1) * (1 - big) * (1 - match / len(videos) * .8)}
 
 
-def pick_competitors(yt, pool, channels, now, check=12, limit=5):
+def pick_competitors(yt, pool, channels, now, language=None, check=12, limit=5):
     """Изилдөөгө татыктуу каналдар: жүктөөлөр тизмесинен акыркы 10 видеосу өлчөнөт."""
     hits = Counter(v["channel_id"] for v in pool)
     reach = defaultdict(float)
@@ -256,7 +301,7 @@ def pick_competitors(yt, pool, channels, now, check=12, limit=5):
     for c in candidates[:check]:
         try:
             ids = yt.playlist_video_ids(c["uploads"])
-            recent = [v for v in (parse_video(i, now) for i in yt.videos(ids)) if v]
+            recent = [v for v in (parse_video(i, now) for i in yt.videos(ids)) if v and language_ok(v, language)]
         except QuotaError:
             raise
         except ApiError:
@@ -283,7 +328,7 @@ def format_table(pool):
     return rows
 
 
-def research(yt, query, language=None, region=None, video_format="any", verify=12, now=None):
+def research(yt, query, language=None, region=None, video_format="any", verify=15, now=None):
     """Бир нишаны толук изилдөө."""
     now = now or datetime.now(timezone.utc)
     day = now.replace(hour=0, minute=0, second=0, microsecond=0)   # кэш бир күн бою иштесин
@@ -316,7 +361,10 @@ def research(yt, query, language=None, region=None, video_format="any", verify=1
             return v["seconds"] <= SHORT_MAX
         return True
 
-    videos = {v["id"]: v for v in (parse_video(i, now) for i in yt.videos(all_ids)) if v and keep(v)}
+    parsed = [v for v in (parse_video(i, now) for i in yt.videos(all_ids)) if v and keep(v)]
+    videos = {v["id"]: v for v in parsed if language_ok(v, language)}
+    if len(parsed) > len(videos):
+        notes.append(f"Башка тилдеги {len(parsed) - len(videos)} видео чыгарылды (тил белгиси/алфавит боюнча).")
     channels = {c["id"]: c for c in map(parse_channel, yt.channels([v["channel_id"] for v in videos.values()]))}
 
     def group(*names, max_age=None):
@@ -344,16 +392,15 @@ def research(yt, query, language=None, region=None, video_format="any", verify=1
     keywords = []
     competitors = []
     try:
-        competitors = pick_competitors(yt, recent_all, channels, now)
-        for r in dedupe_phrases(stats, verify):
-            row = keyword_check(yt, r["phrase"], {"publishedAfter": stamp(90), **base}, now)
+        competitors = pick_competitors(yt, recent_all, channels, now, language)
+        for phrase in candidate_keywords(recent_all, channels, stats, query, verify):
+            row = keyword_check(yt, phrase, {"publishedAfter": stamp(90), **base}, now, language)
             if row:
                 keywords.append(row)
     except QuotaError as e:
         notes.append(f"Ачкыч сөз/атаандаш текшерүүсү толук эмес: {e}")
-    keywords.sort(key=lambda k: (["аз", "орточо", "жогору"].index(k["level"]), -k["rank"]))
+    keywords.sort(key=lambda k: (["аз", "орточо", "жогору", "маалымат аз"].index(k["level"]), -k["rank"]))
 
-    matching = [v for v in pool90 if language and v["audio_language"]]
     return {
         "query": query, "language": language, "region": region, "video_format": video_format,
         "generated": now.strftime("%Y-%m-%d %H:%M UTC"), "scores": score, "overall": overall,
@@ -362,6 +409,4 @@ def research(yt, query, language=None, region=None, video_format="any", verify=1
         "repeated": dedupe_phrases(stats, 15), "emerging": emerging(recent_all, stats),
         "keywords": keywords[:10], "topics": topic_ideas(recent_all, channels, stats),
         "formats": format_table(pool90), "notes": notes,
-        "language_match": (sum(v["audio_language"].startswith(language) for v in matching) / len(matching)
-                           if matching else None),
     }

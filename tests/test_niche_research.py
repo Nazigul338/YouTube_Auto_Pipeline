@@ -114,10 +114,18 @@ class TestAnalyze(unittest.TestCase):
         live["snippet"]["liveBroadcastContent"] = "live"
         self.assertIsNone(analyze.parse_video(live, NOW))
 
+    def test_language_filter_and_marks(self):
+        v = analyze.parse_video(video(1), NOW)
+        self.assertTrue(analyze.language_ok(v, "en"))
+        self.assertFalse(analyze.language_ok({**v, "audio_language": "hi"}, "en"))
+        self.assertFalse(analyze.language_ok({**v, "title": "भारत कैसे बना"}, "en"))
+        self.assertTrue(analyze.language_ok({**v, "title": "История Рима", "audio_language": "ru"}, "ru"))
+        self.assertEqual(analyze.tokens("भारत कैसे"), ["भारत", "कैसे"])
+
     def test_full_research_and_report(self):
         yt = client(Fake())
         r = analyze.research(yt, "ancient history", "en", "US", now=NOW)
-        self.assertLessEqual(yt.usage()["search_calls"], 6 + 12)        # 6 мезгил + 12ге чейин текшерүү
+        self.assertLessEqual(yt.usage()["search_calls"], 6 + 15)        # 6 мезгил + 15ке чейин текшерүү
         self.assertTrue(all(1 <= s <= 10 for s, _ in r["scores"].values()))
         self.assertTrue(r["keywords"] and r["topics"] and r["competitors"] and r["repeated"])
         self.assertLessEqual(len(r["topics"]), 20)
