@@ -9,6 +9,13 @@
 
 ---
 
+## 🔎 Ниша изилдөө системасы (2026-12-26, branch `claude/youthful-gates-kwgjwk`)
+`niche_research/` + `.github/workflows/niche_research.yml` + `tests/test_niche_research.py`. Чыныгы API менен текшерилди
+(run 51940023765, 51940287935). **Калган:** (1) демейки branch'ка бириктирилмейинче Actions'та «Run workflow» баскычы чыкпайт
+— колдонуучунун уруксаты керек; (2) бириктирилгенден кийин `push` сынак триггерин жана `run_request.txt`'ти алып салуу;
+(3) тема идеяларын тил модели менен калыптоо жок; (4) `search.list` квота эрежеси расмий беттен такталган жок.
+Эски тесттерде бул ишке чейин эле 9 failure + 12 error бар (workflow_secrets, ai_images, drive_upload, gemini_roles).
+
 ## 1. Долбоордун учурдагы абалы
 
 **Архитектура даяр, 10 этаптын баары жазылган жана GitHub Actions'та иштейт. Colab керек эмес.**

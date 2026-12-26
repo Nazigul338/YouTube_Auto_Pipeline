@@ -61,7 +61,10 @@ def recommendation(results):
                "✅ Сынап көрүүгө татыйт" if score >= 6.5 else
                "🟡 Шарттуу: тар багыт тандап сынаңыз" if score >= 5 else "🔴 Бул түрүндө сунушталбайт")
     fmt = [f for f in best["formats"] if f["videos"] >= 5]
-    fmt = max(fmt, key=lambda f: f["median_vpd"]) if fmt else None
+    if len(fmt) == 1:
+        fmt = {**fmt[0], "note": " — башка узундуктарда салыштырууга видео жетишсиз"}
+    else:
+        fmt = max(fmt, key=lambda f: f["median_vpd"]) if fmt else None
     return best, verdict, fmt
 
 
@@ -109,10 +112,10 @@ def markdown(results, usage):
                       [[cell(p["phrase"]), f"{p['share_recent']:.1%}", f"{p['share_before']:.1%}"]
                        for p in r["emerging"]]),
                 "### Ачкыч сөз мүмкүнчүлүктөрү (ар бири өзүнчө издөө менен өлчөндү)",
-                f"Атаандаштыгы **аз** деп табылганы: {sum(k['level'] == 'аз' for k in r['keywords'])} / "
-                f"{len(r['keywords'])}. «аз» = 100k+ канал <20% жана натыйжалардын <30% аталышында гана айкаш бар. Медиана көрүү/күн төмөн болсо, суроо-талап да аз.", "",
-                table(["Ачкыч сөз", "Атаандаштык", "100k+ каналдар", "Аталышта дал келүү", "Медиана көрүү/күн"],
-                      [[cell(k["phrase"]), k["level"], f"{k['big_share']:.0%}",
+                f"Чыныгы мүмкүнчүлүк (атаандаштык аз ЖАНА медиана ≥100 көрүү/күн): "
+                f"**{sum(k['opportunity'] for k in r['keywords'])}** / {len(r['keywords'])} текшерилген. «аз» = 100k+ канал <20% жана натыйжалардын <30% аталышында гана айкаш бар. Медиана көрүү/күн төмөн болсо, суроо-талап да аз.", "",
+                table(["Ачкыч сөз", "Мүмкүнчүлүк", "Атаандаштык", "100k+ каналдар", "Аталышта дал келүү", "Медиана көрүү/күн"],
+                      [[cell(k["phrase"]), "✅" if k["opportunity"] else "—", k["level"], f"{k['big_share']:.0%}",
                         f"{k['title_matches']}/{k['results']}", num(k["median_vpd"])] for k in r["keywords"]]),
                 f"### Видео темаларынын багыттары ({len(r['topics'])})",
                 "_Ар бири чыныгы ийгиликтүү видеого таянат. Аталышты же сюжетти КӨЧҮРБӨҢҮЗ — өз бурчуңузду жазыңыз._", "",
@@ -126,7 +129,7 @@ def markdown(results, usage):
                       [[f["format"], f["videos"], num(f["median_vpd"])] for f in r["formats"]])]
     out += ["", "## Жыйынтык сунуш (баалоо)",
             f"- **Ниша:** «{cell(best['query'])}» — {shown(best['overall'])}/10. {verdict}.",
-            f"- **Формат:** {fmt['format'] + ' (медиана ' + num(fmt['median_vpd']) + ' көрүү/күн)' if fmt else 'маалымат жетишсиз'}.",
+            f"- **Формат:** {fmt['format'] + ' (медиана ' + num(fmt['median_vpd']) + ' көрүү/күн)' + fmt.get('note', '') if fmt else 'маалымат жетишсиз'}.",
             f"- **Тил:** {best['language'] or 'көрсөтүлгөн эмес'}"
             + ("." if len({r['language'] for r in results}) > 1 else
                " — тилдерди салыштыруу үчүн бир нече тилде издеңиз (мис. `en: ... ; es: ... ; ru: ...`)."),

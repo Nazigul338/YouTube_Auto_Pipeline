@@ -12,6 +12,7 @@ SHORT_MAX = 180        # ≤3 мин: «Shorts узундугу» (API Shorts э
 BIG_SUBS = 100_000
 SMALL_SUBS = 50_000
 MIN_POOL = 10
+MIN_DEMAND_VPD = 100   # мындан төмөн болсо «аз атаандаштык» мүмкүнчүлүк эмес
 WEIGHTS = {"demand": .25, "competition": .25, "recent": .20, "opportunity": .20, "longterm": .10}
 
 STOPWORDS = set("""
@@ -94,7 +95,7 @@ def language_ok(video, language):
     if not script or not letters:
         return True
     hits = sum(unicodedata.name(c, "").startswith((script, "MATHEMATICAL")) for c in letters)
-    return hits / len(letters) >= .6
+    return hits / len(letters) >= (.85 if script == "LATIN" else .6)
 
 
 def phrases(video, sizes=(2, 3)):
@@ -173,8 +174,8 @@ def scores(pool90, pool30, old, channels):
     return out, overall
 
 
-def phrase_stats(videos, query):
-    """Кеминде 3 каналдын видеосунда кайталанган айкаштар."""
+def phrase_stats(videos, query, min_videos=3, min_channels=3):
+    """Бир нече каналдын видеосунда кайталанган айкаштар."""
     query_words = set(tokens(query))
     by_phrase = defaultdict(list)
     for v in videos:
@@ -184,7 +185,7 @@ def phrase_stats(videos, query):
     rows = []
     for p, vs in by_phrase.items():
         channels = {v["channel_id"] for v in vs}
-        if len(vs) < 3 or len(channels) < 3 or set(p.split()) <= query_words:
+        if len(vs) < min_videos or len(channels) < min_channels or set(p.split()) <= query_words:
             continue
         m = med([v["views_per_day"] for v in vs])
         recent = [v for v in vs if v["age_days"] <= 30]
@@ -249,22 +250,18 @@ def topic_ideas(videos, channels, stats, limit=20):
     return [{k: x for k, x in p.items() if k != "_words"} for p in picked]
 
 
-def candidate_keywords(videos, channels, stats, query, limit):
-    """Текшерилчү айкаштар: кичине каналдардын күчтүү аталыштарынан тар (3–4 сөз) айкаштар + кайталангандар."""
-    query_words = set(tokens(query))
-    rows = []
-    small = [v for v in videos if subs_of(v, channels) is not None and subs_of(v, channels) < BIG_SUBS]
-    for v in sorted(small, key=lambda v: (-v["views_per_day"], v["id"])):
-        grams = phrases({"title": v["title"], "tags": []}, sizes=(3, 4)) | {
-            p for p in phrases(v, sizes=(3,))}
-        grams = [g for g in grams if not set(g.split()) <= query_words]
-        if grams:
-            best = max(grams, key=lambda g: (len(set(g.split()) - STOPWORDS - query_words), -len(g), g))
-            rows.append({"phrase": best})
-        if len(rows) >= limit * 2:
-            break
-    tail = dedupe_phrases(rows, limit - limit // 3)
-    return [r["phrase"] for r in dedupe_phrases(tail + stats, limit)]
+def candidate_keywords(videos, channels, query, limit):
+    """Текшерилчү айкаштар: кеминде 2 канал колдонгон чыныгы аталыш/тег сөздөрү, көрүүсү жогорулары.
+
+    Өтө жалпы (видеолордун 10%дан көбүндө), санды камтыган жана канал аттары чыгарылат.
+    """
+    names = [set(tokens(c["name"])) for c in channels.values()]
+    rows = [r for r in phrase_stats(videos, query, min_videos=2, min_channels=2)
+            if r["videos"] <= max(3, len(videos) * .1)
+            and not any(ch.isdigit() for ch in r["phrase"])
+            and not any(set(r["phrase"].split()) <= n for n in names)]
+    rows.sort(key=lambda r: (-r["median_vpd"], r["phrase"]))
+    return [r["phrase"] for r in dedupe_phrases(rows, limit)]
 
 
 def keyword_check(yt, phrase, params, now, language=None):
@@ -283,7 +280,7 @@ def keyword_check(yt, phrase, params, now, language=None):
     else:
         share = match / len(videos)
         level = "аз" if big < .2 and share < .3 else "орточо" if big < .4 and share < .6 else "жогору"
-    return {"phrase": phrase, "results": len(videos), "title_matches": match, "big_share": big,
+    return {"phrase": phrase, "opportunity": level == "аз" and vpd >= MIN_DEMAND_VPD, "results": len(videos), "title_matches": match, "big_share": big,
             "median_vpd": vpd, "level": level,
             "rank": math.log10(vpd + 1) * (1 - big) * (1 - match / len(videos) * .8)}
 
@@ -307,7 +304,7 @@ def pick_competitors(yt, pool, channels, now, language=None, check=12, limit=5):
             raise
         except ApiError:
             continue
-        if not recent:
+        if len(recent) < 3:                  # 1–2 видео менен канал жөнүндө тыянак чыгарылбайт
             continue
         m = med([v["views_per_day"] for v in recent])
         out.append({**c, "recent_videos": len(recent), "recent_median_views": med([v["views"] for v in recent]),
@@ -398,13 +395,13 @@ def research(yt, query, language=None, region=None, video_format="any", verify=1
     competitors = []
     try:
         competitors = pick_competitors(yt, recent_all, channels, now, language)
-        for phrase in candidate_keywords(recent_all, channels, stats, query, verify):
+        for phrase in candidate_keywords(recent_all, channels, query, verify):
             row = keyword_check(yt, phrase, {"publishedAfter": stamp(90), **base}, now, language)
             if row:
                 keywords.append(row)
     except QuotaError as e:
         notes.append(f"Ачкыч сөз/атаандаш текшерүүсү толук эмес: {e}")
-    keywords.sort(key=lambda k: (["аз", "орточо", "жогору", "маалымат аз"].index(k["level"]), -k["rank"]))
+    keywords.sort(key=lambda k: (not k["opportunity"], ["аз", "орточо", "жогору", "маалымат аз"].index(k["level"]), -k["rank"]))
 
     return {
         "query": query, "language": language, "region": region, "video_format": video_format,

@@ -127,7 +127,8 @@ class TestAnalyze(unittest.TestCase):
         r = analyze.research(yt, "ancient history", "en", "US", now=NOW)
         self.assertLessEqual(yt.usage()["search_calls"], 6 + 15)        # 6 мезгил + 15ке чейин текшерүү
         self.assertTrue(all(1 <= s <= 10 for s, _ in r["scores"].values()))
-        self.assertTrue(r["keywords"] and r["topics"] and r["competitors"] and r["repeated"])
+        self.assertTrue(r["topics"] and r["competitors"] and r["repeated"])
+        self.assertTrue(all(not k["opportunity"] or k["level"] == "аз" for k in r["keywords"]))
         self.assertLessEqual(len(r["topics"]), 20)
         self.assertLessEqual(len(r["competitors"]), 5)
         self.assertEqual([w["days"] for w in r["windows"]], [30, 60, 90])
