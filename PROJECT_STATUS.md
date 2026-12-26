@@ -1392,3 +1392,10 @@ commit кылса болот, андан кийин `git fetch && git reset FETC
 - Убакыт (4 ядро, GPU жок): 3D ~1.7 сек/кадр (эки сахна ≈5 мүн), карта 33 сек ≈3 мүн.
 - 3D стилинин референс видеосу келген жок (жүктөлгөн 9 mp4 — 2D карта).
 - Белгилүү бузук тест файлдары өзгөргөн жок: `test_ai_images`, `test_drive_upload`, `test_gemini_roles`, `test_workflow_secrets`.
+
+## 🎬 What If WI-10 (2026-12-26, UTC)
+- Даяр: 6:40, 1920×1080, 30 fps, Gemini TTS (Algenib), субтитр, обложка, txt. MP4 репого коммиттелген жок.
+- Код: `tools/what_if/` (engine.js, player.js, render.js, audio.py, srt.py, thumb.js, build.sh, wi10/storyboard.js).
+- Үн: workflow «🎙 What If TTS (Gemini)» (artifact 7 күн гана сакталат).
+- Текшерилди: кадрлар тизмеси көз менен, узак кара кадр жок, үн −15 LUFS / −1.9 dBFS. Толук видео башынан аяк
+  угулуп-көрүлгөн жок. Колдонуучунун баасы күтүлүүдө.
