@@ -11,7 +11,7 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 4. Cast what the story needs: men, women, children, families, rescuers and other relevant people.
 5. Inside one video, identity, face, proportions, clothing and colours stay the same in every scene.
    Define each character once (one cast block / `world.js`) and reuse that object everywhere.
-6. **Only the 3D Stickman skill (`stickman-films`) creates the characters and the animation.**
+6. **Style change (owner, 2026-12-25/26, from DZ010 on): the outlined toon characters on soft 3D sets in `day_zero/toon_style/`.** The rest of this rule and rule 3 describe DZ001–DZ009. **Formerly: only the 3D Stickman skill (`stickman-films`) creates the characters and the animation.**
    Claude 3D Builds is not used or started (owner's rule, 2026-12-24; replaces the earlier 3D Builds rule).
    Do not mix in 2D stickman or "What If" styles.
 7. Characters move as the story needs: walk, run, jump, fall, swim, crawl, fear reactions and others.
@@ -44,6 +44,7 @@ Owner's standing instruction (2026-12-24). Applies to every new survival story o
 | Snowstorm, 5 days (test) | Elias (red hat, orange parka, mustard scarf, green backpack) |
 | Stranded in the Desert | Nadia (teal top, purple headscarf), Sami (boy, yellow top, red cap), Ranger Ortiz (khaki) |
 | Under the Bakery | Marta (older baker, plum top, apron, grey bun), Leo (19, green hoodie), rescuer Dana (orange, yellow helmet) |
+| Every Lie Makes You Float (toon) | Milo (17 and 9), Juno, Mum, Grandpa Abel, the mayor, the apple seller |
 | Snowstorm, 5 days (2D) | Kade (spiky black hair, red headband and scarf, cheek scar, navy fur-collar jacket, olive pack) |
 
 The Elias (standalone rig) and Kade (2D) entries are earlier tests made before rule 6; they are not templates.
@@ -79,3 +80,5 @@ ElevenLabs колдонулбайт; Deepgram жана башка TTS да ко�
 | DZ006 | Flood |
 | DZ007 | Stranded in the Desert |
 | DZ008 | Under the Bakery (earthquake) |
+| DZ009 | The River Road (сценарий гана, видео жасала элек) |
+| DZ010 | Every Lie Makes You Float (toon стили) |

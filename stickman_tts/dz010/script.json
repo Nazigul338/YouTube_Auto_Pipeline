@@ -1,0 +1,538 @@
+{
+ "lines": [
+  {
+   "id": "p1_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "In my town, when you tell a lie, your feet leave the ground. And you stay up there until you take it back."
+  },
+  {
+   "id": "p1_02",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I have never floated. Not once. They even gave me a medal for it."
+  },
+  {
+   "id": "p1_03",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "But nobody has ever asked what's inside my shoes. And last night, my shoes stopped working."
+  },
+  {
+   "id": "p2_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Let me show you how it works here. A small lie lifts you a few inches. \"I love this sweater, Grandma.\" Up you go."
+  },
+  {
+   "id": "p2_02",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "A medium lie takes you to the roof. Our barber has been up there twice this week."
+  },
+  {
+   "id": "p2_03",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "These apples were picked this morning! This very morning!"
+  },
+  {
+   "id": "p2_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "They were picked in the spring."
+  },
+  {
+   "id": "p2_05",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "Fine! Spring! It was a lovely spring!"
+  },
+  {
+   "id": "p2_06",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "See? Say the truth, and down you come. Easy. Well, easy if you're talking about apples."
+  },
+  {
+   "id": "p2_07",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "Open wide, this won't hurt a bit!"
+  },
+  {
+   "id": "p2_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Our dentist spends most of the day on the ceiling. He keeps a pillow up there."
+  },
+  {
+   "id": "p2_09",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Our houses have soft ceilings. Our schools have nets. And on every corner stands a catcher, with a long hook, ready to pull people down."
+  },
+  {
+   "id": "p2_10",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "And then there's me. Seventeen years old, feet flat on the ground. Mothers point at me. \"Why can't you be more like Milo?\""
+  },
+  {
+   "id": "p2_11",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "A young man who has never floated! Milo, you are the pride of this town!"
+  },
+  {
+   "id": "p2_12",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I smiled and said thank you. The truth is, I wasn't sure how much longer my knees could take it."
+  },
+  {
+   "id": "p3_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I wasn't born heavy. When I was nine, the heaviest man I knew was my grandpa Abel."
+  },
+  {
+   "id": "p3_02",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He was a diver. He had big iron boots for walking on the bottom of the harbour, and a green scarf he never took off, not even in summer."
+  },
+  {
+   "id": "p3_03",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He taught me to tie knots, to hold my breath, and to eat toast in bed without leaving crumbs. We never managed that last one."
+  },
+  {
+   "id": "p3_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "One winter morning, he didn't wake up."
+  },
+  {
+   "id": "p3_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "That night I found my mum on the kitchen floor, crying into a tea towel. She wiped her face fast when she saw me."
+  },
+  {
+   "id": "p3_06",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "Hey, love. Are you okay?"
+  },
+  {
+   "id": "p3_07",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I wanted to say no. I wanted to say that my chest hurt, and I didn't know where to put it."
+  },
+  {
+   "id": "p3_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "But she already had so much to carry. So I said the two easiest words in the world. \"I'm fine.\""
+  },
+  {
+   "id": "p3_09",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "My feet left the floor. Just a little. I grabbed the table leg and held on until she looked away."
+  },
+  {
+   "id": "p3_10",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I should have taken it back. Instead, I went to the shed, found Grandpa's boots, and cut two flat pieces of iron to fit inside my shoes."
+  },
+  {
+   "id": "p3_11",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I wrapped his green scarf around my neck. The next time Mum asked, I said I was fine, and I didn't move an inch."
+  },
+  {
+   "id": "p3_12",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "But a lie you never take back doesn't go away. It waits. It pulls. Every new \"I'm fine\" needed another slice of iron."
+  },
+  {
+   "id": "p3_13",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Eight years. Three thousand, one hundred and six \"I'm fines.\" I counted."
+  },
+  {
+   "id": "p4_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I almost got away with it. Then Juno got a job as a catcher."
+  },
+  {
+   "id": "p4_02",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Juno floats about nine times a day. She lies for fun. She says she's a pirate, or the queen of Norway, and then she just enjoys the view."
+  },
+  {
+   "id": "p4_03",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "Correction. Queen of Sweden. Norway was last week."
+  },
+  {
+   "id": "p4_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "She's the only person I know who isn't scared of going up. Maybe that's why she looks down more carefully than anyone else."
+  },
+  {
+   "id": "p4_05",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "Milo. Why does the pavement crack when you walk?"
+  },
+  {
+   "id": "p4_06",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Old pavement."
+  },
+  {
+   "id": "p4_07",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "It's brand new. I watched them lay it. Also, you walk like a wardrobe."
+  },
+  {
+   "id": "p4_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I do not walk like a wardrobe."
+  },
+  {
+   "id": "p4_09",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "Your shoes clank. What's in them?"
+  },
+  {
+   "id": "p4_10",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Nothing."
+  },
+  {
+   "id": "p4_11",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "And right there, on Market Street, I went up like a cork."
+  },
+  {
+   "id": "p4_12",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Juno caught my ankle with her hook before I cleared the lamp post. She looked at the iron. She looked at me. She didn't laugh."
+  },
+  {
+   "id": "p4_13",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "How long?"
+  },
+  {
+   "id": "p4_14",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Since I was nine."
+  },
+  {
+   "id": "p4_15",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "Milo, that isn't one little lie. That's a whole house you've been carrying."
+  },
+  {
+   "id": "p4_16",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "I won't tell anyone. But are you okay?"
+  },
+  {
+   "id": "p4_17",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I'm fine."
+  },
+  {
+   "id": "p4_18",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "She had to catch me twice."
+  },
+  {
+   "id": "p5_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "The next morning, the mayor asked to see me. His office smelled of peppermint and wet paper."
+  },
+  {
+   "id": "p5_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Tomorrow is Founder's Day. A big storm is coming, and people are nervous about our catching nets."
+  },
+  {
+   "id": "p5_03",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "So you will stand beside me and say four little words. \"The nets are safe.\""
+  },
+  {
+   "id": "p5_04",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Everyone will believe it. After all, if Milo says it and stays on the ground, it must be true."
+  },
+  {
+   "id": "p5_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Are they safe?"
+  },
+  {
+   "id": "p5_06",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "They are extremely safe."
+  },
+  {
+   "id": "p5_07",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He didn't float. But when he stood up to shake my hand, the floorboards groaned."
+  },
+  {
+   "id": "p5_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I know that walk. Under his big golden chain, the mayor was carrying even more iron than me."
+  },
+  {
+   "id": "p5_09",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Your mother's roof leaks, doesn't it? Four little words, Milo, and it gets fixed."
+  },
+  {
+   "id": "p5_10",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I told him I'd think about it. That part was true."
+  },
+  {
+   "id": "p5_11",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "That evening, Juno and I climbed the town hall tower, where the spare nets were supposed to be."
+  },
+  {
+   "id": "p5_12",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "Milo. There's nothing here. Just a receipt."
+  },
+  {
+   "id": "p5_13",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He had sold every single net. And tomorrow, he was going to tell the whole town not to worry."
+  },
+  {
+   "id": "p5_14",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "If somebody lies during that storm, there's nothing to catch them. They'll just keep going."
+  },
+  {
+   "id": "p6_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I couldn't sleep. I sat on my bed with one last slice of iron, and I couldn't make it fit in the shoe."
+  },
+  {
+   "id": "p6_02",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "You've been so quiet, love. Are you okay?"
+  },
+  {
+   "id": "p6_03",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I could have told her everything. The nets. The boots. Grandpa. Instead, my mouth did what it had done three thousand times."
+  },
+  {
+   "id": "p6_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "\"I'm fine.\""
+  },
+  {
+   "id": "p6_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "The iron wasn't enough. I hit the ceiling so hard the lamp fell off. I hung on to the curtain rail all night, so she wouldn't find me."
+  },
+  {
+   "id": "p7_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "By noon, the wind was pulling hats off heads. The whole town stood in the square, and not one person knew the nets were gone."
+  },
+  {
+   "id": "p7_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "My friends, do not fear the storm! And to prove it, here is the most honest boy alive!"
+  },
+  {
+   "id": "p7_03",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I walked to the microphone. Mum was in the front row, wearing her best coat. She looked so proud."
+  },
+  {
+   "id": "p7_04",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Go on, Milo. Four little words."
+  },
+  {
+   "id": "p7_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "So I gave them four words. \"The nets are gone.\""
+  },
+  {
+   "id": "p7_06",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "The boy is confused! I have never lied to you in my life!"
+  },
+  {
+   "id": "p7_07",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Not even his chain could hold that one. It snapped, and up he went, straight into the storm."
+  },
+  {
+   "id": "p7_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Then people started pointing at me. I had just told the truth, and I was rising too. Of course I was. I had eight years of lies stuck to me."
+  },
+  {
+   "id": "p7_09",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "My shoes fell off. The iron rang on the stage like church bells. I was above the clock tower before Juno could throw her rope."
+  },
+  {
+   "id": "p7_10",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "The rope's too short! Take them back, Milo! You have to take them back!"
+  },
+  {
+   "id": "p7_11",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "There were three thousand of them. I didn't have time for three thousand. I only had time for the first one."
+  },
+  {
+   "id": "p7_12",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I looked for the smallest dot in the square that was looking back at me. My mum."
+  },
+  {
+   "id": "p7_13",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "\"I'm not fine, Mum. I haven't been fine since Grandpa died. I miss him so much that I put iron in my shoes.\""
+  },
+  {
+   "id": "p7_14",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "The wind was still howling, but I stopped rising. And very slowly, like a leaf, I started to come down."
+  },
+  {
+   "id": "p7_15",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "I'm not fine either, love. I only said I was, so you wouldn't have to worry."
+  },
+  {
+   "id": "p7_16",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I didn't know she had been floating at night too. Right above my own ceiling."
+  },
+  {
+   "id": "p7_17",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "Come here. We can be not fine together."
+  },
+  {
+   "id": "p8_01",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "So, what about the mayor? He's still going up."
+  },
+  {
+   "id": "p8_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "I sold the nets! I sold them! And I don't even like peppermint!"
+  },
+  {
+   "id": "p8_03",
+   "who": "juno",
+   "voice": "Leda",
+   "text": "There we go. Got him."
+  },
+  {
+   "id": "p8_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He landed in a hay cart, and the town made him buy back every net. I kept Grandpa's scarf. I left the iron in a box in the shed."
+  },
+  {
+   "id": "p8_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I still float sometimes. Someone asks if I'm okay, and my mouth gets there first."
+  },
+  {
+   "id": "p8_06",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "But now I know how to come down. You don't need a rope. You need one true sentence, said to one person who wants to hear it."
+  },
+  {
+   "id": "p8_07",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "So, what's the lie you tell the most? If it's \"I'm fine\"... check your feet."
+  }
+ ]
+}
