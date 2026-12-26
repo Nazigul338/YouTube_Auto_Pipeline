@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 TAGS = {"calm": "[calm]", "warm": "[warm]", "playful": "[playfully]", "slowly": "[slowly]", "excited": "[excited]",
-        "quieter": "[quietly]", "focused": "[curious]", "very quietly": "[whispers]", "urgent": "[urgent]",
+        "quieter": "[quietly]", "focused": "[curious]", "very quietly": "[softly]", "urgent": "[urgent]",
         "low": "[low voice]", "breaking": "[voice breaking]", "firm, soft": "[softly]", "whisper": "[whispers]",
         "gentle": "[gently]", "smiling through tears": "[tearfully]", "last line, soft": "[softly]"}
 
