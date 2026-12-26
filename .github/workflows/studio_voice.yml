@@ -21,6 +21,10 @@ on:
         description: "Gemini үнү"
         default: "Algenib"
         type: string
+      model:
+        description: "Бир TTS модели (бош = демейки). Мисалы gemini-2.5-flash-preview-tts"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -47,6 +51,7 @@ jobs:
           VOICE_TEXT_FILE: studio_voice_input/script.txt
           VOICE_LANG: ${{ inputs.lang || 'English' }}
           VOICE_NAME: ${{ inputs.voice || 'Algenib' }}
+          VOICE_MODEL: ${{ inputs.model }}
         run: python -m pipeline.studio_voice
       # Квота ортодо бүтсө да даяр бөлүктөр сакталат (report.json → complete: false)
       - uses: actions/upload-artifact@v4

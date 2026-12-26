@@ -250,7 +250,10 @@ def main() -> int:
     from .config import Config
     from .gemini import Gemini
 
-    g = Gemini(key, text_models=[], tts_models=list(Config.__dataclass_fields__["tts_models"].default), log=print)
+    # VOICE_MODEL: негизги моделдин күндүк квотасы бүткөндө БҮТ үндү башка бир модель менен жасоо үчүн.
+    models = [os.environ.get("VOICE_MODEL", "").strip()]
+    models = models if models[0] else list(Config.__dataclass_fields__["tts_models"].default)
+    g = Gemini(key, text_models=[], tts_models=models, log=print)
     segs = [(style, p) for style, seg in parse_segments(text) for p in split_text(seg)]
     tagged = any(style != NEUTRAL for style, _ in segs)
     text = " ".join(p for _, p in segs)
