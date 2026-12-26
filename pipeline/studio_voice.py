@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import difflib
 import hashlib
 import json
 import os
@@ -16,6 +17,7 @@ import wave
 from pathlib import Path
 
 MAX_CHARS = 1500  # бир TTS суроосуна
+LANG_CODES = {"english": "en", "russian": "ru", "spanish": "es", "german": "de", "french": "fr"}
 
 
 def split_text(text: str, max_chars: int = MAX_CHARS) -> list[str]:
@@ -96,6 +98,74 @@ def level(pcm: bytes, target: float = 0.09, limit: float = 0.89) -> bytes:
     return array.array("h", (int(v * k) for v in a)).tobytes()
 
 
+def text_start(expect: list[str], heard: list[str]) -> tuple[int, float]:
+    """Угулган сөздөрдүн кайсынысынан чыныгы текст башталат жана канчасы дал келди (0–1).
+
+    Сыноодо (run 51923173719) TTS эмоция нускамасын да үн чыгарып окуган: анда текст аягында турат.
+    """
+    if not expect or not heard:
+        return 0, 0.0
+    best, score = 0, -1.0
+    for s in range(len(heard)):
+        r = difflib.SequenceMatcher(None, expect, heard[s:], autojunk=False).ratio()
+        if r >= score:
+            best, score = s, r
+    sm = difflib.SequenceMatcher(None, expect, heard[best:], autojunk=False)
+    return best, sum(b.size for b in sm.get_matching_blocks()) / len(expect)
+
+
+def cut_head(pcm: bytes, rate: int, prev_end: float, start: float) -> bytes:
+    """Башын эң тынч жеринен кесет (мурунку сөздүн аягы менен текстин биринчи сөзүнүн ортосунан)."""
+    import array
+
+    a = array.array("h", pcm)
+    h = max(1, rate // 50)
+    lo = max(0, int(max(prev_end, start - 0.4) * rate))
+    hi = max(lo + h, int((start + 0.02) * rate))
+    i = min(range(lo, hi - h + 1, h), key=lambda j: sum(abs(v) for v in a[j:j + h]), default=lo)
+    return a[i:].tobytes()
+
+
+def speak(tts, listen, text: str, style: str) -> tuple[bytes, int, dict]:
+    """Эмоция менен окутуп, Whisper аркылуу текшерет: окулган нускама кесилет; туура эмес болсо кайра.
+
+    Акыркы аракет — нускамасыз таза текст (variant 2): анда окула турган нускама жок.
+    """
+    from .asr import norm_word
+
+    expect = [n for n in map(norm_word, text.split()) if n]
+    why = ""
+    for attempt, variant in enumerate((0, 0, 2), 1):
+        pcm, rate = tts(text, style, variant)
+        words = listen(pcm, rate)
+        k, cover = text_start(expect, [w for w, _, _ in words])
+        if cover >= 0.82:
+            if k:
+                pcm = cut_head(pcm, rate, words[k - 1][2], words[k][1])
+            return pcm, rate, {"direction_words_cut": k, "coverage": round(cover, 3), "attempts": attempt, "variant": variant}
+        why = f"текст {cover:.0%} гана угулду"
+        print(f"    ↻ {attempt}-аракет: {why}")
+    raise RuntimeError(f"үн 3 аракеттен кийин да текстке дал келбейт ({why}): {text[:60]}")
+
+
+def _whisper(lang: str):
+    """PCM → [(сөз, башы, аягы)]; модель s3 этабыныкындай (asr.py)."""
+    import tempfile
+
+    from . import asr
+
+    def listen(pcm: bytes, rate: int):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "part.wav"
+            with wave.open(str(p), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(rate)
+                w.writeframes(pcm)
+            return asr.transcribe(p, language=LANG_CODES.get(lang.strip().lower(), "en"))
+    return listen
+
+
 def main() -> int:
     key = os.environ.get("MOTIVATION_TTS_API_KEY", "").strip()
     if not key:
@@ -121,16 +191,19 @@ def main() -> int:
     text = " ".join(p for _, p in segs)
     print(f"текст: {len(text.split())} сөз → {len(segs)} TTS суроо ({lang}, {voice}, эмоция: {'ооба' if tagged else 'жок'})")
     pcm_all, rate, marks, pos = [], 24000, [], 0.0
+    listen = _whisper(lang) if tagged else None
     for i, (style, p) in enumerate(segs, 1):
-        pcm, rate = g.tts(p, voice=voice, style=style, variant=0 if tagged else 2, lang=lang)
         if tagged:
+            pcm, rate, check = speak(lambda t, st, v: g.tts(t, voice=voice, style=st, variant=v, lang=lang), listen, p, style)
             pcm = level(pcm)
+        else:
+            (pcm, rate), check = g.tts(p, voice=voice, style=style, variant=2, lang=lang), {}
         if pcm_all:
             pcm_all.append(b"\x00\x00" * int(rate * 0.35))
             pos += 0.35
         pcm_all.append(pcm)
         sec = len(pcm) / 2 / rate
-        marks.append({"start": round(pos, 2), "seconds": round(sec, 2), "style": style, "text": p})
+        marks.append({"start": round(pos, 2), "seconds": round(sec, 2), "style": style, "text": p, **check})
         pos += sec
         print(f"  {i}/{len(segs)} ✓ {sec:.1f} сек")
     pcm = b"".join(pcm_all)

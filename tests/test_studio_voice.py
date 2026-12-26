@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from pipeline.studio_voice import BASE, NEUTRAL, level, parse_segments, split_text
+from pipeline.studio_voice import BASE, NEUTRAL, cut_head, level, parse_segments, speak, split_text, text_start
 
 
 class SplitTextTest(unittest.TestCase):
@@ -45,6 +45,53 @@ class Emotions(unittest.TestCase):
         a, b = (max(array.array("h", level(tone(x)))) for x in (3000, 15000))
         self.assertLess(abs(a - b), 60)
         self.assertLess(max(a, b), 32000)
+
+
+class SpokenDirection(unittest.TestCase):
+    TEXT = "Then Juno saw them. Ten thousand trees."
+    HEAD = "voice direction hushed awe then soft and emotional".split()
+    BODY = "then juno saw them ten thousand trees".split()
+
+    @staticmethod
+    def timed(words):
+        return [(w, i * 0.5, i * 0.5 + 0.3) for i, w in enumerate(words)]
+
+    @staticmethod
+    def pcm(n):
+        import array
+        return array.array("h", (9000 if (i % 500) < 300 else 0 for i in range(n * 500))).tobytes()
+
+    def test_direction_read_aloud_is_cut_off(self):
+        heard = self.HEAD + self.BODY
+        pcm, _, rep = speak(lambda *a: (self.pcm(len(heard)), 1000), lambda p, r: self.timed(heard), self.TEXT, "x")
+        self.assertEqual(rep["direction_words_cut"], len(self.HEAD))
+        self.assertAlmostEqual(len(pcm) / 2 / 1000, len(self.BODY) * 0.5, delta=0.25)
+
+    def test_clean_reading_is_untouched(self):
+        raw = self.pcm(len(self.BODY))
+        pcm, _, rep = speak(lambda *a: (raw, 1000), lambda p, r: self.timed(self.BODY), self.TEXT, "x")
+        self.assertEqual((pcm, rep["direction_words_cut"], rep["attempts"]), (raw, 0, 1))
+
+    def test_wrong_reading_is_retried_without_direction_then_fails(self):
+        used = []
+
+        def tts(t, st, v):
+            used.append(v)
+            return self.pcm(3), 1000
+
+        with self.assertRaises(RuntimeError):
+            speak(tts, lambda p, r: self.timed(["something", "else", "entirely"]), self.TEXT, "x")
+        self.assertEqual(used, [0, 0, 2])
+
+    def test_misheard_first_word_keeps_the_text(self):
+        k, cover = text_start(self.BODY, self.HEAD + ["than"] + self.BODY[1:])
+        self.assertIn(k, (len(self.HEAD), len(self.HEAD) + 1))
+        self.assertGreater(cover, 0.8)
+
+    def test_cut_lands_in_silence(self):
+        import array
+        a = array.array("h", cut_head(self.pcm(4), 1000, 0.8, 1.0))
+        self.assertLess(sum(map(abs, a[:20])), 1)
 
 
 if __name__ == "__main__":
