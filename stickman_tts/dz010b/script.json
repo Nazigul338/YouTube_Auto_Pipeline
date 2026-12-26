@@ -1,0 +1,253 @@
+{
+ "models": [
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  {
+   "id": "p2_03",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "These apples were picked this morning! This very morning!"
+  },
+  {
+   "id": "p2_05",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "Fine! Spring! It was a lovely spring!"
+  },
+  {
+   "id": "p2_07",
+   "who": "seller",
+   "voice": "Sadachbia",
+   "text": "Open wide, this won't hurt a bit!"
+  },
+  {
+   "id": "p2_11",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "A young man who has never floated! Milo, you are the pride of this town!"
+  },
+  {
+   "id": "p3_02",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He was a diver. He had big iron boots for walking on the bottom of the harbour, and a green scarf he never took off, not even in summer."
+  },
+  {
+   "id": "p3_03",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "He taught me to tie knots, to hold my breath, and to eat toast in bed without leaving crumbs. We never managed that last one."
+  },
+  {
+   "id": "p3_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "One winter morning, he didn't wake up."
+  },
+  {
+   "id": "p3_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "That night I found my mum on the kitchen floor, crying into a tea towel. She wiped her face fast when she saw me."
+  },
+  {
+   "id": "p3_06",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "Hey, love. Are you okay?"
+  },
+  {
+   "id": "p3_07",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I wanted to say no. I wanted to say that my chest hurt, and I didn't know where to put it."
+  },
+  {
+   "id": "p3_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "But she already had so much to carry. So I said the two easiest words in the world. \"I'm fine.\""
+  },
+  {
+   "id": "p3_09",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "My feet left the floor. Just a little. I grabbed the table leg and held on until she looked away."
+  },
+  {
+   "id": "p3_10",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I should have taken it back. Instead, I went to the shed, found Grandpa's boots, and cut two flat pieces of iron to fit inside my shoes."
+  },
+  {
+   "id": "p3_11",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I wrapped his green scarf around my neck. The next time Mum asked, I said I was fine, and I didn't move an inch."
+  },
+  {
+   "id": "p3_12",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "But a lie you never take back doesn't go away. It waits. It pulls. Every new \"I'm fine\" needed another slice of iron."
+  },
+  {
+   "id": "p3_13",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Eight years. Three thousand, one hundred and six \"I'm fines.\" I counted."
+  },
+  {
+   "id": "p4_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I almost got away with it. Then Juno got a job as a catcher."
+  },
+  {
+   "id": "p4_02",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Juno floats about nine times a day. She lies for fun. She says she's a pirate, or the queen of Norway, and then she just enjoys the view."
+  },
+  {
+   "id": "p4_04",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "She's the only person I know who isn't scared of going up. Maybe that's why she looks down more carefully than anyone else."
+  },
+  {
+   "id": "p4_06",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Old pavement."
+  },
+  {
+   "id": "p4_08",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I do not walk like a wardrobe."
+  },
+  {
+   "id": "p4_10",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Nothing."
+  },
+  {
+   "id": "p4_11",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "And right there, on Market Street, I went up like a cork."
+  },
+  {
+   "id": "p4_12",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Juno caught my ankle with her hook before I cleared the lamp post. She looked at the iron. She looked at me. She didn't laugh."
+  },
+  {
+   "id": "p4_14",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Since I was nine."
+  },
+  {
+   "id": "p4_17",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "I'm fine."
+  },
+  {
+   "id": "p4_18",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "She had to catch me twice."
+  },
+  {
+   "id": "p5_01",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "The next morning, the mayor asked to see me. His office smelled of peppermint and wet paper."
+  },
+  {
+   "id": "p5_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Tomorrow is Founder's Day. A big storm is coming, and people are nervous about our catching nets."
+  },
+  {
+   "id": "p5_03",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "So you will stand beside me and say four little words. \"The nets are safe.\""
+  },
+  {
+   "id": "p5_04",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Everyone will believe it. After all, if Milo says it and stays on the ground, it must be true."
+  },
+  {
+   "id": "p5_05",
+   "who": "milo",
+   "voice": "Puck",
+   "text": "Are they safe?"
+  },
+  {
+   "id": "p5_06",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "They are extremely safe."
+  },
+  {
+   "id": "p5_09",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Your mother's roof leaks, doesn't it? Four little words, Milo, and it gets fixed."
+  },
+  {
+   "id": "p6_02",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "You've been so quiet, love. Are you okay?"
+  },
+  {
+   "id": "p7_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "My friends, do not fear the storm! And to prove it, here is the most honest boy alive!"
+  },
+  {
+   "id": "p7_04",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "Go on, Milo. Four little words."
+  },
+  {
+   "id": "p7_06",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "The boy is confused! I have never lied to you in my life!"
+  },
+  {
+   "id": "p7_15",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "I'm not fine either, love. I only said I was, so you wouldn't have to worry."
+  },
+  {
+   "id": "p7_17",
+   "who": "mum",
+   "voice": "Sulafat",
+   "text": "Come here. We can be not fine together."
+  },
+  {
+   "id": "p8_02",
+   "who": "mayor",
+   "voice": "Algenib",
+   "text": "I sold the nets! I sold them! And I don't even like peppermint!"
+  }
+ ]
+}

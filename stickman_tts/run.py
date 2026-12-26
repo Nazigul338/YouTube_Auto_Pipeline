@@ -15,7 +15,9 @@ CHUNK = 12
 
 def main(d: str) -> int:
     base = Path(d)
-    lines = json.loads((base / "script.json").read_text())["lines"]
+    data = json.loads((base / "script.json").read_text())
+    lines = data["lines"]
+    models = data.get("models")  # милдеттүү эмес: бир үндүн топтору бир моделден чыксын
     out = base / "out"
     out.mkdir(exist_ok=True)
     groups: dict[str, list[dict]] = {}
@@ -35,7 +37,7 @@ def main(d: str) -> int:
         if f.exists() and f.stat().st_size > 5000:
             continue
         try:
-            pcm, rate = gem.tts(c["text"], voice=c["voice"], style="", variant=2, lang="English")
+            pcm, rate = gem.tts(c["text"], voice=c["voice"], style="", variant=2, lang="English", models=models)
             with wave.open(str(f), "wb") as w:
                 w.setnchannels(1)
                 w.setsampwidth(2)
