@@ -11,6 +11,7 @@ from .api import ApiError, QuotaError
 SHORT_MAX = 180        # ≤3 мин: «Shorts узундугу» (API Shorts экенин айтпайт)
 BIG_SUBS = 100_000
 SMALL_SUBS = 50_000
+MIN_POOL = 10
 WEIGHTS = {"demand": .25, "competition": .25, "recent": .20, "opportunity": .20, "longterm": .10}
 
 STOPWORDS = set("""
@@ -379,6 +380,10 @@ def research(yt, query, language=None, region=None, video_format="any", verify=1
         notes.append(f"Тандоо кичине ({len(pool90)} релеванттуу видео) — баллдардын ишенимдүүлүгү ТӨМӨН.")
 
     score, overall = scores(pool90, pool30, old, channels)
+    if len(pool90) < MIN_POOL:           # маалымат жок жерде балл коюлбайт
+        score = {k: (None, f"Маалымат жетишсиз ({len(pool90)} релеванттуу видео, кеминде {MIN_POOL} керек).")
+                 for k in WEIGHTS}
+        overall = None
     stats = phrase_stats(recent_all, query)
     windows = []
     for days in (30, 60, 90):

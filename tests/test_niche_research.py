@@ -9,7 +9,7 @@ from niche_research import analyze, cli, report
 from niche_research.api import ApiError, QuotaError, YouTube
 
 KEY = "SECRET-KEY-123"
-NOW = datetime(2026, 6, 15, 12, tzinfo=timezone.utc)
+NOW = datetime.now(timezone.utc)
 WORDS = ["roman empire", "lost city", "viking ships", "egypt pyramid", "maya calendar", "silk road"]
 
 
@@ -135,6 +135,11 @@ class TestAnalyze(unittest.TestCase):
         md = report.markdown([r], yt.usage())
         for text in ("Кыскача жыйынтык", "Тобокелдиктер", "Жыйынтык сунуш", "тарыхый өсүүнү КӨРСӨТПӨЙТ"):
             self.assertIn(text, md)
+
+    def test_no_scores_without_data(self):
+        r = analyze.research(client(Fake()), "ancient history", now=NOW + timedelta(days=200), verify=0)
+        self.assertIsNone(r["overall"])
+        self.assertIn("маалымат жетишсиз", report.markdown([r], client(Fake()).usage()))
 
     def test_long_format_filter(self):
         r = analyze.research(client(Fake()), "ancient history", video_format="long", verify=0, now=NOW)

@@ -36,6 +36,10 @@ def num(x):
     return "жашырылган" if x is None else f"{x:,.0f}".replace(",", " ")
 
 
+def shown(score):
+    return "—" if score is None else score
+
+
 def hms(seconds):
     h, rest = divmod(seconds, 3600)
     m, s = divmod(rest, 60)
@@ -51,9 +55,10 @@ def table(head, rows):
 
 
 def recommendation(results):
-    best = max(results, key=lambda r: r["overall"])
-    score = best["overall"]
-    verdict = ("✅ Сынап көрүүгө татыйт" if score >= 6.5 else
+    best = max(results, key=lambda r: r["overall"] or 0)
+    score = best["overall"] or 0
+    verdict = ("⚪ Баалоого маалымат жетишсиз" if best["overall"] is None else
+               "✅ Сынап көрүүгө татыйт" if score >= 6.5 else
                "🟡 Шарттуу: тар багыт тандап сынаңыз" if score >= 5 else "🔴 Бул түрүндө сунушталбайт")
     fmt = [f for f in best["formats"] if f["videos"] >= 5]
     fmt = max(fmt, key=lambda f: f["median_vpd"]) if fmt else None
@@ -64,17 +69,18 @@ def markdown(results, usage):
     best, verdict, fmt = recommendation(results)
     out = ["# 🔎 YouTube ниша изилдөө отчёту", f"_{results[0]['generated']} · расмий YouTube Data API v3_", "",
            "## 1. Кыскача жыйынтык",
-           f"**{verdict}: «{cell(best['query'])}» — {best['overall']}/10** (баалоо).", ""]
+           f"**{verdict}: «{cell(best['query'])}» — {shown(best['overall'])}/10** (баалоо).", ""]
     out.append(table(["Ниша", "Тил", "Жалпы", *NAMES.values()],
-                     [[cell(r["query"]), r["language"] or "—", f"**{r['overall']}**",
-                       *[r["scores"][k][0] for k in NAMES]] for r in sorted(results, key=lambda r: -r["overall"])]))
+                     [[cell(r["query"]), r["language"] or "—", f"**{shown(r['overall'])}**",
+                       *[shown(r["scores"][k][0]) for k in NAMES]]
+                      for r in sorted(results, key=lambda r: -(r["overall"] or 0))]))
     for i, r in enumerate(results, 1):
         out += [f"## {i + 1}. «{cell(r['query'])}»",
                 f"Тил: {r['language'] or 'чектелген эмес'} · Өлкө: {r['region'] or 'чектелген эмес'} · "
                 f"Формат чыпкасы: {r['video_format']} · Тандоо: {len(r['videos'])} видео"]
         out += [f"> ⚠️ {cell(n)}" for n in r["notes"]]
         out += ["", "### Балл кантип эсептелди",
-                table(["Көрсөткүч", "Балл", "Эсеп"], [[NAMES[k], r["scores"][k][0], r["scores"][k][1]] for k in NAMES]),
+                table(["Көрсөткүч", "Балл", "Эсеп"], [[NAMES[k], shown(r["scores"][k][0]), r["scores"][k][1]] for k in NAMES]),
                 "Жалпы = 0.25×суроо-талап + 0.25×атаандаштык + 0.20×акыркы натыйжа + 0.20×мүмкүнчүлүк + 0.10×узак мөөнөт.",
                 "", "### 30 / 60 / 90 күн (өлчөнгөн, медиана)",
                 table(["Мезгил", "Видео", "Көрүү", "Көрүү/күн", "Лайк", "Комментарий"],
@@ -119,7 +125,7 @@ def markdown(results, usage):
                 table(["Формат", "Видео", "Медиана көрүү/күн"],
                       [[f["format"], f["videos"], num(f["median_vpd"])] for f in r["formats"]])]
     out += ["", "## Жыйынтык сунуш (баалоо)",
-            f"- **Ниша:** «{cell(best['query'])}» — {best['overall']}/10. {verdict}.",
+            f"- **Ниша:** «{cell(best['query'])}» — {shown(best['overall'])}/10. {verdict}.",
             f"- **Формат:** {fmt['format'] + ' (медиана ' + num(fmt['median_vpd']) + ' көрүү/күн)' if fmt else 'маалымат жетишсиз'}.",
             f"- **Тил:** {best['language'] or 'көрсөтүлгөн эмес'}"
             + ("." if len({r['language'] for r in results}) > 1 else
