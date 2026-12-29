@@ -1,7 +1,7 @@
 import numpy as np,wave,subprocess
 sr=48000;D=60;n=sr*D;rng=np.random.default_rng(9)
 tv=lambda a:a+.5+sum(d for x,d in [(5.05,1.6),(20.75,2.2),(30.85,1.6),(43.5,1.0)] if a>x)
-CUT=[tv(5.1),tv(20.75)-2.2,tv(23.5),tv(30.85)-1.2,tv(37.9),tv(43.5)-.6]
+CUT=[tv(5.1),tv(20.75)-.1,tv(23.5),tv(30.85)-1.2,tv(37.9),tv(43.5)-.6]
 def save(name,x):
     f=wave.open(name,'wb');f.setnchannels(1);f.setsampwidth(2);f.setframerate(sr);f.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());f.close()
 def put(x,s,y):

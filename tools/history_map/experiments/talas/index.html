@@ -8,7 +8,7 @@ const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,V=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 // narration time -> film time
 const GAPS=[[5.05,1.6],[20.75,2.2],[30.85,1.6],[43.5,1.0]],tv=a=>a+.5+GAPS.reduce((s,[x,d])=>s+(a>x?d:0),0);
-const CUT={map:tv(5.1),battle:tv(20.75)-2.2,turn:tv(23.5),shop:tv(30.85)-1.2,spread:tv(37.9),end:tv(43.5)-.6};
+const CUT={map:tv(5.1),battle:tv(20.75)-.1,turn:tv(23.5),shop:tv(30.85)-1.2,spread:tv(37.9),end:tv(43.5)-.6};
 // ================= characters
 const ARMY={
  tang:{skin:['#f1c79b','#e8b587'],coat:['#b5332c','#c9472f','#9e2a2a'],dark:'#7a1f1f',trim:'#e9b949',hat:'tang'},
@@ -134,8 +134,8 @@ function mapA(t){const m=drawMap(t,keysA);
  const near=ease((t-tv(17.4))/.6);
  if(near>0){const[px,py]=m.S([71.4,42.9]),p=(t*1.2)%1;out.save();out.globalAlpha=near*(1-p);out.strokeStyle='#ffd21f';out.lineWidth=7;out.beginPath();out.arc(px,py,20+p*70,0,7);out.stroke();out.restore();
   m.dot([71.4,42.9],'RÍO TALAS',near,'#ffd25e');m.dot([74.6,42.87],'(Biskek)',span(t,tv(18.6),tv(20.75)));m.dot([69.6,42.3],'',0);
-  text('KIRGUISTÁN',...m.S([74.6,41.2]),34,'#fff',span(t,tv(19.2),tv(20.75)));text('KAZAJISTÁN',...m.S([72,45]),34,'#fff',span(t,tv(19.7),tv(20.75)));
-  m.icon('tang',troops.tang,[74.2,43.6],120,-1,near,'');m.icon('abb',troops.abb,[68.4,41.9],120,1,near,'')}
+  text('KIRGUISTÁN',...m.S([74.6,41.2]),34,'#fff',span(t,tv(19.2),tv(20.75)));text('KAZAJISTÁN',...m.S([71,44.9]),34,'#fff',span(t,tv(19.7),tv(20.75)));
+  m.icon('tang',troops.tang,[76.8,43],120,-1,near,'');m.icon('abb',troops.abb,[68.4,41.9],120,1,near,'')}
  title(t,tv(5.8),tv(9.8),'AÑO 751',130,120,'#fff3d6');title(t,tv(9.9),tv(10.5),'DOS IMPERIOS',120,90,'#ffd25e');
 }
 function mapB(t){const m=drawMap(t,keysB);
@@ -196,7 +196,7 @@ window.render=t=>{
  if(t<CUT.map)battle(t);else if(t<CUT.battle)mapA(t);else if(t<CUT.shop)battle(t);else if(t<CUT.spread)workshop(t);else if(t<CUT.end)mapB(t);else workshop(t);
  const v=out.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*1.05);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,18,4,.48)');out.fillStyle=v;out.fillRect(0,0,W,H);
  // parchment wipe over every cut
- for(const c of Object.values(CUT)){const k=(t-c+.28)/.56;if(k>0&&k<1){const x=mix(-W*1.6,W*1.3,k);out.save();out.translate(x,0);out.transform(1,0,-.25,1,H*.125,0);out.fillStyle='#22160f';out.fillRect(-16,0,W*1.3+32,H);out.fillStyle='#efe0bb';out.fillRect(0,0,W*1.3,H);out.restore()}}
+ for(const c of Object.values(CUT)){const k=(t-c+.21)/.42;if(k>0&&k<1){const x=mix(-W*1.6,W*1.3,k);out.save();out.translate(x,0);out.transform(1,0,-.25,1,H*.125,0);out.fillStyle='#22160f';out.fillRect(-16,0,W*1.3+32,H);out.fillStyle='#efe0bb';out.fillRect(0,0,W*1.3,H);out.restore()}}
  for(const[a,b,s]of SUBS)text(s,W/2,646,40,'#fff',span(t,tv(a),Math.max(tv(b)+.15,tv(a)+.9)));
  const badge=(t>=CUT.map&&t<CUT.battle)||(t>=CUT.spread&&t<CUT.end)?'FRONTERAS APROXIMADAS':'RECONSTRUCCIÓN APROXIMADA';
  out.save();out.font='700 17px D';const bw=out.measureText(badge).width+30;out.fillStyle='rgba(20,14,10,.62)';out.strokeStyle='rgba(255,255,255,.8)';out.lineWidth=1.5;out.beginPath();out.roundRect(W/2-bw/2,672,bw,28,14);out.fill();out.stroke();out.fillStyle='#fff';out.textAlign='center';out.fillText(badge,W/2,692);out.restore();
