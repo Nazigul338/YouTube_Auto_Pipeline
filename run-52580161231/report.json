@@ -1,0 +1,10 @@
+{
+ "chars": 1705,
+ "voices": {
+  "Rasalgethi": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 106.72
+  }
+ }
+}
