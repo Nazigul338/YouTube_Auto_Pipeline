@@ -1,25 +1,36 @@
-ARAL SEA — pictures to create (16:9, at least 1920x1080, no text inside the picture)
+ARAL SEA — 5 collages (copy one block at a time)
 
-STYLE (add to the start of every prompt):
-Detailed cinematic historical illustration, warm natural light, rich colors, 16:9, no text, no letters, no logos, no real famous people.
+===== COLLAGE 1 =====
+A collage of exactly 4 separate pictures in a 2x2 grid with thin white borders, each panel 16:9, highest resolution. Detailed cinematic historical illustration, warm natural light, rich colors. No text, no letters, no numbers, no logos, no real famous people.
+Top-left panel: A rusty fishing ship resting on desert sand at sunset, camels nearby.
+Top-right panel: The Aral Sea around 1960: wide blue water, small fishing boats, sunny morning.
+Bottom-left panel: Snowy Tian Shan mountains, a river starting from melting snow.
+Bottom-right panel: A wide river (Syr Darya) crossing a desert with green banks.
 
-1. A rusty fishing ship resting on desert sand at sunset, camels nearby.
-2. The Aral Sea around 1960: wide blue water, small fishing boats, sunny morning.
-3. Snowy Tian Shan mountains, a river starting from melting snow.
-4. A wide river (Syr Darya) crossing a desert with green banks.
-5. A busy 1950s fishing port in Central Asia: boats, nets, crates of fish.
-6. Fishermen pulling a heavy net full of carp into a wooden boat.
-7. Inside a 1950s fish cannery, women workers packing tin cans.
-8. An endless cotton field under a hot sun, people picking cotton.
-9. Soviet-era excavators digging a huge irrigation canal in the desert.
-10. Students with sacks harvesting cotton in autumn.
-11. Children standing where the shore used to be, the water now far away.
-12. Fishermen digging a narrow channel in mud to reach the retreating water.
-13. An empty, closed fish factory with broken windows, dry ground around.
-14. A family with suitcases leaving a village near the dry seabed.
-15. A huge white salt dust storm approaching a small village.
-16. An abandoned closed research base on a barren island, fences, empty buildings (no people, no weapons).
-17. A long earthen dam with water on one side, workers and trucks.
-18. Fishermen mending nets again beside calm blue water, hopeful morning.
-19. People planting small saxaul shrubs on the dry salty seabed.
-20. A lone fisherman casting a net at dawn from a small boat.
+===== COLLAGE 2 =====
+A collage of exactly 4 separate pictures in a 2x2 grid with thin white borders, each panel 16:9, highest resolution. Detailed cinematic historical illustration, warm natural light, rich colors. No text, no letters, no numbers, no logos, no real famous people.
+Top-left panel: A busy 1950s fishing port in Central Asia: boats, nets, crates of fish.
+Top-right panel: Fishermen pulling a heavy net full of carp into a wooden boat.
+Bottom-left panel: Inside a 1950s fish cannery, women workers packing tin cans.
+Bottom-right panel: An endless cotton field under a hot sun, people picking cotton.
+
+===== COLLAGE 3 =====
+A collage of exactly 4 separate pictures in a 2x2 grid with thin white borders, each panel 16:9, highest resolution. Detailed cinematic historical illustration, warm natural light, rich colors. No text, no letters, no numbers, no logos, no real famous people.
+Top-left panel: Soviet-era excavators digging a huge irrigation canal in the desert.
+Top-right panel: Students with sacks harvesting cotton in autumn.
+Bottom-left panel: Children standing where the shore used to be, the water now far away.
+Bottom-right panel: Fishermen digging a narrow channel in mud to reach the retreating water.
+
+===== COLLAGE 4 =====
+A collage of exactly 4 separate pictures in a 2x2 grid with thin white borders, each panel 16:9, highest resolution. Detailed cinematic historical illustration, warm natural light, rich colors. No text, no letters, no numbers, no logos, no real famous people.
+Top-left panel: An empty, closed fish factory with broken windows, dry ground around.
+Top-right panel: A family with suitcases leaving a village near the dry seabed.
+Bottom-left panel: A huge white salt dust storm approaching a small village.
+Bottom-right panel: An abandoned closed research base on a barren island, fences, empty buildings (no people, no weapons).
+
+===== COLLAGE 5 =====
+A collage of exactly 4 separate pictures in a 2x2 grid with thin white borders, each panel 16:9, highest resolution. Detailed cinematic historical illustration, warm natural light, rich colors. No text, no letters, no numbers, no logos, no real famous people.
+Top-left panel: A long earthen dam with water on one side, workers and trucks.
+Top-right panel: Fishermen mending nets again beside calm blue water, hopeful morning.
+Bottom-left panel: People planting small saxaul shrubs on the dry salty seabed.
+Bottom-right panel: A lone fisherman casting a net at dawn from a small boat.
