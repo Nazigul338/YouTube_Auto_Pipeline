@@ -1,0 +1,572 @@
+1
+00:00:00,400 --> 00:00:02,819
+En medio de un desierto hay un barco.
+
+2
+00:00:02,940 --> 00:00:07,220
+No está roto por una batalla ni hundido por una tormenta.
+
+3
+00:00:07,240 --> 00:00:11,480
+Está sentado sobre la arena, a más de cien kilómetros del agua.
+
+4
+00:00:12,320 --> 00:00:18,839
+Hace unos sesenta años, justo aquí, el mar tenía peces, olas y un puerto lleno de gente.
+
+5
+00:00:19,640 --> 00:00:25,379
+Hoy vamos a seguir el agua, río arriba, para descubrir adónde se fue.
+
+6
+00:00:27,940 --> 00:00:29,500
+Este es el mar de Aral.
+
+7
+00:00:29,760 --> 00:00:35,379
+En realidad es un lago, un lago salado, entre lo que hoy son Kazajistán y Uzbekistán.
+
+8
+00:00:35,820 --> 00:00:40,379
+En mil novecientos sesenta cubre unos sesenta y ocho mil kilómetros cuadrados.
+
+9
+00:00:40,719 --> 00:00:42,839
+Es el cuarto lago más grande del planeta.
+
+10
+00:00:43,320 --> 00:00:44,239
+No llega al océano.
+
+11
+00:00:44,259 --> 00:00:45,179
+No tiene salida.
+
+12
+00:00:45,539 --> 00:00:47,619
+Todo lo que pierde, lo pierde bajo el sol.
+
+13
+00:00:50,240 --> 00:00:52,179
+Entonces, ¿cómo se mantiene lleno?
+
+14
+00:00:52,560 --> 00:00:54,119
+Gracias a dos ríos.
+
+15
+00:00:54,380 --> 00:00:58,159
+Al sur, el Amu Daria, que nace en las montañas del Pamir.
+
+16
+00:00:58,439 --> 00:01:03,079
+Al este, el Sir Daria, que baja desde el Tian Shan, las montañas de Kirguistán.
+
+17
+00:01:03,899 --> 00:01:10,179
+La nieve se derrite, los ríos cruzan el desierto y el agua que traen reemplaza la que el sol se lleva.
+
+18
+00:01:10,579 --> 00:01:11,780
+Es una balanza.
+
+19
+00:01:12,200 --> 00:01:15,439
+Durante siglos entra casi tanta agua como la que sale.
+
+20
+00:01:18,219 --> 00:01:20,480
+En las orillas la gente vive de esa balanza.
+
+21
+00:01:20,840 --> 00:01:22,420
+Al norte está Aralsk.
+
+22
+00:01:22,519 --> 00:01:23,640
+Al sur, Muinak.
+
+23
+00:01:23,939 --> 00:01:26,359
+Los pescadores salen antes del amanecer.
+
+24
+00:01:26,659 --> 00:01:28,959
+Vuelven con las redes cargadas de carpas y bagres.
+
+25
+00:01:29,519 --> 00:01:33,819
+En las fábricas de conservas, las mujeres limpian el pescado y cierran las latas.
+
+26
+00:01:34,359 --> 00:01:37,179
+El ferrocarril se lleva la carga a ciudades muy lejanas.
+
+27
+00:01:37,780 --> 00:01:40,340
+El mar da trabajo a decenas de miles de personas.
+
+28
+00:01:40,900 --> 00:01:43,759
+Nadie imagina que un mar pueda irse.
+
+29
+00:01:46,560 --> 00:01:49,420
+Pero muy lejos de la orilla se está haciendo otro cálculo.
+
+30
+00:01:49,859 --> 00:01:52,439
+El nuevo gobierno soviético necesita algodón.
+
+31
+00:01:52,780 --> 00:01:54,200
+Lo llaman el oro blanco.
+
+32
+00:01:54,560 --> 00:01:59,640
+Sirve para vestir a millones de personas, para vender al extranjero y para no depender de nadie.
+
+33
+00:02:00,120 --> 00:02:03,259
+Ya en mil novecientos dieciocho se planea regar el desierto.
+
+34
+00:02:03,900 --> 00:02:06,899
+El algodón ama el sol, y aquí sol sobra.
+
+35
+00:02:07,400 --> 00:02:08,380
+Solo falta una cosa.
+
+36
+00:02:08,960 --> 00:02:09,860
+Agua.
+
+37
+00:02:11,752 --> 00:02:13,491
+Y el agua está en los dos ríos.
+
+38
+00:02:13,512 --> 00:02:15,132
+Poco a poco se abren canales.
+
+39
+00:02:15,252 --> 00:02:17,951
+A partir de los años cincuenta las obras se aceleran.
+
+40
+00:02:18,111 --> 00:02:24,032
+En mil novecientos cincuenta y cuatro comienza el canal de Karakum, que acabará midiendo más de mil trescientos kilómetros.
+
+41
+00:02:24,391 --> 00:02:27,372
+Saca agua del Amu Daria y la lleva a través de Turkmenistán.
+
+42
+00:02:27,572 --> 00:02:29,692
+Buena parte nunca llega a una planta.
+
+43
+00:02:29,731 --> 00:02:32,192
+Se filtra en la arena o se evapora por el camino.
+
+44
+00:02:35,051 --> 00:02:36,052
+El plan funciona.
+
+45
+00:02:36,192 --> 00:02:37,731
+Al menos, el plan del algodón.
+
+46
+00:02:37,912 --> 00:02:41,852
+Los campos crecen, las cosechas suben y los informes celebran récords.
+
+47
+00:02:42,072 --> 00:02:45,892
+Las tierras regadas de la región acaban superando los siete millones de hectáreas.
+
+48
+00:02:46,231 --> 00:02:50,052
+Las escuelas se vacían en otoño para que los estudiantes recojan el algodón.
+
+49
+00:02:50,271 --> 00:02:52,031
+Cada año se pide un poco más.
+
+50
+00:02:52,051 --> 00:02:54,972
+Y cada año se le quita un poco más al río.
+
+51
+00:02:58,051 --> 00:02:58,951
+Haz la cuenta conmigo.
+
+52
+00:02:59,171 --> 00:03:03,792
+Antes, los dos ríos entregaban al mar unos cincuenta y cinco kilómetros cúbicos de agua al año.
+
+53
+00:03:03,872 --> 00:03:07,092
+Con los canales, esa entrada se desploma hasta menos de cinco.
+
+54
+00:03:07,572 --> 00:03:08,811
+El sol, en cambio, no cambia nada.
+
+55
+00:03:08,831 --> 00:03:11,312
+Sigue llevándose su parte cada día.
+
+56
+00:03:11,472 --> 00:03:12,872
+La balanza está rota.
+
+57
+00:03:15,771 --> 00:03:17,512
+Al principio casi nadie lo nota.
+
+58
+00:03:17,692 --> 00:03:19,292
+La orilla retrocede unos metros.
+
+59
+00:03:19,671 --> 00:03:21,951
+Los niños tienen que caminar un poco más para bañarse.
+
+60
+00:03:22,231 --> 00:03:23,552
+Los pescadores se ríen.
+
+61
+00:03:23,592 --> 00:03:24,872
+El agua ya volverá, dicen.
+
+62
+00:03:25,431 --> 00:03:29,392
+Pero en mil novecientos setenta la costa ya está a unos diez kilómetros del antiguo puerto de Muinak.
+
+63
+00:03:32,352 --> 00:03:33,951
+Los pescadores no se rinden.
+
+64
+00:03:34,451 --> 00:03:37,512
+Cavan canales en el fondo para que los barcos puedan llegar hasta el agua.
+
+65
+00:03:37,752 --> 00:03:38,792
+El agua se aleja.
+
+66
+00:03:39,491 --> 00:03:40,391
+Cavan más.
+
+67
+00:03:40,412 --> 00:03:42,032
+El agua se aleja otra vez.
+
+68
+00:03:42,431 --> 00:03:44,792
+Los canales se hacen largos, después inútiles.
+
+69
+00:03:45,391 --> 00:03:47,332
+Un día el último barco ya no puede salir.
+
+70
+00:03:47,752 --> 00:03:48,652
+Allí se queda.
+
+71
+00:03:51,292 --> 00:03:54,432
+Mientras tanto, el agua que queda se vuelve cada vez más salada.
+
+72
+00:03:54,572 --> 00:03:55,471
+Es lógico.
+
+73
+00:03:55,491 --> 00:03:57,432
+El sol se lleva el agua, pero no la sal.
+
+74
+00:03:57,611 --> 00:03:59,451
+Los peces de agua dulce mueren.
+
+75
+00:03:59,671 --> 00:04:01,572
+Uno tras otro desaparecen de las redes.
+
+76
+00:04:02,032 --> 00:04:04,312
+Las fábricas de conservas se quedan sin pescado.
+
+77
+00:04:04,572 --> 00:04:06,052
+Las familias hacen las maletas.
+
+78
+00:04:06,472 --> 00:04:07,512
+Muchos se marchan.
+
+79
+00:04:08,132 --> 00:04:10,752
+Los que se quedan miran un horizonte donde antes había olas.
+
+80
+00:04:13,323 --> 00:04:15,143
+Los números son brutales.
+
+81
+00:04:15,443 --> 00:04:20,843
+Entre mil novecientos sesenta y mil novecientos ochenta y nueve, el nivel baja unos catorce metros.
+
+82
+00:04:21,242 --> 00:04:23,442
+La superficie se reduce casi a la mitad.
+
+83
+00:04:23,723 --> 00:04:25,703
+Se pierden dos tercios del agua.
+
+84
+00:04:26,283 --> 00:04:29,742
+Y a finales de los años ochenta ocurre algo que se veía venir.
+
+85
+00:04:30,103 --> 00:04:31,703
+El mar se parte en dos.
+
+86
+00:04:32,182 --> 00:04:35,523
+Al norte, un lago pequeño, alimentado por el Sir Daria.
+
+87
+00:04:36,322 --> 00:04:40,523
+Al sur, uno grande, que depende de un Amu Daria cada vez más débil.
+
+88
+00:04:40,543 --> 00:04:45,463
+¿Y qué queda donde estaba el agua?
+
+89
+00:04:45,983 --> 00:04:47,182
+Un desierto nuevo.
+
+90
+00:04:47,502 --> 00:04:48,402
+Tiene nombre: Aralkum.
+
+91
+00:04:49,783 --> 00:04:51,242
+No es arena limpia.
+
+92
+00:04:51,562 --> 00:04:56,703
+Es un fondo cubierto de sal y de restos de los productos químicos que bajaban desde los campos.
+
+93
+00:04:57,002 --> 00:04:59,862
+Cuando sopla el viento, todo eso se levanta.
+
+94
+00:05:00,163 --> 00:05:03,182
+Las tormentas de polvo salado viajan cientos de kilómetros.
+
+95
+00:05:03,423 --> 00:05:07,343
+Caen sobre las casas, los cultivos y los pulmones.
+
+96
+00:05:07,862 --> 00:05:12,742
+En la región aumentan los problemas respiratorios, la anemia y otras enfermedades.
+
+97
+00:05:12,762 --> 00:05:14,763
+El mar no solo se fue.
+
+98
+00:05:15,023 --> 00:05:16,362
+Dejó algo detrás.
+
+99
+00:05:19,242 --> 00:05:20,543
+Y había un secreto más.
+
+100
+00:05:20,983 --> 00:05:27,523
+En medio del mar existía una isla llamada Vozrozhdeniya, que significa Renacimiento.
+
+101
+00:05:28,043 --> 00:05:32,163
+Allí la Unión Soviética tenía un campo secreto de pruebas de armas biológicas.
+
+102
+00:05:32,362 --> 00:05:33,942
+El agua servía de muralla.
+
+103
+00:05:34,322 --> 00:05:35,963
+Pero la muralla se secó.
+
+104
+00:05:36,283 --> 00:05:39,323
+En dos mil uno la isla ya estaba unida a tierra firme.
+
+105
+00:05:39,642 --> 00:05:45,723
+Ese mismo año, Estados Unidos y Uzbekistán acordaron limpiar y descontaminar la antigua base.
+
+106
+00:05:48,702 --> 00:05:51,242
+Para entonces la Unión Soviética ya no existe.
+
+107
+00:05:51,603 --> 00:05:54,463
+El mar que era de un solo país ahora es un problema de varios.
+
+108
+00:05:54,942 --> 00:05:56,603
+Los ríos cruzan fronteras.
+
+109
+00:05:56,983 --> 00:06:02,143
+Cada Estado necesita agua para sus campos, para su gente y para su electricidad.
+
+110
+00:06:02,762 --> 00:06:06,903
+Llenar de nuevo todo el mar exigiría dejar de regar gran parte de la región.
+
+111
+00:06:07,382 --> 00:06:09,663
+Millones de personas viven de esos campos.
+
+112
+00:06:09,882 --> 00:06:11,442
+No hay una respuesta fácil.
+
+113
+00:06:13,735 --> 00:06:17,995
+Pero en el norte alguien decide salvar lo que todavía se puede salvar.
+
+114
+00:06:18,235 --> 00:06:19,475
+La idea es sencilla.
+
+115
+00:06:19,675 --> 00:06:25,275
+El pequeño mar del norte recibe el Sir Daria, pero el agua se escapa hacia el sur y se pierde en la arena.
+
+116
+00:06:25,555 --> 00:06:27,475
+¿Y si cerramos esa salida?
+
+117
+00:06:27,894 --> 00:06:33,155
+Con dinero de Kazajistán y del Banco Mundial se construye el dique de Kok-Aral, de unos trece kilómetros.
+
+118
+00:06:33,194 --> 00:06:34,094
+Se termina en dos mil cinco.
+
+119
+00:06:37,495 --> 00:06:40,895
+Los expertos calculan que el agua tardará años en subir.
+
+120
+00:06:41,274 --> 00:06:42,174
+Se equivocan.
+
+121
+00:06:42,235 --> 00:06:44,475
+En apenas unos meses el nivel sube unos dos metros.
+
+122
+00:06:44,495 --> 00:06:46,335
+La sal disminuye.
+
+123
+00:06:46,355 --> 00:06:47,694
+Los peces regresan.
+
+124
+00:06:47,795 --> 00:06:50,995
+Las capturas pasan de unos cientos de toneladas a varios miles.
+
+125
+00:06:51,415 --> 00:06:53,514
+En las aldeas vuelven a remendar redes.
+
+126
+00:06:53,975 --> 00:06:55,155
+No es el mar de antes.
+
+127
+00:06:55,394 --> 00:06:56,294
+Es más pequeño.
+
+128
+00:06:56,595 --> 00:06:57,634
+Pero está vivo.
+
+129
+00:07:00,535 --> 00:07:01,995
+En el sur la historia es otra.
+
+130
+00:07:02,154 --> 00:07:06,915
+En dos mil catorce, los satélites de la NASA muestran algo que nunca se había visto en la historia moderna.
+
+131
+00:07:06,954 --> 00:07:10,574
+La cuenca oriental del gran mar del sur está completamente seca.
+
+132
+00:07:10,834 --> 00:07:13,115
+Donde había agua, hay polvo.
+
+133
+00:07:13,574 --> 00:07:19,574
+Sobre ese fondo se plantan millones de arbustos de saxaúl, una planta del desierto que sujeta el suelo con sus raíces.
+
+134
+00:07:20,055 --> 00:07:20,995
+No devuelve el mar.
+
+135
+00:07:21,314 --> 00:07:22,814
+Pero frena la sal que vuela.
+
+136
+00:07:26,235 --> 00:07:27,835
+Volvamos al barco sobre la arena.
+
+137
+00:07:28,274 --> 00:07:29,694
+Nadie quiso matar un mar.
+
+138
+00:07:30,014 --> 00:07:32,375
+Querían algodón, trabajo y progreso.
+
+139
+00:07:32,654 --> 00:07:34,395
+Cada canal parecía una buena idea.
+
+140
+00:07:34,694 --> 00:07:36,615
+Cada cosecha parecía una victoria.
+
+141
+00:07:37,355 --> 00:07:43,535
+El precio llegó despacio, tan despacio que, cuando fue imposible ignorarlo, ya casi no había vuelta atrás.
+
+142
+00:07:44,334 --> 00:07:46,435
+El barco sigue ahí, esperando.
+
+143
+00:07:47,254 --> 00:07:51,595
+Y a doscientos kilómetros al norte, esta mañana, un pescador ha vuelto a echar su red.
+
