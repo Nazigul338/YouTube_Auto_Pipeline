@@ -1,0 +1,10 @@
+{
+ "chars": 1173,
+ "voices": {
+  "Alnilam": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 85.01
+  }
+ }
+}
