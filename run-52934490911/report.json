@@ -1,0 +1,10 @@
+{
+ "chars": 663,
+ "voices": {
+  "Gacrux": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 43.22
+  }
+ }
+}
