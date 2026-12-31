@@ -1,0 +1,10 @@
+{
+ "chars": 974,
+ "voices": {
+  "Umbriel": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 55.48
+  }
+ }
+}
