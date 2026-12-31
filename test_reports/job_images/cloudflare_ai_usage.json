@@ -253,9 +253,81 @@
    "local_neurons": 6048.0,
    "api_neurons": null,
    "api_checked_at": null
+  },
+  "2026-12-31": {
+   "model": "@cf/black-forest-labs/flux-1-schnell",
+   "requests": [
+    {
+     "t": "15:58:28",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:30",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:32",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:34",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:35",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:37",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:38",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:40",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    },
+    {
+     "t": "15:58:42",
+     "ok": true,
+     "estimate": 172.8,
+     "measured": 172.8000030517578,
+     "note": ""
+    }
+   ],
+   "images": 9,
+   "local_neurons": 1555.2,
+   "api_neurons": null,
+   "api_checked_at": null
   }
  },
  "daily_limit": 10000,
  "safety_reserve": 0.1,
- "updated": "2026-12-22T02:37:27Z"
+ "updated": "2026-12-31T15:58:42Z"
 }
