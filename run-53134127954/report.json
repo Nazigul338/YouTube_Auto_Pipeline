@@ -1,0 +1,10 @@
+{
+ "chars": 452,
+ "voices": {
+  "Enceladus": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 29.2
+  }
+ }
+}
