@@ -1,0 +1,10 @@
+{
+ "chars": 478,
+ "voices": {
+  "Charon": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 31.29
+  }
+ }
+}
