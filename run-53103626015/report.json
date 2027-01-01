@@ -1,0 +1,10 @@
+{
+ "chars": 468,
+ "voices": {
+  "Leda": {
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 34.51
+  }
+ }
+}
