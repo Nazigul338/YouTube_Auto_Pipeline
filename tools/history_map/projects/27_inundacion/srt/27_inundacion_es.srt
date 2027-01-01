@@ -1,0 +1,595 @@
+1
+00:00:00,500 --> 00:00:03,730
+Sábado, treinta y uno de enero de mil novecientos cincuenta y tres.
+
+2
+00:00:04,740 --> 00:00:08,450
+En Holanda, miles de familias apagan la luz y se van a dormir.
+
+3
+00:00:08,900 --> 00:00:10,490
+Fuera sopla una tormenta.
+
+4
+00:00:10,980 --> 00:00:12,410
+Nada nuevo, piensan.
+
+5
+00:00:12,960 --> 00:00:15,750
+Pero esa noche el mar va a subir como nadie recordaba,
+
+6
+00:00:16,500 --> 00:00:18,210
+y los diques no van a aguantar.
+
+7
+00:00:18,660 --> 00:00:22,290
+Antes del amanecer, el agua estará en los dormitorios.
+
+8
+00:00:23,042 --> 00:00:25,312
+Para entenderlo, hay que mirar el mapa.
+
+9
+00:00:25,762 --> 00:00:27,312
+Este es el mar del Norte.
+
+10
+00:00:27,702 --> 00:00:29,392
+A un lado, Gran Bretaña.
+
+11
+00:00:29,582 --> 00:00:33,992
+Al otro, los Países Bajos, Bélgica, Alemania y Dinamarca.
+
+12
+00:00:34,442 --> 00:00:35,872
+Fíjate en su forma.
+
+13
+00:00:36,382 --> 00:00:39,172
+Arriba es ancho y abierto al Atlántico.
+
+14
+00:00:39,642 --> 00:00:43,912
+Abajo se estrecha como un embudo, y además es poco profundo.
+
+15
+00:00:44,362 --> 00:00:46,772
+Cuando el viento empuja el agua hacia el sur,
+
+16
+00:00:46,862 --> 00:00:48,872
+esa agua no tiene por dónde escapar.
+
+17
+00:00:49,002 --> 00:00:49,952
+Se acumula.
+
+18
+00:00:50,713 --> 00:00:53,383
+Y los Países Bajos tienen un problema especial.
+
+19
+00:00:53,633 --> 00:00:57,383
+Una gran parte del país está por debajo del nivel del mar.
+
+20
+00:00:57,833 --> 00:01:01,113
+Durante siglos, los holandeses le han ganado terreno al agua.
+
+21
+00:01:01,133 --> 00:01:04,273
+Construyen diques, sacan el agua con molinos y bombas,
+
+22
+00:01:04,293 --> 00:01:06,623
+y donde había barro aparecen campos.
+
+23
+00:01:06,773 --> 00:01:08,143
+Los llaman pólderes.
+
+24
+00:01:08,593 --> 00:01:11,863
+Es como vivir en un plato hondo, rodeado de agua.
+
+25
+00:01:12,013 --> 00:01:14,243
+Mientras el borde resista, todo va bien.
+
+26
+00:01:15,043 --> 00:01:17,143
+Y el mar ya había avisado.
+
+27
+00:01:17,163 --> 00:01:22,033
+En mil novecientos dieciséis, otra tormenta inundó las orillas del Zuiderzee,
+
+28
+00:01:22,203 --> 00:01:24,833
+un gran golfo que entraba hasta el corazón del país.
+
+29
+00:01:25,283 --> 00:01:27,073
+La respuesta fue enorme.
+
+30
+00:01:27,263 --> 00:01:31,633
+Los holandeses construyeron un dique de unos treinta kilómetros, de orilla a orilla.
+
+31
+00:01:31,883 --> 00:01:34,443
+En mil novecientos treinta y dos cerraron el último hueco,
+
+32
+00:01:34,463 --> 00:01:36,373
+y el golfo se convirtió en un lago.
+
+33
+00:01:36,823 --> 00:01:38,713
+El norte quedaba protegido.
+
+34
+00:01:39,023 --> 00:01:43,113
+Pero en el suroeste, las islas del delta seguían abiertas al mar.
+
+35
+00:01:44,015 --> 00:01:48,105
+Pero en mil novecientos cincuenta y tres, muchos diques eran bajos y viejos.
+
+36
+00:01:48,295 --> 00:01:51,685
+La guerra había terminado hacía pocos años, y había otras urgencias.
+
+37
+00:01:52,125 --> 00:01:55,935
+Algunos ingenieros, como Johan van Veen, llevaban tiempo avisando.
+
+38
+00:01:56,687 --> 00:01:57,947
+El último día de enero,
+
+39
+00:01:57,967 --> 00:02:00,127
+una borrasca muy profunda pasa por el norte
+
+40
+00:02:00,147 --> 00:02:02,597
+de Escocia y baja hacia el mar del Norte.
+
+41
+00:02:03,047 --> 00:02:06,257
+Los vientos soplan con una fuerza enorme desde el noroeste.
+
+42
+00:02:06,367 --> 00:02:08,037
+Justo en la dirección del embudo.
+
+43
+00:02:08,487 --> 00:02:10,097
+Y hay un segundo problema.
+
+44
+00:02:10,527 --> 00:02:11,957
+Son días de marea viva,
+
+45
+00:02:11,987 --> 00:02:14,207
+cuando el Sol y la Luna tiran juntos del océano
+
+46
+00:02:14,227 --> 00:02:16,217
+y la marea sube más de lo normal.
+
+47
+00:02:16,667 --> 00:02:18,277
+Tormenta y marea a la vez.
+
+48
+00:02:18,667 --> 00:02:20,427
+En algunos puntos, el agua llega a más
+
+49
+00:02:20,447 --> 00:02:22,977
+de tres metros por encima de su nivel habitual.
+
+50
+00:02:23,427 --> 00:02:25,657
+El primer golpe llega a la costa británica.
+
+51
+00:02:25,767 --> 00:02:29,677
+Cerca de allí, en el canal del Norte, el ferry Princess Victoria se hunde.
+
+52
+00:02:29,827 --> 00:02:31,757
+Mueren más de ciento treinta personas.
+
+53
+00:02:32,557 --> 00:02:35,957
+Al caer la tarde, el agua rompe las defensas en la costa este
+
+54
+00:02:35,977 --> 00:02:40,567
+de Inglaterra: Lincolnshire, Norfolk, Suffolk y Essex.
+
+55
+00:02:41,017 --> 00:02:43,267
+En muchos lugares no hay ningún aviso.
+
+56
+00:02:43,557 --> 00:02:44,777
+Las líneas de teléfono caen,
+
+57
+00:02:44,797 --> 00:02:47,887
+y cada pueblo se entera cuando ya tiene el agua encima.
+
+58
+00:02:48,337 --> 00:02:51,287
+En la isla de Canvey, en el estuario del Támesis,
+
+59
+00:02:51,397 --> 00:02:54,747
+la gente se despierta de madrugada con el mar dentro de casa.
+
+60
+00:02:55,117 --> 00:02:58,337
+Muchos suben al tejado y esperan allí, mojados y helados.
+
+61
+00:02:58,357 --> 00:03:01,687
+Cincuenta y ocho personas no sobreviven.
+
+62
+00:03:02,127 --> 00:03:05,517
+En total, en Inglaterra mueren trescientas siete personas.
+
+63
+00:03:05,967 --> 00:03:08,317
+Londres se salva por muy poco.
+
+64
+00:03:09,098 --> 00:03:11,708
+Mientras tanto, la tormenta sigue hacia el sur.
+
+65
+00:03:12,158 --> 00:03:16,028
+En los Países Bajos hay avisos, pero casi nadie los oye.
+
+66
+00:03:16,258 --> 00:03:19,808
+Es sábado por la noche, y de madrugada la radio no emite.
+
+67
+00:03:20,258 --> 00:03:23,248
+Hacia las tres, los diques empiezan a ceder en Zelanda,
+
+68
+00:03:23,298 --> 00:03:25,408
+en Holanda del Sur y en Brabante.
+
+69
+00:03:25,858 --> 00:03:28,748
+El agua entra por las brechas con una fuerza brutal.
+
+70
+00:03:29,198 --> 00:03:31,108
+Las casas más débiles se derrumban.
+
+71
+00:03:31,558 --> 00:03:35,078
+Las familias suben al piso de arriba, al desván, al tejado.
+
+72
+00:03:35,098 --> 00:03:38,948
+Y esperan en la oscuridad, con un frío terrible.
+
+73
+00:03:39,398 --> 00:03:42,608
+Por la tarde del domingo llega una segunda marea alta,
+
+74
+00:03:42,918 --> 00:03:44,328
+todavía peor para muchos.
+
+75
+00:03:44,798 --> 00:03:48,168
+Casas que habían resistido la primera caen con la segunda.
+
+76
+00:03:48,920 --> 00:03:50,110
+Y hay otro problema:
+
+77
+00:03:50,360 --> 00:03:52,530
+casi nadie fuera sabe lo que pasa.
+
+78
+00:03:52,820 --> 00:03:57,050
+Sin teléfono y sin carreteras, muchas islas quedan aisladas.
+
+79
+00:03:57,500 --> 00:04:01,400
+En la ciudad de Zierikzee, un técnico de radio llamado Peter Hossfeld
+
+80
+00:04:01,420 --> 00:04:04,070
+monta un transmisor con piezas sueltas.
+
+81
+00:04:04,480 --> 00:04:08,410
+El lunes por la mañana, alguien escucha por fin su señal en Middelburg.
+
+82
+00:04:08,860 --> 00:04:11,210
+Pronto se suman otros radioaficionados.
+
+83
+00:04:11,460 --> 00:04:14,380
+Con sus aparatos caseros forman una red de emergencia,
+
+84
+00:04:14,400 --> 00:04:17,850
+y dicen a los equipos de rescate dónde hace falta ayuda.
+
+85
+00:04:18,650 --> 00:04:22,480
+En medio del desastre hay una historia increíble.
+
+86
+00:04:22,930 --> 00:04:24,540
+A orillas del río Issel,
+
+87
+00:04:24,630 --> 00:04:28,680
+un dique que protege una zona muy poblada empieza a romperse.
+
+88
+00:04:29,090 --> 00:04:31,040
+Los sacos de arena ya no bastan.
+
+89
+00:04:31,490 --> 00:04:36,400
+Entonces el alcalde pide ayuda a un patrón de barco, Arie Evergroen.
+
+90
+00:04:36,630 --> 00:04:41,000
+Le pide que meta su gabarra, la Twee Gebroeders, dentro de la brecha.
+
+91
+00:04:41,450 --> 00:04:42,720
+Era muy arriesgado.
+
+92
+00:04:43,070 --> 00:04:47,440
+Si fallaba, el agua podía arrastrar el barco y abrir un agujero aún mayor.
+
+93
+00:04:47,890 --> 00:04:50,120
+Evergroen lo consigue.
+
+94
+00:04:50,350 --> 00:04:52,620
+El barco queda encajado como un tapón.
+
+95
+00:04:52,850 --> 00:04:56,940
+Los vecinos lo refuerzan con sacos, y el dique aguanta.
+
+96
+00:04:57,722 --> 00:04:59,932
+Cuando amanece, llega la ayuda.
+
+97
+00:05:00,502 --> 00:05:03,652
+Barcos de pescadores recogen a la gente de los tejados.
+
+98
+00:05:04,102 --> 00:05:09,172
+Aviones lanzan sacos de arena, botes, botas y comida.
+
+99
+00:05:09,822 --> 00:05:11,732
+Helicópteros sobrevuelan las islas.
+
+100
+00:05:12,182 --> 00:05:15,972
+Y otros países envían soldados, material y dinero.
+
+101
+00:05:16,662 --> 00:05:20,352
+En los Países Bajos se organiza una colecta nacional enorme.
+
+102
+00:05:20,802 --> 00:05:22,682
+Aun así, el balance es terrible.
+
+103
+00:05:22,702 --> 00:05:27,112
+En Holanda mueren mil ochocientas treinta y seis personas.
+
+104
+00:05:27,682 --> 00:05:29,452
+En Bélgica, decenas.
+
+105
+00:05:29,982 --> 00:05:31,442
+Miles de animales se ahogan,
+
+106
+00:05:31,462 --> 00:05:35,712
+y la sal del mar deja los campos inservibles durante mucho tiempo.
+
+107
+00:05:36,512 --> 00:05:39,802
+Unas setenta y dos mil personas tienen que dejar su casa.
+
+108
+00:05:40,152 --> 00:05:44,412
+Viajan en barcos, autobuses y trenes hacia lugares secos,
+
+109
+00:05:44,432 --> 00:05:47,202
+y muchas familias desconocidas les abren la puerta.
+
+110
+00:05:47,652 --> 00:05:50,812
+Cuando por fin regresan, encuentran barro en las paredes,
+
+111
+00:05:50,832 --> 00:05:53,802
+muebles destrozados y calles sin árboles.
+
+112
+00:05:54,272 --> 00:05:56,502
+Decenas de miles de casas están dañadas.
+
+113
+00:05:56,832 --> 00:06:00,102
+Hay que limpiar, reparar y empezar de nuevo.
+
+114
+00:06:01,044 --> 00:06:03,074
+Cerrar las brechas tarda meses.
+
+115
+00:06:03,764 --> 00:06:07,834
+La última, en Ouwerkerk, no se tapa hasta noviembre,
+
+116
+00:06:08,004 --> 00:06:10,074
+con enormes cajones de hormigón.
+
+117
+00:06:10,874 --> 00:06:15,504
+Después, los holandeses toman una decisión: nunca más.
+
+118
+00:06:15,954 --> 00:06:17,384
+Nace el Plan Delta.
+
+119
+00:06:17,754 --> 00:06:19,624
+La idea es muy ambiciosa:
+
+120
+00:06:19,794 --> 00:06:22,624
+en lugar de reforzar cientos de kilómetros de costa,
+
+121
+00:06:22,714 --> 00:06:25,944
+cerrar con presas casi todas las grandes bocas del delta.
+
+122
+00:06:26,394 --> 00:06:28,124
+Pero hay un problema.
+
+123
+00:06:28,634 --> 00:06:32,724
+En el estuario del Escalda Oriental viven peces, mariscos y pescadores.
+
+124
+00:06:33,094 --> 00:06:35,484
+Cerrarlo del todo los habría dejado sin mar.
+
+125
+00:06:35,934 --> 00:06:38,214
+La solución fue una barrera con compuertas.
+
+126
+00:06:38,234 --> 00:06:40,074
+Casi siempre están abiertas,
+
+127
+00:06:40,094 --> 00:06:43,064
+y solo se cierran cuando llega una tormenta peligrosa.
+
+128
+00:06:43,514 --> 00:06:45,824
+La reina la inauguró en mil novecientos ochenta y seis.
+
+129
+00:06:45,844 --> 00:06:50,374
+Y en mil novecientos noventa y siete se terminó la última pieza:
+
+130
+00:06:50,564 --> 00:06:53,994
+dos puertas gigantes que pueden cerrar el paso hacia Róterdam.
+
+131
+00:06:54,685 --> 00:06:56,735
+Inglaterra también aprendió la lección.
+
+132
+00:06:56,905 --> 00:06:59,345
+Creó un sistema de alerta de mareas de tormenta,
+
+133
+00:06:59,365 --> 00:07:03,735
+y años después levantó la barrera del Támesis para proteger Londres.
+
+134
+00:07:04,185 --> 00:07:06,625
+Hoy, esas compuertas se cierran cuando el mar amenaza,
+
+135
+00:07:06,645 --> 00:07:08,975
+y mucha gente ni siquiera se entera.
+
+136
+00:07:09,775 --> 00:07:12,745
+La gran prueba llegó en diciembre de dos mil trece.
+
+137
+00:07:12,955 --> 00:07:16,995
+Otra tormenta del noroeste empujó el mar del Norte hacia el sur,
+
+138
+00:07:17,015 --> 00:07:22,805
+y en algunos puntos de Inglaterra el agua subió incluso más que en mil novecientos cincuenta y tres.
+
+139
+00:07:23,255 --> 00:07:25,505
+Pero esta vez hubo avisos con tiempo.
+
+140
+00:07:25,975 --> 00:07:29,965
+La barrera del Támesis se cerró, y la del Escalda Oriental también.
+
+141
+00:07:30,415 --> 00:07:33,705
+Hubo daños, y miles de edificios se inundaron.
+
+142
+00:07:34,235 --> 00:07:38,485
+Aun así, el desastre de mil novecientos cincuenta y tres no se repitió.
+
+143
+00:07:39,327 --> 00:07:40,587
+Pero el mar sigue subiendo,
+
+144
+00:07:40,607 --> 00:07:44,277
+y los ingenieros ya calculan cómo serán las defensas del futuro.
+
+145
+00:07:44,727 --> 00:07:48,557
+Aquella noche de mil novecientos cincuenta y tres dejó una enseñanza sencilla.
+
+146
+00:07:48,907 --> 00:07:51,097
+Un dique no es solo un muro de tierra.
+
+147
+00:07:51,307 --> 00:07:52,337
+Es una promesa.
+
+148
+00:07:52,757 --> 00:07:55,787
+Y una promesa hay que cuidarla todos los días,
+
+149
+00:07:55,957 --> 00:07:57,557
+sobre todo cuando el mar está en calma.
