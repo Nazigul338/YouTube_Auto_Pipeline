@@ -1,7 +1,7 @@
 import glob,pickle,os,subprocess,numpy as np
 from faster_whisper import WhisperModel
 M=WhisperModel('small',compute_type='int8')
-for p in range(1,11):
+for p in range(1,13):
     g=glob.glob(f'p{p}/*.wav');c=f'p{p}/w.pkl'
     if not g:continue
     if not os.path.exists(c):
