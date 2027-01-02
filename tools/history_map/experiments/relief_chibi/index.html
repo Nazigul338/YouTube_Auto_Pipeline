@@ -30,7 +30,7 @@ function ch(x,y,s,o,t,p={}){const{mood='ok',talk=0,L=.35,R=.35,rot=0,face=1,look
   const by=mood==='shock'?-36:-27,an=mood==='mad'?q*.35:mood==='sad'?-q*.35:mood==='doubt'&&q>0?-.25:0,up=mood==='doubt'&&q>0?-8:0;g.save();g.translate(ex,by+up);g.rotate(an);line([[-12,0],[12,0]],o.brow||INK,7);g.restore()}
  if(o.glass){for(const q of[-1,1])circ(q*27,-3,22,'rgba(220,240,255,.28)',5,'#3a3a44');line([[-6,-5],[6,-5]],'#3a3a44',5)}
  ell(3+lx*.6,15,9,7,o.nose||'#e0a07c',4);
- const my_=o.beard?44:38,mo=talk?.25+.75*abs(sin(t*13)*cos(t*5.3)):0;if(mood==='shock')ell(0,my_+4,13,17,'#6a1f22',5);else if(talk){ell(0,my_,16,3+13*mo,'#6a1f22',5);if(mo>.5)ell(0,my_+7*mo,9,4,'#e2717a')}else if(mood==='sad'||mood==='mad')path(`M-14 ${my_+5} Q0 ${my_-7} 14 ${my_+5}`,null,6);else if(mood==='doubt')line([[-10,my_+1],[12,my_-3]],INK,6);else path(`M-15 ${my_-3} Q0 ${my_+11} 15 ${my_-3}`,null,6);
+ const my_=o.beard?44:38;if(mood==='shock')ell(0,my_+4,13,17,'#6a1f22',5);else if(mood==='sad'||mood==='mad')path(`M-14 ${my_+5} Q0 ${my_-7} 14 ${my_+5}`,null,6);else if(mood==='doubt')line([[-10,my_+1],[12,my_-3]],INK,6);else path(`M-15 ${my_-3} Q0 ${my_+11} 15 ${my_-3}`,null,6);
  if(o.mous)path('M0 24 C-10 20 -34 22 -42 36 C-24 38 -8 36 0 31 C8 36 24 38 42 36 C34 22 10 20 0 24Z',o.mous,5);
  if(hat&&o.hat)o.hat();g.restore();g.restore()}
 const rc=(x,y,w,h,f,r=5,lw=5)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill()}if(lw){g.lineWidth=lw;g.strokeStyle=INK;g.stroke()}};
