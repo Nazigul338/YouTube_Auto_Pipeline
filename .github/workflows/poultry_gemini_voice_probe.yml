@@ -1,6 +1,10 @@
 name: "🎧 Poultry — Gemini TTS кыргызча үн сыноосу"
 on:
+  # text берилсе: ошол текст окулат, натыйжа — artifact «poultry-voice» (репого commit кылынбайт)
   workflow_dispatch:
+    inputs:
+      text: {description: "Окула турган текст (бош болсо voice_probe/text_ky.txt)", required: false, type: string}
+      voices: {description: "Gemini үндөрү, үтүр менен", default: "Puck", type: string}
   push:
     branches: [ccr-e9f49a12-c7fuhx]
     paths: [poultry_ig_agent/voice_probe/gemini_request.txt]
@@ -21,11 +25,22 @@ jobs:
         env:
           POULTRY_GEMINI_API_KEY: ${{ secrets.POULTRY_GEMINI_API_KEY }}
           POULTRY_TTS_API_KEY: ${{ secrets.POULTRY_TTS_API_KEY }}
+          VOICE_TEXT: ${{ inputs.text }}
+          VOICES: ${{ inputs.voices }}
         run: |
           if [ -z "$POULTRY_GEMINI_API_KEY" ]; then echo "::error::POULTRY_GEMINI_API_KEY secret коюлган эмес"; exit 1; fi
+          if [ -n "$VOICE_TEXT" ]; then
+            printf '%s' "$VOICE_TEXT" > /tmp/voice.txt
+            python -m poultry_ig_agent.tools.gemini_voice_probe --text-file /tmp/voice.txt --outdir out --voices "${VOICES:-Puck}"
+            exit 0
+          fi
           python -m poultry_ig_agent.tools.gemini_voice_probe --text-file poultry_ig_agent/voice_probe/text_ky.txt \
             --outdir poultry_ig_agent/voice_probe/samples
+      - uses: actions/upload-artifact@v4
+        if: inputs.text != ''
+        with: {name: poultry-voice, path: out/, retention-days: 3}
       - name: mp3'терди commit
+        if: inputs.text == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
